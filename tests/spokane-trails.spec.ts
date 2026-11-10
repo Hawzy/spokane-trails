@@ -8,8 +8,8 @@ test.beforeAll(() => {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 });
 
-test.describe('Spokane Bluff & Basin 2.5D Trail Explorer — Visual & Functional Suite', () => {
-  test('Full E2E visual verification across all 5 Spokane trail explorer milestones', async ({
+test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functional Suite', () => {
+  test('Full E2E visual verification across all 5 Spokane V2 trail explorer milestones', async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -29,7 +29,7 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer — Visual & Functional
     });
 
     // -------------------------------------------------------------------------
-    // MILESTONE 1: Desktop 1440x900 — Initial South Hill 2.5D Hero View & Rocket Gulch
+    // MILESTONE 1: Desktop 1440x900 — Golden-Hour 2.5D Hero View & Rocket Gulch V2
     // -------------------------------------------------------------------------
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/?trail=rocket-gulch', { waitUntil: 'networkidle' });
@@ -37,10 +37,20 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer — Visual & Functional
     await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
     await expect(page.getByTestId('active-origin-label')).toContainText('Rocket Market');
     await expect(page.getByTestId('elevation-profile-card')).toBeVisible();
+    await expect(page.getByTestId('trail-waypoints-strip')).toContainText('85 Box-Steps');
+    await expect(page.getByTestId('fly-trail-btn')).toBeVisible();
+    await expect(page.getByTestId('lighting-btn-golden-hour')).toBeVisible();
     await expect(page.getByTestId('local-rules-card')).toContainText('Free ($0');
 
-    // Allow WebGL 2.5D DEM & Esri World Topo hillshade tiles to settle
-    await page.waitForTimeout(4200);
+    // Verify above-the-fold Bento discipline: local-rules-card is visible without clipping below 900px
+    const rulesBox = await page.getByTestId('local-rules-card').boundingBox();
+    expect(rulesBox).not.toBeNull();
+    if (rulesBox) {
+      expect(rulesBox.y).toBeLessThan(860);
+    }
+
+    // Allow WebGL 2.5D DEM & Golden-Hour hillshade tiles to settle
+    await page.waitForTimeout(4500);
 
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, '01-south-hill-rocket-gulch-25d.png'),
@@ -48,15 +58,21 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer — Visual & Functional
     });
 
     // -------------------------------------------------------------------------
-    // MILESTONE 2: 2.5D Satellite-over-DEM Mode with Interactive Elevation Scrubbing
+    // MILESTONE 2: 2.5D Satellite-over-DEM Mode, Fly Trail 3D Recon & Slope Scrubbing
     // -------------------------------------------------------------------------
     await page.getByTestId('basemap-btn-satellite-25d').click();
 
-    // Hover along the SVG elevation profile to illuminate the 3D trailside puck
+    // Exercise "Fly Trail 3D" recon animation briefly and verify 3D puck telemetry syncs
+    await page.getByTestId('fly-trail-btn').click();
+    await page.waitForTimeout(900);
+    await expect(page.getByTestId('floating-puck-telemetry')).toBeVisible();
+    await page.getByTestId('fly-trail-btn').click(); // Stop Recon
+
+    // Hover along the steep ravine section of the SVG elevation profile
     const svg = page.getByTestId('elevation-profile-svg');
     const box = await svg.boundingBox();
     if (box) {
-      await page.mouse.move(box.x + box.width * 0.55, box.y + box.height * 0.45);
+      await page.mouse.move(box.x + box.width * 0.42, box.y + box.height * 0.45);
     }
     await expect(page.getByTestId('floating-puck-telemetry')).toBeVisible();
 
@@ -70,10 +86,17 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer — Visual & Functional
     await page.mouse.move(10, 10);
 
     // -------------------------------------------------------------------------
-    // MILESTONE 3: DoorDash-Style Address Search & Proximity Re-Sorting
+    // MILESTONE 3: DoorDash-Style Address Search, Vibe Filters & Authentic Naming
     // -------------------------------------------------------------------------
     await page.getByTestId('drawer-tab-trails-list').click();
-    await expect(page.getByTestId('closest-trails-list')).toBeVisible();
+    const listContainer = page.getByTestId('closest-trails-list');
+    await expect(listContainer).toBeVisible();
+    await expect(page.getByTestId('vibe-chip-dogs')).toBeVisible();
+    await expect(page.getByTestId('vibe-chip-free')).toBeVisible();
+
+    // Assert zero synthetic "#577" OSM trail IDs appear in trail list titles
+    const listText = await listContainer.innerText();
+    expect(listText).not.toMatch(/#\d+/);
 
     await page.getByTestId('explore-near-address-pill').click();
     const addressDialog = page.getByTestId('address-search-dialog');
@@ -105,22 +128,24 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer — Visual & Functional
     await page.getByTestId('drawer-tab-overview').click();
 
     // -------------------------------------------------------------------------
-    // MILESTONE 4: Little Spokane Rules ("NO Dogs, NO Bikes") & Trailhead Webcam Modal
+    // MILESTONE 4: Little Spokane Rules ("NO Dogs, NO Bikes") & Aerial Webcam Recon
     // -------------------------------------------------------------------------
     await page.getByTestId('basemap-btn-topo-25d').click();
     await page.getByTestId('preset-pill-little-spokane').click();
+    await page.waitForTimeout(2200);
 
     await expect(page.getByTestId('selected-trail-title')).toContainText('Knothead Valley');
     await expect(page.getByTestId('trailhead-warning-badge')).toContainText(
       'NO Dogs, NO Bikes, NO Horses'
     );
+    await expect(page.getByTestId('activity-mode-mtb')).toContainText('No Bikes');
     await expect(page.getByTestId('pass-badge-pill')).toContainText('WA Discover Pass Required');
 
-    // Open Spokane County Trailhead Webcam Modal & select Iller Creek / Dishman Hills Cam
+    // Open Spokane County Trailhead Aerial Recon & Webcam Modal & select Iller Creek Cam
     await page.getByTestId('open-webcam-modal-btn').click();
     await expect(page.getByTestId('webcam-modal-dialog')).toBeVisible();
     await page.getByTestId('webcam-item-iller-creek-cam').click();
-    await page.waitForTimeout(2200);
+    await page.waitForTimeout(2600);
 
     await page.screenshot({
       path: path.join(SCREENSHOT_DIR, '04-little-spokane-rules-and-cams.png'),

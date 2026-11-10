@@ -5,13 +5,17 @@ import {
   Compass,
   Layers,
   MapPin,
+  Moon,
   Mountain,
   Sliders,
+  Sun,
+  Sunset,
 } from 'lucide-react';
 import type {
   BasemapMode,
   CameraView,
   ElevationProfilePoint,
+  LightingPreset,
   OriginLocation,
   TrailFeature,
   TrailheadMetadata,
@@ -37,6 +41,7 @@ function parseInitialUrlParams() {
   const bearing = Number(params.get('bearing'));
   const radiusParam = params.get('radius');
   const basemapParam = params.get('basemap') as BasemapMode | null;
+  const lightingParam = params.get('lighting') as LightingPreset | null;
 
   return {
     trailId: trail,
@@ -49,6 +54,10 @@ function parseInitialUrlParams() {
       basemapParam && ['topo-25d', 'usgs-quad-25d', 'satellite-25d', 'google-3d'].includes(basemapParam)
         ? basemapParam
         : ('topo-25d' as BasemapMode),
+    lightingPreset:
+      lightingParam && ['golden-hour', 'alpine-noon', 'twilight-relief'].includes(lightingParam)
+        ? lightingParam
+        : ('golden-hour' as LightingPreset),
   };
 }
 
@@ -67,6 +76,7 @@ export const App: React.FC = () => {
   });
   const [radiusMiles, setRadiusMiles] = useState<number | null>(initial.radiusMiles);
   const [basemapMode, setBasemapMode] = useState<BasemapMode>(initial.basemapMode);
+  const [lightingPreset, setLightingPreset] = useState<LightingPreset>(initial.lightingPreset);
   const [terrainExaggeration, setTerrainExaggeration] = useState<number>(1.45);
   const [showContours, setShowContours] = useState<boolean>(true);
   const [hoverProfilePoint, setHoverProfilePoint] = useState<ElevationProfilePoint | null>(null);
@@ -77,6 +87,7 @@ export const App: React.FC = () => {
     undefined
   );
   const [isOrbiting, setIsOrbiting] = useState<boolean>(false);
+  const [isFlyingTrail, setIsFlyingTrail] = useState<boolean>(false);
   const [cameraTarget, setCameraTarget] = useState<{
     camera: CameraView;
     timestamp: number;
@@ -115,10 +126,19 @@ export const App: React.FC = () => {
     params.set('bearing', String(currentCamera.bearing));
     if (radiusMiles) params.set('radius', String(radiusMiles));
     if (basemapMode !== 'topo-25d') params.set('basemap', basemapMode);
+    if (lightingPreset !== 'golden-hour') params.set('lighting', lightingPreset);
 
     const newUrl = `${window.location.pathname}?${params.toString()}`;
     window.history.replaceState(null, '', newUrl);
-  }, [selectedTrailId, origin, currentCamera.pitch, currentCamera.bearing, radiusMiles, basemapMode]);
+  }, [
+    selectedTrailId,
+    origin,
+    currentCamera.pitch,
+    currentCamera.bearing,
+    radiusMiles,
+    basemapMode,
+    lightingPreset,
+  ]);
 
   // Compute sorted trails by proximity from active Origin pin + filter by radius
   const trailsWithDistance = useMemo(() => {
@@ -162,6 +182,8 @@ export const App: React.FC = () => {
 
   const handleQuickJump = (preset: (typeof QUICK_JUMP_PRESETS)[number]) => {
     setIsOrbiting(false);
+    setIsFlyingTrail(false);
+    setHoverProfilePoint(null);
     setSelectedTrailId(preset.trailId);
     setCameraTarget({
       camera: preset.camera,
@@ -171,6 +193,8 @@ export const App: React.FC = () => {
 
   const handleSelectTrail = (trailId: string) => {
     setIsOrbiting(false);
+    setIsFlyingTrail(false);
+    setHoverProfilePoint(null);
     setSelectedTrailId(trailId);
     const feat = trailsGeoJSON?.features.find((f) => f.properties.id === trailId);
     if (feat) {
@@ -185,6 +209,9 @@ export const App: React.FC = () => {
   };
 
   const handleSelectOrigin = (newOrigin: OriginLocation) => {
+    setIsOrbiting(false);
+    setIsFlyingTrail(false);
+    setHoverProfilePoint(null);
     setOrigin(newOrigin);
     // Re-sort trails and fly smoothly toward the closest trailhead to the new origin
     const features = trailsGeoJSON?.features || [];
@@ -285,7 +312,7 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* FLOATING RIGHT-SIDE 2.5D BASEMAP, TERRAIN EXAGGERATION & CONTOUR DOCK */}
+      {/* FLOATING RIGHT-SIDE 2.5D BASEMAP, SUN LIGHTING, TERRAIN EXAGGERATION & CONTOUR DOCK */}
       <div
         data-testid="terrain-control-dock"
         className="fixed top-20 right-3 z-20 hidden sm:flex flex-col gap-2.5 rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-3 shadow-2xl backdrop-blur-xl w-60"
@@ -359,6 +386,61 @@ export const App: React.FC = () => {
           )}
         </div>
 
+        {/* Sun & Atmosphere Lighting Switcher */}
+        <div className="pt-2 border-t border-slate-800 space-y-1.5">
+          <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Sun &amp; Atmosphere</span>
+            <span className="font-mono text-amber-300">
+              {lightingPreset === 'golden-hour'
+                ? '285° NW'
+                : lightingPreset === 'alpine-noon'
+                ? '315° NW'
+                : '260° W'}
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1">
+            <button
+              type="button"
+              data-testid="lighting-btn-golden-hour"
+              onClick={() => setLightingPreset('golden-hour')}
+              className={`inline-flex items-center justify-center gap-1 rounded-lg border py-1 text-[10px] font-bold transition ${
+                lightingPreset === 'golden-hour'
+                  ? 'border-amber-400 bg-amber-500/20 text-amber-300'
+                  : 'border-slate-800 bg-basalt-950/80 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Sunset className="h-3 w-3 shrink-0" />
+              <span>Golden</span>
+            </button>
+            <button
+              type="button"
+              data-testid="lighting-btn-alpine-noon"
+              onClick={() => setLightingPreset('alpine-noon')}
+              className={`inline-flex items-center justify-center gap-1 rounded-lg border py-1 text-[10px] font-bold transition ${
+                lightingPreset === 'alpine-noon'
+                  ? 'border-sky-400 bg-sky-500/20 text-sky-200'
+                  : 'border-slate-800 bg-basalt-950/80 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Sun className="h-3 w-3 shrink-0" />
+              <span>Noon</span>
+            </button>
+            <button
+              type="button"
+              data-testid="lighting-btn-twilight-relief"
+              onClick={() => setLightingPreset('twilight-relief')}
+              className={`inline-flex items-center justify-center gap-1 rounded-lg border py-1 text-[10px] font-bold transition ${
+                lightingPreset === 'twilight-relief'
+                  ? 'border-indigo-400 bg-indigo-500/20 text-indigo-200'
+                  : 'border-slate-800 bg-basalt-950/80 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Moon className="h-3 w-3 shrink-0" />
+              <span>Dusk</span>
+            </button>
+          </div>
+        </div>
+
         {/* Terrain Exaggeration Slider (1.0x to 2.0x) */}
         <div className="pt-2 border-t border-slate-800 space-y-1.5">
           <div className="flex items-center justify-between text-xs">
@@ -381,7 +463,7 @@ export const App: React.FC = () => {
             max="2.0"
             step="0.05"
             value={terrainExaggeration}
-            onChange={(e) => setTerrainExaggeration( parseFloat(e.target.value) )}
+            onChange={(e) => setTerrainExaggeration(parseFloat(e.target.value))}
             className="w-full accent-amber-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
           />
         </div>
@@ -425,6 +507,7 @@ export const App: React.FC = () => {
           onSelectTrail={handleSelectTrail}
           onHoverTrail={setHoveredTrailId}
           basemapMode={basemapMode}
+          lightingPreset={lightingPreset}
           terrainExaggeration={terrainExaggeration}
           showContours={showContours}
           origin={origin}
@@ -433,6 +516,9 @@ export const App: React.FC = () => {
           cameraTarget={cameraTarget}
           isOrbiting={isOrbiting}
           onStopOrbit={() => setIsOrbiting(false)}
+          isFlyingTrail={isFlyingTrail}
+          onFlyPointUpdate={setHoverProfilePoint}
+          onStopFlyTrail={() => setIsFlyingTrail(false)}
           onCameraChange={setCurrentCamera}
         />
       </main>
@@ -440,6 +526,7 @@ export const App: React.FC = () => {
       {/* INTERACTIVE TRAIL DRAWER / MOBILE BOTTOM SHEET */}
       <TrailDrawer
         trailsWithDistance={trailsWithDistance}
+        allTrailheads={trailheads}
         selectedTrail={selectedTrail}
         selectedTrailhead={selectedTrailhead}
         onSelectTrail={handleSelectTrail}
@@ -450,9 +537,18 @@ export const App: React.FC = () => {
           setWebcamModalTrailheadId(thId);
           setIsWebcamModalOpen(true);
         }}
+        hoverProfilePoint={hoverProfilePoint}
         onHoverProfilePoint={setHoverProfilePoint}
         isOrbiting={isOrbiting}
-        onToggleOrbit={() => setIsOrbiting((v) => !v)}
+        onToggleOrbit={() => {
+          setIsFlyingTrail(false);
+          setIsOrbiting((v) => !v);
+        }}
+        isFlyingTrail={isFlyingTrail}
+        onToggleFlyTrail={() => {
+          setIsOrbiting(false);
+          setIsFlyingTrail((v) => !v);
+        }}
       />
 
       {/* DOORDASH-STYLE ADDRESS SEARCH MODAL */}

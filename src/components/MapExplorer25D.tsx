@@ -5,12 +5,19 @@ import type {
   BasemapMode,
   CameraView,
   ElevationProfilePoint,
+  LightingPreset,
   OriginLocation,
   TrailFeature,
   TrailheadMetadata,
   TrailsGeoJSON,
 } from '../types/trails';
-import { createRadiusGeoJSON, getTrailMidpointLngLat } from '../utils/geo';
+import {
+  buildElevationProfile,
+  buildSelectedTrailMarkersGeoJSON,
+  buildSlopeGradedSegmentsGeoJSON,
+  createRadiusGeoJSON,
+  getTrailMidpointLngLat,
+} from '../utils/geo';
 
 interface MapExplorer25DProps {
   trailsGeoJSON: TrailsGeoJSON | null;
@@ -20,6 +27,7 @@ interface MapExplorer25DProps {
   onSelectTrail: (trailId: string) => void;
   onHoverTrail: (trailId: string | null) => void;
   basemapMode: BasemapMode;
+  lightingPreset: LightingPreset;
   terrainExaggeration: number;
   showContours: boolean;
   origin: OriginLocation;
@@ -28,6 +36,9 @@ interface MapExplorer25DProps {
   cameraTarget: { camera: CameraView; timestamp: number } | null;
   isOrbiting: boolean;
   onStopOrbit: () => void;
+  isFlyingTrail: boolean;
+  onFlyPointUpdate: (pt: ElevationProfilePoint | null) => void;
+  onStopFlyTrail: () => void;
   onCameraChange?: (view: CameraView) => void;
 }
 
@@ -37,8 +48,8 @@ const SOUTH_HILL_LANDMARKS = {
     {
       type: 'Feature' as const,
       properties: {
-        title: 'Rocket Market (E 43rd & Hatch)',
-        subtitle: 'Trailhead Start • 2,385 ft',
+        title: 'Rocket Market (43rd & Hatch)',
+        subtitle: 'Trailhead & 85 Box-Steps • 2,385 ft',
         kind: 'market',
       },
       geometry: {
@@ -61,8 +72,8 @@ const SOUTH_HILL_LANDMARKS = {
     {
       type: 'Feature' as const,
       properties: {
-        title: 'Rocket Gulch Ravine Drop',
-        subtitle: 'Steep Basalt Singletrack • -16% Grade',
+        title: 'Rocket Gulch Ravine Chute',
+        subtitle: 'Steep Basalt Switchbacks • -18% Grade',
         kind: 'gulch',
       },
       geometry: {
@@ -105,6 +116,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   onSelectTrail,
   onHoverTrail,
   basemapMode,
+  lightingPreset,
   terrainExaggeration,
   showContours,
   origin,
@@ -113,16 +125,19 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   cameraTarget,
   isOrbiting,
   onStopOrbit,
+  isFlyingTrail,
+  onFlyPointUpdate,
+  onStopFlyTrail,
   onCameraChange,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
   const orbitFrameRef = useRef<number | null>(null);
+  const flyFrameRef = useRef<number | null>(null);
 
   const googleMapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 
-  // Initialize MapLibre 2.5D WebGL Terrain Map
   useEffect(() => {
     if (!mapContainerRef.current || mapRef.current) return;
 
@@ -192,6 +207,14 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           type: 'geojson',
           data: trailsGeoJSON || { type: 'FeatureCollection', features: [] },
         },
+        'selected-trail-segments': {
+          type: 'geojson',
+          data: buildSlopeGradedSegmentsGeoJSON(selectedTrail),
+        },
+        'selected-trail-markers': {
+          type: 'geojson',
+          data: buildSelectedTrailMarkersGeoJSON(selectedTrail),
+        },
         'south-hill-landmarks': {
           type: 'geojson',
           data: SOUTH_HILL_LANDMARKS,
@@ -226,18 +249,18 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       },
       sky: {
         'sky-color': '#0b1528',
-        'sky-horizon-blend': 0.45,
+        'sky-horizon-blend': 0.48,
         'horizon-color': '#f59e0b',
-        'horizon-fog-blend': 0.65,
-        'fog-color': '#0f172a',
-        'fog-ground-blend': 0.35,
+        'horizon-fog-blend': 0.68,
+        'fog-color': '#1e293b',
+        'fog-ground-blend': 0.38,
       },
       layers: [
         {
           id: 'bg-basalt',
           type: 'background',
           paint: {
-            'background-color': '#0b131b',
+            'background-color': '#cfc8b8',
           },
         },
         {
@@ -249,8 +272,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           },
           paint: {
             'raster-opacity': 0.96,
-            'raster-contrast': 0.14,
-            'raster-saturation': 0.05,
+            'raster-brightness-max': 0.86,
+            'raster-brightness-min': 0.04,
+            'raster-contrast': 0.22,
+            'raster-saturation': 0.16,
           },
         },
         {
@@ -262,7 +287,8 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           },
           paint: {
             'raster-opacity': 0.96,
-            'raster-contrast': 0.16,
+            'raster-brightness-max': 0.9,
+            'raster-contrast': 0.18,
           },
         },
         {
@@ -274,8 +300,8 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           },
           paint: {
             'raster-opacity': 0.98,
-            'raster-contrast': 0.12,
-            'raster-saturation': 0.1,
+            'raster-contrast': 0.14,
+            'raster-saturation': 0.12,
           },
         },
         {
@@ -283,11 +309,11 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           type: 'hillshade',
           source: 'spokane-hillshade-dem',
           paint: {
-            'hillshade-exaggeration': showContours ? 0.72 : 0.28,
-            'hillshade-illumination-direction': 315,
-            'hillshade-highlight-color': '#fef3c7',
+            'hillshade-exaggeration': showContours ? 0.78 : 0.28,
+            'hillshade-illumination-direction': 308,
+            'hillshade-highlight-color': '#fde68a',
             'hillshade-shadow-color': '#020617',
-            'hillshade-accent-color': '#f59e0b',
+            'hillshade-accent-color': '#d97706',
           },
         },
         // Radius Filter Circle
@@ -297,7 +323,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           source: 'origin-radius',
           paint: {
             'fill-color': '#f59e0b',
-            'fill-opacity': 0.07,
+            'fill-opacity': 0.08,
           },
         },
         {
@@ -306,9 +332,9 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           source: 'origin-radius',
           paint: {
             'line-color': '#fbbf24',
-            'line-width': 2.2,
+            'line-width': 2.4,
             'line-dasharray': [3, 3],
-            'line-opacity': 0.85,
+            'line-opacity': 0.88,
           },
         },
         // All Spokane Trails — Casing
@@ -323,7 +349,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           paint: {
             'line-color': '#090d11',
             'line-width': ['interpolate', ['linear'], ['zoom'], 10, 3.5, 14, 6.5, 16, 9],
-            'line-opacity': 0.88,
+            'line-opacity': 0.85,
           },
         },
         // All Spokane Trails — Core Color by Difficulty
@@ -347,8 +373,8 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
               '#f97316',
               '#fbbf24',
             ],
-            'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 3.6, 16, 5.5],
-            'line-opacity': 0.92,
+            'line-width': ['interpolate', ['linear'], ['zoom'], 10, 2, 14, 3.4, 16, 5.2],
+            'line-opacity': 0.88,
           },
         },
         // Selected / Hovered Trail Outer Neon Glow
@@ -363,12 +389,12 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           },
           paint: {
             'line-color': '#fbbf24',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 10, 14.5, 18, 17, 24],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 12, 14.5, 20, 17, 26],
             'line-blur': 6,
-            'line-opacity': 0.68,
+            'line-opacity': 0.72,
           },
         },
-        // Selected / Hovered Trail Dark Casing
+        // Selected / Hovered Trail Bold Obsidian Casing
         {
           id: 'trail-selected-casing',
           type: 'line',
@@ -380,41 +406,23 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           },
           paint: {
             'line-color': '#090d11',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 6, 14.5, 10.5, 17, 13.5],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 7, 14.5, 11.5, 17, 15],
             'line-opacity': 0.98,
           },
         },
-        // Selected / Hovered Trail High-Luminance Core Ribbon
+        // FATMAP-Style Slope-Graded Selected Trail Ribbon (Green <6%, Amber 6-13%, Rose 13%+)
         {
-          id: 'trail-selected-core',
+          id: 'trail-selected-slope-segments',
           type: 'line',
-          source: 'spokane-trails',
-          filter: ['==', ['get', 'id'], 'rocket-gulch'],
+          source: 'selected-trail-segments',
           layout: {
             'line-cap': 'round',
             'line-join': 'round',
           },
           paint: {
-            'line-color': '#fde047',
-            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.5, 14.5, 5.5, 17, 7.5],
+            'line-color': ['get', 'color'],
+            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 4, 14.5, 6.2, 17, 8.5],
             'line-opacity': 1,
-          },
-        },
-        // Selected Trail Directional Dash Overlay
-        {
-          id: 'trail-selected-dash',
-          type: 'line',
-          source: 'spokane-trails',
-          filter: ['==', ['get', 'id'], 'rocket-gulch'],
-          layout: {
-            'line-cap': 'round',
-            'line-join': 'round',
-          },
-          paint: {
-            'line-color': '#ef4444',
-            'line-width': 2.5,
-            'line-dasharray': [1.5, 3],
-            'line-opacity': 0.85,
           },
         },
         // Trailhead Points
@@ -437,6 +445,26 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
             'circle-stroke-width': 2.5,
           },
         },
+        // Selected Trail Start / End / Waypoint Dots & Badges
+        {
+          id: 'selected-trail-marker-dots',
+          type: 'circle',
+          source: 'selected-trail-markers',
+          paint: {
+            'circle-radius': ['match', ['get', 'role'], 'waypoint', 5.5, 7.5],
+            'circle-color': [
+              'match',
+              ['get', 'role'],
+              'start',
+              '#10b981',
+              'end',
+              '#f43f5e',
+              '#fde047',
+            ],
+            'circle-stroke-color': '#090d11',
+            'circle-stroke-width': 2.2,
+          },
+        },
         // South Hill Hero Landmarks (Rocket Market, Manito Golf, Rocket Gulch Drop)
         {
           id: 'south-hill-landmark-dots',
@@ -452,11 +480,11 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
               'golf',
               '#34d399',
               'gulch',
-              '#f97316',
+              '#f43f5e',
               '#38bdf8',
             ],
             'circle-stroke-color': '#090d11',
-            'circle-stroke-width': 2,
+            'circle-stroke-width': 2.2,
           },
         },
         {
@@ -476,7 +504,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           paint: {
             'text-color': '#ffffff',
             'text-halo-color': '#090d11',
-            'text-halo-width': 2.2,
+            'text-halo-width': 2.4,
           },
         },
         // Origin Home Base Pin
@@ -503,15 +531,15 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
             'circle-stroke-color': '#090d11',
           },
         },
-        // 3D Elevation Profile Hover Puck
+        // 3D Elevation Profile / Fly-Through Puck
         {
           id: 'hover-puck-halo',
           type: 'circle',
           source: 'hover-puck',
           paint: {
-            'circle-radius': 14,
+            'circle-radius': 16,
             'circle-color': '#10b981',
-            'circle-opacity': 0.35,
+            'circle-opacity': 0.38,
           },
         },
         {
@@ -519,7 +547,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           type: 'circle',
           source: 'hover-puck',
           paint: {
-            'circle-radius': 7,
+            'circle-radius': 7.5,
             'circle-color': '#10b981',
             'circle-stroke-color': '#ffffff',
             'circle-stroke-width': 2.5,
@@ -553,7 +581,11 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       setMapLoaded(true);
     });
 
-    const interactiveLayers = ['trails-core', 'trails-casing', 'trail-selected-core'];
+    const interactiveLayers = [
+      'trails-core',
+      'trails-casing',
+      'trail-selected-slope-segments',
+    ];
     for (const layerId of interactiveLayers) {
       map.on('click', layerId, (e) => {
         const feat = e.features?.[0];
@@ -578,6 +610,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
 
     map.on('mousedown', () => {
       onStopOrbit();
+      onStopFlyTrail();
     });
 
     map.on('moveend', () => {
@@ -596,6 +629,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
 
     return () => {
       if (orbitFrameRef.current) cancelAnimationFrame(orbitFrameRef.current);
+      if (flyFrameRef.current) cancelAnimationFrame(flyFrameRef.current);
       map.remove();
       mapRef.current = null;
     };
@@ -636,7 +670,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
   }, [mapLoaded, trailheads]);
 
-  // Update Selected / Hovered Trail Filter
+  // Update Selected Slope-Graded Ribbon & Start/End Markers
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
@@ -651,23 +685,31 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       ['literal', activeIds],
     ];
 
-    for (const lid of [
-      'trail-selected-glow',
-      'trail-selected-casing',
-      'trail-selected-core',
-      'trail-selected-dash',
-    ]) {
+    for (const lid of ['trail-selected-glow', 'trail-selected-casing']) {
       if (map.getLayer(lid)) {
         map.setFilter(lid, filterExpr);
       }
     }
+
+    const segSrc = map.getSource('selected-trail-segments') as maplibregl.GeoJSONSource | undefined;
+    if (segSrc) {
+      segSrc.setData(
+        buildSlopeGradedSegmentsGeoJSON(selectedTrail) as unknown as GeoJSON.FeatureCollection
+      );
+    }
+
+    const mkSrc = map.getSource('selected-trail-markers') as maplibregl.GeoJSONSource | undefined;
+    if (mkSrc) {
+      mkSrc.setData(
+        buildSelectedTrailMarkersGeoJSON(selectedTrail) as unknown as GeoJSON.FeatureCollection
+      );
+    }
   }, [mapLoaded, selectedTrail, hoveredTrailId]);
 
-  // Update Basemap Mode (Topo 2.5D / USGS Topo Quad 2.5D / Satellite Hybrid 2.5D)
+  // Update Basemap Mode
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !mapLoaded) return;
-    if (basemapMode === 'google-3d') return;
+    if (!map || !mapLoaded || basemapMode === 'google-3d') return;
 
     const showTopo = basemapMode === 'topo-25d';
     const showUsgs = basemapMode === 'usgs-quad-25d';
@@ -684,7 +726,52 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
   }, [mapLoaded, basemapMode]);
 
-  // Update Terrain Exaggeration Slider
+  // Update Sun & Atmosphere Lighting Preset (Eliminates Stark White Glare!)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return;
+
+    const config =
+      lightingPreset === 'twilight-relief'
+        ? {
+            maxBright: 0.68,
+            contrast: 0.28,
+            sat: 0.05,
+            dir: 285,
+            highlight: '#fb923c',
+            accent: '#7c2d12',
+          }
+        : lightingPreset === 'alpine-noon'
+        ? {
+            maxBright: 0.96,
+            contrast: 0.16,
+            sat: 0.1,
+            dir: 145,
+            highlight: '#ffffff',
+            accent: '#0284c7',
+          }
+        : {
+            maxBright: 0.85,
+            contrast: 0.22,
+            sat: 0.18,
+            dir: 308,
+            highlight: '#fde68a',
+            accent: '#d97706',
+          };
+
+    if (map.getLayer('basemap-topo')) {
+      map.setPaintProperty('basemap-topo', 'raster-brightness-max', config.maxBright);
+      map.setPaintProperty('basemap-topo', 'raster-contrast', config.contrast);
+      map.setPaintProperty('basemap-topo', 'raster-saturation', config.sat);
+    }
+    if (map.getLayer('spokane-3d-hillshade')) {
+      map.setPaintProperty('spokane-3d-hillshade', 'hillshade-illumination-direction', config.dir);
+      map.setPaintProperty('spokane-3d-hillshade', 'hillshade-highlight-color', config.highlight);
+      map.setPaintProperty('spokane-3d-hillshade', 'hillshade-accent-color', config.accent);
+    }
+  }, [mapLoaded, lightingPreset]);
+
+  // Update Terrain Exaggeration
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
@@ -694,7 +781,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     });
   }, [mapLoaded, terrainExaggeration]);
 
-  // Update Contours / Shaded Relief Toggle
+  // Update Relief Shading Toggle
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
@@ -702,7 +789,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       map.setPaintProperty(
         'spokane-3d-hillshade',
         'hillshade-exaggeration',
-        showContours ? 0.72 : 0.25
+        showContours ? 0.78 : 0.25
       );
     }
   }, [mapLoaded, showContours]);
@@ -730,7 +817,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
   }, [mapLoaded, origin, radiusMiles]);
 
-  // Update 3D Elevation Profile Hover Puck on the mountainside
+  // Update 3D Puck on the mountainside
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
@@ -759,16 +846,20 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
   }, [mapLoaded, hoverProfilePoint]);
 
-  // Smooth Camera FlyTo when preset or trailhead changes
+  // Smooth Camera FlyTo when preset or trailhead changes (viewport-aware framing for mobile bottom sheet)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded || !cameraTarget) return;
     const { center, zoom, pitch, bearing } = cameraTarget.camera;
+    const isMobile = window.innerWidth < 1024;
     map.flyTo({
       center,
-      zoom,
-      pitch,
+      zoom: isMobile ? Math.max(12.2, zoom - 0.65) : zoom,
+      pitch: isMobile ? Math.min(pitch, 58) : pitch,
       bearing,
+      padding: isMobile
+        ? { top: 88, bottom: 340, left: 16, right: 16 }
+        : { top: 0, bottom: 0, left: 0, right: 0 },
       duration: 1350,
       essential: true,
     });
@@ -787,7 +878,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
 
     const pivot = selectedTrail
       ? getTrailMidpointLngLat(selectedTrail)
-      : ([-117.4020, 47.6145] as [number, number]);
+      : ([-117.4002, 47.6142] as [number, number]);
 
     map.easeTo({
       center: pivot,
@@ -812,16 +903,71 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     };
   }, [mapLoaded, isOrbiting, selectedTrail]);
 
+  // "▶ Fly the Trail" 3D Recon Animation (Strava Relive / Slopes style)
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded || !isFlyingTrail || !selectedTrail) {
+      if (flyFrameRef.current) {
+        cancelAnimationFrame(flyFrameRef.current);
+        flyFrameRef.current = null;
+      }
+      return;
+    }
+
+    const profilePts = buildElevationProfile(selectedTrail);
+    if (profilePts.length < 2) {
+      onStopFlyTrail();
+      return;
+    }
+
+    const durationMs = 8500;
+    const startTime = performance.now();
+
+    const animateFly = (now: number) => {
+      if (!mapRef.current) return;
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / durationMs);
+      const floatIdx = t * (profilePts.length - 1);
+      const idx = Math.min(profilePts.length - 1, Math.floor(floatIdx));
+      const pt = profilePts[idx];
+
+      onFlyPointUpdate(pt);
+
+      // Gently pan & rotate camera along the trailside
+      const baseBearing = mapRef.current.getBearing();
+      mapRef.current.easeTo({
+        center: [pt.lng, pt.lat],
+        pitch: 65,
+        bearing: baseBearing + 0.08,
+        duration: 60,
+        easing: (x) => x,
+      });
+
+      if (t < 1) {
+        flyFrameRef.current = requestAnimationFrame(animateFly);
+      } else {
+        onStopFlyTrail();
+      }
+    };
+
+    flyFrameRef.current = requestAnimationFrame(animateFly);
+
+    return () => {
+      if (flyFrameRef.current) {
+        cancelAnimationFrame(flyFrameRef.current);
+        flyFrameRef.current = null;
+      }
+    };
+  }, [mapLoaded, isFlyingTrail, selectedTrail]);
+
   return (
     <div className="relative h-full w-full select-none">
-      {/* Main MapLibre 2.5D WebGL Canvas */}
       <div
         ref={mapContainerRef}
         data-testid="maplibre-canvas-container"
         className={`h-full w-full ${basemapMode === 'google-3d' ? 'hidden' : 'block'}`}
       />
 
-      {/* Optional Google Photorealistic 3D Mode (Only unlocked when VITE_GOOGLE_MAPS_API_KEY is supplied) */}
       {basemapMode === 'google-3d' && googleMapsApiKey && (
         <div
           data-testid="google-3d-basemap-container"
@@ -839,19 +985,31 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
         </div>
       )}
 
-      {/* Floating 3D Puck Telemetry Callout when scrubbing Elevation Chart */}
+      {/* Floating 3D Puck Telemetry HUD Pill */}
       {hoverProfilePoint && (
         <div
           data-testid="floating-puck-telemetry"
-          className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/60 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-xl backdrop-blur-md"
+          className="pointer-events-none absolute bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md"
         >
           <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-          <span>Dist: {hoverProfilePoint.distanceMi.toFixed(2)} mi</span>
-          <span className="text-emerald-300 font-bold">
-            Elev: {hoverProfilePoint.elevationFt.toLocaleString()} ft
+          <span className="text-slate-300">
+            {isFlyingTrail ? '3D RECON' : 'SCRUB'} • {hoverProfilePoint.distanceMi.toFixed(2)} mi
           </span>
-          <span className="text-amber-300 font-bold">
-            Grade: {hoverProfilePoint.gradePct > 0 ? `+${hoverProfilePoint.gradePct}%` : `${hoverProfilePoint.gradePct}%`}
+          <span className="text-emerald-300 font-bold">
+            {hoverProfilePoint.elevationFt.toLocaleString()} ft
+          </span>
+          <span
+            className={`font-bold ${
+              Math.abs(hoverProfilePoint.gradePct) >= 13
+                ? 'text-rose-400'
+                : Math.abs(hoverProfilePoint.gradePct) >= 6
+                ? 'text-amber-300'
+                : 'text-emerald-300'
+            }`}
+          >
+            {hoverProfilePoint.gradePct > 0
+              ? `+${hoverProfilePoint.gradePct}%`
+              : `${hoverProfilePoint.gradePct}%`}
           </span>
         </div>
       )}

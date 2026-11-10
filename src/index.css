@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+  --grade-cruiser: #10b981;
+  --grade-moderate: #fbbf24;
+  --grade-steep: #f43f5e;
+}
+
 /* Mandatory native modal dialog scroll containment per modern-web-guidance */
 dialog:modal {
   overscroll-behavior: contain;

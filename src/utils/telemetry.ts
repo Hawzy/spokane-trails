@@ -1,13 +1,38 @@
-import type { LiveTelemetry, OriginLocation } from '../types/trails';
+import type { HourlyForecastPoint, LiveTelemetry, OriginLocation } from '../types/trails';
 import { SPOKANE_LOCAL_PLACES } from './geo';
 
 const telemetryCache = new Map<string, LiveTelemetry>();
 
 function getAqiBadge(aqi: number): { label: string; color: string } {
-  if (aqi <= 50) return { label: 'Good (Clear Basin Air)', color: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10' };
-  if (aqi <= 100) return { label: 'Moderate', color: 'text-amber-300 border-amber-500/40 bg-amber-500/10' };
-  if (aqi <= 150) return { label: 'Unhealthy for Sensitive Groups', color: 'text-orange-400 border-orange-500/40 bg-orange-500/10' };
-  return { label: 'Wildfire Smoke Advisory', color: 'text-rose-400 border-rose-500/40 bg-rose-500/10' };
+  if (aqi <= 50)
+    return {
+      label: 'Clear Air',
+      color: 'text-emerald-300 border-emerald-500/40 bg-emerald-500/15',
+    };
+  if (aqi <= 100)
+    return {
+      label: 'Moderate',
+      color: 'text-amber-300 border-amber-500/40 bg-amber-500/15',
+    };
+  if (aqi <= 150)
+    return {
+      label: 'Hazy / Sensitive',
+      color: 'text-orange-300 border-orange-500/40 bg-orange-500/15',
+    };
+  return {
+    label: 'Smoke Alert',
+    color: 'text-rose-300 border-rose-500/40 bg-rose-500/15',
+  };
+}
+
+function buildFallbackHourly(baseTempF: number): HourlyForecastPoint[] {
+  const offsets = [0, 2, 4, 5, 4, 1, -2, -4];
+  const labels = ['Now', '+2h', '+4h', '+6h', '+8h', '+10h', '+12h', '+14h'];
+  return offsets.map((off, idx) => ({
+    hourLabel: labels[idx],
+    tempF: baseTempF + off,
+    windMph: 6 + (idx % 4) * 2,
+  }));
 }
 
 export async function fetchSpokaneTelemetry(
@@ -15,22 +40,22 @@ export async function fetchSpokaneTelemetry(
   lng: number,
   elevFt = 2350
 ): Promise<LiveTelemetry> {
-  const key = `${lat.toFixed(2)},${lng.toFixed(2)}`;
+  const key = `${lat.toFixed(2)},${lng.toFixed(2)},${Math.round(elevFt / 250)}`;
   const cached = telemetryCache.get(key);
   if (cached) return cached;
 
-  // Baseline seasonal Spokane telemetry adjusted for trailhead elevation lapse rate (-3.5°F per 1,000 ft)
   const lapseOffset = Math.round(((elevFt - 2000) / 1000) * -3.5);
   let tempF = 54 + lapseOffset;
   let windMph = '7 mph';
   let windDir = 'SW';
-  let shortForecast = 'Partly Sunny & Crisp';
-  let usAqi = 24;
-  let pm25 = 5.4;
+  let shortForecast = 'Crisp & Clear';
+  let usAqi = 22;
+  let pm25 = 4.8;
+  let hourly: HourlyForecastPoint[] = buildFallbackHourly(tempF);
 
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4500);
+    const timeout = setTimeout(() => controller.abort(), 4200);
 
     const [aqRes, nwsPointRes] = await Promise.allSettled([
       fetch(
@@ -47,7 +72,8 @@ export async function fetchSpokaneTelemetry(
       const aqJson = await aqRes.value.json();
       if (aqJson?.current) {
         if (typeof aqJson.current.us_aqi === 'number') usAqi = Math.round(aqJson.current.us_aqi);
-        if (typeof aqJson.current.pm2_5 === 'number') pm25 = Number(aqJson.current.pm2_5.toFixed(1));
+        if (typeof aqJson.current.pm2_5 === 'number')
+          pm25 = Number(aqJson.current.pm2_5.toFixed(1));
       }
     }
 
@@ -61,12 +87,30 @@ export async function fetchSpokaneTelemetry(
         });
         if (fcRes.ok) {
           const fcJson = await fcRes.json();
-          const period = fcJson?.properties?.periods?.[0];
+          const periods = fcJson?.properties?.periods || [];
+          const period = periods[0];
           if (period) {
             tempF = typeof period.temperature === 'number' ? period.temperature : tempF;
             windMph = period.windSpeed || windMph;
             windDir = period.windDirection || windDir;
             shortForecast = period.shortForecast || shortForecast;
+          }
+          if (periods.length >= 8) {
+            hourly = periods.slice(0, 8).map((p: Record<string, unknown>, i: number) => {
+              const dt = p.startTime ? new Date(String(p.startTime)) : null;
+              const hourLabel =
+                i === 0
+                  ? 'Now'
+                  : dt
+                  ? dt.toLocaleTimeString([], { hour: 'numeric' })
+                  : `+${i}h`;
+              const parsedWind = parseInt(String(p.windSpeed || '7'), 10);
+              return {
+                hourLabel,
+                tempF: typeof p.temperature === 'number' ? p.temperature : tempF,
+                windMph: Number.isNaN(parsedWind) ? 7 : parsedWind,
+              };
+            });
           }
         }
       }
@@ -88,6 +132,7 @@ export async function fetchSpokaneTelemetry(
     pm25,
     aqiLabel: badge.label,
     aqiColor: badge.color,
+    hourly,
     updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
   };
 
@@ -98,7 +143,7 @@ export async function fetchSpokaneTelemetry(
 export function filterLocalSpokanePlaces(query: string): OriginLocation[] {
   const q = query.trim().toLowerCase();
   if (!q) return SPOKANE_LOCAL_PLACES.slice(0, 6);
-  const exact = SPOKANE_LOCAL_PLACES.filter(
+  return SPOKANE_LOCAL_PLACES.filter(
     (p) =>
       p.label.toLowerCase().includes(q) ||
       p.sublabel.toLowerCase().includes(q) ||
@@ -107,17 +152,13 @@ export function filterLocalSpokanePlaces(query: string): OriginLocation[] {
       (q.includes('43rd') && p.label.includes('Rocket Market')) ||
       (q.includes('hatch') && p.label.includes('Rocket Market'))
   );
-  return exact;
 }
 
-// Keyless Spokane / Coeur d'Alene Address Search (Local Instant + Photon + Nominatim fallback)
 export async function searchSpokaneAddresses(query: string): Promise<OriginLocation[]> {
   const q = query.trim();
   if (!q) return SPOKANE_LOCAL_PLACES.slice(0, 6);
 
   const localMatches = filterLocalSpokanePlaces(q);
-
-  // Scope to Spokane & Coeur d'Alene metro bounding box: minLon,minLat,maxLon,maxLat
   const bbox = '-117.75,47.45,-116.70,48.02';
   const remoteMatches: OriginLocation[] = [];
 
@@ -155,7 +196,6 @@ export async function searchSpokaneAddresses(query: string): Promise<OriginLocat
       }
     }
   } catch {
-    // Fallback to Nominatim if Photon fails
     try {
       const nomUrl = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(
         `${q}, Spokane, WA`
@@ -174,11 +214,10 @@ export async function searchSpokaneAddresses(query: string): Promise<OriginLocat
         }
       }
     } catch {
-      // Ignore network errors and rely on local curated Spokane places
+      // Ignore network errors
     }
   }
 
-  // Merge and deduplicate
   const combined = [...localMatches, ...remoteMatches];
   const seen = new Set<string>();
   const deduped: OriginLocation[] = [];
@@ -191,7 +230,6 @@ export async function searchSpokaneAddresses(query: string): Promise<OriginLocat
   }
 
   if (deduped.length === 0) {
-    // Always guarantee a clean South Hill result if someone types a custom street address offline
     return [
       {
         label: `${q} (South Hill / Spokane)`,

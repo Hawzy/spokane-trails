@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Bike,
@@ -6,21 +6,23 @@ import {
   ChevronDown,
   ChevronUp,
   CloudSun,
-  Compass,
   Dog,
   Download,
   ExternalLink,
+  Flame,
   Footprints,
-  MapPin,
   MessageSquarePlus,
-  Mountain,
   Navigation,
   Orbit,
+  Play,
   ShieldCheck,
+  Sparkles,
+  Square,
   Trees,
-  Wind,
+  Zap,
 } from 'lucide-react';
 import type {
+  ActivityMode,
   ElevationProfilePoint,
   LiveTelemetry,
   OriginLocation,
@@ -30,6 +32,7 @@ import type {
 import {
   computeProximityStats,
   downloadTrailGpx,
+  estimateActivityStats,
   getTrailStartLngLat,
 } from '../utils/geo';
 import { fetchSpokaneTelemetry } from '../utils/telemetry';
@@ -43,8 +46,11 @@ interface TrailWithDistance {
   walkMins: number;
 }
 
+type VibeFilter = 'all' | 'featured' | 'dogs' | 'mtb' | 'free' | 'shaded';
+
 interface TrailDrawerProps {
   trailsWithDistance: TrailWithDistance[];
+  allTrailheads: TrailheadMetadata[];
   selectedTrail: TrailFeature | null;
   selectedTrailhead: TrailheadMetadata | null;
   onSelectTrail: (trailId: string) => void;
@@ -52,32 +58,38 @@ interface TrailDrawerProps {
   radiusMiles: number | null;
   onOpenAddressModal: () => void;
   onOpenWebcamModal: (trailheadId?: string) => void;
+  hoverProfilePoint: ElevationProfilePoint | null;
   onHoverProfilePoint: (pt: ElevationProfilePoint | null) => void;
   isOrbiting: boolean;
   onToggleOrbit: () => void;
+  isFlyingTrail: boolean;
+  onToggleFlyTrail: () => void;
 }
 
-const INITIAL_COMMUNITY_NOTES: Record<string, { author: string; time: string; tag: string; text: string }[]> = {
+const INITIAL_COMMUNITY_NOTES: Record<
+  string,
+  { author: string; time: string; tag: string; text: string }[]
+> = {
   'rocket-gulch': [
     {
       author: 'SouthHillSingletrack',
       time: '2h ago',
       tag: 'Primo Dirt',
-      text: 'Hero dirt dropping from Rocket Market down past Manito Country Club fence line. Zero mud on the lower Hangman Creek bench!',
+      text: 'The 85 WTA timber box-steps below Rocket Market are clean and solid; fast tacky dirt down past Manito Country Club to Hangman Creek!',
     },
     {
       author: 'BluffRunner509',
       time: 'Yesterday',
-      tag: 'Trail Clear',
-      text: 'Parked free on 43rd by Rocket Market. Steep switchbacks in the gulch are dry and fast; grabbed coffee and a sandwich right after.',
+      tag: 'Zero Mud',
+      text: 'Parked free on 43rd by Rocket Market. Ran down Rocket Gulch to Polly Judd and grabbed an espresso + sandwich right after.',
     },
   ],
   'little-spokane-knothead-loop': [
     {
       author: 'InlandNW_Naturalist',
       time: '4h ago',
-      tag: 'Rules Reminder',
-      text: 'Rangers checking Discover Passes at Painted Rocks & Knothead lot today. Reminder: strict wildlife area—no dogs or bikes allowed.',
+      tag: 'Sanctuary',
+      text: 'Spotted two bald eagles over the river oxbow from Knothead Rim. Reminder: Discover Pass checked at lot; no dogs or bikes allowed.',
     },
   ],
   'iller-creek-rocks-of-sharon': [
@@ -85,37 +97,42 @@ const INITIAL_COMMUNITY_NOTES: Record<string, { author: string; time: string; ta
       author: 'PalouseClimber',
       time: 'Yesterday',
       tag: 'Dry Granite',
-      text: 'Iller Creek draw is cool and shaded; Big Rock / Rocks of Sharon overlook has crystal clear views across the Palouse.',
+      text: 'Iller Creek cedar draw is cool and shaded; Big Rock monolith at Rocks of Sharon has 50-mile visibility across the Palouse.',
     },
   ],
 };
 
 export const TrailDrawer: React.FC<TrailDrawerProps> = ({
   trailsWithDistance,
+  allTrailheads,
   selectedTrail,
   selectedTrailhead,
   onSelectTrail,
   origin,
-  radiusMiles,
   onOpenAddressModal,
   onOpenWebcamModal,
+  hoverProfilePoint,
   onHoverProfilePoint,
   isOrbiting,
   onToggleOrbit,
+  isFlyingTrail,
+  onToggleFlyTrail,
 }) => {
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'trails-list' | 'conditions'>('overview');
-  const [showTrailforksEmbed, setShowTrailforksEmbed] = useState(false);
+  const [activityMode, setActivityMode] = useState<ActivityMode>('hike');
+  const [vibeFilter, setVibeFilter] = useState<VibeFilter>('all');
   const [telemetry, setTelemetry] = useState<LiveTelemetry>({
     loading: true,
     tempF: 54,
     windMph: '7 mph',
     windDir: 'SW',
-    shortForecast: 'Partly Sunny',
-    usAqi: 24,
-    pm25: 5.4,
-    aqiLabel: 'Good (Clear Basin Air)',
-    aqiColor: 'text-emerald-400 border-emerald-500/40 bg-emerald-500/10',
+    shortForecast: 'Crisp & Clear',
+    usAqi: 22,
+    pm25: 4.8,
+    aqiLabel: 'Clear Air',
+    aqiColor: 'text-emerald-300 border-emerald-500/40 bg-emerald-500/15',
+    hourly: [],
     updatedAt: 'Live',
   });
   const [customNotes, setCustomNotes] = useState<
@@ -125,7 +142,6 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
 
   const googleMapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 
-  // Fetch live NWS weather + Open-Meteo AQI when selected trail changes
   useEffect(() => {
     if (!selectedTrail) return;
     let active = true;
@@ -141,6 +157,24 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     };
   }, [selectedTrail]);
 
+  const trailheadById = useMemo(() => {
+    const map = new Map<string, TrailheadMetadata>();
+    for (const th of allTrailheads) map.set(th.id, th);
+    return map;
+  }, [allTrailheads]);
+
+  const filteredClosestTrails = useMemo(() => {
+    return trailsWithDistance.filter(({ trail }) => {
+      const th = trailheadById.get(trail.properties.trailhead_id);
+      if (vibeFilter === 'featured') return trail.properties.hero;
+      if (vibeFilter === 'dogs') return th ? th.rules.dogs_allowed : true;
+      if (vibeFilter === 'mtb') return th ? th.rules.bikes_allowed : true;
+      if (vibeFilter === 'free') return th ? th.pass_type === 'free' : true;
+      if (vibeFilter === 'shaded') return th ? th.shade_pct >= 62 : false;
+      return true;
+    });
+  }, [trailsWithDistance, trailheadById, vibeFilter]);
+
   if (!selectedTrail || !selectedTrailhead) return null;
 
   const prox = computeProximityStats(origin, getTrailStartLngLat(selectedTrail));
@@ -152,13 +186,31 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
       ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
       : 'bg-amber-500/20 text-amber-300 border-amber-500/40';
 
+  const hikeStats = estimateActivityStats(
+    selectedTrail,
+    'hike',
+    selectedTrailhead.rules.bikes_allowed
+  );
+  const runStats = estimateActivityStats(
+    selectedTrail,
+    'run',
+    selectedTrailhead.rules.bikes_allowed
+  );
+  const mtbStats = estimateActivityStats(
+    selectedTrail,
+    'mtb',
+    selectedTrailhead.rules.bikes_allowed
+  );
+  const activeStats =
+    activityMode === 'hike' ? hikeStats : activityMode === 'run' ? runStats : mtbStats;
+
   const trailNotes =
     customNotes[selectedTrail.properties.id] || [
       {
         author: 'SpokaneTrailSteward',
         time: 'Today',
         tag: 'Verified',
-        text: `${selectedTrail.properties.name} is open and clear. Surface: ${selectedTrail.properties.surface}.`,
+        text: `${selectedTrail.properties.name} is open and running clear. Surface: ${selectedTrail.properties.surface}.`,
       },
     ];
 
@@ -187,7 +239,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
       data-testid="trail-intelligence-drawer"
       aria-label="Selected Trail Intelligence & Proximity Explorer"
       className={`fixed z-30 transition-all duration-300
-        bottom-0 left-0 right-0 lg:top-20 lg:bottom-4 lg:left-4 lg:right-auto lg:w-[430px]
+        bottom-0 left-0 right-0 lg:top-[72px] lg:bottom-3 lg:left-3.5 lg:right-auto lg:w-[432px]
         flex flex-col rounded-t-2xl lg:rounded-2xl border border-slate-700/80 bg-basalt-900/95 text-slate-100 shadow-2xl backdrop-blur-xl
         ${mobileExpanded ? 'max-h-[82vh]' : 'max-h-[48vh]'} lg:max-h-none`}
     >
@@ -206,14 +258,14 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
             </>
           ) : (
             <>
-              <ChevronUp className="h-3.5 w-3.5" /> Expand Trail Details &amp; Chart
+              <ChevronUp className="h-3.5 w-3.5" /> Expand Trail Details &amp; 3D Chart
             </>
           )}
         </span>
       </button>
 
-      {/* Top Mode Tabs inside Drawer */}
-      <div className="flex items-center justify-between border-b border-slate-800 px-3.5 py-2.5 shrink-0">
+      {/* Top Navigation Tabs inside Drawer */}
+      <div className="flex items-center justify-between border-b border-slate-800/90 px-3 py-2 shrink-0">
         <div className="flex items-center gap-1 rounded-xl bg-basalt-950/90 p-1 border border-slate-800">
           <button
             type="button"
@@ -237,7 +289,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                 : 'text-slate-300 hover:text-white'
             }`}
           >
-            Closest ({trailsWithDistance.length})
+            Explore ({trailsWithDistance.length})
           </button>
           <button
             type="button"
@@ -249,7 +301,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                 : 'text-slate-300 hover:text-white'
             }`}
           >
-            Reviews &amp; Cams
+            Reviews &amp; Hub
           </button>
         </div>
 
@@ -258,92 +310,162 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
           data-testid="open-webcam-modal-btn"
           onClick={() => onOpenWebcamModal(selectedTrailhead.id)}
           className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition"
-          title="View Spokane Trailhead Webcams"
+          title="Open Spokane Trailhead Aerial Recon & Webcams"
         >
           <Camera className="h-3.5 w-3.5" />
           <span>Cams</span>
         </button>
       </div>
 
-      {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4">
-        {/* Selected Trail Hero Title & Quick Stats */}
-        <div className="space-y-2.5">
+      {/* Scrollable Body — Designed for Crisp Above-the-Fold Density at 1440x900 */}
+      <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5">
+        {/* Hero Header + Badges */}
+        <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-amber-300 border border-slate-700">
+            <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-[10px] font-semibold text-amber-300 border border-slate-700">
               {selectedTrail.properties.zone}
             </span>
             <span
               data-testid="selected-trail-difficulty"
-              className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${diffBadgeStyle}`}
+              className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${diffBadgeStyle}`}
             >
               {diff}
             </span>
-            <span className="rounded-md bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-[11px] font-mono text-emerald-300">
-              {prox.distanceMi} mi from pin ({prox.driveMins}m drive)
+            <span className="rounded-md bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+              {prox.distanceMi} mi away ({prox.driveMins}m drive)
             </span>
           </div>
 
           <h1
             data-testid="selected-trail-title"
-            className="text-lg font-extrabold tracking-tight text-white leading-snug"
+            className="text-base font-extrabold tracking-tight text-white leading-snug"
           >
             {selectedTrail.properties.name}
           </h1>
 
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-[11.5px] text-slate-300 leading-relaxed line-clamp-2">
             {selectedTrail.properties.description}
           </p>
 
-          {/* 4-Column Metric Strip */}
-          <div className="grid grid-cols-4 gap-2 pt-1">
-            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-2 text-center">
-              <div className="text-[10px] uppercase text-slate-400">Length</div>
-              <div className="text-sm font-bold font-mono text-white">
+          {/* Compact 4-Metric Telemetry Strip */}
+          <div className="grid grid-cols-4 gap-1.5 pt-0.5">
+            <div className="rounded-lg border border-slate-800 bg-basalt-950/90 py-1.5 px-1 text-center">
+              <div className="text-[9px] uppercase tracking-wider text-slate-400">Distance</div>
+              <div className="text-xs font-bold font-mono text-white">
                 {selectedTrail.properties.length_mi} mi
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-2 text-center">
-              <div className="text-[10px] uppercase text-slate-400">Elev Gain</div>
-              <div className="text-sm font-bold font-mono text-emerald-400">
-                +{selectedTrail.properties.elevation_gain_ft} ft
+            <div className="rounded-lg border border-slate-800 bg-basalt-950/90 py-1.5 px-1 text-center">
+              <div className="text-[9px] uppercase tracking-wider text-slate-400">Vert Change</div>
+              <div className="text-xs font-bold font-mono text-emerald-400">
+                +{selectedTrail.properties.elevation_gain_ft}&apos;
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-2 text-center">
-              <div className="text-[10px] uppercase text-slate-400">Max Grade</div>
-              <div className="text-sm font-bold font-mono text-amber-400">
+            <div className="rounded-lg border border-slate-800 bg-basalt-950/90 py-1.5 px-1 text-center">
+              <div className="text-[9px] uppercase tracking-wider text-slate-400">Max Pitch</div>
+              <div className="text-xs font-bold font-mono text-amber-300">
                 {selectedTrail.properties.max_grade_pct}%
               </div>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-2 text-center">
-              <div className="text-[10px] uppercase text-slate-400">Shade</div>
-              <div className="text-sm font-bold font-mono text-sky-300">
-                {selectedTrailhead.shade_pct}%
+            <div className="rounded-lg border border-slate-800 bg-basalt-950/90 py-1.5 px-1 text-center">
+              <div className="text-[9px] uppercase tracking-wider text-slate-400">Est. Effort</div>
+              <div className="text-xs font-bold font-mono text-sky-300">
+                {activeStats.allowed ? activeStats.formattedTime : 'Foot Only'}
               </div>
             </div>
           </div>
 
-          {/* Action Bar: Orbit 3D Hillside + GPX Export + Directions */}
-          <div className="flex flex-wrap items-center gap-2 pt-1">
+          {/* Interactive Activity Pace Mode Switcher (Hike / Trail Run / MTB) */}
+          <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-basalt-950/90 p-1">
+            <button
+              type="button"
+              data-testid="activity-mode-hike"
+              onClick={() => setActivityMode('hike')}
+              className={`flex items-center justify-center gap-1 rounded-lg py-1 px-1.5 text-[11px] font-semibold transition ${
+                activityMode === 'hike'
+                  ? 'bg-emerald-500/25 text-emerald-200 border border-emerald-500/50'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Footprints className="h-3 w-3 shrink-0" />
+              <span>Hike {hikeStats.formattedTime}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="activity-mode-run"
+              onClick={() => setActivityMode('run')}
+              className={`flex items-center justify-center gap-1 rounded-lg py-1 px-1.5 text-[11px] font-semibold transition ${
+                activityMode === 'run'
+                  ? 'bg-amber-500/25 text-amber-200 border border-amber-500/50'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Zap className="h-3 w-3 shrink-0" />
+              <span>Run {runStats.formattedTime}</span>
+            </button>
+            <button
+              type="button"
+              data-testid="activity-mode-mtb"
+              onClick={() => setActivityMode('mtb')}
+              className={`flex items-center justify-center gap-1 rounded-lg py-1 px-1.5 text-[11px] font-semibold transition ${
+                activityMode === 'mtb'
+                  ? mtbStats.allowed
+                    ? 'bg-sky-500/25 text-sky-200 border border-sky-500/50'
+                    : 'bg-rose-500/25 text-rose-200 border border-rose-500/50'
+                  : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <Bike className="h-3 w-3 shrink-0" />
+              <span>{mtbStats.allowed ? `MTB ${mtbStats.formattedTime}` : 'No Bikes'}</span>
+            </button>
+          </div>
+
+          {/* Primary Playful 3D Actions: Fly Trail + Orbit 3D + GPX + Directions */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-testid="fly-trail-btn"
+              onClick={onToggleFlyTrail}
+              className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-extrabold transition border ${
+                isFlyingTrail
+                  ? 'bg-emerald-400 text-basalt-950 border-emerald-300 shadow-lg shadow-emerald-500/25'
+                  : 'bg-gradient-to-r from-amber-500 to-amber-400 text-basalt-950 border-amber-300 hover:brightness-105 shadow-md shadow-amber-500/15'
+              }`}
+            >
+              {isFlyingTrail ? (
+                <>
+                  <Square className="h-3.5 w-3.5 fill-current" />
+                  <span>Stop Recon</span>
+                </>
+              ) : (
+                <>
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  <span>Fly Trail 3D</span>
+                </>
+              )}
+            </button>
+
             <button
               type="button"
               data-testid="orbit-3d-btn"
               onClick={onToggleOrbit}
-              className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition border ${
+              className={`inline-flex items-center justify-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-bold transition border ${
                 isOrbiting
-                  ? 'bg-amber-500 text-basalt-950 border-amber-300 shadow-lg shadow-amber-500/20'
+                  ? 'bg-amber-500 text-basalt-950 border-amber-300'
                   : 'bg-basalt-800 text-amber-300 border-amber-500/40 hover:bg-amber-500/20'
               }`}
+              title="Orbit 3D camera 360° around hillside"
             >
-              <Orbit className={`h-4 w-4 ${isOrbiting ? 'animate-spin' : ''}`} />
-              <span>{isOrbiting ? 'Stop 3D Orbit' : 'Orbit 3D Hillside'}</span>
+              <Orbit className={`h-3.5 w-3.5 ${isOrbiting ? 'animate-spin' : ''}`} />
+              <span>Orbit</span>
             </button>
 
             <button
               type="button"
               data-testid="export-gpx-btn"
               onClick={() => downloadTrailGpx(selectedTrail)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-basalt-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition"
+              className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-700 bg-basalt-800 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition"
+              title="Download 3D GPX Track for Garmin / Strava / Apple Watch"
             >
               <Download className="h-3.5 w-3.5 text-emerald-400" />
               <span>GPX</span>
@@ -353,8 +475,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               href={selectedTrailhead.links.google_maps}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-700 bg-basalt-800 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition"
-              title="Open Trailhead Directions in Google Maps"
+              className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-700 bg-basalt-800 px-2.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-slate-500 hover:text-white transition"
+              title="Trailhead Turn-by-Turn Directions"
             >
               <Navigation className="h-3.5 w-3.5 text-sky-400" />
               <span>Go</span>
@@ -362,11 +484,11 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
           </div>
         </div>
 
-        {/* Strict Rule / Pass Warning Banner when present (e.g., Little Spokane River NO Dogs / NO Bikes) */}
+        {/* Strict Spokane Regulation Alert Banner (e.g. Little Spokane NO Dogs / NO Bikes) */}
         {selectedTrailhead.rules.warning_badge && (
           <div
             data-testid="trailhead-warning-badge"
-            className={`flex items-start gap-2.5 rounded-xl border p-3 text-xs ${
+            className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-xs ${
               selectedTrailhead.pass_type === 'discover_pass_strict'
                 ? 'border-rose-500/60 bg-rose-500/15 text-rose-200'
                 : 'border-amber-500/50 bg-amber-500/15 text-amber-200'
@@ -380,36 +502,33 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               }`}
             />
             <div>
-              <div className="font-bold uppercase tracking-wide text-[11px]">
-                Verified Spokane Regulation Alert
-              </div>
-              <div className="font-semibold mt-0.5">{selectedTrailhead.rules.warning_badge}</div>
+              <span className="font-bold">{selectedTrailhead.rules.warning_badge}</span>
             </div>
           </div>
         )}
 
-        {/* TAB 1: OVERVIEW (Elevation Chart + Local Pass/Dog/Bike Badges + Weather/AQI) */}
+        {/* TAB 1: OVERVIEW (Slope-Grade 3D Chart + Above-the-Fold Access & Weather Bento) */}
         {activeTab === 'overview' && (
-          <div className="space-y-4">
-            {/* Interactive 3D Elevation & Grade Chart */}
+          <div className="space-y-2.5">
             <ElevationProfileChart
               trail={selectedTrail}
               onHoverPoint={onHoverProfilePoint}
+              externalActiveIndex={hoverProfilePoint ? hoverProfilePoint.index : null}
             />
 
-            {/* Local Spokane Pass, Dog, Bike & Post-Hike Intelligence */}
+            {/* Compact Above-the-Fold Access, Dog/Bike & Live Weather Bento */}
             <div
               data-testid="local-rules-card"
-              className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3.5 space-y-2.5"
+              className="rounded-xl border border-slate-700/80 bg-basalt-950/90 p-3 space-y-2"
             >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-emerald-400" />
-                  Spokane Pass &amp; Access Rules
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  Access &amp; Live Conditions
                 </span>
                 <span
                   data-testid="pass-badge-pill"
-                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                  className={`rounded-full px-2.5 py-0.5 text-[10.5px] font-bold truncate max-w-[235px] ${
                     selectedTrailhead.pass_type === 'free'
                       ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                       : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -419,100 +538,99 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                 </span>
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {selectedTrailhead.pass_details}
-              </p>
-
-              <div className="grid grid-cols-2 gap-2 pt-1 text-xs">
+              {/* 2x2 Bento: Dogs | Bikes | Live Weather | Smoke AQI */}
+              <div className="grid grid-cols-2 gap-1.5 text-xs">
                 <div
                   data-testid="dog-rule-badge"
-                  className={`flex items-center gap-2 rounded-lg border p-2 ${
+                  className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 ${
                     selectedTrailhead.rules.dogs_allowed
-                      ? 'border-slate-800 bg-basalt-900/80 text-slate-200'
+                      ? 'border-slate-800 bg-basalt-900/85 text-slate-200'
                       : 'border-rose-500/40 bg-rose-950/40 text-rose-200'
                   }`}
                 >
                   <Dog
-                    className={`h-4 w-4 shrink-0 ${
+                    className={`h-3.5 w-3.5 shrink-0 ${
                       selectedTrailhead.rules.dogs_allowed ? 'text-emerald-400' : 'text-rose-400'
                     }`}
                   />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase text-slate-400">Dogs</div>
-                    <div className="font-semibold truncate">{selectedTrailhead.rules.dogs}</div>
+                    <div className="text-[9px] uppercase text-slate-400">Dogs</div>
+                    <div className="text-[11px] font-semibold truncate">
+                      {selectedTrailhead.rules.dogs}
+                    </div>
                   </div>
                 </div>
 
                 <div
                   data-testid="bike-rule-badge"
-                  className={`flex items-center gap-2 rounded-lg border p-2 ${
+                  className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 ${
                     selectedTrailhead.rules.bikes_allowed
-                      ? 'border-slate-800 bg-basalt-900/80 text-slate-200'
+                      ? 'border-slate-800 bg-basalt-900/85 text-slate-200'
                       : 'border-rose-500/40 bg-rose-950/40 text-rose-200'
                   }`}
                 >
                   <Bike
-                    className={`h-4 w-4 shrink-0 ${
+                    className={`h-3.5 w-3.5 shrink-0 ${
                       selectedTrailhead.rules.bikes_allowed ? 'text-amber-400' : 'text-rose-400'
                     }`}
                   />
                   <div className="min-w-0">
-                    <div className="text-[10px] uppercase text-slate-400">Mountain Bikes</div>
-                    <div className="font-semibold truncate">{selectedTrailhead.rules.bikes}</div>
+                    <div className="text-[9px] uppercase text-slate-400">Bikes</div>
+                    <div className="text-[11px] font-semibold truncate">
+                      {selectedTrailhead.rules.bikes}
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  data-testid="live-weather-aqi-card"
+                  className="flex items-center gap-2 rounded-lg border border-slate-800 bg-basalt-900/85 px-2.5 py-1.5"
+                >
+                  <CloudSun className="h-3.5 w-3.5 text-sky-400 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-[9px] uppercase text-slate-400">
+                      NWS ({selectedTrail.properties.max_elev_ft}&apos;)
+                    </div>
+                    <div className="text-[11px] font-bold text-white truncate">
+                      {telemetry.tempF}°F • {telemetry.windMph} {telemetry.windDir}
+                    </div>
+                  </div>
+                </div>
+
+                <div className={`flex items-center gap-2 rounded-lg border px-2.5 py-1.5 ${telemetry.aqiColor}`}>
+                  <Flame className="h-3.5 w-3.5 shrink-0" />
+                  <div className="min-w-0">
+                    <div className="text-[9px] uppercase opacity-80">Basin Air / Smoke</div>
+                    <div className="text-[11px] font-bold font-mono truncate">
+                      AQI {telemetry.usAqi} • {telemetry.aqiLabel}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-2.5 text-xs text-amber-100 flex items-start gap-2">
-                <Trees className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                <div>
-                  <span className="font-semibold text-amber-300">Local Hub &amp; Post-Hike POI: </span>
-                  {selectedTrailhead.post_hike_poi}
+              {/* Local Insider Tip & Post-Hike Hub + Progressive Disclosure <details> */}
+              <div className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-2.5 py-2 text-[11px] text-amber-100 space-y-1">
+                <div className="flex items-start gap-1.5">
+                  <Trees className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-amber-300">Local Insider: </strong>
+                    {selectedTrail.properties.insider_tip || selectedTrailhead.post_hike_poi}
+                  </span>
                 </div>
-              </div>
-            </div>
-
-            {/* Live Spokane Weather & Open-Meteo Smoke / AQI Telemetry */}
-            <div
-              data-testid="live-weather-aqi-card"
-              className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3.5 space-y-2.5"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <CloudSun className="h-4 w-4 text-sky-400" />
-                  Live Trailhead Weather &amp; Smoke AQI
-                </span>
-                <span className="text-[10px] font-mono text-slate-400">
-                  NWS Spokane + Open-Meteo
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                <div className="rounded-lg bg-basalt-900 p-2 border border-slate-800/80">
-                  <div className="text-[10px] text-slate-400">Temp ({selectedTrail.properties.max_elev_ft}&apos;)</div>
-                  <div className="text-sm font-bold text-white">{telemetry.tempF}°F</div>
-                  <div className="text-[10px] text-sky-300 truncate">{telemetry.shortForecast}</div>
-                </div>
-                <div className="rounded-lg bg-basalt-900 p-2 border border-slate-800/80">
-                  <div className="text-[10px] text-slate-400 flex items-center gap-1">
-                    <Wind className="h-3 w-3 text-slate-400" /> Wind
-                  </div>
-                  <div className="text-sm font-bold text-white">{telemetry.windMph}</div>
-                  <div className="text-[10px] text-slate-400">Dir: {telemetry.windDir}</div>
-                </div>
-                <div className={`rounded-lg p-2 border ${telemetry.aqiColor}`}>
-                  <div className="text-[10px] opacity-80">US AQI / PM2.5</div>
-                  <div className="text-sm font-bold font-mono">
-                    AQI {telemetry.usAqi}
-                  </div>
-                  <div className="text-[10px] truncate">{telemetry.pm25} µg/m³</div>
-                </div>
+                <details className="text-[11px] text-slate-300 pt-0.5">
+                  <summary className="cursor-pointer font-semibold text-amber-300/90 hover:text-amber-200 select-none">
+                    Parking, Shade ({selectedTrailhead.shade_pct}%) &amp; Post-Hike Stops
+                  </summary>
+                  <p className="mt-1 text-slate-300 leading-relaxed">
+                    {selectedTrailhead.pass_details} • {selectedTrailhead.post_hike_poi}
+                  </p>
+                </details>
               </div>
             </div>
           </div>
         )}
 
-        {/* TAB 2: CLOSEST TRAILS TO ORIGIN PIN */}
+        {/* TAB 2: EXPLORE CLOSEST TRAILS + 1-CLICK VIBE & COMPANION FILTERS */}
         {activeTab === 'trails-list' && (
           <div data-testid="closest-trails-list" className="space-y-2.5">
             <div className="flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs">
@@ -531,9 +649,46 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               </button>
             </div>
 
+            {/* AllTrails-Style Interactive Vibe & Companion Filter Chips */}
+            <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
+              {(
+                [
+                  { id: 'all', label: `All (${trailsWithDistance.length})` },
+                  { id: 'featured', label: '⭐ Featured' },
+                  { id: 'dogs', label: '🐕 Dog OK' },
+                  { id: 'mtb', label: '🚵 MTB' },
+                  { id: 'free', label: '🎟️ $0 Free' },
+                  { id: 'shaded', label: '🌲 Shaded' },
+                ] as { id: VibeFilter; label: string }[]
+              ).map((chip) => {
+                const active = vibeFilter === chip.id;
+                return (
+                  <button
+                    key={chip.id}
+                    type="button"
+                    data-testid={`vibe-chip-${chip.id}`}
+                    onClick={() => setVibeFilter(chip.id)}
+                    className={`whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                      active
+                        ? 'bg-emerald-400 text-basalt-950 border-emerald-300 font-bold'
+                        : 'bg-basalt-950/80 text-slate-300 border-slate-800 hover:border-slate-600'
+                    }`}
+                  >
+                    {chip.label}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="space-y-1.5">
-              {trailsWithDistance.slice(0, 35).map(({ trail, distanceMi, driveMins, bikeMins }) => {
+              {filteredClosestTrails.slice(0, 35).map(({ trail, distanceMi, driveMins }) => {
                 const isSelected = trail.properties.id === selectedTrail.properties.id;
+                const th = trailheadById.get(trail.properties.trailhead_id);
+                const est = estimateActivityStats(
+                  trail,
+                  activityMode,
+                  th ? th.rules.bikes_allowed : true
+                );
                 return (
                   <button
                     key={trail.properties.id}
@@ -546,11 +701,16 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                     className={`w-full rounded-xl border p-2.5 text-left transition ${
                       isSelected
                         ? 'border-amber-400 bg-amber-500/15 text-white'
-                        : 'border-slate-800 bg-basalt-950/70 text-slate-200 hover:border-slate-700 hover:bg-basalt-800/70'
+                        : 'border-slate-800 bg-basalt-950/75 text-slate-200 hover:border-slate-700 hover:bg-basalt-800/70'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold truncate">{trail.properties.name}</span>
+                      <div className="flex items-center gap-1.5 min-w-0">
+                        {trail.properties.hero && (
+                          <Sparkles className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                        )}
+                        <span className="text-xs font-bold truncate">{trail.properties.name}</span>
+                      </div>
                       <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-emerald-300 shrink-0">
                         {distanceMi} mi
                       </span>
@@ -559,7 +719,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                       <span className="truncate">{trail.properties.zone}</span>
                       <span className="font-mono shrink-0">
                         {trail.properties.length_mi} mi • +{trail.properties.elevation_gain_ft}&apos; •{' '}
-                        {driveMins}m drive / {bikeMins}m bike
+                        {est.allowed ? est.formattedTime : `${driveMins}m drive`}
                       </span>
                     </div>
                   </button>
@@ -571,9 +731,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
 
         {/* TAB 3: REVIEWS, OUTBOUND DEEP LINKS, TRAILFORKS & COMMUNITY NOTES */}
         {activeTab === 'conditions' && (
-          <div data-testid="reviews-conditions-hub" className="space-y-4">
-            {/* 1-Click Outbound Trip Reports & Street View Parking Check */}
-            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3.5 space-y-2.5">
+          <div data-testid="reviews-conditions-hub" className="space-y-3">
+            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3 space-y-2">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-300">
                 Outbound Trail Reports &amp; Parking Verification
               </div>
@@ -611,7 +770,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                   rel="noopener noreferrer"
                   className="flex items-center justify-between rounded-lg border border-slate-800 bg-basalt-900 px-3 py-2 text-xs font-semibold text-purple-300 hover:border-purple-500/50 transition"
                 >
-                  <span>Street View Parking</span>
+                  <span>Street View Lot</span>
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -628,40 +787,25 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               )}
             </div>
 
-            {/* Collapsible Trailforks Regional Status Widget */}
-            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3.5 space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Trailforks Regional Condition Feed
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowTrailforksEmbed((v) => !v)}
-                  className="text-xs font-semibold text-amber-400 hover:text-amber-300"
-                >
-                  {showTrailforksEmbed ? 'Hide Widget' : 'Load Live Widget'}
-                </button>
-              </div>
-              {showTrailforksEmbed ? (
+            {/* Progressive Disclosure <details> for Trailforks Live Widget */}
+            <details className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3">
+              <summary className="cursor-pointer text-xs font-bold uppercase tracking-wider text-amber-300 select-none">
+                Live Trailforks Spokane Regional Status Widget
+              </summary>
+              <div className="pt-2.5">
                 <iframe
                   title="Trailforks Spokane Region Status"
                   src="https://www.trailforks.com/widgets/region_status/?rid=21899&w=360px&h=180px"
                   className="w-full h-44 rounded-lg border border-slate-800 bg-basalt-900"
                   loading="lazy"
                 />
-              ) : (
-                <p className="text-xs text-slate-400">
-                  Click &ldquo;Load Live Widget&rdquo; to embed the live Trailforks regional status
-                  feed for {selectedTrailhead.zone}.
-                </p>
-              )}
-            </div>
+              </div>
+            </details>
 
-            {/* Optional Google Places UI Kit Widget (Unlocked when VITE_GOOGLE_MAPS_API_KEY is set) */}
             {googleMapsApiKey && selectedTrailhead.google_place_id && (
               <div
                 data-testid="google-places-reviews-slot"
-                className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3.5 space-y-2"
+                className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3 space-y-2"
               >
                 <div className="text-xs font-bold uppercase tracking-wider text-amber-300">
                   Google Places Live Trailhead Reviews
@@ -672,14 +816,13 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               </div>
             )}
 
-            {/* Community Condition Notes & Field Reports */}
-            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3.5 space-y-3">
+            <div className="rounded-xl border border-slate-800 bg-basalt-950/80 p-3 space-y-2.5">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                   <MessageSquarePlus className="h-4 w-4 text-emerald-400" />
                   Spokane Community Trail Notes
                 </span>
-                <span className="text-[10px] font-mono text-slate-400">Giscus / Local Feed</span>
+                <span className="text-[10px] font-mono text-slate-400">Field Feed</span>
               </div>
 
               <form onSubmit={handleAddNote} className="flex gap-2">
@@ -687,7 +830,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                   type="text"
                   value={noteInput}
                   onChange={(e) => setNoteInput(e.target.value)}
-                  placeholder="Post a trail surface, mud, or parking update..."
+                  placeholder="Share surface, snow/mud, or parking intel..."
                   aria-label="Post a community trail condition note"
                   className="flex-1 rounded-lg border border-slate-700 bg-basalt-900 px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none"
                 />

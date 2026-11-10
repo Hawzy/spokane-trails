@@ -5,6 +5,20 @@ export interface WebcamInfo {
   page_url: string;
   status_note: string;
   elevation_ft: number;
+  coordinates?: [number, number];
+}
+
+export interface TrailWaypoint {
+  id: string;
+  label: string;
+  shortLabel: string;
+  kind: 'start' | 'stairs' | 'overlook' | 'water' | 'summit' | 'bridge' | 'junction';
+  detail: string;
+  vertexIndex: number;
+  lng: number;
+  lat: number;
+  elevationFt: number;
+  distanceMi: number;
 }
 
 export interface TrailheadRules {
@@ -62,6 +76,8 @@ export interface TrailProperties {
   hero: boolean;
   surface: string;
   description: string;
+  insider_tip?: string;
+  waypoints?: TrailWaypoint[];
   source: string;
   length_mi: number;
   elevation_gain_ft: number;
@@ -103,6 +119,10 @@ export interface OriginLocation {
 
 export type BasemapMode = 'topo-25d' | 'usgs-quad-25d' | 'satellite-25d' | 'google-3d';
 
+export type LightingPreset = 'golden-hour' | 'alpine-noon' | 'twilight-relief';
+
+export type ActivityMode = 'hike' | 'run' | 'mtb';
+
 export interface ElevationProfilePoint {
   index: number;
   distanceMi: number;
@@ -111,6 +131,12 @@ export interface ElevationProfilePoint {
   gradePct: number;
   lng: number;
   lat: number;
+}
+
+export interface HourlyForecastPoint {
+  hourLabel: string;
+  tempF: number;
+  windMph: number;
 }
 
 export interface LiveTelemetry {
@@ -123,5 +149,6 @@ export interface LiveTelemetry {
   pm25: number | null;
   aqiLabel: string;
   aqiColor: string;
+  hourly: HourlyForecastPoint[];
   updatedAt: string;
 }
