@@ -87,11 +87,15 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await page.mouse.move(10, 10);
 
     // -------------------------------------------------------------------------
-    // MILESTONE 2B: 180° Reverse Creek-Up View + 3D Extruded Houses + 20ft Contours
+    // MILESTONE 2B: 180° Reverse Creek-Up View + 3D Extruded Houses + 20ft Contours + Private Trails
     // -------------------------------------------------------------------------
     await expect(page.getByTestId('flip-camera-180-btn')).toBeVisible();
     await expect(page.getByTestId('toggle-3d-buildings-btn')).toContainText('Houses');
-    await expect(page.getByTestId('toggle-contours-btn')).toContainText('20ft Topo: ON');
+    await expect(page.getByTestId('toggle-3d-buildings-btn')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('toggle-contours-btn')).toContainText('20ft Topo');
+    await expect(page.getByTestId('toggle-contours-btn')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('toggle-private-trails-btn')).toContainText('Private Trails');
+    await expect(page.getByTestId('toggle-private-trails-btn')).toHaveAttribute('aria-pressed', 'true');
 
     await page.getByTestId('flip-camera-180-btn').click();
     await page.waitForTimeout(4200);

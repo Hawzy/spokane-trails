@@ -9,6 +9,7 @@ import {
   Moon,
   Mountain,
   RotateCw,
+  ShieldAlert,
   Sliders,
   Sun,
   Sunset,
@@ -20,6 +21,7 @@ import type {
   LightingPreset,
   LiveTelemetry,
   OriginLocation,
+  PrivateTrailsGeoJSON,
   TrailFeature,
   TrailheadMetadata,
   TrailsGeoJSON,
@@ -75,6 +77,9 @@ export const App: React.FC = () => {
   const initial = useMemo(() => parseInitialUrlParams(), []);
 
   const [trailsGeoJSON, setTrailsGeoJSON] = useState<TrailsGeoJSON | null>(null);
+  const [privateTrailsGeoJSON, setPrivateTrailsGeoJSON] = useState<PrivateTrailsGeoJSON | null>(
+    null
+  );
   const [trailheads, setTrailheads] = useState<TrailheadMetadata[]>([]);
   const [selectedTrailId, setSelectedTrailId] = useState<string>(initial.trailId);
   const [hoveredTrailId, setHoveredTrailId] = useState<string | null>(null);
@@ -90,6 +95,7 @@ export const App: React.FC = () => {
   const [terrainExaggeration, setTerrainExaggeration] = useState<number>(1.45);
   const [showContours, setShowContours] = useState<boolean>(true);
   const [showBuildings3D, setShowBuildings3D] = useState<boolean>(true);
+  const [showPrivateTrails, setShowPrivateTrails] = useState<boolean>(true);
   const [hoverProfilePoint, setHoverProfilePoint] = useState<ElevationProfilePoint | null>(null);
 
   const [isAddressModalOpen, setIsAddressModalOpen] = useState<boolean>(false);
@@ -119,15 +125,19 @@ export const App: React.FC = () => {
     fetchSpokaneTelemetry(origin.lat, origin.lng, 2350).then(setHeaderTelemetry);
   }, [origin.lat, origin.lng]);
 
-  // Load static 3D trails GeoJSON and trailheads metadata (relative paths for GitHub Pages)
+  // Load static 3D trails GeoJSON, private trails GeoJSON, and trailheads metadata (relative paths for GitHub Pages)
   useEffect(() => {
     Promise.all([
       fetch('./data/spokane-trails.geojson').then((r) => r.json()),
       fetch('./data/spokane-trailheads.json').then((r) => r.json()),
+      fetch('./data/spokane-private-trails.geojson')
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
     ])
-      .then(([geojson, ths]) => {
+      .then(([geojson, ths, privateGeojson]) => {
         setTrailsGeoJSON(geojson);
         setTrailheads(ths);
+        setPrivateTrailsGeoJSON(privateGeojson);
       })
       .catch((err) => {
         console.error('Failed to load Spokane trail data:', err);
@@ -587,34 +597,51 @@ export const App: React.FC = () => {
           />
         </div>
 
-        {/* 20ft Vector Contours, 3D Extruded Houses & Webcam Toggles */}
-        <div className="grid grid-cols-3 gap-1 pt-1">
+        {/* 20ft Vector Contours, 3D Extruded Houses, Private Trails & Webcam Toggles */}
+        <div className="grid grid-cols-2 gap-1.5 pt-1">
           <button
             type="button"
             data-testid="toggle-contours-btn"
+            aria-pressed={showContours}
             onClick={() => setShowContours((v) => !v)}
-            className={`rounded-lg border px-1.5 py-1 text-[10px] font-bold transition ${
+            className={`min-h-[26px] inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition ${
               showContours
                 ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
                 : 'border-slate-800 bg-basalt-950 text-slate-400'
             }`}
             title="Toggle 20-ft minor & 100-ft index vector contour lines"
           >
-            {showContours ? '20ft Topo: ON' : '20ft Topo: OFF'}
+            <span>20ft Topo</span>
           </button>
           <button
             type="button"
             data-testid="toggle-3d-buildings-btn"
+            aria-pressed={showBuildings3D}
             onClick={() => setShowBuildings3D((v) => !v)}
-            className={`inline-flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1 text-[10px] font-bold transition ${
+            className={`min-h-[26px] inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition ${
               showBuildings3D
                 ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
                 : 'border-slate-800 bg-basalt-950 text-slate-400'
             }`}
             title="Toggle 3D extruded residential houses & parcels"
           >
-            <Building2 className="h-3 w-3 shrink-0" />
-            <span>{showBuildings3D ? 'Houses' : 'No Bldg'}</span>
+            <Building2 aria-hidden="true" className="h-3 w-3 shrink-0" />
+            <span>Houses</span>
+          </button>
+          <button
+            type="button"
+            data-testid="toggle-private-trails-btn"
+            aria-pressed={showPrivateTrails}
+            onClick={() => setShowPrivateTrails((v) => !v)}
+            className={`min-h-[26px] inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition ${
+              showPrivateTrails
+                ? 'border-rose-400/70 bg-rose-500/15 text-rose-200'
+                : 'border-slate-800 bg-basalt-950 text-slate-400'
+            }`}
+            title="Highlight restricted & private-property trails (dashed rose hazard tracks)"
+          >
+            <ShieldAlert aria-hidden="true" className="h-3 w-3 shrink-0 text-rose-400" />
+            <span>Private Trails</span>
           </button>
           <button
             type="button"
@@ -623,10 +650,10 @@ export const App: React.FC = () => {
               setWebcamModalTrailheadId(selectedTrailhead?.id);
               setIsWebcamModalOpen(true);
             }}
-            className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 bg-basalt-800 px-1.5 py-1 text-[10px] font-bold text-slate-200 hover:border-amber-400 hover:text-white transition"
+            className="min-h-[26px] inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 bg-basalt-800 px-2 py-1 text-[10px] font-bold text-slate-200 hover:border-amber-400 hover:text-white transition"
           >
-            <Camera className="h-3 w-3 text-amber-400 shrink-0" />
-            <span>Cams</span>
+            <Camera aria-hidden="true" className="h-3 w-3 text-amber-400 shrink-0" />
+            <span>Trail Cams</span>
           </button>
         </div>
 
@@ -641,7 +668,7 @@ export const App: React.FC = () => {
         onClick={handleFlipCamera180}
         className="sm:hidden fixed top-32 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-amber-400/60 bg-basalt-900/95 px-3 py-1.5 text-xs font-bold text-amber-200 shadow-xl backdrop-blur-md"
       >
-        <RotateCw className="h-3.5 w-3.5 text-amber-400" />
+        <RotateCw aria-hidden="true" className="h-3.5 w-3.5 text-amber-400" />
         <span>Flip 180°</span>
       </button>
 
@@ -649,6 +676,7 @@ export const App: React.FC = () => {
       <main className="h-full w-full">
         <MapExplorer25D
           trailsGeoJSON={trailsGeoJSON}
+          privateTrailsGeoJSON={privateTrailsGeoJSON}
           trailheads={trailheads}
           selectedTrail={selectedTrail}
           hoveredTrailId={hoveredTrailId}
@@ -659,6 +687,7 @@ export const App: React.FC = () => {
           terrainExaggeration={terrainExaggeration}
           showContours={showContours}
           showBuildings3D={showBuildings3D}
+          showPrivateTrails={showPrivateTrails}
           origin={origin}
           radiusMiles={radiusMiles}
           hoverProfilePoint={hoverProfilePoint}

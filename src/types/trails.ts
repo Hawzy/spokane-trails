@@ -111,6 +111,34 @@ export interface TrailsGeoJSON {
   features: TrailFeature[];
 }
 
+export interface PrivateTrailProperties {
+  id: string;
+  osm_id: number;
+  name: string;
+  zone: string;
+  access_tag: string;
+  restriction_note: string;
+}
+
+export interface PrivateTrailFeature {
+  type: 'Feature';
+  id: string;
+  properties: PrivateTrailProperties;
+  geometry: {
+    type: 'LineString';
+    coordinates: [number, number][];
+  };
+}
+
+export interface PrivateTrailsGeoJSON {
+  type: 'FeatureCollection';
+  metadata: {
+    generated_at: string;
+    private_way_count: number;
+  };
+  features: PrivateTrailFeature[];
+}
+
 export interface OriginLocation {
   label: string;
   sublabel: string;

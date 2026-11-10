@@ -1931,6 +1931,87 @@ async function buildTrailsPipeline() {
     osmAddedCount++;
   }
 
+  // 3. Extract Private / Restricted OSM Trail Ways (Tuscan Ridge / St. Andrews Ln / Closed Tracks)
+  const privateFeatures = [];
+  for (const el of rawElements) {
+    if (el.type !== 'way' || !Array.isArray(el.geometry) || el.geometry.length < 2) continue;
+    const tags = el.tags || {};
+    if (tags.footway === 'sidewalk' || tags.footway === 'crossing' || tags.golf || tags.indoor === 'yes') {
+      continue;
+    }
+    const isRestricted =
+      tags.access === 'private' ||
+      tags.access === 'no' ||
+      tags.foot === 'private' ||
+      tags.foot === 'no';
+    if (!isRestricted) continue;
+
+    const coords2D = el.geometry.map((pt) => [pt.lon, pt.lat]);
+    const mid = coords2D[Math.floor(coords2D.length / 2)];
+    const { zone } = classifyZoneAndTrailhead(mid[0], mid[1], tags.name || '');
+    const inTuscanRidge =
+      mid[1] >= 47.599 && mid[1] <= 47.606 && mid[0] >= -117.402 && mid[0] <= -117.393;
+
+    const name = inTuscanRidge
+      ? 'Tuscan Ridge Private Parcel Track'
+      : tags.name
+      ? `${tags.name} (Private)`
+      : 'Private / Restricted Parcel Track';
+    const restriction_note = inTuscanRidge
+      ? 'Private Property (5600 S Hatch Rd / Tuscan Ridge) — Beyond the 57th & Hatch City dirt lot is private land'
+      : tags.access === 'no' || tags.foot === 'no'
+      ? 'Closed / No Public Access (OSM access=no)'
+      : 'Private Property — No Public Trail Easement (OSM access=private)';
+
+    privateFeatures.push({
+      type: 'Feature',
+      id: `private-${el.id}`,
+      properties: {
+        id: `private-${el.id}`,
+        osm_id: el.id,
+        name,
+        zone,
+        access_tag: tags.access || tags.foot || 'private',
+        restriction_note,
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: coords2D.map(([lng, lat]) => [Number(lng.toFixed(5)), Number(lat.toFixed(5))]),
+      },
+    });
+  }
+
+  // Also include the private S St. Andrews Ln rim steps (OSM way 507892424, highway=steps, access=private)
+  privateFeatures.push({
+    type: 'Feature',
+    id: 'private-507892424',
+    properties: {
+      id: 'private-507892424',
+      osm_id: 507892424,
+      name: 'S St. Andrews Ln Private Yard Steps',
+      zone: 'South Hill / High Drive Bluff',
+      access_tag: 'private',
+      restriction_note:
+        'Gated Private HOA Rim Parcel (S St. Andrews Ln) — Use Rocket Gulch 85 Box-Steps off S Hatch Rd',
+    },
+    geometry: {
+      type: 'LineString',
+      coordinates: [
+        [-117.40073, 47.61329],
+        [-117.40051, 47.61305],
+      ],
+    },
+  });
+
+  const privateGeojson = {
+    type: 'FeatureCollection',
+    metadata: {
+      generated_at: new Date().toISOString(),
+      private_way_count: privateFeatures.length,
+    },
+    features: privateFeatures,
+  };
+
   const geojson = {
     type: 'FeatureCollection',
     metadata: {
@@ -1943,14 +2024,17 @@ async function buildTrailsPipeline() {
   };
 
   const trailsOutPath = path.join(OUT_DIR, 'spokane-trails.geojson');
+  const privateOutPath = path.join(OUT_DIR, 'spokane-private-trails.geojson');
   const trailheadsOutPath = path.join(OUT_DIR, 'spokane-trailheads.json');
 
   const geojsonString = JSON.stringify(geojson);
   fs.writeFileSync(trailsOutPath, geojsonString);
+  fs.writeFileSync(privateOutPath, JSON.stringify(privateGeojson));
   fs.writeFileSync(trailheadsOutPath, JSON.stringify(SPOKANE_TRAILHEADS, null, 2));
 
   const sizeKb = (Buffer.byteLength(geojsonString, 'utf8') / 1024).toFixed(1);
   console.log(`✓ Wrote ${features.length} authentic 3D trails (${sizeKb} KB) to public/data/spokane-trails.geojson`);
+  console.log(`✓ Wrote ${privateFeatures.length} restricted/private OSM ways to public/data/spokane-private-trails.geojson`);
   console.log(`✓ Wrote ${SPOKANE_TRAILHEADS.length} curated trailheads to public/data/spokane-trailheads.json`);
 }
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ShieldAlert } from 'lucide-react';
 import maplibregl from 'maplibre-gl';
 import mlcontour from 'maplibre-contour';
 import 'maplibre-gl/dist/maplibre-gl.css';
@@ -8,6 +9,7 @@ import type {
   ElevationProfilePoint,
   LightingPreset,
   OriginLocation,
+  PrivateTrailsGeoJSON,
   TrailFeature,
   TrailheadMetadata,
   TrailsGeoJSON,
@@ -52,6 +54,7 @@ const CONTOUR_TILES_URL = contourDemSource.contourProtocolUrl({
 
 interface MapExplorer25DProps {
   trailsGeoJSON: TrailsGeoJSON | null;
+  privateTrailsGeoJSON: PrivateTrailsGeoJSON | null;
   trailheads: TrailheadMetadata[];
   selectedTrail: TrailFeature | null;
   hoveredTrailId: string | null;
@@ -62,6 +65,7 @@ interface MapExplorer25DProps {
   terrainExaggeration: number;
   showContours: boolean;
   showBuildings3D: boolean;
+  showPrivateTrails: boolean;
   origin: OriginLocation;
   radiusMiles: number | null;
   hoverProfilePoint: ElevationProfilePoint | null;
@@ -164,6 +168,7 @@ const SOUTH_HILL_LANDMARKS = {
 
 export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   trailsGeoJSON,
+  privateTrailsGeoJSON,
   trailheads,
   selectedTrail,
   hoveredTrailId,
@@ -174,6 +179,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   terrainExaggeration,
   showContours,
   showBuildings3D,
+  showPrivateTrails,
   origin,
   radiusMiles,
   hoverProfilePoint,
@@ -188,6 +194,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const [mapLoaded, setMapLoaded] = useState(false);
+  const [hoveredPrivateTrail, setHoveredPrivateTrail] = useState<{
+    name: string;
+    restrictionNote: string;
+  } | null>(null);
   const orbitFrameRef = useRef<number | null>(null);
   const flyFrameRef = useRef<number | null>(null);
 
@@ -271,6 +281,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
         'spokane-trails': {
           type: 'geojson',
           data: trailsGeoJSON || { type: 'FeatureCollection', features: [] },
+        },
+        'spokane-private-trails': {
+          type: 'geojson',
+          data: privateTrailsGeoJSON || { type: 'FeatureCollection', features: [] },
         },
         'selected-trail-segments': {
           type: 'geojson',
@@ -485,6 +499,58 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
             'line-width': 2.4,
             'line-dasharray': [3, 3],
             'line-opacity': 0.88,
+          },
+        },
+        // Restricted / Private Property OSM Tracks (Dashed Hazard Pattern + Explicit Label)
+        {
+          id: 'private-trails-casing',
+          type: 'line',
+          source: 'spokane-private-trails',
+          layout: {
+            visibility: showPrivateTrails ? 'visible' : 'none',
+            'line-cap': 'round',
+            'line-join': 'round',
+          },
+          paint: {
+            'line-color': '#3b0712',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 3.8, 14.5, 6.6, 17, 9.2],
+            'line-opacity': 0.92,
+          },
+        },
+        {
+          id: 'private-trails-dashed',
+          type: 'line',
+          source: 'spokane-private-trails',
+          layout: {
+            visibility: showPrivateTrails ? 'visible' : 'none',
+            'line-cap': 'butt',
+            'line-join': 'round',
+          },
+          paint: {
+            'line-color': '#fb7185',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 11, 2.2, 14.5, 3.8, 17, 5.4],
+            'line-dasharray': [1.5, 1.25],
+            'line-opacity': 0.98,
+          },
+        },
+        {
+          id: 'private-trails-labels',
+          type: 'symbol',
+          source: 'spokane-private-trails',
+          minzoom: 13.8,
+          layout: {
+            visibility: showPrivateTrails ? 'visible' : 'none',
+            'symbol-placement': 'line',
+            'symbol-spacing': 190,
+            'text-field': 'PRIVATE - NO ACCESS',
+            'text-font': ['Open Sans Semibold'],
+            'text-size': 10,
+            'text-max-angle': 35,
+          },
+          paint: {
+            'text-color': '#ffe4e6',
+            'text-halo-color': '#2a040c',
+            'text-halo-width': 2.2,
           },
         },
         // All Spokane Trails — Casing
@@ -829,6 +895,38 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       });
     }
 
+    for (const privLayerId of ['private-trails-dashed', 'private-trails-casing']) {
+      map.on('mouseenter', privLayerId, (e) => {
+        map.getCanvas().style.cursor = 'not-allowed';
+        const feat = e.features?.[0];
+        if (feat?.properties) {
+          setHoveredPrivateTrail({
+            name: String(feat.properties.name || 'Private / Restricted Track'),
+            restrictionNote: String(
+              feat.properties.restriction_note || 'Private Property — No Public Access'
+            ),
+          });
+        }
+      });
+
+      map.on('click', privLayerId, (e) => {
+        const feat = e.features?.[0];
+        if (feat?.properties) {
+          setHoveredPrivateTrail({
+            name: String(feat.properties.name || 'Private / Restricted Track'),
+            restrictionNote: String(
+              feat.properties.restriction_note || 'Private Property — No Public Access'
+            ),
+          });
+        }
+      });
+
+      map.on('mouseleave', privLayerId, () => {
+        map.getCanvas().style.cursor = '';
+        setHoveredPrivateTrail(null);
+      });
+    }
+
     map.on('mousedown', () => {
       onStopOrbit();
       onStopFlyTrail();
@@ -865,6 +963,16 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       src.setData(trailsGeoJSON as unknown as GeoJSON.FeatureCollection);
     }
   }, [mapLoaded, trailsGeoJSON]);
+
+  // Update Private / Restricted Trails GeoJSON data when loaded
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded || !privateTrailsGeoJSON) return;
+    const src = map.getSource('spokane-private-trails') as maplibregl.GeoJSONSource | undefined;
+    if (src) {
+      src.setData(privateTrailsGeoJSON as unknown as GeoJSON.FeatureCollection);
+    }
+  }, [mapLoaded, privateTrailsGeoJSON]);
 
   // Update Trailheads GeoJSON
   useEffect(() => {
@@ -1037,6 +1145,21 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       );
     }
   }, [mapLoaded, showBuildings3D]);
+
+  // Update Private / Restricted Trails Overlay Toggle
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return;
+    const vis = showPrivateTrails ? 'visible' : 'none';
+    for (const lid of ['private-trails-casing', 'private-trails-dashed', 'private-trails-labels']) {
+      if (map.getLayer(lid)) {
+        map.setLayoutProperty(lid, 'visibility', vis);
+      }
+    }
+    if (!showPrivateTrails) {
+      setHoveredPrivateTrail(null);
+    }
+  }, [mapLoaded, showPrivateTrails]);
 
   // Update Origin Pin & Radius Ring
   useEffect(() => {
@@ -1246,7 +1369,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       )}
 
       {/* Floating 3D Puck Telemetry HUD Pill */}
-      {hoverProfilePoint && (
+      {hoverProfilePoint && !hoveredPrivateTrail && (
         <div
           data-testid="floating-puck-telemetry"
           className="pointer-events-none absolute bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md"
@@ -1271,6 +1394,21 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
               ? `+${hoverProfilePoint.gradePct}%`
               : `${hoverProfilePoint.gradePct}%`}
           </span>
+        </div>
+      )}
+      {/* Hovered / Clicked Private Property Trail Warning Pill */}
+      {hoveredPrivateTrail && (
+        <div
+          data-testid="private-trail-warning-pill"
+          className="pointer-events-none absolute bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-2.5 rounded-xl border border-rose-500/80 bg-basalt-950/95 px-4 py-2 text-xs text-rose-100 shadow-2xl backdrop-blur-md max-w-[540px]"
+        >
+          <ShieldAlert aria-hidden="true" className="h-4 w-4 text-rose-400 shrink-0" />
+          <div>
+            <div className="font-bold text-rose-300">
+              PRIVATE / RESTRICTED: {hoveredPrivateTrail.name}
+            </div>
+            <div className="text-[11px] text-slate-300">{hoveredPrivateTrail.restrictionNote}</div>
+          </div>
         </div>
       )}
     </div>
