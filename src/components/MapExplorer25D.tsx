@@ -108,31 +108,31 @@ const SOUTH_HILL_LANDMARKS = {
       },
       geometry: {
         type: 'Point' as const,
-        coordinates: [-117.39955, 47.61445],
+        coordinates: [-117.39978, 47.61457],
       },
     },
     {
       type: 'Feature' as const,
       properties: {
         title: 'Manito Golf & Country Club',
-        subtitle: 'South Rim Fairways • 2,320 ft',
+        subtitle: 'East of S Hatch Rd • 2,335 ft',
         kind: 'golf',
       },
       geometry: {
         type: 'Point' as const,
-        coordinates: [-117.4015, 47.6075],
+        coordinates: [-117.39462, 47.60981],
       },
     },
     {
       type: 'Feature' as const,
       properties: {
-        title: 'Polly Judd Park Overlook',
-        subtitle: 'North Bluff Rim • 2,180 ft',
+        title: 'Polly Judd Park',
+        subtitle: 'North Bluff Trailhead • 1,985 ft',
         kind: 'overlook',
       },
       geometry: {
         type: 'Point' as const,
-        coordinates: [-117.4312, 47.6285],
+        coordinates: [-117.43922, 47.64339],
       },
     },
   ],

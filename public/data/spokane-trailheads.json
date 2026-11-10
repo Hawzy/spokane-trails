@@ -58,19 +58,19 @@
   },
   {
     "id": "high-drive-polly-judd",
-    "name": "High Drive Bluff — Polly Judd & 29th Ave Overlook",
+    "name": "High Drive Bluff — Polly Judd Park & North Overlook",
     "zone": "South Hill / High Drive Bluff",
     "hero": false,
     "coordinates": [
-      -117.4312,
-      47.6285
+      -117.43922,
+      47.64339
     ],
     "camera": {
       "center": [
-        -117.4285,
-        47.624
+        -117.4355,
+        47.638
       ],
-      "zoom": 14.3,
+      "zoom": 14.5,
       "pitch": 60,
       "bearing": -120
     },

@@ -131,8 +131,8 @@ export const SPOKANE_LOCAL_PLACES: OriginLocation[] = [
   {
     label: 'Manito Golf & Country Club (South Hill)',
     sublabel: '5303 S Hatch Rd, Spokane, WA 99223',
-    lng: -117.3995,
-    lat: 47.6105,
+    lng: -117.3946,
+    lat: 47.6098,
   },
   {
     label: 'Perry District — S Perry St & 9th Ave',
