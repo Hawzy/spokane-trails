@@ -60,11 +60,20 @@ export const SPOKANE_TRAILHEADS = [
       {
         id: 'south-hill-wx-cam',
         title: 'South Hill Bluff Rim & Latah Valley Recon',
-        provider: 'Spokane Regional / NWS Spokane',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
-        status_note: 'Live visibility & surface check across High Drive Bluff rim & Rocket Market TH',
+        provider: 'Spokane Regional / County Cams Portal',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
+        status_note: 'Aerial staging recon + link to Spokane County Trailhead Web Cams List',
         elevation_ft: 2385,
         coordinates: [-117.39955, 47.61445],
+      },
+      {
+        id: 'slavin-cam',
+        title: 'Slavin Conservation Area Trailhead Cam (Latah Valley South)',
+        provider: 'Spokane County Parks',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
+        status_note: 'Nearest Spokane County live trailhead camera down the US-195 / Latah Creek corridor',
+        elevation_ft: 1960,
+        coordinates: [-117.4408, 47.5039],
       },
     ],
   },
@@ -150,7 +159,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'iller-creek-cam',
         title: 'Iller Creek Trailhead Parking & Conditions Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'Spokane County live parking lot capacity & snow/mud camera (Holman Rd)',
         elevation_ft: 2460,
         coordinates: [-117.2721, 47.6004],
@@ -159,7 +168,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'stevens-creek-cam',
         title: 'Stevens Creek / Rocks of Sharon South Trailhead Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'South Palouse access parking & granite ridge snowline conditions',
         elevation_ft: 2680,
         coordinates: [-117.2835, 47.5765],
@@ -168,7 +177,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'glenrose-cam',
         title: 'Glenrose Unit Trailhead Cam (Thierman Rd)',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'East Dishman Hills / Glenrose MTB & hiker lot status',
         elevation_ft: 2410,
         coordinates: [-117.2512, 47.6195],
@@ -177,7 +186,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'phillips-creek-cam',
         title: 'Phillips Creek Trailhead Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'North Dishman Hills / Phillips Creek parking lot camera',
         elevation_ft: 2290,
         coordinates: [-117.2695, 47.6285],
@@ -342,7 +351,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'antoine-west-cam',
         title: 'Antoine Peak West Trailhead Cam (Breier Rd)',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'Live parking lot & snow/ice line check at West Trailhead',
         elevation_ft: 2490,
         coordinates: [-117.2355, 47.7485],
@@ -351,7 +360,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'antoine-canfield-cam',
         title: 'Antoine Peak — Canfield Gulch Trailhead Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'South access parking & trailhead conditions',
         elevation_ft: 2380,
         coordinates: [-117.2215, 47.7345],
@@ -360,7 +369,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'antoine-trentwood-cam',
         title: 'Antoine Peak — Trentwood / East Trailhead Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'East side parking lot & snow conditions',
         elevation_ft: 2420,
         coordinates: [-117.1945, 47.7445],
@@ -409,7 +418,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'liberty-idaho-rd-cam',
         title: 'Liberty Lake / Idaho Rd Conservation Trailhead Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'Live parking & weather conditions at Liberty Lake / McKenzie',
         elevation_ft: 2140,
         coordinates: [-117.0685, 47.6485],
@@ -418,7 +427,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'saltese-uplands-cam',
         title: 'Saltese Uplands Conservation Area Trailhead Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'Henry Rd parking lot & Saltese Flats wetland overlook conditions',
         elevation_ft: 2120,
         coordinates: [-117.1485, 47.6385],
@@ -427,7 +436,7 @@ export const SPOKANE_TRAILHEADS = [
         id: 'mckenzie-cam',
         title: 'McKenzie Conservation Area Trailhead Cam',
         provider: 'Spokane County Parks',
-        page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
+        page_url: 'https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List',
         status_note: 'North Liberty Lake shore conservation lot camera',
         elevation_ft: 2110,
         coordinates: [-117.0785, 47.6565],
@@ -640,42 +649,65 @@ const CURATED_HERO_TRAILS = [
   },
   {
     id: 'high-drive-bluff-main-spine',
-    name: 'High Drive Bluff Spine (Manito Rim to Polly Judd)',
+    name: 'High Drive Bluff Spine (Rocket Market TH to Polly Judd)',
     zone: 'South Hill / High Drive Bluff',
     trailhead_id: 'rocket-gulch-market',
     hero: true,
     surface: 'Packed dirt, arrowleaf balsamroot slopes & basalt singletrack',
     insider_tip:
-      'In May, the open slopes between Bernard St and 29th Ave explode with golden arrowleaf balsamroot wildflowers.',
+      'South of Manito Blvd, private gated S St. Andrews Ln blocks the rim so enter via Rocket Gulch’s 85 Box-Steps (43rd & Hatch) — or park flat with ZERO stairs at any W High Drive roadside pullout north of Bernard St!',
     description:
-      'The iconic South Hill Bluff Balsamroot traverse linking the Manito rim near Rocket Gulch north across Bernard St and 29th Ave toward Polly Judd Park.',
+      'Full South Hill Bluff Balsamroot traverse from public street-to-street access: enters off S Hatch Rd down the 85 WTA Box-Steps to Balsamroot Jct, passes the flat W High Drive roadside pullouts at Bernard St & 29th Ave (no stairs), and finishes at Polly Judd Park.',
     rawWaypoints: [
       {
-        id: 'hds-south',
-        label: 'Manito Rim South Balsamroot Start',
-        shortLabel: 'Manito Rim',
+        id: 'hds-start',
+        label: 'Rocket Market / Hatch Rd Right-of-Way',
+        shortLabel: 'Rocket Mkt TH',
         kind: 'start',
+        coordinates: [-117.39927, 47.61374],
         ratio: 0.0,
-        detail: 'Southern Balsamroot anchor adjacent to Manito Country Club',
+        detail: 'Only public south-end Bluff gateway (gated private S St. Andrews Ln blocks rim south of here)',
+      },
+      {
+        id: 'hds-stairs',
+        label: '85-Step WTA Timber Box-Step Staircase',
+        shortLabel: '85 Box-Steps',
+        kind: 'stairs',
+        coordinates: [-117.40041, 47.61380],
+        ratio: 0.03,
+        detail: 'Descends 85 timber steps off S Hatch Rd to Balsamroot Trail',
       },
       {
         id: 'hds-bernard',
-        label: 'Bernard St Balsamroot Meadow',
-        shortLabel: 'Balsamroot Slope',
+        label: 'W High Drive & Bernard Rim Pullout (Flat Street Entry)',
+        shortLabel: 'High Dr Pullout',
         kind: 'overlook',
-        ratio: 0.48,
-        detail: 'Open wildflower bench midway down the bluff face',
+        coordinates: [-117.41397, 47.61783],
+        ratio: 0.30,
+        detail: 'Flat gravel roadside pullout along W High Drive — zero stairs required from here north!',
+      },
+      {
+        id: 'hds-29th',
+        label: '29th Ave & High Drive Balsamroot Overlook',
+        shortLabel: '29th Overlook',
+        kind: 'overlook',
+        coordinates: [-117.42983, 47.62456],
+        ratio: 0.62,
+        detail: 'Sweeping Latah Creek & sunset views right below S High Drive Parkway pullouts',
       },
       {
         id: 'hds-polly',
-        label: 'North Bluff / Polly Judd Approach',
-        shortLabel: 'Polly Judd',
+        label: 'Polly Judd Park North Trailhead (14th & High Dr)',
+        shortLabel: 'Polly Judd TH',
         kind: 'summit',
+        coordinates: [-117.43917, 47.64158],
         ratio: 1.0,
-        detail: 'North rim overlook above Latah Creek',
+        detail: 'Flat city park trailhead parking at north end of the Bluff',
       },
     ],
     osmWayIds: [
+      655766343,
+      448434013,
       138523196,
       138524434,
       138523201,
@@ -684,15 +716,22 @@ const CURATED_HERO_TRAILS = [
       138523189,
       138523191,
       138523195,
+      155752592,
+      558593910,
+      138638805,
+      138523186,
     ],
     coordinates: [
-      [-117.40080, 47.61052],
+      [-117.39927, 47.61374],
+      [-117.40063, 47.61339],
       [-117.40155, 47.61328],
       [-117.41075, 47.61590],
-      [-117.41517, 47.61798],
+      [-117.41397, 47.61783],
       [-117.42091, 47.61852],
       [-117.42813, 47.62197],
       [-117.43046, 47.63046],
+      [-117.43255, 47.63414],
+      [-117.43917, 47.64158],
     ],
   },
   {
@@ -702,15 +741,15 @@ const CURATED_HERO_TRAILS = [
     trailhead_id: 'high-drive-polly-judd',
     hero: false,
     surface: 'Sandy river terrace & pine singletrack',
-    insider_tip: 'Flowing north-end Bluff singletrack overlooking the Latah Creek confluence.',
+    insider_tip: 'Starts flat right from Polly Judd Park (14th & High Dr — zero stairs) overlooking the Latah Creek confluence.',
     description:
-      'Follows the GPS-surveyed Polly Judd Bluff terrace directly above Hangman (Latah) Creek with flowing cruiser grades and dramatic views.',
+      'Enters flat from Polly Judd Park and follows the GPS-surveyed north Bluff terrace directly above Hangman (Latah) Creek with flowing cruiser grades.',
     rawWaypoints: [],
-    osmWayIds: [138638805, 138523186],
+    osmWayIds: [138523186, 138638805],
     coordinates: [
-      [-117.43255, 47.63414],
-      [-117.43375, 47.63596],
       [-117.43917, 47.64158],
+      [-117.43375, 47.63596],
+      [-117.43255, 47.63414],
     ],
   },
   {
@@ -1504,17 +1543,31 @@ function stitchOsmWayChain(osmWayIds, osmById, startNear) {
             : seg.length - 1;
       }
 
-      // Decide target exit endpoint (0 or seg.length - 1)
+      // Decide target exit vertex (supports both endpoint exits and mid-way junctions with segments[k + 1])
       let exitIdx = entryIdx === 0 ? seg.length - 1 : 0;
-      if (entryIdx > 0 && entryIdx < seg.length - 1 && k + 1 < segments.length) {
+      if (k + 1 < segments.length) {
         const nextSeg = segments[k + 1];
-        const distIfExit0 = Math.min(
-          ...nextSeg.map((np) => haversineMeters(seg[0], np))
-        );
-        const distIfExitEnd = Math.min(
-          ...nextSeg.map((np) => haversineMeters(seg[seg.length - 1], np))
-        );
-        exitIdx = distIfExit0 <= distIfExitEnd ? 0 : seg.length - 1;
+        let bestExitIdx = exitIdx;
+        let bestNextDist = Infinity;
+        for (let i = 0; i < seg.length; i++) {
+          if (i === entryIdx) continue;
+          const d = Math.min(...nextSeg.map((np) => haversineMeters(seg[i], np)));
+          if (d < bestNextDist) {
+            bestNextDist = d;
+            bestExitIdx = i;
+          }
+        }
+        if (bestNextDist < 40) {
+          exitIdx = bestExitIdx;
+        } else if (entryIdx > 0 && entryIdx < seg.length - 1) {
+          const distIfExit0 = Math.min(
+            ...nextSeg.map((np) => haversineMeters(seg[0], np))
+          );
+          const distIfExitEnd = Math.min(
+            ...nextSeg.map((np) => haversineMeters(seg[seg.length - 1], np))
+          );
+          exitIdx = distIfExit0 <= distIfExitEnd ? 0 : seg.length - 1;
+        }
       }
 
       const slice =
@@ -1705,6 +1758,10 @@ async function buildTrailsPipeline() {
       coords3D.push([Number(lng.toFixed(5)), Number(lat.toFixed(5)), elevM]);
     }
     const metrics = computeTrailMetrics(coords3D);
+    const inMidSouthBluff =
+      group.zone === 'South Hill / High Drive Bluff' &&
+      /^(ponderosa|murungu|balsamroot|high drive trail|creekside loop|connector)/i.test(group.name);
+
     features.push({
       type: 'Feature',
       id,
@@ -1714,8 +1771,11 @@ async function buildTrailsPipeline() {
         zone: group.zone,
         trailhead_id: group.trailhead_id,
         hero: false,
+        is_connector: inMidSouthBluff,
         surface: group.surface,
-        description: buildHumanTrailDescription(group.name, group.zone, metrics, group.surface),
+        description: inMidSouthBluff
+          ? `${buildHumanTrailDescription(group.name, group.zone, metrics, group.surface)} Mid-bluff singletrack accessed via Rocket Gulch’s 85 Box-Steps (43rd & Hatch) or flat W High Drive pullouts north of Bernard St (no public access from private S St. Andrews Ln above).`
+          : buildHumanTrailDescription(group.name, group.zone, metrics, group.surface),
         waypoints: [],
         source: 'OSM + AWS Terrarium 3D DEM',
         ...metrics,

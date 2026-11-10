@@ -74,6 +74,7 @@ export interface TrailProperties {
   zone: string;
   trailhead_id: string;
   hero: boolean;
+  is_connector?: boolean;
   surface: string;
   description: string;
   insider_tip?: string;

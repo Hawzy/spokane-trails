@@ -46,7 +46,7 @@ An interactive, zero-API-key-required **2.5D Topographic Trail Intelligence Web 
   - **Dishman Hills / Antoine Peak / Saltese:** Free Year-Round ($0 Spokane County Conservation Futures).
   - **Liberty Lake Regional Park:** Seasonal County Fee ($10/day May 15–Sept 27 at Zephyr Rd; $0 off-season & at Idaho Rd / McKenzie; Discover Pass NOT valid).
 - **Live Keyless Weather & Smoke AQI:** Real-time `fetch()` to **National Weather Service (`api.weather.gov`)** (including 8-period hourly temperature sparklines) and **Open-Meteo Air Quality (`air-quality-api.open-meteo.com`)** calibrated for trailhead elevation.
-- **Spokane Trailhead Aerial Recon & Webcams Modal:** Combines a real zoom-16 high-resolution aerial staging mosaic centered on each camera's exact `[lng, lat]` coordinates, lot fill/surface estimates, NWS hourly temperature trend strip, and direct links to Spokane County & Spokane Nordic camera portals.
+- **Spokane Trailhead Aerial Recon & Webcams Modal:** Combines a real zoom-16 high-resolution aerial staging mosaic centered on each camera's exact `[lng, lat]` coordinates, lot fill/surface estimates, NWS hourly temperature trend strip, and direct links to Spokane County (`https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List`) & Spokane Nordic camera portals.
 - **1-Click 3D GPX Export:** Client-side `.gpx` generator with `<ele>` tags for Garmin, Apple Watch, Strava, or Trailforks.
 
 ---

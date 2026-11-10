@@ -126,6 +126,18 @@ const SOUTH_HILL_LANDMARKS = {
     {
       type: 'Feature' as const,
       properties: {
+        title: 'W High Drive Rim Pullout',
+        subtitle: 'Bernard–29th Flat Entry (No Stairs) • 2,265 ft',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.41442, 47.61818],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
         title: 'Polly Judd Park',
         subtitle: 'North Bluff Trailhead • 1,985 ft',
         kind: 'overlook',

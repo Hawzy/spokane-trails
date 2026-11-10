@@ -355,7 +355,7 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
               <a
-                href="https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List"
+                href="https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-amber-300 transition"

@@ -45,13 +45,25 @@
       {
         "id": "south-hill-wx-cam",
         "title": "South Hill Bluff Rim & Latah Valley Recon",
-        "provider": "Spokane Regional / NWS Spokane",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
-        "status_note": "Live visibility & surface check across High Drive Bluff rim & Rocket Market TH",
+        "provider": "Spokane Regional / County Cams Portal",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Aerial staging recon + link to Spokane County Trailhead Web Cams List",
         "elevation_ft": 2385,
         "coordinates": [
           -117.39955,
           47.61445
+        ]
+      },
+      {
+        "id": "slavin-cam",
+        "title": "Slavin Conservation Area Trailhead Cam (Latah Valley South)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Nearest Spokane County live trailhead camera down the US-195 / Latah Creek corridor",
+        "elevation_ft": 1960,
+        "coordinates": [
+          -117.4408,
+          47.5039
         ]
       }
     ]
@@ -146,7 +158,7 @@
         "id": "iller-creek-cam",
         "title": "Iller Creek Trailhead Parking & Conditions Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "Spokane County live parking lot capacity & snow/mud camera (Holman Rd)",
         "elevation_ft": 2460,
         "coordinates": [
@@ -158,7 +170,7 @@
         "id": "stevens-creek-cam",
         "title": "Stevens Creek / Rocks of Sharon South Trailhead Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "South Palouse access parking & granite ridge snowline conditions",
         "elevation_ft": 2680,
         "coordinates": [
@@ -170,7 +182,7 @@
         "id": "glenrose-cam",
         "title": "Glenrose Unit Trailhead Cam (Thierman Rd)",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "East Dishman Hills / Glenrose MTB & hiker lot status",
         "elevation_ft": 2410,
         "coordinates": [
@@ -182,7 +194,7 @@
         "id": "phillips-creek-cam",
         "title": "Phillips Creek Trailhead Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "North Dishman Hills / Phillips Creek parking lot camera",
         "elevation_ft": 2290,
         "coordinates": [
@@ -367,7 +379,7 @@
         "id": "antoine-west-cam",
         "title": "Antoine Peak West Trailhead Cam (Breier Rd)",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "Live parking lot & snow/ice line check at West Trailhead",
         "elevation_ft": 2490,
         "coordinates": [
@@ -379,7 +391,7 @@
         "id": "antoine-canfield-cam",
         "title": "Antoine Peak — Canfield Gulch Trailhead Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "South access parking & trailhead conditions",
         "elevation_ft": 2380,
         "coordinates": [
@@ -391,7 +403,7 @@
         "id": "antoine-trentwood-cam",
         "title": "Antoine Peak — Trentwood / East Trailhead Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "East side parking lot & snow conditions",
         "elevation_ft": 2420,
         "coordinates": [
@@ -447,7 +459,7 @@
         "id": "liberty-idaho-rd-cam",
         "title": "Liberty Lake / Idaho Rd Conservation Trailhead Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "Live parking & weather conditions at Liberty Lake / McKenzie",
         "elevation_ft": 2140,
         "coordinates": [
@@ -459,7 +471,7 @@
         "id": "saltese-uplands-cam",
         "title": "Saltese Uplands Conservation Area Trailhead Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "Henry Rd parking lot & Saltese Flats wetland overlook conditions",
         "elevation_ft": 2120,
         "coordinates": [
@@ -471,7 +483,7 @@
         "id": "mckenzie-cam",
         "title": "McKenzie Conservation Area Trailhead Cam",
         "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
         "status_note": "North Liberty Lake shore conservation lot camera",
         "elevation_ft": 2110,
         "coordinates": [

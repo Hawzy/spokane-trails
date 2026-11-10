@@ -361,12 +361,17 @@ export function buildSelectedTrailMarkersGeoJSON(feature: TrailFeature | null) {
     turf.distance(turf.point([first[0], first[1]]), turf.point([last[0], last[1]]), {
       units: 'meters',
     }) < 95;
+  const isConnector = Boolean(feature.properties.is_connector);
 
   const markers: GeoJSON.Feature[] = [
     {
       type: 'Feature',
       properties: {
-        label: isLoop ? 'A • LOOP START' : 'A • START',
+        label: isLoop
+          ? 'A • LOOP START'
+          : isConnector
+          ? 'A • TRAIL JCT'
+          : 'A • START',
         role: 'start',
         sortKey: 1,
       },
@@ -381,7 +386,7 @@ export function buildSelectedTrailMarkersGeoJSON(feature: TrailFeature | null) {
     markers.push({
       type: 'Feature',
       properties: {
-        label: 'B • END',
+        label: isConnector ? 'B • TRAIL JCT' : 'B • END',
         role: 'end',
         sortKey: 2,
       },
