@@ -36,6 +36,7 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
 
     await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
     await expect(page.getByTestId('active-origin-label')).toContainText('Rocket Market');
+    await expect(page.getByTestId('header-live-conditions-pill')).toContainText('Sunset');
     await expect(page.getByTestId('elevation-profile-card')).toBeVisible();
     await expect(page.getByTestId('trail-waypoints-strip')).toContainText('85 Box-Steps');
     await expect(page.getByTestId('fly-trail-btn')).toBeVisible();
@@ -91,8 +92,8 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await page.getByTestId('drawer-tab-trails-list').click();
     const listContainer = page.getByTestId('closest-trails-list');
     await expect(listContainer).toBeVisible();
-    await expect(page.getByTestId('vibe-chip-dogs')).toBeVisible();
-    await expect(page.getByTestId('vibe-chip-free')).toBeVisible();
+    await expect(page.getByTestId('vibe-chip-dogs')).toContainText(/\(\d+\)/);
+    await expect(page.getByTestId('vibe-chip-free')).toContainText(/\(\d+\)/);
 
     // Assert zero synthetic "#577" OSM trail IDs appear in trail list titles
     const listText = await listContainer.innerText();
@@ -144,6 +145,7 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     // Open Spokane County Trailhead Aerial Recon & Webcam Modal & select Iller Creek Cam
     await page.getByTestId('open-webcam-modal-btn').click();
     await expect(page.getByTestId('webcam-modal-dialog')).toBeVisible();
+    await expect(page.getByTestId('webcam-aerial-zoom-toggle')).toBeVisible();
     await page.getByTestId('webcam-item-iller-creek-cam').click();
     await page.waitForTimeout(2600);
 

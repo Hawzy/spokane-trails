@@ -68,6 +68,7 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
   });
 
   const [camTelemetry, setCamTelemetry] = useState<LiveTelemetry | null>(null);
+  const [aerialZoom, setAerialZoom] = useState<16 | 17>(16);
 
   useEffect(() => {
     if (initialTrailheadId) {
@@ -140,7 +141,7 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
   const camCoords = activeEntry
     ? activeEntry.cam.coordinates || activeEntry.trailhead.coordinates
     : ([-117.2721, 47.6004] as [number, number]);
-  const centerTile = lngLatToTileXY(camCoords[0], camCoords[1], 16);
+  const centerTile = lngLatToTileXY(camCoords[0], camCoords[1], aerialZoom);
   const lotStatus = estimateLotStatus(activeEntry?.cam.elevation_ft || 2400);
 
   return (
@@ -225,8 +226,8 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
                       const ty = centerTile.y + dy;
                       return (
                         <img
-                          key={`${tx}-${ty}`}
-                          src={`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/${ty}/${tx}`}
+                          key={`${aerialZoom}-${tx}-${ty}`}
+                          src={`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${aerialZoom}/${ty}/${tx}`}
                           alt=""
                           className="w-full h-full object-cover select-none pointer-events-none"
                           loading="eager"
@@ -243,9 +244,19 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
                       <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
                       AERIAL STAGING RECON • {activeEntry.cam.id.toUpperCase()}
                     </span>
-                    <span className="rounded-md bg-basalt-950/85 border border-slate-700 px-2 py-0.5 text-amber-300 font-bold">
-                      ELEV {activeEntry.cam.elevation_ft.toLocaleString()} FT
-                    </span>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        data-testid="webcam-aerial-zoom-toggle"
+                        onClick={() => setAerialZoom((z) => (z === 16 ? 17 : 16))}
+                        className="rounded-md bg-basalt-950/90 border border-slate-600 px-2 py-0.5 text-slate-200 hover:border-amber-400 hover:text-amber-300 font-semibold transition"
+                      >
+                        {aerialZoom === 16 ? '🔍 Lot Zoom 17x' : '🗺️ Approach 16x'}
+                      </button>
+                      <span className="rounded-md bg-basalt-950/85 border border-slate-700 px-2 py-0.5 text-amber-300 font-bold">
+                        {activeEntry.cam.elevation_ft.toLocaleString()}&apos;
+                      </span>
+                    </div>
                   </div>
 
                   {/* Center Crosshair Reticle */}

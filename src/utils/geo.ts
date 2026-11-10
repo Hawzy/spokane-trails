@@ -202,17 +202,25 @@ export function estimateActivityStats(
   minutes: number;
   formattedTime: string;
   kcal: number;
+  effortScore: string;
   paceLabel: string;
   allowed: boolean;
 } {
   const mi = feature.properties.length_mi;
   const gainFt = feature.properties.elevation_gain_ft;
+  const maxGrade = feature.properties.max_grade_pct;
+  const rawEffort = Math.min(
+    9.9,
+    Math.max(1.8, mi * 1.15 + gainFt / 210 + maxGrade * 0.14)
+  );
+  const effortScore = `${rawEffort.toFixed(1)}/10`;
 
   if (mode === 'mtb' && !bikesAllowed) {
     return {
       minutes: 0,
       formattedTime: 'No Bikes',
       kcal: 0,
+      effortScore,
       paceLabel: 'Foot-only sanctuary',
       allowed: false,
     };
@@ -248,6 +256,7 @@ export function estimateActivityStats(
     minutes,
     formattedTime,
     kcal,
+    effortScore,
     paceLabel,
     allowed: true,
   };
@@ -357,8 +366,9 @@ export function buildSelectedTrailMarkersGeoJSON(feature: TrailFeature | null) {
     {
       type: 'Feature',
       properties: {
-        label: isLoop ? 'START / LOOP' : 'START',
+        label: isLoop ? 'A • LOOP START' : 'A • START',
         role: 'start',
+        sortKey: 1,
       },
       geometry: {
         type: 'Point',
@@ -371,8 +381,9 @@ export function buildSelectedTrailMarkersGeoJSON(feature: TrailFeature | null) {
     markers.push({
       type: 'Feature',
       properties: {
-        label: 'END',
+        label: 'B • END',
         role: 'end',
+        sortKey: 2,
       },
       geometry: {
         type: 'Point',
@@ -386,8 +397,9 @@ export function buildSelectedTrailMarkersGeoJSON(feature: TrailFeature | null) {
       markers.push({
         type: 'Feature',
         properties: {
-          label: wp.shortLabel,
+          label: `${wp.shortLabel} (${wp.elevationFt}')`,
           role: 'waypoint',
+          sortKey: 5,
         },
         geometry: {
           type: 'Point',

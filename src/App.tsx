@@ -16,6 +16,7 @@ import type {
   CameraView,
   ElevationProfilePoint,
   LightingPreset,
+  LiveTelemetry,
   OriginLocation,
   TrailFeature,
   TrailheadMetadata,
@@ -27,6 +28,7 @@ import {
   getTrailStartLngLat,
   QUICK_JUMP_PRESETS,
 } from './utils/geo';
+import { computeSpokaneGoldenHour, fetchSpokaneTelemetry } from './utils/telemetry';
 import { MapExplorer25D } from './components/MapExplorer25D';
 import { TrailDrawer } from './components/TrailDrawer';
 import { AddressSearchModal } from './components/AddressSearchModal';
@@ -98,8 +100,14 @@ export const App: React.FC = () => {
     pitch: initial.pitch,
     bearing: initial.bearing,
   });
+  const [headerTelemetry, setHeaderTelemetry] = useState<LiveTelemetry | null>(null);
+  const goldenHourInfo = useMemo(() => computeSpokaneGoldenHour(), []);
 
   const googleMapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+
+  useEffect(() => {
+    fetchSpokaneTelemetry(origin.lat, origin.lng, 2350).then(setHeaderTelemetry);
+  }, [origin.lat, origin.lng]);
 
   // Load static 3D trails GeoJSON and trailheads metadata (relative paths for GitHub Pages)
   useEffect(() => {
@@ -241,20 +249,20 @@ export const App: React.FC = () => {
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-basalt-950 text-slate-100">
       {/* TOP FLOATING NAVIGATION, DOORDASH ADDRESS PILL & NEIGHBOURHOOD PRESETS */}
-      <header className="pointer-events-none fixed top-0 left-0 right-0 z-30 flex flex-col gap-2 p-3 lg:px-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* Brand Logo + DoorDash-Style "Explore Near Address" Pill */}
-          <div className="pointer-events-auto flex flex-wrap items-center gap-2 rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-1.5 shadow-2xl backdrop-blur-xl">
-            <div className="flex items-center gap-2 px-2.5 py-1">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 text-basalt-950 shadow-md">
-                <Mountain className="h-5 w-5 stroke-[2.4]" />
+      <header className="pointer-events-none fixed top-0 left-0 right-0 z-30 flex flex-col gap-2 p-2.5 lg:px-3.5">
+        <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
+          {/* Brand Logo + DoorDash-Style "Explore Near Address" Pill + Live Sunset/AQI */}
+          <div className="pointer-events-auto flex items-center gap-1.5 rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-1.5 shadow-2xl backdrop-blur-xl shrink-0">
+            <div className="flex items-center gap-2 px-2 py-0.5">
+              <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 text-basalt-950 shadow-md">
+                <Mountain className="h-4 w-4 stroke-[2.5]" />
               </div>
               <div className="hidden sm:block">
-                <div className="text-xs font-extrabold tracking-tight text-white leading-none">
+                <div className="text-[11.5px] font-extrabold tracking-tight text-white leading-none">
                   SPOKANE BLUFF &amp; BASIN
                 </div>
-                <div className="text-[10px] font-mono text-emerald-400 mt-0.5">
-                  2.5D TOPO TRAIL EXPLORER
+                <div className="text-[9.5px] font-mono text-emerald-400 mt-0.5">
+                  2.5D TOPO EXPLORER
                 </div>
               </div>
             </div>
@@ -264,28 +272,50 @@ export const App: React.FC = () => {
               type="button"
               data-testid="explore-near-address-pill"
               onClick={() => setIsAddressModalOpen(true)}
-              className="flex items-center gap-2.5 rounded-xl border border-amber-500/40 bg-basalt-950/90 px-3 py-1.5 text-left hover:border-amber-400 hover:bg-basalt-950 transition group"
+              className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-basalt-950/90 px-2.5 py-1 text-left hover:border-amber-400 hover:bg-basalt-950 transition group"
             >
-              <MapPin className="h-4 w-4 text-amber-400 shrink-0 group-hover:scale-110 transition-transform" />
-              <div className="min-w-0 max-w-[210px] sm:max-w-[270px]">
-                <div className="text-[10px] uppercase tracking-wider font-semibold text-amber-300/90 leading-none">
-                  Explore Near Address {radiusMiles ? `• ≤${radiusMiles} mi` : ''}
+              <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0 group-hover:scale-110 transition-transform" />
+              <div className="min-w-0 max-w-[175px] sm:max-w-[195px]">
+                <div className="text-[9.5px] uppercase tracking-wider font-semibold text-amber-300/90 leading-none">
+                  Explore Near {radiusMiles ? `• ≤${radiusMiles} mi` : 'Address'}
                 </div>
                 <div
                   data-testid="active-origin-label"
-                  className="text-xs font-bold text-white truncate mt-0.5"
+                  className="text-[11.5px] font-bold text-white truncate mt-0.5"
                 >
                   {origin.label}
                 </div>
               </div>
-              <ChevronDown className="h-4 w-4 text-slate-400 shrink-0" />
+              <ChevronDown className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+            </button>
+
+            {/* Live Spokane Weather, Smoke AQI & Golden Hour Sunset Pill */}
+            <button
+              type="button"
+              data-testid="header-live-conditions-pill"
+              onClick={() => {
+                setWebcamModalTrailheadId(selectedTrailhead?.id);
+                setIsWebcamModalOpen(true);
+              }}
+              className="hidden xl:flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-basalt-950/90 px-2.5 py-1 text-left hover:border-emerald-400/60 transition shrink-0"
+              title="Spokane Live Trailhead Weather, Smoke AQI & Golden Hour Sunset"
+            >
+              <Sunset className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+              <div className="leading-tight">
+                <div className="text-[10px] font-mono font-bold text-emerald-300 whitespace-nowrap">
+                  {headerTelemetry?.tempF ?? 51}°F • AQI {headerTelemetry?.usAqi ?? 24}
+                </div>
+                <div className="text-[9.5px] font-mono text-amber-200/90 whitespace-nowrap">
+                  Sunset {goldenHourInfo.sunsetStr}
+                </div>
+              </div>
             </button>
           </div>
 
           {/* Quick-Jump Spokane Neighbourhood Presets */}
           <nav
             aria-label="Spokane Trail Zone Quick-Jump Presets"
-            className="pointer-events-auto flex items-center gap-1.5 overflow-x-auto max-w-full rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-1.5 shadow-2xl backdrop-blur-xl"
+            className="pointer-events-auto flex items-center gap-1 overflow-x-auto max-w-full rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-1.5 shadow-2xl backdrop-blur-xl"
           >
             {QUICK_JUMP_PRESETS.map((preset) => {
               const isActive =
@@ -297,13 +327,13 @@ export const App: React.FC = () => {
                   type="button"
                   data-testid={`preset-pill-${preset.id}`}
                   onClick={() => handleQuickJump(preset)}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl px-2.5 py-1.5 text-xs font-bold transition ${
+                  className={`inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-2.5 py-1 text-[11.5px] font-bold transition ${
                     isActive
                       ? 'bg-amber-500 text-basalt-950 shadow-sm'
                       : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                   }`}
                 >
-                  <Compass className="h-3.5 w-3.5 shrink-0" />
+                  <Compass className="h-3 w-3 shrink-0" />
                   <span>{preset.shortLabel}</span>
                 </button>
               );
@@ -539,6 +569,19 @@ export const App: React.FC = () => {
         }}
         hoverProfilePoint={hoverProfilePoint}
         onHoverProfilePoint={setHoverProfilePoint}
+        onFocusWaypoint={(pt) => {
+          setIsOrbiting(false);
+          setIsFlyingTrail(false);
+          setCameraTarget({
+            camera: {
+              center: [pt.lng, pt.lat],
+              zoom: 15.6,
+              pitch: 65,
+              bearing: currentCamera.bearing,
+            },
+            timestamp: Date.now(),
+          });
+        }}
         isOrbiting={isOrbiting}
         onToggleOrbit={() => {
           setIsFlyingTrail(false);

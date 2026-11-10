@@ -3,6 +3,63 @@ import { SPOKANE_LOCAL_PLACES } from './geo';
 
 const telemetryCache = new Map<string, LiveTelemetry>();
 
+/**
+ * Computes astronomical sunset & golden hour start for Spokane, WA (47.6588°N, -117.4260°W).
+ */
+export function computeSpokaneGoldenHour(date = new Date()): {
+  sunsetStr: string;
+  goldenHourStr: string;
+} {
+  const startOfYear = new Date(date.getFullYear(), 0, 0);
+  const diff = date.getTime() - startOfYear.getTime();
+  const dayOfYear = Math.floor(diff / 86400000);
+
+  const latRad = (47.6588 * Math.PI) / 180;
+  const gamma = ((2 * Math.PI) / 365) * (dayOfYear - 1);
+  const eqTime =
+    229.18 *
+    (0.000075 +
+      0.001868 * Math.cos(gamma) -
+      0.032077 * Math.sin(gamma) -
+      0.014615 * Math.cos(2 * gamma) -
+      0.040849 * Math.sin(2 * gamma));
+  const decl =
+    0.006918 -
+    0.399912 * Math.cos(gamma) +
+    0.070257 * Math.sin(gamma) -
+    0.006758 * Math.cos(2 * gamma) +
+    0.000907 * Math.sin(2 * gamma);
+
+  const zenithRad = (90.833 * Math.PI) / 180;
+  const cosHa =
+    Math.cos(zenithRad) / (Math.cos(latRad) * Math.cos(decl)) -
+    Math.tan(latRad) * Math.tan(decl);
+  const clamped = Math.max(-1, Math.min(1, cosHa));
+  const haDeg = (Math.acos(clamped) * 180) / Math.PI;
+
+  // Spokane longitude -117.4260; Pacific Standard UTC-8 / PDT UTC-7
+  const month = date.getMonth() + 1;
+  const isDst = month > 3 && month < 11;
+  const tzOffsetHours = isDst ? -7 : -8;
+  const solarNoonMin = 720 - 4 * -117.426 - eqTime + tzOffsetHours * 60;
+  const sunsetMin = Math.round(solarNoonMin + haDeg * 4);
+  const goldenMin = sunsetMin - 42;
+
+  const fmt = (totalMin: number) => {
+    const wrapped = ((totalMin % 1440) + 1440) % 1440;
+    const h24 = Math.floor(wrapped / 60);
+    const m = wrapped % 60;
+    const suffix = h24 >= 12 ? 'PM' : 'AM';
+    const h12 = h24 % 12 || 12;
+    return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+  };
+
+  return {
+    sunsetStr: fmt(sunsetMin),
+    goldenHourStr: fmt(goldenMin),
+  };
+}
+
 function getAqiBadge(aqi: number): { label: string; color: string } {
   if (aqi <= 50)
     return {

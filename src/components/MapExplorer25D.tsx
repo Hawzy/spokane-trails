@@ -272,10 +272,11 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           },
           paint: {
             'raster-opacity': 0.96,
-            'raster-brightness-max': 0.86,
-            'raster-brightness-min': 0.04,
-            'raster-contrast': 0.22,
-            'raster-saturation': 0.16,
+            'raster-brightness-max': 0.6,
+            'raster-brightness-min': 0.03,
+            'raster-contrast': 0.34,
+            'raster-saturation': 0.26,
+            'raster-hue-rotate': -10,
           },
         },
         {
@@ -445,13 +446,13 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
             'circle-stroke-width': 2.5,
           },
         },
-        // Selected Trail Start / End / Waypoint Dots & Badges
+        // Selected Trail Start / End / Waypoint Dots & 3D Labels
         {
           id: 'selected-trail-marker-dots',
           type: 'circle',
           source: 'selected-trail-markers',
           paint: {
-            'circle-radius': ['match', ['get', 'role'], 'waypoint', 5.5, 7.5],
+            'circle-radius': ['match', ['get', 'role'], 'waypoint', 6, 8],
             'circle-color': [
               'match',
               ['get', 'role'],
@@ -462,7 +463,35 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
               '#fde047',
             ],
             'circle-stroke-color': '#090d11',
-            'circle-stroke-width': 2.2,
+            'circle-stroke-width': 2.4,
+          },
+        },
+        {
+          id: 'selected-trail-marker-labels',
+          type: 'symbol',
+          source: 'selected-trail-markers',
+          layout: {
+            'text-field': ['get', 'label'],
+            'text-font': ['Open Sans Semibold'],
+            'text-size': ['match', ['get', 'role'], 'waypoint', 10.5, 11.5],
+            'text-offset': [0, -1.15],
+            'text-anchor': 'bottom',
+            'symbol-sort-key': ['get', 'sortKey'],
+            'text-padding': 6,
+            'text-allow-overlap': false,
+          },
+          paint: {
+            'text-color': [
+              'match',
+              ['get', 'role'],
+              'start',
+              '#6ee7b7',
+              'end',
+              '#fda4af',
+              '#fef08a',
+            ],
+            'text-halo-color': '#090d11',
+            'text-halo-width': 2.4,
           },
         },
         // South Hill Hero Landmarks (Rocket Market, Manito Golf, Rocket Gulch Drop)
@@ -734,35 +763,39 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     const config =
       lightingPreset === 'twilight-relief'
         ? {
-            maxBright: 0.68,
-            contrast: 0.28,
-            sat: 0.05,
-            dir: 285,
+            maxBright: 0.54,
+            contrast: 0.35,
+            sat: 0.08,
+            hue: -14,
+            dir: 260,
             highlight: '#fb923c',
             accent: '#7c2d12',
           }
         : lightingPreset === 'alpine-noon'
         ? {
-            maxBright: 0.96,
-            contrast: 0.16,
-            sat: 0.1,
-            dir: 145,
+            maxBright: 0.92,
+            contrast: 0.18,
+            sat: 0.12,
+            hue: 0,
+            dir: 315,
             highlight: '#ffffff',
             accent: '#0284c7',
           }
         : {
-            maxBright: 0.85,
-            contrast: 0.22,
-            sat: 0.18,
-            dir: 308,
-            highlight: '#fde68a',
-            accent: '#d97706',
+            maxBright: 0.6,
+            contrast: 0.34,
+            sat: 0.26,
+            hue: -10,
+            dir: 285,
+            highlight: '#fbbf24',
+            accent: '#b45309',
           };
 
     if (map.getLayer('basemap-topo')) {
       map.setPaintProperty('basemap-topo', 'raster-brightness-max', config.maxBright);
       map.setPaintProperty('basemap-topo', 'raster-contrast', config.contrast);
       map.setPaintProperty('basemap-topo', 'raster-saturation', config.sat);
+      map.setPaintProperty('basemap-topo', 'raster-hue-rotate', config.hue);
     }
     if (map.getLayer('spokane-3d-hillshade')) {
       map.setPaintProperty('spokane-3d-hillshade', 'hillshade-illumination-direction', config.dir);
@@ -919,6 +952,9 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       onStopFlyTrail();
       return;
     }
+
+    // Immediately show 3D puck telemetry on frame 0 so UI responds instantaneously
+    onFlyPointUpdate(profilePts[0]);
 
     const durationMs = 8500;
     const startTime = performance.now();

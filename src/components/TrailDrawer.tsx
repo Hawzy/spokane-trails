@@ -60,6 +60,7 @@ interface TrailDrawerProps {
   onOpenWebcamModal: (trailheadId?: string) => void;
   hoverProfilePoint: ElevationProfilePoint | null;
   onHoverProfilePoint: (pt: ElevationProfilePoint | null) => void;
+  onFocusWaypoint?: (pt: ElevationProfilePoint) => void;
   isOrbiting: boolean;
   onToggleOrbit: () => void;
   isFlyingTrail: boolean;
@@ -113,6 +114,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
   onOpenWebcamModal,
   hoverProfilePoint,
   onHoverProfilePoint,
+  onFocusWaypoint,
   isOrbiting,
   onToggleOrbit,
   isFlyingTrail,
@@ -162,6 +164,30 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     for (const th of allTrailheads) map.set(th.id, th);
     return map;
   }, [allTrailheads]);
+
+  const vibeCounts = useMemo(() => {
+    let featured = 0;
+    let dogs = 0;
+    let mtb = 0;
+    let free = 0;
+    let shaded = 0;
+    for (const { trail } of trailsWithDistance) {
+      const th = trailheadById.get(trail.properties.trailhead_id);
+      if (trail.properties.hero) featured++;
+      if (!th || th.rules.dogs_allowed) dogs++;
+      if (!th || th.rules.bikes_allowed) mtb++;
+      if (!th || th.pass_type === 'free') free++;
+      if (th && th.shade_pct >= 62) shaded++;
+    }
+    return {
+      all: trailsWithDistance.length,
+      featured,
+      dogs,
+      mtb,
+      free,
+      shaded,
+    };
+  }, [trailsWithDistance, trailheadById]);
 
   const filteredClosestTrails = useMemo(() => {
     return trailsWithDistance.filter(({ trail }) => {
@@ -368,7 +394,9 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               </div>
             </div>
             <div className="rounded-lg border border-slate-800 bg-basalt-950/90 py-1.5 px-1 text-center">
-              <div className="text-[9px] uppercase tracking-wider text-slate-400">Est. Effort</div>
+              <div className="text-[9px] uppercase tracking-wider text-slate-400">
+                Effort ({activeStats.effortScore})
+              </div>
               <div className="text-xs font-bold font-mono text-sky-300">
                 {activeStats.allowed ? activeStats.formattedTime : 'Foot Only'}
               </div>
@@ -513,6 +541,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
             <ElevationProfileChart
               trail={selectedTrail}
               onHoverPoint={onHoverProfilePoint}
+              onFocusWaypoint={onFocusWaypoint}
               externalActiveIndex={hoverProfilePoint ? hoverProfilePoint.index : null}
             />
 
@@ -649,16 +678,16 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               </button>
             </div>
 
-            {/* AllTrails-Style Interactive Vibe & Companion Filter Chips */}
+            {/* AllTrails-Style Interactive Vibe & Companion Filter Chips with Live Counts */}
             <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
               {(
                 [
-                  { id: 'all', label: `All (${trailsWithDistance.length})` },
-                  { id: 'featured', label: '⭐ Featured' },
-                  { id: 'dogs', label: '🐕 Dog OK' },
-                  { id: 'mtb', label: '🚵 MTB' },
-                  { id: 'free', label: '🎟️ $0 Free' },
-                  { id: 'shaded', label: '🌲 Shaded' },
+                  { id: 'all', label: `All (${vibeCounts.all})` },
+                  { id: 'featured', label: `⭐ Featured (${vibeCounts.featured})` },
+                  { id: 'dogs', label: `🐕 Dog OK (${vibeCounts.dogs})` },
+                  { id: 'mtb', label: `🚵 MTB (${vibeCounts.mtb})` },
+                  { id: 'free', label: `🎟️ $0 Free (${vibeCounts.free})` },
+                  { id: 'shaded', label: `🌲 Shaded (${vibeCounts.shaded})` },
                 ] as { id: VibeFilter; label: string }[]
               ).map((chip) => {
                 const active = vibeFilter === chip.id;

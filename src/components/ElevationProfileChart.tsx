@@ -6,12 +6,14 @@ import { buildElevationProfile, getSlopeGradeColor } from '../utils/geo';
 interface ElevationProfileChartProps {
   trail: TrailFeature;
   onHoverPoint: (pt: ElevationProfilePoint | null) => void;
+  onFocusWaypoint?: (pt: ElevationProfilePoint) => void;
   externalActiveIndex?: number | null;
 }
 
 export const ElevationProfileChart: React.FC<ElevationProfileChartProps> = ({
   trail,
   onHoverPoint,
+  onFocusWaypoint,
   externalActiveIndex = null,
 }) => {
   const points = useMemo(() => buildElevationProfile(trail), [trail]);
@@ -286,6 +288,7 @@ export const ElevationProfileChart: React.FC<ElevationProfileChartProps> = ({
                 onClick={() => {
                   setHoveredIdx(pt.index);
                   onHoverPoint(pt);
+                  onFocusWaypoint?.(pt);
                 }}
                 className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[10px] font-semibold transition ${
                   isNear
