@@ -87,6 +87,25 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await page.mouse.move(10, 10);
 
     // -------------------------------------------------------------------------
+    // MILESTONE 2B: 180° Reverse Creek-Up View + 3D Extruded Houses + 20ft Contours
+    // -------------------------------------------------------------------------
+    await expect(page.getByTestId('flip-camera-180-btn')).toBeVisible();
+    await expect(page.getByTestId('toggle-3d-buildings-btn')).toContainText('Houses');
+    await expect(page.getByTestId('toggle-contours-btn')).toContainText('20ft Topo: ON');
+
+    await page.getByTestId('flip-camera-180-btn').click();
+    await page.waitForTimeout(4200);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '06-reverse-180-creek-up-3d-houses.png'),
+      fullPage: false,
+    });
+
+    // Flip back to default South Hill angle before Milestone 3
+    await page.getByTestId('flip-camera-180-btn').click();
+    await page.waitForTimeout(1500);
+
+    // -------------------------------------------------------------------------
     // MILESTONE 3: DoorDash-Style Address Search, Vibe Filters & Authentic Naming
     // -------------------------------------------------------------------------
     await page.getByTestId('drawer-tab-trails-list').click();

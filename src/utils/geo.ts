@@ -24,10 +24,10 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
     trailId: 'rocket-gulch',
     trailheadId: 'rocket-gulch-market',
     camera: {
-      center: [-117.4002, 47.6142],
-      zoom: 14.6,
-      pitch: 62,
-      bearing: -105,
+      center: [-117.4058, 47.6136],
+      zoom: 15.1,
+      pitch: 64,
+      bearing: -112,
     },
   },
   {
@@ -37,7 +37,7 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
     trailId: 'iller-creek-rocks-of-sharon',
     trailheadId: 'dishman-hills-iller-creek',
     camera: {
-      center: [-117.2765, 47.5920],
+      center: [-117.2842, 47.5905],
       zoom: 14.0,
       pitch: 62,
       bearing: 165,
@@ -50,7 +50,7 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
     trailId: 'beacon-hill-esmeralda-spine',
     trailheadId: 'beacon-hill-camp-sekani',
     camera: {
-      center: [-117.3260, 47.6915],
+      center: [-117.3425, 47.6922],
       zoom: 14.2,
       pitch: 61,
       bearing: 35,
@@ -63,8 +63,8 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
     trailId: 'riverside-bowl-pitcher-loop',
     trailheadId: 'riverside-bowl-and-pitcher',
     camera: {
-      center: [-117.5020, 47.7040],
-      zoom: 14.4,
+      center: [-117.5009, 47.7002],
+      zoom: 14.5,
       pitch: 60,
       bearing: -35,
     },
@@ -76,7 +76,7 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
     trailId: 'little-spokane-knothead-loop',
     trailheadId: 'little-spokane-knothead',
     camera: {
-      center: [-117.4980, 47.7910],
+      center: [-117.5120, 47.7855],
       zoom: 13.8,
       pitch: 58,
       bearing: -65,
@@ -89,19 +89,19 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
     trailId: 'mt-spokane-trail-140-summit',
     trailheadId: 'mt-spokane-selkirk',
     camera: {
-      center: [-117.1140, 47.9235],
-      zoom: 13.4,
+      center: [-117.1235, 47.9218],
+      zoom: 13.6,
       pitch: 64,
-      bearing: 25,
+      bearing: 70,
     },
   },
 ];
 
 export const DEFAULT_ORIGIN: OriginLocation = {
   label: 'South Hill — Rocket Market (E 43rd & Hatch)',
-  sublabel: '1301 E 43rd Ave, Spokane, WA 99203',
-  lng: -117.3935,
-  lat: 47.6152,
+  sublabel: '726 E 43rd Ave, Spokane, WA 99203',
+  lng: -117.39955,
+  lat: 47.61445,
 };
 
 export const ADDRESS_PRESETS: OriginLocation[] = [
@@ -167,13 +167,13 @@ export const SPOKANE_LOCAL_PLACES: OriginLocation[] = [
 ];
 
 export function getTrailStartLngLat(feature: TrailFeature): [number, number] {
-  const first = feature.geometry.coordinates[0] || [-117.3935, 47.6152, 700];
+  const first = feature.geometry.coordinates[0] || [-117.39927, 47.61374, 711];
   return [first[0], first[1]];
 }
 
 export function getTrailMidpointLngLat(feature: TrailFeature): [number, number] {
   const coords = feature.geometry.coordinates;
-  if (!coords.length) return [-117.4002, 47.6142];
+  if (!coords.length) return [-117.4058, 47.6136];
   const mid = coords[Math.floor(coords.length / 2)];
   return [mid[0], mid[1]];
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Building2,
   Camera,
   ChevronDown,
   Compass,
@@ -7,6 +8,7 @@ import {
   MapPin,
   Moon,
   Mountain,
+  RotateCw,
   Sliders,
   Sun,
   Sunset,
@@ -23,8 +25,10 @@ import type {
   TrailsGeoJSON,
 } from './types/trails';
 import {
+  buildElevationProfile,
   computeProximityStats,
   DEFAULT_ORIGIN,
+  getTrailMidpointLngLat,
   getTrailStartLngLat,
   QUICK_JUMP_PRESETS,
 } from './utils/geo';
@@ -37,10 +41,14 @@ import { WebcamModal } from './components/WebcamModal';
 function parseInitialUrlParams() {
   const params = new URLSearchParams(window.location.search);
   const trail = params.get('trail') || 'rocket-gulch';
-  const lat = Number(params.get('lat'));
-  const lng = Number(params.get('lng'));
-  const pitch = Number(params.get('pitch'));
-  const bearing = Number(params.get('bearing'));
+  const latRaw = params.get('lat');
+  const lngRaw = params.get('lng');
+  const pitchRaw = params.get('pitch');
+  const bearingRaw = params.get('bearing');
+  const lat = latRaw !== null ? Number(latRaw) : NaN;
+  const lng = lngRaw !== null ? Number(lngRaw) : NaN;
+  const pitch = pitchRaw !== null ? Number(pitchRaw) : NaN;
+  const bearing = bearingRaw !== null ? Number(bearingRaw) : NaN;
   const radiusParam = params.get('radius');
   const basemapParam = params.get('basemap') as BasemapMode | null;
   const lightingParam = params.get('lighting') as LightingPreset | null;
@@ -49,8 +57,8 @@ function parseInitialUrlParams() {
     trailId: trail,
     originLat: !Number.isNaN(lat) && lat > 46 && lat < 49 ? lat : DEFAULT_ORIGIN.lat,
     originLng: !Number.isNaN(lng) && lng > -119 && lng < -115 ? lng : DEFAULT_ORIGIN.lng,
-    pitch: !Number.isNaN(pitch) && pitch >= 0 && pitch <= 80 ? pitch : 62,
-    bearing: !Number.isNaN(bearing) ? bearing : -105,
+    pitch: !Number.isNaN(pitch) && pitch >= 0 && pitch <= 80 ? pitch : 64,
+    bearing: !Number.isNaN(bearing) ? bearing : -112,
     radiusMiles: radiusParam ? Number(radiusParam) : null,
     basemapMode:
       basemapParam && ['topo-25d', 'usgs-quad-25d', 'satellite-25d', 'google-3d'].includes(basemapParam)
@@ -81,6 +89,7 @@ export const App: React.FC = () => {
   const [lightingPreset, setLightingPreset] = useState<LightingPreset>(initial.lightingPreset);
   const [terrainExaggeration, setTerrainExaggeration] = useState<number>(1.45);
   const [showContours, setShowContours] = useState<boolean>(true);
+  const [showBuildings3D, setShowBuildings3D] = useState<boolean>(true);
   const [hoverProfilePoint, setHoverProfilePoint] = useState<ElevationProfilePoint | null>(null);
 
   const [isAddressModalOpen, setIsAddressModalOpen] = useState<boolean>(false);
@@ -93,10 +102,11 @@ export const App: React.FC = () => {
   const [cameraTarget, setCameraTarget] = useState<{
     camera: CameraView;
     timestamp: number;
+    instant?: boolean;
   } | null>(null);
   const [currentCamera, setCurrentCamera] = useState<CameraView>({
-    center: [-117.4020, 47.6145],
-    zoom: 14.6,
+    center: [-117.4058, 47.6136],
+    zoom: 15.1,
     pitch: initial.pitch,
     bearing: initial.bearing,
   });
@@ -246,6 +256,52 @@ export const App: React.FC = () => {
     }
   };
 
+  const handleFlipCamera180 = () => {
+    setIsOrbiting(false);
+    setIsFlyingTrail(false);
+    const nextBearing = ((currentCamera.bearing + 180 + 540) % 360) - 180;
+    const pivotCenter: [number, number] =
+      selectedTrail?.properties.id === 'rocket-gulch'
+        ? [-117.4028, 47.6128]
+        : selectedTrail
+        ? getTrailMidpointLngLat(selectedTrail)
+        : currentCamera.center;
+
+    setCurrentCamera((prev) => ({
+      ...prev,
+      center: pivotCenter,
+      bearing: Math.round(nextBearing),
+    }));
+    setCameraTarget({
+      camera: {
+        center: pivotCenter,
+        zoom: Math.max(currentCamera.zoom, 15.2),
+        pitch: Math.max(currentCamera.pitch, 63),
+        bearing: Math.round(nextBearing),
+      },
+      timestamp: Date.now(),
+    });
+  };
+
+  const handleBearingSliderChange = (nextBearing: number) => {
+    setIsOrbiting(false);
+    setIsFlyingTrail(false);
+    setCurrentCamera((prev) => ({
+      ...prev,
+      bearing: nextBearing,
+    }));
+    setCameraTarget({
+      camera: {
+        center: currentCamera.center,
+        zoom: currentCamera.zoom,
+        pitch: currentCamera.pitch,
+        bearing: nextBearing,
+      },
+      timestamp: Date.now(),
+      instant: true,
+    });
+  };
+
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-basalt-950 text-slate-100">
       {/* TOP FLOATING NAVIGATION, DOORDASH ADDRESS PILL & NEIGHBOURHOOD PRESETS */}
@@ -342,17 +398,17 @@ export const App: React.FC = () => {
         </div>
       </header>
 
-      {/* FLOATING RIGHT-SIDE 2.5D BASEMAP, SUN LIGHTING, TERRAIN EXAGGERATION & CONTOUR DOCK */}
+      {/* FLOATING RIGHT-SIDE 2.5D BASEMAP, SUN LIGHTING, 360° CAMERA FLIP & TOPO CONTOUR DOCK */}
       <div
         data-testid="terrain-control-dock"
-        className="fixed top-20 right-3 z-20 hidden sm:flex flex-col gap-2.5 rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-3 shadow-2xl backdrop-blur-xl w-60"
+        className="fixed top-20 right-3 z-20 hidden sm:flex flex-col gap-2 rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-3 shadow-2xl backdrop-blur-xl w-64"
       >
         <div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-300">
           <span className="flex items-center gap-1.5">
             <Layers className="h-3.5 w-3.5 text-amber-400" />
-            2.5D Basemap Mode
+            3D Topo &amp; Basemap
           </span>
-          <span className="font-mono text-[10px] text-emerald-400">DEM z13</span>
+          <span className="font-mono text-[10px] text-emerald-400">3DEP z14</span>
         </div>
 
         <div className="grid grid-cols-1 gap-1.5">
@@ -366,8 +422,8 @@ export const App: React.FC = () => {
                 : 'bg-basalt-950/70 text-slate-300 border-slate-800 hover:border-slate-600'
             }`}
           >
-            <span>2.5D Topo Terrain</span>
-            <span className="text-[10px] opacity-80">Hillshade</span>
+            <span>2.5D Shaded Topo</span>
+            <span className="text-[10px] opacity-80">20ft Isolines</span>
           </button>
 
           <button
@@ -381,7 +437,7 @@ export const App: React.FC = () => {
             }`}
           >
             <span>2.5D USGS Topo Quad</span>
-            <span className="text-[10px] opacity-80">Contours</span>
+            <span className="text-[10px] opacity-80">7.5′ Quad</span>
           </button>
 
           <button
@@ -394,7 +450,7 @@ export const App: React.FC = () => {
                 : 'bg-basalt-950/70 text-slate-300 border-slate-800 hover:border-slate-600'
             }`}
           >
-            <span>2.5D Satellite Hybrid</span>
+            <span>2.5D Satellite + Topo</span>
             <span className="text-[10px] opacity-80">3D Imagery</span>
           </button>
 
@@ -416,8 +472,41 @@ export const App: React.FC = () => {
           )}
         </div>
 
-        {/* Sun & Atmosphere Lighting Switcher */}
+        {/* 360° Camera Angle & 1-Click "Flip 180° Opposite Side" */}
         <div className="pt-2 border-t border-slate-800 space-y-1.5">
+          <div className="flex items-center justify-between gap-1.5">
+            <label
+              htmlFor="camera-bearing-slider"
+              className="text-[10.5px] font-bold uppercase tracking-wider text-slate-300"
+            >
+              3D Angle ({currentCamera.bearing}°)
+            </label>
+            <button
+              type="button"
+              data-testid="flip-camera-180-btn"
+              onClick={handleFlipCamera180}
+              className="inline-flex items-center gap-1 rounded-lg border border-amber-400/60 bg-amber-500/20 px-2 py-0.5 text-[10.5px] font-bold text-amber-200 hover:bg-amber-500/35 hover:text-white transition"
+              title="Rotate camera 180° to inspect the bluff & houses from the opposite side"
+            >
+              <RotateCw className="h-3 w-3 text-amber-400" />
+              <span>Flip 180°</span>
+            </button>
+          </div>
+          <input
+            id="camera-bearing-slider"
+            data-testid="camera-bearing-slider"
+            type="range"
+            min="-180"
+            max="180"
+            step="4"
+            value={currentCamera.bearing}
+            onChange={(e) => handleBearingSliderChange(parseInt(e.target.value, 10))}
+            className="w-full accent-amber-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
+          />
+        </div>
+
+        {/* Sun & Atmosphere Lighting Switcher */}
+        <div className="pt-1.5 border-t border-slate-800 space-y-1.5">
           <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
             <span>Sun &amp; Atmosphere</span>
             <span className="font-mono text-amber-300">
@@ -472,7 +561,7 @@ export const App: React.FC = () => {
         </div>
 
         {/* Terrain Exaggeration Slider (1.0x to 2.0x) */}
-        <div className="pt-2 border-t border-slate-800 space-y-1.5">
+        <div className="pt-1.5 border-t border-slate-800 space-y-1">
           <div className="flex items-center justify-between text-xs">
             <label
               htmlFor="terrain-exag-slider"
@@ -498,19 +587,34 @@ export const App: React.FC = () => {
           />
         </div>
 
-        {/* Contour Relief & Webcam Quick Triggers */}
-        <div className="flex items-center gap-1.5 pt-1">
+        {/* 20ft Vector Contours, 3D Extruded Houses & Webcam Toggles */}
+        <div className="grid grid-cols-3 gap-1 pt-1">
           <button
             type="button"
             data-testid="toggle-contours-btn"
             onClick={() => setShowContours((v) => !v)}
-            className={`flex-1 rounded-lg border px-2 py-1 text-[11px] font-semibold transition ${
+            className={`rounded-lg border px-1.5 py-1 text-[10px] font-bold transition ${
               showContours
-                ? 'border-emerald-500/50 bg-emerald-500/15 text-emerald-300'
+                ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
                 : 'border-slate-800 bg-basalt-950 text-slate-400'
             }`}
+            title="Toggle 20-ft minor & 100-ft index vector contour lines"
           >
-            {showContours ? 'Relief Shading: ON' : 'Relief Shading: OFF'}
+            {showContours ? '20ft Topo: ON' : '20ft Topo: OFF'}
+          </button>
+          <button
+            type="button"
+            data-testid="toggle-3d-buildings-btn"
+            onClick={() => setShowBuildings3D((v) => !v)}
+            className={`inline-flex items-center justify-center gap-1 rounded-lg border px-1.5 py-1 text-[10px] font-bold transition ${
+              showBuildings3D
+                ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
+                : 'border-slate-800 bg-basalt-950 text-slate-400'
+            }`}
+            title="Toggle 3D extruded residential houses & parcels"
+          >
+            <Building2 className="h-3 w-3 shrink-0" />
+            <span>{showBuildings3D ? 'Houses' : 'No Bldg'}</span>
           </button>
           <button
             type="button"
@@ -519,13 +623,27 @@ export const App: React.FC = () => {
               setWebcamModalTrailheadId(selectedTrailhead?.id);
               setIsWebcamModalOpen(true);
             }}
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-basalt-800 px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:border-amber-400 hover:text-white transition"
+            className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 bg-basalt-800 px-1.5 py-1 text-[10px] font-bold text-slate-200 hover:border-amber-400 hover:text-white transition"
           >
-            <Camera className="h-3 w-3 text-amber-400" />
+            <Camera className="h-3 w-3 text-amber-400 shrink-0" />
             <span>Cams</span>
           </button>
         </div>
+
+        <div className="text-[9.5px] text-slate-400 text-center font-mono leading-tight pt-0.5">
+          Right-drag or Ctrl+drag map to free-rotate 3D
+        </div>
       </div>
+
+      {/* MOBILE QUICK-FLIP 180° PILL */}
+      <button
+        type="button"
+        onClick={handleFlipCamera180}
+        className="sm:hidden fixed top-32 right-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-amber-400/60 bg-basalt-900/95 px-3 py-1.5 text-xs font-bold text-amber-200 shadow-xl backdrop-blur-md"
+      >
+        <RotateCw className="h-3.5 w-3.5 text-amber-400" />
+        <span>Flip 180°</span>
+      </button>
 
       {/* 2.5D MAPLIBRE TOPOGRAPHIC VIEWPORT */}
       <main className="h-full w-full">
@@ -540,6 +658,7 @@ export const App: React.FC = () => {
           lightingPreset={lightingPreset}
           terrainExaggeration={terrainExaggeration}
           showContours={showContours}
+          showBuildings3D={showBuildings3D}
           origin={origin}
           radiusMiles={radiusMiles}
           hoverProfilePoint={hoverProfilePoint}
@@ -590,7 +709,12 @@ export const App: React.FC = () => {
         isFlyingTrail={isFlyingTrail}
         onToggleFlyTrail={() => {
           setIsOrbiting(false);
-          setIsFlyingTrail((v) => !v);
+          const next = !isFlyingTrail;
+          if (next && selectedTrail) {
+            const pts = buildElevationProfile(selectedTrail);
+            if (pts.length > 0) setHoverProfilePoint(pts[0]);
+          }
+          setIsFlyingTrail(next);
         }}
       />
 

@@ -5,21 +5,21 @@
     "zone": "South Hill / High Drive Bluff",
     "hero": true,
     "coordinates": [
-      -117.3935,
-      47.6152
+      -117.39955,
+      47.61445
     ],
     "camera": {
       "center": [
-        -117.4002,
-        47.6142
+        -117.4058,
+        47.6136
       ],
-      "zoom": 14.6,
-      "pitch": 62,
-      "bearing": -105
+      "zoom": 15.1,
+      "pitch": 64,
+      "bearing": -112
     },
     "pass_required": "Free ($0 — No Pass Required)",
     "pass_type": "free",
-    "pass_details": "Free neighborhood street parking on E 43rd Ave & S Hatch Rd right by Rocket Market (30-ft public Bluff right-of-way), or High Drive pullouts.",
+    "pass_details": "Free neighborhood street parking on E 43rd Ave (726 E 43rd Ave by Rocket Market) & S Hatch Rd right at the 30-ft public Bluff right-of-way.",
     "rules": {
       "dogs": "Allowed (Leash Required)",
       "dogs_allowed": true,
@@ -28,8 +28,8 @@
       "horses": "Not Recommended (Box Steps)",
       "warning_badge": null
     },
-    "post_hike_poi": "Steps from Rocket Market (famous wine/craft beer/fresh sandwiches), Hidden Mother Brewery & South Hill cafes at 43rd & Hatch.",
-    "summary": "The only public gateway to the High Drive Bluff south of 40th Ave: descends the landmark 85-box-step WTA & Friends of the Bluff staircase behind Rocket Market, skirts Manito Golf & Country Club, and plunges 540+ ft through ponderosa ravines to Hangman Creek.",
+    "post_hike_poi": "Steps from Rocket Market (726 E 43rd Ave — wine/craft beer/fresh sandwiches) & South Hill cafes at 43rd & Hatch.",
+    "summary": "The only public gateway to the High Drive Bluff south of 40th Ave: enters the 30-ft public right-of-way off S Hatch Rd just south of Rocket Market, descends the 85-box-step WTA & Friends of the Bluff staircase, and drops down Ponderosa & Murungu’s singletrack toward Hangman Creek.",
     "surface": "Timber box-steps, basalt singletrack & ponderosa duff",
     "shade_pct": 68,
     "google_place_id": "ChIJN1t_tDeuEmsRUsoyG83frY4",
@@ -38,8 +38,8 @@
       "wta": "https://www.wta.org/go-hiking/hikes/high-drive-bluff",
       "trailforks": "https://www.trailforks.com/region/south-hill-bluff-26942/",
       "alltrails": "https://www.alltrails.com/trail/us/washington/high-drive-bluff-trail",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6152,-117.3935",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6152,-117.3935"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.61445,-117.39955",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.61374,-117.39927"
     },
     "webcams": [
       {
@@ -50,8 +50,8 @@
         "status_note": "Live visibility & surface check across High Drive Bluff rim & Rocket Market TH",
         "elevation_ft": 2385,
         "coordinates": [
-          -117.3935,
-          47.6152
+          -117.39955,
+          47.61445
         ]
       }
     ]
@@ -106,13 +106,13 @@
     "zone": "Dishman Hills",
     "hero": true,
     "coordinates": [
-      -117.2721,
-      47.6004
+      -117.28179,
+      47.60187
     ],
     "camera": {
       "center": [
-        -117.2765,
-        47.592
+        -117.2842,
+        47.5905
       ],
       "zoom": 14,
       "pitch": 62,
@@ -198,13 +198,13 @@
     "zone": "Beacon Hill / Camp Sekani",
     "hero": true,
     "coordinates": [
-      -117.3348,
-      47.6845
+      -117.3497,
+      47.6894
     ],
     "camera": {
       "center": [
-        -117.326,
-        47.6915
+        -117.3425,
+        47.6922
       ],
       "zoom": 14.2,
       "pitch": 61,
@@ -241,15 +241,15 @@
     "zone": "Riverside State Park",
     "hero": true,
     "coordinates": [
-      -117.4995,
-      47.7018
+      -117.4959,
+      47.69666
     ],
     "camera": {
       "center": [
-        -117.502,
-        47.704
+        -117.5009,
+        47.7002
       ],
-      "zoom": 14.4,
+      "zoom": 14.5,
       "pitch": 60,
       "bearing": -35
     },
@@ -284,13 +284,13 @@
     "zone": "Little Spokane River",
     "hero": true,
     "coordinates": [
-      -117.484,
-      47.7852
+      -117.51407,
+      47.79081
     ],
     "camera": {
       "center": [
-        -117.498,
-        47.791
+        -117.512,
+        47.7855
       ],
       "zoom": 13.8,
       "pitch": 58,
@@ -487,17 +487,17 @@
     "zone": "Mount Spokane State Park",
     "hero": true,
     "coordinates": [
-      -117.1125,
-      47.9218
+      -117.11313,
+      47.92262
     ],
     "camera": {
       "center": [
-        -117.114,
-        47.9235
+        -117.1235,
+        47.9218
       ],
-      "zoom": 13.4,
+      "zoom": 13.6,
       "pitch": 64,
-      "bearing": 25
+      "bearing": 70
     },
     "pass_required": "Seasonal: Apr 1–Nov 30 Discover Pass ($45/yr) | Dec 1–Mar 31 WA Sno-Park Permit ($25/day)",
     "pass_type": "seasonal_snopark",

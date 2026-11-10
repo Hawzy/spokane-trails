@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
+import mlcontour from 'maplibre-contour';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type {
   BasemapMode,
@@ -19,6 +20,36 @@ import {
   getTrailMidpointLngLat,
 } from '../utils/geo';
 
+// Register zero-key USGS 3DEP / AWS Terrarium dynamic vector contour generator (20ft minor / 100ft index)
+const contourDemSource = new mlcontour.DemSource({
+  url: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',
+  encoding: 'terrarium',
+  maxzoom: 14,
+  worker: false,
+  cacheSize: 120,
+});
+
+try {
+  contourDemSource.setupMaplibre(maplibregl);
+} catch {
+  // Protocol already registered during HMR reload
+}
+
+const CONTOUR_TILES_URL = contourDemSource.contourProtocolUrl({
+  multiplier: 3.28084,
+  overzoom: 1,
+  thresholds: {
+    11: [200, 1000],
+    12: [100, 500],
+    13: [40, 200],
+    14: [20, 100],
+    15: [20, 100],
+  },
+  elevationKey: 'ele',
+  levelKey: 'level',
+  contourLayer: 'contours',
+});
+
 interface MapExplorer25DProps {
   trailsGeoJSON: TrailsGeoJSON | null;
   trailheads: TrailheadMetadata[];
@@ -30,10 +61,11 @@ interface MapExplorer25DProps {
   lightingPreset: LightingPreset;
   terrainExaggeration: number;
   showContours: boolean;
+  showBuildings3D: boolean;
   origin: OriginLocation;
   radiusMiles: number | null;
   hoverProfilePoint: ElevationProfilePoint | null;
-  cameraTarget: { camera: CameraView; timestamp: number } | null;
+  cameraTarget: { camera: CameraView; timestamp: number; instant?: boolean } | null;
   isOrbiting: boolean;
   onStopOrbit: () => void;
   isFlyingTrail: boolean;
@@ -48,49 +80,25 @@ const SOUTH_HILL_LANDMARKS = {
     {
       type: 'Feature' as const,
       properties: {
-        title: 'Rocket Market (43rd & Hatch)',
-        subtitle: 'Trailhead & 85 Box-Steps • 2,385 ft',
+        title: 'Rocket Market (726 E 43rd)',
+        subtitle: '43rd & Hatch Gateway • 2,345 ft',
         kind: 'market',
       },
       geometry: {
         type: 'Point' as const,
-        coordinates: [-117.3935, 47.6152],
+        coordinates: [-117.39955, 47.61445],
       },
     },
     {
       type: 'Feature' as const,
       properties: {
         title: 'Manito Golf & Country Club',
-        subtitle: 'South Rim Fairways • 2,340 ft',
+        subtitle: 'South Rim Fairways • 2,320 ft',
         kind: 'golf',
       },
       geometry: {
         type: 'Point' as const,
-        coordinates: [-117.3958, 47.6068],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Rocket Gulch Ravine Chute',
-        subtitle: 'Steep Basalt Switchbacks • -18% Grade',
-        kind: 'gulch',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.4038, 47.6099],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Hangman (Latah) Creek Bench',
-        subtitle: 'Lower Bluff Spine • 1,890 ft',
-        kind: 'creek',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.4152, 47.6082],
+        coordinates: [-117.4015, 47.6075],
       },
     },
     {
@@ -119,6 +127,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   lightingPreset,
   terrainExaggeration,
   showContours,
+  showBuildings3D,
   origin,
   radiusMiles,
   hoverProfilePoint,
@@ -158,6 +167,16 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           encoding: 'terrarium',
           tileSize: 256,
           maxzoom: 14,
+        },
+        'contour-source': {
+          type: 'vector',
+          tiles: [CONTOUR_TILES_URL],
+          minzoom: 12,
+          maxzoom: 16,
+        },
+        openmaptiles: {
+          type: 'vector',
+          url: 'https://tiles.openfreemap.org/planet',
         },
         'world-topo-raster': {
           type: 'raster',
@@ -310,11 +329,91 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           type: 'hillshade',
           source: 'spokane-hillshade-dem',
           paint: {
-            'hillshade-exaggeration': showContours ? 0.78 : 0.28,
+            'hillshade-exaggeration': showContours ? 0.82 : 0.35,
             'hillshade-illumination-direction': 308,
             'hillshade-highlight-color': '#fde68a',
             'hillshade-shadow-color': '#020617',
             'hillshade-accent-color': '#d97706',
+          },
+        },
+        // Dynamic 20-ft Minor & 100-ft Index Vector Elevation Contours (USGS 3DEP DEM)
+        {
+          id: 'topo-contour-casing',
+          type: 'line',
+          source: 'contour-source',
+          'source-layer': 'contours',
+          layout: {
+            visibility: showContours ? 'visible' : 'none',
+            'line-join': 'round',
+          },
+          paint: {
+            'line-color': '#090d11',
+            'line-width': ['match', ['get', 'level'], 1, 2.7, 1.3],
+            'line-opacity': ['match', ['get', 'level'], 1, 0.52, 0.25],
+          },
+        },
+        {
+          id: 'topo-contour-lines',
+          type: 'line',
+          source: 'contour-source',
+          'source-layer': 'contours',
+          layout: {
+            visibility: showContours ? 'visible' : 'none',
+            'line-join': 'round',
+          },
+          paint: {
+            'line-color': ['match', ['get', 'level'], 1, '#fcd34d', '#f59e0b'],
+            'line-width': ['match', ['get', 'level'], 1, 1.55, 0.85],
+            'line-opacity': ['match', ['get', 'level'], 1, 0.86, 0.45],
+          },
+        },
+        {
+          id: 'topo-contour-labels',
+          type: 'symbol',
+          source: 'contour-source',
+          'source-layer': 'contours',
+          filter: ['>', ['get', 'level'], 0],
+          layout: {
+            visibility: showContours ? 'visible' : 'none',
+            'symbol-placement': 'line',
+            'symbol-spacing': 260,
+            'text-field': ['concat', ['number-format', ['get', 'ele'], {}], ' ft'],
+            'text-font': ['Open Sans Semibold'],
+            'text-size': 10,
+            'text-max-angle': 30,
+          },
+          paint: {
+            'text-color': '#fef3c7',
+            'text-halo-color': '#090d11',
+            'text-halo-width': 2.1,
+            'text-opacity': 0.92,
+          },
+        },
+        // Real 3D Extruded Residential Houses & Parcels (OpenFreeMap Building Footprints)
+        {
+          id: '3d-buildings',
+          type: 'fill-extrusion',
+          source: 'openmaptiles',
+          'source-layer': 'building',
+          minzoom: 13.6,
+          layout: {
+            visibility: showBuildings3D ? 'visible' : 'none',
+          },
+          paint: {
+            'fill-extrusion-color': [
+              'interpolate',
+              ['linear'],
+              ['coalesce', ['get', 'render_height'], 6.5],
+              0,
+              '#d6d3d1',
+              9,
+              '#e7e5e4',
+              22,
+              '#fafaf9',
+            ],
+            'fill-extrusion-height': ['coalesce', ['get', 'render_height'], 6.5],
+            'fill-extrusion-base': ['coalesce', ['get', 'render_min_height'], 0],
+            'fill-extrusion-opacity': 0.78,
           },
         },
         // Radius Filter Circle
@@ -588,10 +687,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: initialStyle,
-      center: [-117.4002, 47.6142],
-      zoom: 14.6,
-      pitch: 62,
-      bearing: -105,
+      center: [-117.4058, 47.6136],
+      zoom: 15.1,
+      pitch: 64,
+      bearing: -112,
       maxPitch: 78,
       attributionControl: false,
       ...({ preserveDrawingBuffer: true } as Partial<maplibregl.MapOptions>),
@@ -606,6 +705,15 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       'bottom-right'
     );
 
+    if (map.isStyleLoaded()) {
+      setMapLoaded(true);
+    }
+    map.once('styledata', () => {
+      setMapLoaded(true);
+    });
+    map.on('style.load', () => {
+      setMapLoaded(true);
+    });
     map.on('load', () => {
       setMapLoaded(true);
     });
@@ -814,7 +922,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     });
   }, [mapLoaded, terrainExaggeration]);
 
-  // Update Relief Shading Toggle
+  // Update 20ft/100ft Vector Contours & Relief Shading Toggle
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
@@ -822,10 +930,29 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       map.setPaintProperty(
         'spokane-3d-hillshade',
         'hillshade-exaggeration',
-        showContours ? 0.78 : 0.25
+        showContours ? 0.82 : 0.35
       );
     }
+    const vis = showContours ? 'visible' : 'none';
+    for (const lid of ['topo-contour-casing', 'topo-contour-lines', 'topo-contour-labels']) {
+      if (map.getLayer(lid)) {
+        map.setLayoutProperty(lid, 'visibility', vis);
+      }
+    }
   }, [mapLoaded, showContours]);
+
+  // Update 3D Extruded Houses & Buildings Toggle
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded) return;
+    if (map.getLayer('3d-buildings')) {
+      map.setLayoutProperty(
+        '3d-buildings',
+        'visibility',
+        showBuildings3D ? 'visible' : 'none'
+      );
+    }
+  }, [mapLoaded, showBuildings3D]);
 
   // Update Origin Pin & Radius Ring
   useEffect(() => {
@@ -879,11 +1006,22 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
   }, [mapLoaded, hoverProfilePoint]);
 
-  // Smooth Camera FlyTo when preset or trailhead changes (viewport-aware framing for mobile bottom sheet)
+  // Smooth Camera FlyTo when preset, 180° flip, or bearing slider changes
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded || !cameraTarget) return;
     const { center, zoom, pitch, bearing } = cameraTarget.camera;
+    if (cameraTarget.instant) {
+      map.easeTo({
+        center,
+        zoom,
+        pitch,
+        bearing,
+        duration: 110,
+        essential: true,
+      });
+      return;
+    }
     const isMobile = window.innerWidth < 1024;
     map.flyTo({
       center,
@@ -957,15 +1095,17 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     onFlyPointUpdate(profilePts[0]);
 
     const durationMs = 8500;
-    const startTime = performance.now();
+    let startTime: number | null = null;
 
     const animateFly = (now: number) => {
       if (!mapRef.current) return;
-      const elapsed = now - startTime;
-      const t = Math.min(1, elapsed / durationMs);
+      if (startTime === null) startTime = now;
+      const elapsed = Math.max(0, now - startTime);
+      const t = Math.max(0, Math.min(1, elapsed / durationMs));
       const floatIdx = t * (profilePts.length - 1);
-      const idx = Math.min(profilePts.length - 1, Math.floor(floatIdx));
+      const idx = Math.max(0, Math.min(profilePts.length - 1, Math.floor(floatIdx)));
       const pt = profilePts[idx];
+      if (!pt) return;
 
       onFlyPointUpdate(pt);
 

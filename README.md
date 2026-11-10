@@ -6,8 +6,10 @@ An interactive, zero-API-key-required **2.5D Topographic Trail Intelligence Web 
 
 ## ✨ Key Features & V2 Flagship Architecture
 
-### 1. Zero-Key First 2.5D Topographic Terrain, Sun Lighting & Slope-Grade Engine
-- **MapLibre GL v4+ 3D DEM Relief:** Streams keyless **AWS Open Data Terrarium DEM tiles** (`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`) with real-time hillshading, atmospheric sky & horizon blending, and a user-adjustable **3D Bluff Relief Exaggeration Slider** (`1.0x` to `2.0x`, default `1.45x`).
+### 1. Zero-Key First 2.5D Topographic Terrain, 20ft Vector Contours, 3D Houses & Slope-Grade Engine
+- **MapLibre GL v4+ `z=14` 3DEP DEM Relief:** Streams high-resolution keyless **AWS Open Data / USGS 3DEP Terrarium DEM tiles (`maxzoom: 14`)** (`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`) with real-time hillshading, atmospheric sky & horizon blending, and a user-adjustable **3D Bluff Relief Exaggeration Slider** (`1.0x` to `2.0x`, default `1.45x`).
+- **Dynamic 20-ft & 100-ft Vector Elevation Contours (`maplibre-contour`):** Generates real-time vector topographic isolines in feet (`20 ft` minor hairlines + `100 ft` bold index contours with curved inline `2,300 ft` / `2,200 ft` / `2,100 ft` labels) draped over **both** 2.5D Shaded Topo and 2.5D Satellite modes.
+- **3D Extruded Residential Parcels & 180° Reverse-Angle Inspection:** Renders real 3D building footprints (`fill-extrusion` via OpenFreeMap) along South Hill's bluff rim alongside a **1-click `Flip 180°` button** and **`360°` Camera Bearing Slider** so hikers can verify from the creek side looking uphill that every trail respects public rights-of-way without crossing residential parcels.
 - **Sun & Atmosphere Presets:** Switch on the fly between **Golden Hour (`285° NW`)** warm rim-lighting, **Alpine Noon (`315° NW`)**, and **Twilight Relief (`260° W`)** — toning topographic brightness to prevent glare while accentuating steep basalt chutes.
 - **FATMAP-Style 3D Slope-Grade Color Ribbon:** Every selected trail is segmented in 3D space and along the synced SVG elevation profile by instantaneous slope steepness:
   - **Cruiser (`<6%`):** Emerald (`#10b981`)
@@ -22,8 +24,8 @@ An interactive, zero-API-key-required **2.5D Topographic Trail Intelligence Web 
   2. **2.5D USGS Topo Quad:** Official USGS National Map topographic quadrangles (`basemap.nationalmap.gov`) draped over the 3D terrain.
   3. **2.5D Satellite Hybrid:** High-resolution aerial imagery (`World_Imagery` / `USGSImageryOnly`) draped over the 3D DEM so you can see ponderosa pine canopies, basalt cliffs, Manito Golf & Country Club fairways, and Rocket Market.
 
-### 2. Automated Build-Time 3D GeoJSON & DEM Pipeline (`npm run build:data`)
-- **`scripts/build-trails.mjs`** queries the **OpenStreetMap Overpass API** across Spokane's trail systems with retry/backoff and local caching in `.cache/`, stitches trail ways, assigns authentic Spokane micro-sector names (e.g., *Upper Rim*, *Cedar Draw*, *Latah Bench* — zero raw OSM IDs), densifies vertices every ~28–35m, hydrates 3D feature waypoints, and samples true 3D elevation (`[lng, lat, elev_m]`) directly from **AWS Terrarium DEM PNG tiles (`z=13`)**.
+### 2. Automated Build-Time 3D GeoJSON & Survey-GPS DEM Pipeline (`npm run build:data`)
+- **`scripts/build-trails.mjs`** queries the **OpenStreetMap Overpass API** across Spokane's trail systems with retry/backoff and local caching in `.cache/`, stitches exact GPS-surveyed OpenStreetMap way chains (starting Rocket Gulch at the true 30-ft S Hatch Rd public right-of-way just south of Rocket Market at `726 E 43rd Ave`), strictly excludes `access=private` and `golf=*` ways, assigns authentic Spokane micro-sector names, hydrates 3D feature waypoints, and samples true 3D elevation (`[lng, lat, elev_m]`) directly from **AWS / USGS 3DEP Terrarium DEM PNG tiles (`z=14`)**.
 - Outputs:
   - `public/data/spokane-trails.geojson` (122+ 3D Spokane trails with smoothed elevation gain in feet, max/average slope grade %, length in miles, waypoints, and difficulty classification).
   - `public/data/spokane-trailheads.json` (curated local pass rules, seasonal fee schedules, dog/bike regulations, post-hike POIs, outbound review links, and georeferenced Spokane County / Mt. Spokane webcam metadata).

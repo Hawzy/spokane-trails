@@ -22,17 +22,17 @@ export const SPOKANE_TRAILHEADS = [
     name: 'Rocket Gulch & High Drive Bluff (Rocket Market TH)',
     zone: 'South Hill / High Drive Bluff',
     hero: true,
-    coordinates: [-117.3935, 47.6152],
+    coordinates: [-117.39955, 47.61445],
     camera: {
-      center: [-117.4002, 47.6142],
-      zoom: 14.6,
-      pitch: 62,
-      bearing: -105,
+      center: [-117.4058, 47.6136],
+      zoom: 15.1,
+      pitch: 64,
+      bearing: -112,
     },
     pass_required: 'Free ($0 — No Pass Required)',
     pass_type: 'free',
     pass_details:
-      'Free neighborhood street parking on E 43rd Ave & S Hatch Rd right by Rocket Market (30-ft public Bluff right-of-way), or High Drive pullouts.',
+      'Free neighborhood street parking on E 43rd Ave (726 E 43rd Ave by Rocket Market) & S Hatch Rd right at the 30-ft public Bluff right-of-way.',
     rules: {
       dogs: 'Allowed (Leash Required)',
       dogs_allowed: true,
@@ -42,9 +42,9 @@ export const SPOKANE_TRAILHEADS = [
       warning_badge: null,
     },
     post_hike_poi:
-      'Steps from Rocket Market (famous wine/craft beer/fresh sandwiches), Hidden Mother Brewery & South Hill cafes at 43rd & Hatch.',
+      'Steps from Rocket Market (726 E 43rd Ave — wine/craft beer/fresh sandwiches) & South Hill cafes at 43rd & Hatch.',
     summary:
-      'The only public gateway to the High Drive Bluff south of 40th Ave: descends the landmark 85-box-step WTA & Friends of the Bluff staircase behind Rocket Market, skirts Manito Golf & Country Club, and plunges 540+ ft through ponderosa ravines to Hangman Creek.',
+      'The only public gateway to the High Drive Bluff south of 40th Ave: enters the 30-ft public right-of-way off S Hatch Rd just south of Rocket Market, descends the 85-box-step WTA & Friends of the Bluff staircase, and drops down Ponderosa & Murungu’s singletrack toward Hangman Creek.',
     surface: 'Timber box-steps, basalt singletrack & ponderosa duff',
     shade_pct: 68,
     google_place_id: 'ChIJN1t_tDeuEmsRUsoyG83frY4',
@@ -53,8 +53,8 @@ export const SPOKANE_TRAILHEADS = [
       wta: 'https://www.wta.org/go-hiking/hikes/high-drive-bluff',
       trailforks: 'https://www.trailforks.com/region/south-hill-bluff-26942/',
       alltrails: 'https://www.alltrails.com/trail/us/washington/high-drive-bluff-trail',
-      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6152,-117.3935',
-      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6152,-117.3935',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.61445,-117.39955',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.61374,-117.39927',
     },
     webcams: [
       {
@@ -64,7 +64,7 @@ export const SPOKANE_TRAILHEADS = [
         page_url: 'https://www.spokanecounty.org/3642/Trailhead-Web-Cams-List',
         status_note: 'Live visibility & surface check across High Drive Bluff rim & Rocket Market TH',
         elevation_ft: 2385,
-        coordinates: [-117.3935, 47.6152],
+        coordinates: [-117.39955, 47.61445],
       },
     ],
   },
@@ -113,9 +113,9 @@ export const SPOKANE_TRAILHEADS = [
     name: 'Dishman Hills — Iller Creek & Rocks of Sharon',
     zone: 'Dishman Hills',
     hero: true,
-    coordinates: [-117.2721, 47.6004],
+    coordinates: [-117.28179, 47.60187],
     camera: {
-      center: [-117.2765, 47.5920],
+      center: [-117.2842, 47.5905],
       zoom: 14.0,
       pitch: 62,
       bearing: 165,
@@ -189,9 +189,9 @@ export const SPOKANE_TRAILHEADS = [
     name: 'Beacon Hill & Camp Sekani MTB / Trail Park',
     zone: 'Beacon Hill / Camp Sekani',
     hero: true,
-    coordinates: [-117.3348, 47.6845],
+    coordinates: [-117.3497, 47.6894],
     camera: {
-      center: [-117.3260, 47.6915],
+      center: [-117.3425, 47.6922],
       zoom: 14.2,
       pitch: 61,
       bearing: 35,
@@ -227,10 +227,10 @@ export const SPOKANE_TRAILHEADS = [
     name: 'Riverside State Park — Bowl & Pitcher / Trail 25',
     zone: 'Riverside State Park',
     hero: true,
-    coordinates: [-117.4995, 47.7018],
+    coordinates: [-117.4959, 47.69666],
     camera: {
-      center: [-117.5020, 47.7040],
-      zoom: 14.4,
+      center: [-117.5009, 47.7002],
+      zoom: 14.5,
       pitch: 60,
       bearing: -35,
     },
@@ -266,9 +266,9 @@ export const SPOKANE_TRAILHEADS = [
     name: 'Little Spokane River Natural Area (Knothead & Painted Rocks)',
     zone: 'Little Spokane River',
     hero: true,
-    coordinates: [-117.4840, 47.7852],
+    coordinates: [-117.51407, 47.79081],
     camera: {
-      center: [-117.4980, 47.7910],
+      center: [-117.5120, 47.7855],
       zoom: 13.8,
       pitch: 58,
       bearing: -65,
@@ -439,12 +439,12 @@ export const SPOKANE_TRAILHEADS = [
     name: 'Mount Spokane State Park (Summit, Trail 140 & Kit Carson)',
     zone: 'Mount Spokane State Park',
     hero: true,
-    coordinates: [-117.1125, 47.9218],
+    coordinates: [-117.11313, 47.92262],
     camera: {
-      center: [-117.1140, 47.9235],
-      zoom: 13.4,
+      center: [-117.1235, 47.9218],
+      zoom: 13.6,
       pitch: 64,
-      bearing: 25,
+      bearing: 70,
     },
     pass_required:
       'Seasonal: Apr 1–Nov 30 Discover Pass ($45/yr) | Dec 1–Mar 31 WA Sno-Park Permit ($25/day)',
@@ -536,37 +536,42 @@ const CURATED_HERO_TRAILS = [
       },
       {
         id: 'rg-creek',
-        label: 'Hangman (Latah) Creek Lower Spine',
+        label: 'Murungu’s / Lower Bluff Bench',
         shortLabel: 'Creek Bench',
         kind: 'water',
         ratio: 1.0,
-        detail: 'Connects north to Martha B. Bullock & Polly Judd trails',
+        detail: 'Connects north along Murungu’s & Polly Judd trails above Latah Creek',
       },
     ],
+    osmWayIds: [
+      655766343,
+      448434013,
+      507892423,
+      1333852158,
+      448434016,
+      448434018,
+      803215698,
+      1333895547,
+      448434021,
+      155752596,
+      155752589,
+    ],
     coordinates: [
-      [-117.3935, 47.6152],
-      [-117.3948, 47.6146],
-      [-117.3962, 47.6138],
-      [-117.3976, 47.6128],
-      [-117.3988, 47.6117],
-      [-117.3999, 47.6108],
-      [-117.4012, 47.6103],
-      [-117.4026, 47.6101],
-      [-117.4041, 47.6098],
-      [-117.4055, 47.6094],
-      [-117.4069, 47.6089],
-      [-117.4083, 47.6085],
-      [-117.4097, 47.6081],
-      [-117.4112, 47.6078],
-      [-117.4126, 47.6075],
-      [-117.4140, 47.6073],
-      [-117.4152, 47.6082],
-      [-117.4163, 47.6095],
+      [-117.39927, 47.61374],
+      [-117.40063, 47.61339],
+      [-117.40171, 47.61262],
+      [-117.40281, 47.61212],
+      [-117.40425, 47.61196],
+      [-117.40576, 47.61186],
+      [-117.40749, 47.61232],
+      [-117.41319, 47.61565],
+      [-117.41612, 47.61615],
+      [-117.42045, 47.61723],
     ],
   },
   {
     id: 'rocket-gulch-manito-rim-loop',
-    name: 'Rocket Gulch — Manito Country Club Rim & Mid-Bluff Loop',
+    name: 'Rocket Gulch — Balsamroot & Ponderosa Rim Loop',
     zone: 'South Hill / High Drive Bluff',
     trailhead_id: 'rocket-gulch-market',
     hero: true,
@@ -574,19 +579,19 @@ const CURATED_HERO_TRAILS = [
     insider_tip:
       'Ride or run counter-clockwise at golden hour for unbroken west-facing views across Latah Creek Canyon.',
     description:
-      'Loops from the Rocket Market gateway along the upper ponderosa rim bordering Manito Golf & Country Club, dropping onto the mid-slope Balsamroot bench before climbing the north gulch spur.',
+      'GPS-surveyed loop from the S Hatch Rd Rocket Gulch staircase north along Balsamroot Trail, dropping onto Ponderosa Trail and climbing Rocket Gulch back to 43rd & Hatch.',
     rawWaypoints: [
       {
         id: 'rml-start',
-        label: 'Rocket Market Trailhead',
+        label: 'Rocket Market / Hatch Rd Gateway',
         shortLabel: 'Start / Finish',
         kind: 'start',
         ratio: 0.0,
-        detail: 'E 43rd Ave & S Hatch Rd access',
+        detail: '726 E 43rd Ave & S Hatch Rd public right-of-way',
       },
       {
         id: 'rml-west-rim',
-        label: 'West Bluff Sunset Overlook',
+        label: 'Balsamroot & Ponderosa Junction',
         shortLabel: 'Sunset Rim',
         kind: 'overlook',
         ratio: 0.45,
@@ -594,35 +599,43 @@ const CURATED_HERO_TRAILS = [
       },
       {
         id: 'rml-gulch-join',
-        label: 'Rocket Gulch Return Junction',
+        label: 'Rocket Gulch Return Climb',
         shortLabel: 'Gulch Jct',
         kind: 'junction',
-        ratio: 0.76,
-        detail: 'Rejoins upper Rocket Gulch corridor back to 43rd Ave',
+        ratio: 0.78,
+        detail: 'Rejoins Rocket Gulch 85-step corridor back to Hatch Rd',
       },
     ],
+    osmWayIds: [
+      655766343,
+      448434013,
+      138523196,
+      138524434,
+      138523188,
+      138523194,
+      803215698,
+      448434018,
+      448434016,
+      1333852158,
+      507892423,
+      448434013,
+      655766343,
+    ],
     coordinates: [
-      [-117.3935, 47.6152],
-      [-117.3951, 47.6149],
-      [-117.3972, 47.6144],
-      [-117.3994, 47.6139],
-      [-117.4016, 47.6135],
-      [-117.4038, 47.6131],
-      [-117.4061, 47.6126],
-      [-117.4082, 47.6119],
-      [-117.4098, 47.6107],
-      [-117.4085, 47.6094],
-      [-117.4064, 47.6096],
-      [-117.4041, 47.6098],
-      [-117.4012, 47.6103],
-      [-117.3988, 47.6117],
-      [-117.3962, 47.6138],
-      [-117.3935, 47.6152],
+      [-117.39927, 47.61374],
+      [-117.40063, 47.61339],
+      [-117.40155, 47.61328],
+      [-117.41075, 47.61590],
+      [-117.41170, 47.61260],
+      [-117.40749, 47.61232],
+      [-117.40576, 47.61186],
+      [-117.40171, 47.61262],
+      [-117.39927, 47.61374],
     ],
   },
   {
     id: 'high-drive-bluff-main-spine',
-    name: 'High Drive Bluff Spine (57th Ave to Polly Judd Park)',
+    name: 'High Drive Bluff Spine (Manito Rim to Polly Judd)',
     zone: 'South Hill / High Drive Bluff',
     trailhead_id: 'rocket-gulch-market',
     hero: true,
@@ -630,15 +643,15 @@ const CURATED_HERO_TRAILS = [
     insider_tip:
       'In May, the open slopes between Bernard St and 29th Ave explode with golden arrowleaf balsamroot wildflowers.',
     description:
-      'The iconic end-to-end South Hill Bluff traverse linking 57th Ave, Rocket Gulch, Bernard St, 29th Ave, and Polly Judd Park along fast, undulating mid-bluff singletrack.',
+      'The iconic South Hill Bluff Balsamroot traverse linking the Manito rim near Rocket Gulch north across Bernard St and 29th Ave toward Polly Judd Park.',
     rawWaypoints: [
       {
         id: 'hds-south',
-        label: '57th Ave South Bluff Terminus',
-        shortLabel: '57th Ave TH',
+        label: 'Manito Rim South Balsamroot Start',
+        shortLabel: 'Manito Rim',
         kind: 'start',
         ratio: 0.0,
-        detail: 'Southern anchor of the High Drive Bluff network',
+        detail: 'Southern Balsamroot anchor adjacent to Manito Country Club',
       },
       {
         id: 'hds-bernard',
@@ -650,47 +663,49 @@ const CURATED_HERO_TRAILS = [
       },
       {
         id: 'hds-polly',
-        label: 'Polly Judd Park Overlook',
+        label: 'North Bluff / Polly Judd Approach',
         shortLabel: 'Polly Judd',
         kind: 'summit',
         ratio: 1.0,
-        detail: 'Historic north rim park overlooking Spokane River confluence',
+        detail: 'North rim overlook above Latah Creek',
       },
     ],
+    osmWayIds: [
+      138523196,
+      138524434,
+      138523201,
+      138523192,
+      138523193,
+      138523189,
+      138523191,
+      138523195,
+    ],
     coordinates: [
-      [-117.3985, 47.6022],
-      [-117.4025, 47.6048],
-      [-117.4075, 47.6075],
-      [-117.4112, 47.6098],
-      [-117.4138, 47.6128],
-      [-117.4162, 47.6158],
-      [-117.4188, 47.6185],
-      [-117.4215, 47.6212],
-      [-117.4248, 47.6238],
-      [-117.4282, 47.6262],
-      [-117.4312, 47.6285],
+      [-117.40080, 47.61052],
+      [-117.40155, 47.61328],
+      [-117.41075, 47.61590],
+      [-117.41517, 47.61798],
+      [-117.42091, 47.61852],
+      [-117.42813, 47.62197],
+      [-117.43046, 47.63046],
     ],
   },
   {
     id: 'martha-b-bullock-lower-bluff',
-    name: 'Martha B. Bullock & Lower Hangman Creek Bench Trail',
+    name: 'Polly Judd & Lower Hangman Creek Bench Trail',
     zone: 'South Hill / High Drive Bluff',
     trailhead_id: 'high-drive-polly-judd',
     hero: false,
     surface: 'Sandy river terrace & pine singletrack',
-    insider_tip: 'Flattest, fastest trail-running contour on the lower Bluff right above Latah Creek.',
+    insider_tip: 'Flowing north-end Bluff singletrack overlooking the Latah Creek confluence.',
     description:
-      'Follows the lower basalt and sand terrace directly above Hangman (Latah) Creek with flowing cruiser grades and dramatic upward views toward the High Drive rim.',
+      'Follows the GPS-surveyed Polly Judd Bluff terrace directly above Hangman (Latah) Creek with flowing cruiser grades and dramatic views.',
     rawWaypoints: [],
+    osmWayIds: [138638805, 138523186],
     coordinates: [
-      [-117.4140, 47.6073],
-      [-117.4172, 47.6102],
-      [-117.4198, 47.6134],
-      [-117.4226, 47.6168],
-      [-117.4259, 47.6199],
-      [-117.4294, 47.6228],
-      [-117.4328, 47.6256],
-      [-117.4312, 47.6285],
+      [-117.43255, 47.63414],
+      [-117.43375, 47.63596],
+      [-117.43917, 47.64158],
     ],
   },
   {
@@ -738,6 +753,7 @@ const CURATED_HERO_TRAILS = [
         detail: 'Open ponderosa ridge descending back toward Spokane Basin',
       },
     ],
+    osmWayIds: [312541883],
     coordinates: [
       [-117.2721, 47.6004],
       [-117.2738, 47.5978],
@@ -765,6 +781,7 @@ const CURATED_HERO_TRAILS = [
     description:
       'Winds from historic Camp Caro Lodge through glaciated granite ravines, vernal ponds, and Goldback Ridge.',
     rawWaypoints: [],
+    osmWayIds: [409426887, 409426870],
     coordinates: [
       [-117.2818, 47.6442],
       [-117.2852, 47.6428],
@@ -814,6 +831,7 @@ const CURATED_HERO_TRAILS = [
         detail: '360° views across Downtown Spokane & Spokane River',
       },
     ],
+    osmWayIds: [670316309],
     coordinates: [
       [-117.3348, 47.6845],
       [-117.3322, 47.6868],
@@ -864,6 +882,7 @@ const CURATED_HERO_TRAILS = [
         detail: 'Towering Columbia River basalt columns above river bends',
       },
     ],
+    osmWayIds: [318648035, 1317475011, 139454557, 224758945, 395003643, 399145552],
     coordinates: [
       [-117.4995, 47.7018],
       [-117.5012, 47.7024],
@@ -913,6 +932,7 @@ const CURATED_HERO_TRAILS = [
         detail: 'Quiet riverside wildlife corridor along Little Spokane River',
       },
     ],
+    osmWayIds: [227893982, 227894120, 956462815, 956462814, 956462812, 400538135],
     coordinates: [
       [-117.4840, 47.7852],
       [-117.4882, 47.7875],
@@ -961,6 +981,7 @@ const CURATED_HERO_TRAILS = [
     description:
       'Follows Liberty Creek into an ancient western red cedar grove and waterfalls before climbing Edith Hansen Ridge.',
     rawWaypoints: [],
+    osmWayIds: [1301613626, 1301613627, 351503225],
     coordinates: [
       [-117.0815, 47.6245],
       [-117.0792, 47.6202],
@@ -998,10 +1019,11 @@ const CURATED_HERO_TRAILS = [
         label: '1933 CCC Stone Vista House (5,883 ft)',
         shortLabel: 'Vista House',
         kind: 'summit',
-        ratio: 0.5,
+        ratio: 0.96,
         detail: 'Highest point in Spokane County with views into Idaho & Canada',
       },
     ],
+    osmWayIds: [311989482],
     coordinates: [
       [-117.1125, 47.9218],
       [-117.1152, 47.9232],
@@ -1412,20 +1434,122 @@ function hydrateWaypoints(rawWaypoints, coords3D) {
   });
 }
 
+function stitchOsmWayChain(osmWayIds, osmById, startNear) {
+  if (!Array.isArray(osmWayIds) || osmWayIds.length === 0) return null;
+  const segments = osmWayIds
+    .map((id) => osmById.get(id))
+    .filter((el) => el && Array.isArray(el.geometry) && el.geometry.length >= 2)
+    .map((el) => el.geometry.map((pt) => [pt.lon, pt.lat]));
+  if (segments.length === 0) return null;
+
+  const stitched = [];
+  for (let k = 0; k < segments.length; k++) {
+    const seg = segments[k];
+    if (stitched.length === 0) {
+      let ordered = seg;
+      if (startNear) {
+        const dStart = haversineMeters(seg[0], startNear);
+        const dEnd = haversineMeters(seg[seg.length - 1], startNear);
+        if (dEnd < dStart) {
+          ordered = [...seg].reverse();
+        }
+      } else if (segments.length > 1) {
+        const nextSeg = segments[1];
+        const dFromEnd = Math.min(
+          haversineMeters(seg[seg.length - 1], nextSeg[0]),
+          haversineMeters(seg[seg.length - 1], nextSeg[nextSeg.length - 1])
+        );
+        const dFromStart = Math.min(
+          haversineMeters(seg[0], nextSeg[0]),
+          haversineMeters(seg[0], nextSeg[nextSeg.length - 1])
+        );
+        if (dFromStart < dFromEnd) {
+          ordered = [...seg].reverse();
+        }
+      }
+      stitched.push(...ordered);
+    } else {
+      const lastPt = stitched[stitched.length - 1];
+      // Find closest vertex in seg to lastPt (supports mid-way trail intersections like Balsamroot @ Rocket Gulch)
+      let entryIdx = 0;
+      let minEntryDist = Infinity;
+      for (let i = 0; i < seg.length; i++) {
+        const d = haversineMeters(lastPt, seg[i]);
+        if (d < minEntryDist) {
+          minEntryDist = d;
+          entryIdx = i;
+        }
+      }
+      if (minEntryDist > 40) {
+        // Fallback to nearest endpoint if >40m
+        entryIdx =
+          haversineMeters(lastPt, seg[0]) <= haversineMeters(lastPt, seg[seg.length - 1])
+            ? 0
+            : seg.length - 1;
+      }
+
+      // Decide target exit endpoint (0 or seg.length - 1)
+      let exitIdx = entryIdx === 0 ? seg.length - 1 : 0;
+      if (entryIdx > 0 && entryIdx < seg.length - 1 && k + 1 < segments.length) {
+        const nextSeg = segments[k + 1];
+        const distIfExit0 = Math.min(
+          ...nextSeg.map((np) => haversineMeters(seg[0], np))
+        );
+        const distIfExitEnd = Math.min(
+          ...nextSeg.map((np) => haversineMeters(seg[seg.length - 1], np))
+        );
+        exitIdx = distIfExit0 <= distIfExitEnd ? 0 : seg.length - 1;
+      }
+
+      const slice =
+        entryIdx <= exitIdx
+          ? seg.slice(entryIdx, exitIdx + 1)
+          : seg.slice(exitIdx, entryIdx + 1).reverse();
+
+      for (const pt of slice) {
+        const prev = stitched[stitched.length - 1];
+        if (haversineMeters(prev, pt) > 0.4) {
+          stitched.push(pt);
+        }
+      }
+    }
+  }
+  return stitched.length >= 2 ? stitched : null;
+}
+
 async function buildTrailsPipeline() {
-  console.log('=== Spokane Bluff & Basin 3D Trail Pipeline (V2 Flagship) ===');
+  console.log('=== Spokane Bluff & Basin 3D Trail Pipeline (V3 Survey-GPS + z14 DEM) ===');
   const overpassData = await fetchSpokaneOverpassWays();
   const rawElements = overpassData.elements || [];
+  const osmById = new Map(
+    rawElements.filter((el) => el.type === 'way').map((el) => [el.id, el])
+  );
 
   const features = [];
   const usedIds = new Set();
 
-  // 1. Process Curated Hero Trails first (densified + 3D AWS Terrarium DEM sampled + Waypoints)
+  // 1. Process Curated Hero Trails first (stitched from real GPS OSM ways + z=14 Terrarium DEM sampled + Waypoints)
   for (const hero of CURATED_HERO_TRAILS) {
-    const dense2D = densifyCoordinates(hero.coordinates, 28);
+    const osmStitched = stitchOsmWayChain(
+      hero.osmWayIds,
+      osmById,
+      hero.coordinates?.[0]
+    );
+    const base2D = osmStitched || hero.coordinates;
+    const dense2D = densifyCoordinates(base2D, 28);
+    const sampledHero2D =
+      dense2D.length > 180
+        ? dense2D.filter(
+            (_, i) =>
+              i === 0 ||
+              i === dense2D.length - 1 ||
+              i % Math.ceil(dense2D.length / 180) === 0
+          )
+        : dense2D;
+
     const coords3D = [];
-    for (const [lng, lat] of dense2D) {
-      const elevM = await sampleElevationMeters(lng, lat, 13);
+    for (const [lng, lat] of sampledHero2D) {
+      const elevM = await sampleElevationMeters(lng, lat, 14);
       coords3D.push([Number(lng.toFixed(5)), Number(lat.toFixed(5)), elevM]);
     }
     const metrics = computeTrailMetrics(coords3D);
@@ -1448,7 +1572,9 @@ async function buildTrailsPipeline() {
         description: hero.description,
         insider_tip: hero.insider_tip,
         waypoints,
-        source: 'Friends of the Bluff / OSM + AWS 3D DEM',
+        source: osmStitched
+          ? 'OpenStreetMap Surveyed GPS + USGS 3DEP 3D DEM'
+          : 'Conservation GIS + USGS 3DEP 3D DEM',
         ...metrics,
       },
       geometry: {
@@ -1458,7 +1584,7 @@ async function buildTrailsPipeline() {
     });
   }
 
-  // 2. Process & Stitch Real OSM Overpass Ways with Authentic Sector Naming
+  // 2. Process & Stitch Real OSM Overpass Ways with Authentic Sector Naming & Strict Private-Property Exclusion
   const osmCandidates = [];
   for (const el of rawElements) {
     if (el.type !== 'way' || !Array.isArray(el.geometry) || el.geometry.length < 2) continue;
@@ -1467,7 +1593,12 @@ async function buildTrailsPipeline() {
       tags.footway === 'sidewalk' ||
       tags.footway === 'crossing' ||
       tags.service ||
-      tags.indoor === 'yes'
+      tags.indoor === 'yes' ||
+      tags.access === 'private' ||
+      tags.access === 'no' ||
+      tags.foot === 'private' ||
+      tags.foot === 'no' ||
+      tags.golf
     ) {
       continue;
     }
@@ -1554,7 +1685,7 @@ async function buildTrailsPipeline() {
 
     const coords3D = [];
     for (const [lng, lat] of sampled2D) {
-      const elevM = await sampleElevationMeters(lng, lat, 13);
+      const elevM = await sampleElevationMeters(lng, lat, 14);
       coords3D.push([Number(lng.toFixed(5)), Number(lat.toFixed(5)), elevM]);
     }
     const metrics = computeTrailMetrics(coords3D);
