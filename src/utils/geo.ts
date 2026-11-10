@@ -398,8 +398,8 @@ export function buildSelectedTrailMarkersGeoJSON(feature: TrailFeature | null) {
         type: 'Feature',
         properties: {
           label: `${wp.shortLabel} (${wp.elevationFt}')`,
-          role: 'waypoint',
-          sortKey: 5,
+          role: wp.kind === 'stairs' ? 'stairs' : 'waypoint',
+          sortKey: wp.kind === 'stairs' ? 2 : 5,
         },
         geometry: {
           type: 'Point',

@@ -74,6 +74,28 @@ interface MapExplorer25DProps {
   onCameraChange?: (view: CameraView) => void;
 }
 
+const ROCKET_GULCH_STAIRCASE_GEOJSON = {
+  type: 'FeatureCollection' as const,
+  features: [
+    {
+      type: 'Feature' as const,
+      properties: {
+        name: '85-Step WTA Timber Box-Step Staircase',
+      },
+      geometry: {
+        type: 'LineString' as const,
+        coordinates: [
+          [-117.3999322, 47.6137336],
+          [-117.4001726, 47.6137729],
+          [-117.4004125, 47.6137975],
+          [-117.4005060, 47.6137646],
+          [-117.4005710, 47.6137181],
+        ],
+      },
+    },
+  ],
+};
+
 const SOUTH_HILL_LANDMARKS = {
   type: 'FeatureCollection' as const,
   features: [
@@ -233,6 +255,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
         'selected-trail-markers': {
           type: 'geojson',
           data: buildSelectedTrailMarkersGeoJSON(selectedTrail),
+        },
+        'rocket-gulch-staircase': {
+          type: 'geojson',
+          data: ROCKET_GULCH_STAIRCASE_GEOJSON,
         },
         'south-hill-landmarks': {
           type: 'geojson',
@@ -525,6 +551,38 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
             'line-opacity': 1,
           },
         },
+        // Engineered 85-Box-Step WTA Timber Staircase Treads (Right Next to Rim Houses)
+        {
+          id: 'rocket-gulch-stairs-rails',
+          type: 'line',
+          source: 'rocket-gulch-staircase',
+          minzoom: 14.6,
+          layout: {
+            'line-cap': 'butt',
+            'line-join': 'round',
+          },
+          paint: {
+            'line-color': '#451a03',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 14.6, 8, 16.5, 14],
+            'line-opacity': 0.95,
+          },
+        },
+        {
+          id: 'rocket-gulch-stairs-treads',
+          type: 'line',
+          source: 'rocket-gulch-staircase',
+          minzoom: 14.6,
+          layout: {
+            'line-cap': 'butt',
+            'line-join': 'round',
+          },
+          paint: {
+            'line-color': '#fef08a',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 14.6, 6, 16.5, 11],
+            'line-dasharray': [0.45, 0.75],
+            'line-opacity': 0.98,
+          },
+        },
         // Trailhead Points
         {
           id: 'trailhead-circles',
@@ -551,7 +609,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
           type: 'circle',
           source: 'selected-trail-markers',
           paint: {
-            'circle-radius': ['match', ['get', 'role'], 'waypoint', 6, 8],
+            'circle-radius': ['match', ['get', 'role'], 'waypoint', 6, 'stairs', 7, 8],
             'circle-color': [
               'match',
               ['get', 'role'],
@@ -559,6 +617,8 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
               '#10b981',
               'end',
               '#f43f5e',
+              'stairs',
+              '#fbbf24',
               '#fde047',
             ],
             'circle-stroke-color': '#090d11',
@@ -573,10 +633,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
             'text-field': ['get', 'label'],
             'text-font': ['Open Sans Semibold'],
             'text-size': ['match', ['get', 'role'], 'waypoint', 10.5, 11.5],
-            'text-offset': [0, -1.15],
-            'text-anchor': 'bottom',
+            'text-variable-anchor': ['bottom', 'right', 'left', 'top'],
+            'text-radial-offset': 0.95,
             'symbol-sort-key': ['get', 'sortKey'],
-            'text-padding': 6,
+            'text-padding': 3,
             'text-allow-overlap': false,
           },
           paint: {

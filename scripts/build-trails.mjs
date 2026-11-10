@@ -504,41 +504,46 @@ const CURATED_HERO_TRAILS = [
     rawWaypoints: [
       {
         id: 'rg-start',
-        label: 'Rocket Market TH (43rd & Hatch)',
+        label: 'Rocket Market / Hatch Rd Right-of-Way',
         shortLabel: 'Rocket Mkt TH',
         kind: 'start',
+        coordinates: [-117.39927, 47.61374],
         ratio: 0.0,
-        detail: 'Free street parking at 43rd & Hatch public right-of-way',
+        detail: 'Free street parking at 43rd & S Hatch Rd 30-ft public right-of-way',
       },
       {
         id: 'rg-stairs',
         label: '85-Step WTA & Friends of the Bluff Staircase',
         shortLabel: '85 Box-Steps',
         kind: 'stairs',
-        ratio: 0.16,
-        detail: 'Engineered 85 timber box-steps stabilizing the upper gulch chute',
+        coordinates: [-117.40041, 47.61380],
+        ratio: 0.04,
+        detail: 'Engineered 85 timber box-steps (2,327\' to 2,272\') starting right between the rim houses',
+      },
+      {
+        id: 'rg-balsamroot',
+        label: 'Balsamroot Trail & Upper Gulch Junction',
+        shortLabel: 'Balsamroot Jct',
+        kind: 'junction',
+        coordinates: [-117.40171, 47.61262],
+        ratio: 0.14,
+        detail: 'Four-way singletrack junction with the mid-bluff Balsamroot traverse',
       },
       {
         id: 'rg-manito',
         label: 'Manito Golf & Country Club North Rim',
         shortLabel: 'Manito Rim',
         kind: 'overlook',
-        ratio: 0.36,
-        detail: 'Ponderosa canopy overlooking emerald fairways & Latah Valley',
-      },
-      {
-        id: 'rg-chute',
-        label: 'Mid-Gulch Basalt Switchbacks (-18% Grade)',
-        shortLabel: 'Steep Gulch',
-        kind: 'junction',
-        ratio: 0.65,
-        detail: 'Fast, steep sandy-basalt switchbacks dropping off the upper rim',
+        coordinates: [-117.40425, 47.61196],
+        ratio: 0.28,
+        detail: 'Ponderosa canopy skirting Manito fairways & dropping toward Ponderosa Trail',
       },
       {
         id: 'rg-creek',
         label: 'Murungu’s / Lower Bluff Bench',
         shortLabel: 'Creek Bench',
         kind: 'water',
+        coordinates: [-117.42045, 47.61723],
         ratio: 1.0,
         detail: 'Connects north along Murungu’s & Polly Judd trails above Latah Creek',
       },
@@ -870,6 +875,7 @@ const CURATED_HERO_TRAILS = [
         label: '1930s CCC Swinging Suspension Bridge',
         shortLabel: 'CCC Bridge',
         kind: 'bridge',
+        coordinates: [-117.49766, 47.69675],
         ratio: 0.14,
         detail: 'Historic Civilian Conservation Corps bridge over basalt rapids',
       },
@@ -1414,10 +1420,20 @@ function hydrateWaypoints(rawWaypoints, coords3D) {
   }
 
   return rawWaypoints.map((wp) => {
-    const vIdx = Math.min(
+    let vIdx = Math.min(
       coords3D.length - 1,
-      Math.max(0, Math.round(wp.ratio * (coords3D.length - 1)))
+      Math.max(0, Math.round((wp.ratio ?? 0) * (coords3D.length - 1)))
     );
+    if (Array.isArray(wp.coordinates) && wp.coordinates.length >= 2) {
+      let bestDist = Infinity;
+      for (let i = 0; i < coords3D.length; i++) {
+        const d = haversineMeters(wp.coordinates, coords3D[i]);
+        if (d < bestDist) {
+          bestDist = d;
+          vIdx = i;
+        }
+      }
+    }
     const [lng, lat, elevM] = coords3D[vIdx];
     return {
       id: wp.id,
