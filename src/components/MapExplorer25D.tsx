@@ -126,6 +126,18 @@ const SOUTH_HILL_LANDMARKS = {
     {
       type: 'Feature' as const,
       properties: {
+        title: '57th & Hatch Dirt Lot (25 Cars)',
+        subtitle: 'City Lot • Tuscan Ridge West = Private',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.39468, 47.60270],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
         title: 'W High Drive Rim Pullout',
         subtitle: 'Bernard–29th Flat Entry (No Stairs) • 2,265 ft',
         kind: 'overlook',

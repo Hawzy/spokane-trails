@@ -135,6 +135,12 @@ export const SPOKANE_LOCAL_PLACES: OriginLocation[] = [
     lat: 47.6098,
   },
   {
+    label: '57th & Hatch Dirt Pullout (South Bluff / Tuscan Ridge)',
+    sublabel: '5600 S Hatch Rd & E 57th Ave, Spokane, WA 99223',
+    lng: -117.3947,
+    lat: 47.6027,
+  },
+  {
     label: 'Perry District — S Perry St & 9th Ave',
     sublabel: '1000 S Perry St, South Hill, Spokane, WA',
     lng: -117.3895,

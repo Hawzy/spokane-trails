@@ -753,6 +753,143 @@ const CURATED_HERO_TRAILS = [
     ],
   },
   {
+    id: 'south-bluff-57th-hatch-loop',
+    name: 'South Bluff Loop (Balsamroot & Murungu’s toward 57th & Hatch)',
+    zone: 'South Hill / High Drive Bluff',
+    trailhead_id: 'rocket-gulch-market',
+    hero: true,
+    surface: 'Open pine bench singletrack & south Balsamroot dirt traverse',
+    insider_tip:
+      'Important 57th & Hatch local note: the 25-car dirt pullout at 5600 S Hatch Rd (57th & Hatch) is City property, but the 25-acre Tuscan Ridge parcel directly west of that lot is now private property — access these South Bluff trails cleanly from Rocket Gulch (43rd & Hatch) or Campion Park!',
+    description:
+      'Explores the entire southern half of High Drive Bluff west of S Hatch Rd & Quail Ridge: follows South Balsamroot Trail to the Tuscan Ridge / 57th & Hatch boundary before looping north along Murungu’s Trail overlooking Creek at Qualchan.',
+    rawWaypoints: [
+      {
+        id: 'sb-start',
+        label: 'Rocket Market / Hatch Rd Right-of-Way',
+        shortLabel: 'Rocket Mkt TH',
+        kind: 'start',
+        coordinates: [-117.39927, 47.61374],
+        ratio: 0.0,
+        detail: 'Public street-to-trailhead entry via 85 WTA Box-Steps',
+      },
+      {
+        id: 'sb-quail',
+        label: 'South Balsamroot Rim (West of Quail Ridge / Hatch)',
+        shortLabel: 'South Balsamroot',
+        kind: 'overlook',
+        coordinates: [-117.39966, 47.60913],
+        ratio: 0.18,
+        detail: 'High sunny contour singletrack across the southern Bluff face',
+      },
+      {
+        id: 'sb-tuscan',
+        label: '57th & Hatch / Tuscan Ridge Boundary Turnaround',
+        shortLabel: 'Tuscan Boundary',
+        kind: 'junction',
+        coordinates: [-117.40015, 47.60237],
+        ratio: 0.42,
+        detail: 'Public trail boundary 0.25 mi west of the 57th & Hatch dirt lot (Tuscan Ridge parcel east of here is private)',
+      },
+      {
+        id: 'sb-qualchan',
+        label: 'Qualchan Valley & Murungu’s Pine Bench',
+        shortLabel: 'Qualchan View',
+        kind: 'overlook',
+        coordinates: [-117.40327, 47.60631],
+        ratio: 0.64,
+        detail: 'Sweeping west-facing views over Creek at Qualchan & Hangman Creek',
+      },
+    ],
+    osmWayIds: [
+      655766343,
+      448434013,
+      138523196,
+      1333868058,
+      1333868057,
+      138523198,
+      448506540,
+      1333892487,
+      1333894956,
+      1333894957,
+      448434982,
+      1333894959,
+      1333892483,
+      448690937,
+      448434017,
+      448434023,
+      448434016,
+      1333852158,
+      507892423,
+      448434013,
+      655766343,
+    ],
+    coordinates: [
+      [-117.39927, 47.61374],
+      [-117.40080, 47.61052],
+      [-117.40015, 47.60237],
+      [-117.40327, 47.60631],
+      [-117.40579, 47.61119],
+      [-117.39927, 47.61374],
+    ],
+  },
+  {
+    id: 'creekside-campion-south-loop',
+    name: 'Creekside Loop & South Murungu’s (via Campion Park / Highland Park Dr)',
+    zone: 'South Hill / High Drive Bluff',
+    trailhead_id: 'rocket-gulch-market',
+    hero: false,
+    surface: 'Riparian meadow track & ponderosa hillside singletrack',
+    insider_tip:
+      'Public southern Latah Valley entry off S Highland Park Dr near Campion Park (just down the hill on S Hatch Rd from 57th Ave), bypassing the private Tuscan Ridge parcel.',
+    description:
+      'Starts at the public S Highland Park Dr / Campion Park entrance off lower Hatch Rd and loops along Creekside Loop and South Murungu’s Trail below 57th & Hatch.',
+    rawWaypoints: [
+      {
+        id: 'cc-start',
+        label: 'S Highland Park Dr / Campion Park Access',
+        shortLabel: 'Campion Access',
+        kind: 'start',
+        coordinates: [-117.40043, 47.59457],
+        ratio: 0.0,
+        detail: 'Public southern Bluff access off lower S Hatch Rd & Highland Park Dr',
+      },
+      {
+        id: 'cc-murungu',
+        label: 'South Murungu’s Upper Bench',
+        shortLabel: 'South Murungu’s',
+        kind: 'overlook',
+        coordinates: [-117.40015, 47.60237],
+        ratio: 0.48,
+        detail: 'Connects north into Balsamroot & Murungu’s main Bluff network',
+      },
+    ],
+    osmWayIds: [
+      448433996,
+      448433997,
+      1333920756,
+      448433999,
+      1333920758,
+      448434001,
+      1333892487,
+      1333892488,
+      448434004,
+      1333892485,
+      448434000,
+      448434989,
+      448434988,
+      448433997,
+      448433996,
+    ],
+    coordinates: [
+      [-117.40043, 47.59457],
+      [-117.39808, 47.59885],
+      [-117.40168, 47.60451],
+      [-117.39676, 47.59949],
+      [-117.40043, 47.59457],
+    ],
+  },
+  {
     id: 'iller-creek-rocks-of-sharon',
     name: 'Iller Creek to Rocks of Sharon Loop',
     zone: 'Dishman Hills',
@@ -1712,10 +1849,16 @@ async function buildTrailsPipeline() {
   for (const item of osmCandidates) {
     if (!item.name) continue;
     const { zone, trailhead_id } = classifyZoneAndTrailhead(item.mid[0], item.mid[1], item.name);
-    const key = `${zone}::${item.name.toLowerCase()}`;
+    const isSouthBluffSubsector =
+      zone === 'South Hill / High Drive Bluff' &&
+      item.hasExplicitName &&
+      item.mid[1] < 47.6125 &&
+      /^(balsamroot|murungu|ponderosa)/i.test(item.name);
+    const displayName = isSouthBluffSubsector ? `${item.name} (South Bluff)` : item.name;
+    const key = `${zone}::${displayName.toLowerCase()}`;
     if (!mergedByNameZone.has(key)) {
       mergedByNameZone.set(key, {
-        name: item.name,
+        name: displayName,
         zone,
         trailhead_id,
         surface: item.surface,
@@ -1733,7 +1876,7 @@ async function buildTrailsPipeline() {
 
   let osmAddedCount = 0;
   for (const [, group] of mergedByNameZone) {
-    if (osmAddedCount >= 110) break;
+    if (osmAddedCount >= 140) break;
     group.segments.sort((a, b) => b.length - a.length);
     const primarySeg = group.segments[0];
     const slug = group.name
