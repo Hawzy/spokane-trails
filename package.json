@@ -1,0 +1,35 @@
+{
+  "name": "spokane-bluff-basin-trail-explorer",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive 2.5D Topographic Trail Explorer for Spokane, WA — South Hill Bluff, Rocket Gulch, Dishman Hills, Beacon Hill, Riverside, Little Spokane & Mt. Spokane",
+  "scripts": {
+    "build:data": "node scripts/build-trails.mjs",
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "playwright test",
+    "verify": "npm run build:data && npm run build && npx playwright test"
+  },
+  "dependencies": {
+    "@turf/turf": "^7.1.0",
+    "lucide-react": "^0.460.0",
+    "maplibre-gl": "^4.7.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "pngjs": "^7.0.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "~5.6.2",
+    "vite": "^5.4.11"
+  }
+}

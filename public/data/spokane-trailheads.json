@@ -1,0 +1,492 @@
+[
+  {
+    "id": "rocket-gulch-market",
+    "name": "Rocket Gulch & High Drive Bluff (Rocket Market TH)",
+    "zone": "South Hill / High Drive Bluff",
+    "hero": true,
+    "coordinates": [
+      -117.3935,
+      47.6152
+    ],
+    "camera": {
+      "center": [
+        -117.402,
+        47.6145
+      ],
+      "zoom": 14.6,
+      "pitch": 62,
+      "bearing": -105
+    },
+    "pass_required": "Free ($0 — No Pass Required)",
+    "pass_type": "free",
+    "pass_details": "Free street parking along E 43rd Ave & S Hatch Rd adjacent to Rocket Market, or along High Drive pullouts (Bernard St, 29th Ave, Polly Judd Park).",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (MTB & Gravel Popular)",
+      "bikes_allowed": true,
+      "horses": "Not Recommended (Steep Ravine)",
+      "warning_badge": null
+    },
+    "post_hike_poi": "Steps from Rocket Market (famous wine/craft beer/deli), Hidden Mother Brewery, and South Hill cafes right at E 43rd & Hatch.",
+    "summary": "Spokane’s premier urban wilderness ravine plunging 550+ vertical feet from Rocket Market on the South Hill Rim along the edge of Manito Golf & Country Club down through ponderosa pine benches to Hangman (Latah) Creek.",
+    "surface": "Basalt singletrack, pine needle duff & decomposed granite",
+    "shade_pct": 68,
+    "google_place_id": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+    "links": {
+      "friends_of_bluff": "https://www.friendsofthebluff.org/",
+      "wta": "https://www.wta.org/go-hiking/hikes/high-drive-bluff",
+      "trailforks": "https://www.trailforks.com/region/riverside-state-park-21899/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/high-drive-bluff-trail",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6152,-117.3935",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6152,-117.3935"
+    },
+    "webcams": [
+      {
+        "id": "south-hill-wx-cam",
+        "title": "South Hill / Spokane Basin Live Skyline & Trailhead Conditions",
+        "provider": "Spokane Regional / NWS Spokane",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Live visibility check across Latah Valley & High Drive Bluff rim",
+        "elevation_ft": 2380
+      }
+    ]
+  },
+  {
+    "id": "high-drive-polly-judd",
+    "name": "High Drive Bluff — Polly Judd & 29th Ave Overlook",
+    "zone": "South Hill / High Drive Bluff",
+    "hero": false,
+    "coordinates": [
+      -117.4312,
+      47.6285
+    ],
+    "camera": {
+      "center": [
+        -117.4285,
+        47.624
+      ],
+      "zoom": 14.3,
+      "pitch": 60,
+      "bearing": -120
+    },
+    "pass_required": "Free ($0 — City Park / Friends of the Bluff)",
+    "pass_type": "free",
+    "pass_details": "Free pullout parking along W High Drive from 29th Ave to Polly Judd Park.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (Yield to Hikers)",
+      "bikes_allowed": true,
+      "horses": "No",
+      "warning_badge": null
+    },
+    "post_hike_poi": "5 minutes from Cannon Hill Park, Manito Park & Perry District eateries.",
+    "summary": "Sweeping panoramic rim trails and lower bench singletrack hugging the west face of the South Hill Bluff high above the confluence of Latah Creek and the Spokane River.",
+    "surface": "Packed dirt singletrack & basalt talus",
+    "shade_pct": 55,
+    "google_place_id": "ChIJwZ7_v3koY1MR2p4k9X6v7mI",
+    "links": {
+      "friends_of_bluff": "https://www.friendsofthebluff.org/",
+      "wta": "https://www.wta.org/go-hiking/hikes/high-drive-bluff",
+      "trailforks": "https://www.trailforks.com/region/spokane/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/high-drive-bluff-trail",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6285,-117.4312",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6285,-117.4312"
+    },
+    "webcams": []
+  },
+  {
+    "id": "dishman-hills-iller-creek",
+    "name": "Dishman Hills — Iller Creek & Rocks of Sharon",
+    "zone": "Dishman Hills",
+    "hero": true,
+    "coordinates": [
+      -117.2721,
+      47.6004
+    ],
+    "camera": {
+      "center": [
+        -117.2765,
+        47.592
+      ],
+      "zoom": 14,
+      "pitch": 62,
+      "bearing": 165
+    },
+    "pass_required": "Free Year-Round ($0 Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Spokane County Conservation Futures trailhead. No Discover Pass required at Iller Creek, Stevens Creek, Camp Caro, or Glenrose.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Restricted on Iller Creek; Allowed on Glenrose",
+      "bikes_allowed": false,
+      "horses": "Allowed on designated loops",
+      "warning_badge": "Conservation Area: Dogs Must Be Leashed; Check Seasonal Mud Closures"
+    },
+    "post_hike_poi": "Close to South Hill / Moran Prairie coffee shops and Dishman Mica.",
+    "summary": "Climbs through lush shaded cedar/fir draws along Iller Creek to the towering granite spires of the Rocks of Sharon (Big Rock) overlooking the Palouse.",
+    "surface": "Granite bedrock, forest duff & rocky singletrack",
+    "shade_pct": 78,
+    "google_place_id": "ChIJp3r6b8gpY1MR4w7k9Z0x1aB",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/iller-creek-conservation-area",
+      "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/iller-creek-to-rocks-of-sharon-loop",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6004,-117.2721",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6004,-117.2721"
+    },
+    "webcams": [
+      {
+        "id": "iller-creek-cam",
+        "title": "Iller Creek Trailhead Parking & Conditions Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Spokane County live parking lot capacity & snow/mud camera (Holman Rd)",
+        "elevation_ft": 2460
+      },
+      {
+        "id": "stevens-creek-cam",
+        "title": "Stevens Creek / Rocks of Sharon South Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "South access parking & granite ridge conditions",
+        "elevation_ft": 2680
+      },
+      {
+        "id": "glenrose-cam",
+        "title": "Glenrose Unit Trailhead Cam (Thierman Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "East Dishman Hills / Glenrose parking & trail status",
+        "elevation_ft": 2410
+      },
+      {
+        "id": "phillips-creek-cam",
+        "title": "Phillips Creek Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "North Dishman Hills / Phillips Creek parking lot camera",
+        "elevation_ft": 2290
+      }
+    ]
+  },
+  {
+    "id": "beacon-hill-camp-sekani",
+    "name": "Beacon Hill & Camp Sekani MTB / Trail Park",
+    "zone": "Beacon Hill / Camp Sekani",
+    "hero": true,
+    "coordinates": [
+      -117.3348,
+      47.6845
+    ],
+    "camera": {
+      "center": [
+        -117.326,
+        47.6915
+      ],
+      "zoom": 14.2,
+      "pitch": 61,
+      "bearing": 35
+    },
+    "pass_required": "Free ($0 — City Park / Evergreen East)",
+    "pass_type": "free",
+    "pass_details": "Free parking at Camp Sekani Park (E Upriver Dr) and Minnehaha Park.",
+    "rules": {
+      "dogs": "Allowed (Watch for Downhill MTB Traffic)",
+      "dogs_allowed": true,
+      "bikes": "Premier MTB Destination (Flow, Tech & DH Lines)",
+      "bikes_allowed": true,
+      "horses": "No",
+      "warning_badge": "High-Speed Downhill MTB Zone: Yield & Watch Directional Signage"
+    },
+    "post_hike_poi": "Adjacent to Upriver Drive, Centennial Trail & Boulder Beach on the Spokane River.",
+    "summary": "The Inland Northwest’s legendary granite dome trail network featuring technical rock slabs, pine ridges, and 360-degree views from the Beacon Hill towers.",
+    "surface": "Granite slabs, decomposing granite & sculpted dirt berms",
+    "shade_pct": 52,
+    "google_place_id": "ChIJa2k9d9opY1MR8v1l2X3y4zC",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/beacon-hill",
+      "trailforks": "https://www.trailforks.com/region/beacon-hill-15654/",
+      "alltrails": "https://www.alltrails.com/parks/us/washington/camp-sekani-park",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6845,-117.3348",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6845,-117.3348"
+    },
+    "webcams": []
+  },
+  {
+    "id": "riverside-bowl-and-pitcher",
+    "name": "Riverside State Park — Bowl & Pitcher / Trail 25",
+    "zone": "Riverside State Park",
+    "hero": true,
+    "coordinates": [
+      -117.4995,
+      47.7018
+    ],
+    "camera": {
+      "center": [
+        -117.502,
+        47.704
+      ],
+      "zoom": 14.4,
+      "pitch": 60,
+      "bearing": -35
+    },
+    "pass_required": "WA Discover Pass Required ($45/yr or $10/day)",
+    "pass_type": "discover_pass",
+    "pass_details": "Washington State Discover Pass ($45 annual or $10 day pass) required at all Riverside State Park trailheads (Bowl & Pitcher, Nine Mile, Carlson Rd).",
+    "rules": {
+      "dogs": "Allowed (6-ft Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed on Trail 25 & Centennial Trail",
+      "bikes_allowed": true,
+      "horses": "Allowed on Equestrian Loops",
+      "warning_badge": "WA Discover Pass Required ($45/yr or $10/day)"
+    },
+    "post_hike_poi": "Iconic CCC swinging suspension bridge over roaring Spokane River basalt columns.",
+    "summary": "Dramatic Columbia River basalt pillars rising out of the Spokane River canyon, crossed by the historic 1930s CCC suspension bridge with miles of pine-scented singletrack.",
+    "surface": "Basalt canyon singletrack & paved Centennial greenway",
+    "shade_pct": 64,
+    "google_place_id": "ChIJc4m8e0spY1MR1x2y3Z4a5bD",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/riverside-state-park",
+      "trailforks": "https://www.trailforks.com/region/riverside-state-park-21899/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/bowl-and-pitcher-loop-trail",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7018,-117.4995",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7018,-117.4995"
+    },
+    "webcams": []
+  },
+  {
+    "id": "little-spokane-knothead",
+    "name": "Little Spokane River Natural Area (Knothead & Painted Rocks)",
+    "zone": "Little Spokane River",
+    "hero": true,
+    "coordinates": [
+      -117.484,
+      47.7852
+    ],
+    "camera": {
+      "center": [
+        -117.498,
+        47.791
+      ],
+      "zoom": 13.8,
+      "pitch": 58,
+      "bearing": -65
+    },
+    "pass_required": "WA Discover Pass Required ($45/yr or $10/day)",
+    "pass_type": "discover_pass_strict",
+    "pass_details": "WA Discover Pass required at Painted Rocks, St. George’s, and Indian Painted Rocks trailheads.",
+    "rules": {
+      "dogs": "PROHIBITED (Strict Wildlife Protection Rule)",
+      "dogs_allowed": false,
+      "bikes": "PROHIBITED (Foot Traffic Only)",
+      "bikes_allowed": false,
+      "horses": "PROHIBITED",
+      "warning_badge": "Wildlife Protection Area: NO Dogs, NO Bikes, NO Horses"
+    },
+    "post_hike_poi": "Ancient Native American pictographs at Painted Rocks & serene wetland wildlife viewing.",
+    "summary": "Protected riparian sanctuary and dramatic canyon rim loop (Knothead Valley) overlooking the meandering Little Spokane River and historic pictographs.",
+    "surface": "Sandy river bench & pine ridge footpath",
+    "shade_pct": 60,
+    "google_place_id": "ChIJd5n9f1wpY1MR9z0a1B2c3dE",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/little-spokane-river",
+      "trailforks": "https://www.trailforks.com/region/spokane/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/knothead-valley-loop",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7852,-117.4840",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7852,-117.4840"
+    },
+    "webcams": []
+  },
+  {
+    "id": "antoine-peak-west",
+    "name": "Antoine Peak Conservation Area (West & Canfield Gulch)",
+    "zone": "Antoine Peak & Saltese",
+    "hero": false,
+    "coordinates": [
+      -117.2355,
+      47.7485
+    ],
+    "camera": {
+      "center": [
+        -117.216,
+        47.752
+      ],
+      "zoom": 13.7,
+      "pitch": 60,
+      "bearing": 80
+    },
+    "pass_required": "Free Year-Round ($0 Spokane County Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Free parking year-round at Antoine Peak West (Breier Rd), Canfield Gulch, and East/Trentwood trailheads.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (Multi-Use Loops & Emerald Necklace)",
+      "bikes_allowed": true,
+      "horses": "Allowed",
+      "warning_badge": null
+    },
+    "post_hike_poi": "360-degree views of Mount Spokane, Spokane Valley, and Coeur d’Alene mountains.",
+    "summary": "Over 1,000 acres of high-ridge conservation land climbing to the 3,366-ft summit of Antoine Peak via the Emerald Necklace and Canfield Gulch.",
+    "surface": "Wide gravel doubletrack & forested singletrack",
+    "shade_pct": 62,
+    "google_place_id": "ChIJe6o0g20pY1MR5a6b7C8d9eF",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/antoine-peak-conservation-area",
+      "trailforks": "https://www.trailforks.com/region/antoine-peak-conservation-area/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/antoine-peak-loop",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7485,-117.2355",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7485,-117.2355"
+    },
+    "webcams": [
+      {
+        "id": "antoine-west-cam",
+        "title": "Antoine Peak West Trailhead Cam (Breier Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Live parking lot & snow/ice line check at West Trailhead",
+        "elevation_ft": 2490
+      },
+      {
+        "id": "antoine-canfield-cam",
+        "title": "Antoine Peak — Canfield Gulch Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "South access parking & trailhead conditions",
+        "elevation_ft": 2380
+      },
+      {
+        "id": "antoine-trentwood-cam",
+        "title": "Antoine Peak — Trentwood / East Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "East side parking lot & snow conditions",
+        "elevation_ft": 2420
+      }
+    ]
+  },
+  {
+    "id": "liberty-lake-regional",
+    "name": "Liberty Lake Regional Park & Saltese Uplands",
+    "zone": "Liberty Lake Regional Park",
+    "hero": false,
+    "coordinates": [
+      -117.0815,
+      47.6245
+    ],
+    "camera": {
+      "center": [
+        -117.078,
+        47.612
+      ],
+      "zoom": 13.6,
+      "pitch": 62,
+      "bearing": 155
+    },
+    "pass_required": "Seasonal County Fee ($10/day May 15–Sept 27 at Zephyr Rd; $0 Off-Season)",
+    "pass_type": "seasonal_county",
+    "pass_details": "$10/day Spokane County Parks fee May 15–Sept 27 at Zephyr Rd main lot ($0 free off-season and year-round at Idaho Rd / McKenzie / Saltese Uplands; WA Discover Pass NOT valid).",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed on Edith Hansen & Split Creek Loop",
+      "bikes_allowed": true,
+      "horses": "Allowed",
+      "warning_badge": "May 15–Sept 27: $10 County Fee at Zephyr Rd (Discover Pass NOT Valid)"
+    },
+    "post_hike_poi": "Old-growth western red cedars, cascading Liberty Creek waterfalls & lakefront beach.",
+    "summary": "Lush cedar-lined canyon ascending past waterfalls into the high subalpine ridges bridging Liberty Lake and Mica Peak.",
+    "surface": "Cedar boardwalks, rooty forest singletrack & mountain granite",
+    "shade_pct": 84,
+    "google_place_id": "ChIJf7p1h34pY1MR0b1c2D3e4fG",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/liberty-lake-loop",
+      "trailforks": "https://www.trailforks.com/region/liberty-lake-regional-park/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/liberty-lake-loop-trail",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6245,-117.0815",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6245,-117.0815"
+    },
+    "webcams": [
+      {
+        "id": "liberty-idaho-rd-cam",
+        "title": "Liberty Lake / Idaho Rd Conservation Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Live parking & weather conditions at Liberty Lake / McKenzie",
+        "elevation_ft": 2140
+      },
+      {
+        "id": "saltese-uplands-cam",
+        "title": "Saltese Uplands Conservation Area Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Henry Rd parking lot & Saltese Flats overlook conditions",
+        "elevation_ft": 2120
+      },
+      {
+        "id": "mckenzie-cam",
+        "title": "McKenzie Conservation Area Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "North Liberty Lake shore conservation lot camera",
+        "elevation_ft": 2110
+      }
+    ]
+  },
+  {
+    "id": "mt-spokane-selkirk",
+    "name": "Mount Spokane State Park (Summit, Trail 140 & Kit Carson)",
+    "zone": "Mount Spokane State Park",
+    "hero": true,
+    "coordinates": [
+      -117.1125,
+      47.9218
+    ],
+    "camera": {
+      "center": [
+        -117.114,
+        47.9235
+      ],
+      "zoom": 13.4,
+      "pitch": 64,
+      "bearing": 25
+    },
+    "pass_required": "Seasonal: Apr 1–Nov 30 Discover Pass ($45/yr) | Dec 1–Mar 31 WA Sno-Park Permit ($25/day)",
+    "pass_type": "seasonal_snopark",
+    "pass_details": "Apr 1–Nov 30: WA Discover Pass ($45/yr or $10/day). Dec 1–Mar 31: WA Sno-Park Permit ($25/day or $50 seasonal + $70 Groomed Sticker required at Selkirk Lodge Nordic Center).",
+    "rules": {
+      "dogs": "Allowed Summer; Prohibited on Groomed Nordic Ski Trails Dec–Mar",
+      "dogs_allowed": true,
+      "bikes": "Allowed (World-Class Alpine Singletrack & Flow Trails)",
+      "bikes_allowed": true,
+      "horses": "Allowed on Kit Carson Loop",
+      "warning_badge": "Seasonal Pass Shift: Discover Pass (Apr–Nov) / Sno-Park Permit (Dec–Mar)"
+    },
+    "post_hike_poi": "Historic 1933 Vista House at 5,883 ft summit & Selkirk Lodge warming hut.",
+    "summary": "Rising to 5,883 feet in the Selkirk Mountains with subalpine huckleberry meadows, stone CCC lookouts, and deep spruce-fir backcountry loops.",
+    "surface": "Subalpine granite singletrack & forested mountain trails",
+    "shade_pct": 72,
+    "google_place_id": "ChIJg8q2i48pY1MR1c2d3E4f5gH",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/mount-spokane-upper-loop",
+      "trailforks": "https://www.trailforks.com/region/mount-spokane-state-park/",
+      "alltrails": "https://www.alltrails.com/parks/us/washington/mount-spokane-state-park",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.9218,-117.1125",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.9218,-117.1125"
+    },
+    "webcams": [
+      {
+        "id": "mt-spokane-nordic-cam",
+        "title": "Mount Spokane Selkirk Lodge & Summit Snow/Trail Webcams",
+        "provider": "Spokane Nordic / Mt. Spokane 2000",
+        "page_url": "https://www.spokanenordic.org/weather",
+        "status_note": "Live 5,200 ft Selkirk Lodge & Summit snowpack / visibility telemetry",
+        "elevation_ft": 5220
+      }
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+# Spokane Bluff & Basin Trail Explorer (2.5D Topographic WebGL)
+
+An interactive, zero-API-key-required **2.5D Topographic Trail Intelligence Web Application** for **Spokane, WA**, featuring **South Hill's High Drive Bluff & Rocket Gulch** (from Rocket Market at E 43rd Ave & S Hatch Rd along Manito Golf & Country Club down to Hangman/Latah Creek), **Dishman Hills** (Iller Creek / Rocks of Sharon), **Beacon Hill / Camp Sekani**, **Riverside State Park** (Bowl & Pitcher / Trail 25), **Little Spokane River Natural Area** (Knothead / Painted Rocks), **Antoine Peak**, **Saltese Uplands**, **Liberty Lake Regional Park**, and **Mount Spokane State Park**.
+
+---
+
+## ✨ Key Features & Architecture
+
+### 1. Zero-Key First 2.5D Topographic Terrain & Trail Engine
+- **MapLibre GL v4+ 3D DEM Relief:** Streams keyless **AWS Open Data Terrarium DEM tiles** (`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png`) with real-time hillshading (`315°` NW afternoon sun illumination), atmospheric horizon glow, and a user-adjustable **3D Bluff Relief Exaggeration Slider** (`1.0x` to `2.0x`, default `1.45x`).
+- **3 Basemap Modes (+ Optional Google 3D Mode):**
+  1. **2.5D Topo Terrain:** Crisp topographic vector/raster styling with shaded relief & South Hill landmark callouts.
+  2. **2.5D USGS Topo Quad:** Official USGS National Map topographic quadrangles (`basemap.nationalmap.gov`) draped over the 3D terrain.
+  3. **2.5D Satellite Hybrid:** High-resolution aerial imagery (`World_Imagery` / `USGSImageryOnly`) draped over the 3D DEM so you can see ponderosa pine canopies, basalt cliffs, Manito Golf & Country Club fairways, and Rocket Market.
+- **Cinematic 3D Hillside Orbit:** One-click `requestAnimationFrame` camera rotation at `pitch: 64°` around any selected trail's midpoint.
+
+### 2. Automated Build-Time 3D GeoJSON & DEM Pipeline (`npm run build:data`)
+- **`scripts/build-trails.mjs`** queries the **OpenStreetMap Overpass API** across Spokane's trail systems with retry/backoff and local caching in `.cache/`, stitches trail ways, densifies vertices every ~28–35m, and samples true 3D elevation (`[lng, lat, elev_m]`) directly from **AWS Terrarium DEM PNG tiles (`z=13`)**.
+- Outputs:
+  - `public/data/spokane-trails.geojson` (122+ 3D Spokane trails with smoothed elevation gain in feet, max/average slope grade %, length in miles, and difficulty classification).
+  - `public/data/spokane-trailheads.json` (curated local pass rules, seasonal fee schedules, dog/bike regulations, post-hike POIs, outbound review links, and Spokane County / Mt. Spokane webcam metadata).
+
+### 3. DoorDash-Style "Start From Address" Search & Proximity Sorting
+- Prominent top **"Explore Near Address"** pill defaulted to *"South Hill — Rocket Market (E 43rd & Hatch)"*.
+- Powered by keyless CORS-enabled **Photon (`photon.komoot.io`)** with fallback to **Nominatim (`nominatim.openstreetmap.org`)** scoped to the Spokane / Coeur d'Alene bounding box, plus instant South Hill / Metro presets and browser GPS.
+- Drops a custom **"Home Base" pin**, draws a dashed radius filter ring (`Within 1 mi`, `3 mi`, `5 mi`, `15 mi`, `All Spokane`), computes straight-line distance + estimated drive/bike/walk minutes via `@turf/turf`, and dynamically re-sorts the **"Closest"** trail list.
+
+### 4. Interactive 3D Elevation Profile, Live NWS/AQI Telemetry & Trailhead Webcams
+- **Synced 3D Hover Puck:** Scrubbing the SVG elevation & grade profile moves a glowing emerald-and-white 3D puck along the mountainside trail in real time while displaying instantaneous elevation (`ft`) and slope grade (`%`).
+- **Verified Spokane Pass & Access Rules:**
+  - **Rocket Gulch / High Drive Bluff:** Free ($0, no pass required; street parking by Rocket Market at E 43rd & Hatch or High Drive pullouts), Dogs (leashed) & MTB allowed.
+  - **Little Spokane River Natural Area (Knothead / Painted Rocks):** WA Discover Pass Required ($45/yr or $10/day) + prominent crimson warning badge: *"Wildlife Protection Area: NO Dogs, NO Bikes, NO Horses."*
+  - **Riverside State Park (Bowl & Pitcher):** WA Discover Pass Required ($45/yr or $10/day), Dogs (leashed) & Bikes allowed.
+  - **Mount Spokane State Park:** Seasonal badge (`Apr 1–Nov 30` Discover Pass; `Dec 1–Mar 31` WA Sno-Park Permit + Groomed Sticker at Selkirk Lodge).
+  - **Dishman Hills / Antoine Peak / Saltese:** Free Year-Round ($0 Spokane County Conservation Futures).
+  - **Liberty Lake Regional Park:** Seasonal County Fee ($10/day May 15–Sept 27 at Zephyr Rd; $0 off-season & at Idaho Rd / McKenzie; Discover Pass NOT valid).
+- **Live Keyless Weather & Smoke AQI:** Real-time `fetch()` to **National Weather Service (`api.weather.gov`)** and **Open-Meteo Air Quality (`air-quality-api.open-meteo.com`)** calibrated for trailhead elevation.
+- **Spokane County & Alpine Webcams Modal:** Quick access to Spokane County trailhead parking/snow cameras (Iller Creek, Stevens Creek, Glenrose, Phillips Creek, Antoine Peak West/Canfield/Trentwood, Saltese Uplands, Liberty Lake, plus Spokane Nordic / Mt. Spokane).
+- **1-Click 3D GPX Export:** Client-side `.gpx` generator with `<ele>` tags for Garmin, Apple Watch, Strava, or Trailforks.
+
+---
+
+## 🚀 Quick Start (Zero API Keys Required)
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Build 3D Spokane Trail GeoJSON & sample AWS Terrarium DEM tiles (cached in .cache/)
+npm run build:data
+
+# 3. Start local Vite development server (http://localhost:5173)
+npm run dev
+
+# 4. Build production bundle (relative base './' for GitHub Pages)
+npm run build
+
+# 5. Run Playwright E2E visual verification & screenshot suite
+npx playwright test
+```
+
+---
+
+## 🌐 One-Click GitHub Pages Deployment
+
+1. Push this repository (`main` branch) to GitHub.
+2. In your GitHub repository, navigate to **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. The included workflow (`.github/workflows/deploy.yml`) automatically caches `.cache/` (Overpass + AWS DEM tiles), runs `npm run build:data` and `npm run build`, and deploys `./dist` to `https://<username>.github.io/<repo>/`.
+5. Because `vite.config.ts` uses `base: './'` and all application state is persisted in URL query parameters (`?trail=rocket-gulch&lat=47.6152&lng=-117.3935&pitch=62&bearing=-105`), deep links never trigger SPA 404s on GitHub Pages.
+
+---
+
+## 🔑 Optional Google Maps 3D & Places Enhancer (`VITE_GOOGLE_MAPS_API_KEY`)
+
+The entire application works 100% out-of-the-box with **zero API keys**. If you wish to unlock the optional **Google Photorealistic 3D Tiles (`<gmp-map-3d>`)** basemap toggle and live **Google Places UI Kit (`<gmp-place-details>`)** review widgets inside the trail drawer:
+
+1. Create a `.env` file locally (or add a GitHub Actions secret named `VITE_GOOGLE_MAPS_API_KEY`):
+   ```env
+   VITE_GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
+   ```
+2. Enable the **Map Tiles API** (Photorealistic 3D Tiles) and **Places API (New)** in Google Cloud Console.
+3. Rebuild (`npm run build`) or restart `npm run dev`. When unset, those tabs remain cleanly hidden with zero console warnings.

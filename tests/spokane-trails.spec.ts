@@ -1,0 +1,151 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { test, expect } from '@playwright/test';
+
+const SCREENSHOT_DIR = path.resolve(process.cwd(), 'artifacts', 'screenshots');
+
+test.beforeAll(() => {
+  fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
+});
+
+test.describe('Spokane Bluff & Basin 2.5D Trail Explorer — Visual & Functional Suite', () => {
+  test('Full E2E visual verification across all 5 Spokane trail explorer milestones', async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    const consoleErrors: string[] = [];
+
+    page.on('pageerror', (err) => {
+      pageErrors.push(err.message);
+    });
+
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const text = msg.text();
+        if (!text.includes('favicon')) {
+          consoleErrors.push(text);
+        }
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // MILESTONE 1: Desktop 1440x900 — Initial South Hill 2.5D Hero View & Rocket Gulch
+    // -------------------------------------------------------------------------
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/?trail=rocket-gulch', { waitUntil: 'networkidle' });
+
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+    await expect(page.getByTestId('active-origin-label')).toContainText('Rocket Market');
+    await expect(page.getByTestId('elevation-profile-card')).toBeVisible();
+    await expect(page.getByTestId('local-rules-card')).toContainText('Free ($0');
+
+    // Allow WebGL 2.5D DEM & Esri World Topo hillshade tiles to settle
+    await page.waitForTimeout(4200);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '01-south-hill-rocket-gulch-25d.png'),
+      fullPage: false,
+    });
+
+    // -------------------------------------------------------------------------
+    // MILESTONE 2: 2.5D Satellite-over-DEM Mode with Interactive Elevation Scrubbing
+    // -------------------------------------------------------------------------
+    await page.getByTestId('basemap-btn-satellite-25d').click();
+
+    // Hover along the SVG elevation profile to illuminate the 3D trailside puck
+    const svg = page.getByTestId('elevation-profile-svg');
+    const box = await svg.boundingBox();
+    if (box) {
+      await page.mouse.move(box.x + box.width * 0.55, box.y + box.height * 0.45);
+    }
+    await expect(page.getByTestId('floating-puck-telemetry')).toBeVisible();
+
+    await page.waitForTimeout(3800);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '02-satellite-3d-bluff-selected.png'),
+      fullPage: false,
+    });
+
+    await page.mouse.move(10, 10);
+
+    // -------------------------------------------------------------------------
+    // MILESTONE 3: DoorDash-Style Address Search & Proximity Re-Sorting
+    // -------------------------------------------------------------------------
+    await page.getByTestId('drawer-tab-trails-list').click();
+    await expect(page.getByTestId('closest-trails-list')).toBeVisible();
+
+    await page.getByTestId('explore-near-address-pill').click();
+    const addressDialog = page.getByTestId('address-search-dialog');
+    await expect(addressDialog).toBeVisible();
+
+    const searchInput = page.getByTestId('address-search-input');
+    await searchInput.fill('1702 S Grand Blvd, South Hill');
+    await page.waitForTimeout(550);
+
+    // Select 5 mi radius chip and choose Manito Park South Hill result
+    await page.getByTestId('radius-chip-5').click();
+    await page.getByTestId('address-result-0').click();
+    await expect(addressDialog).toBeHidden();
+    await expect(page.getByTestId('active-origin-label')).toContainText('Manito Park');
+
+    // Re-open the DoorDash-style search bar so both the South Hill search modal and re-sorted Closest Trails list are visible side-by-side
+    await page.getByTestId('explore-near-address-pill').click();
+    await expect(addressDialog).toBeVisible();
+    await page.waitForTimeout(1800);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '03-doordash-address-search.png'),
+      fullPage: false,
+    });
+
+    await page.getByTestId('radius-chip-all').click();
+    await page.getByTestId('close-address-modal').click();
+    await expect(addressDialog).toBeHidden();
+    await page.getByTestId('drawer-tab-overview').click();
+
+    // -------------------------------------------------------------------------
+    // MILESTONE 4: Little Spokane Rules ("NO Dogs, NO Bikes") & Trailhead Webcam Modal
+    // -------------------------------------------------------------------------
+    await page.getByTestId('basemap-btn-topo-25d').click();
+    await page.getByTestId('preset-pill-little-spokane').click();
+
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Knothead Valley');
+    await expect(page.getByTestId('trailhead-warning-badge')).toContainText(
+      'NO Dogs, NO Bikes, NO Horses'
+    );
+    await expect(page.getByTestId('pass-badge-pill')).toContainText('WA Discover Pass Required');
+
+    // Open Spokane County Trailhead Webcam Modal & select Iller Creek / Dishman Hills Cam
+    await page.getByTestId('open-webcam-modal-btn').click();
+    await expect(page.getByTestId('webcam-modal-dialog')).toBeVisible();
+    await page.getByTestId('webcam-item-iller-creek-cam').click();
+    await page.waitForTimeout(2200);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '04-little-spokane-rules-and-cams.png'),
+      fullPage: false,
+    });
+
+    // Close Webcam Modal
+    await page.getByTestId('close-webcam-modal').click();
+    await expect(page.getByTestId('webcam-modal-dialog')).toBeHidden();
+
+    // -------------------------------------------------------------------------
+    // MILESTONE 5: Mobile Responsive Viewport (390x844) with Bottom Sheet
+    // -------------------------------------------------------------------------
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByTestId('preset-pill-south-hill').click();
+    await page.waitForTimeout(2800);
+
+    await expect(page.getByTestId('mobile-sheet-toggle')).toBeVisible();
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '05-mobile-responsive-drawer.png'),
+      fullPage: false,
+    });
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
+});
