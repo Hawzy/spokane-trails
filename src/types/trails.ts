@@ -54,6 +54,7 @@ export type CorridorTier =
   | 'freeman_perimeter'
   | 'west_rim_latah_fishlake'
   | 'west_plains_scablands'
+  | 'south_hill_valley_corridor'
   | 'spokane_basin';
 
 export interface TrailheadMetadata {

@@ -331,6 +331,66 @@ const SOUTH_HILL_LANDMARKS = {
         coordinates: [-117.5325, 47.4156],
       },
     },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'South Hill Hub - 57th & Regal',
+        subtitle: 'Central Command Reference - 6301 S Regal Dog Park 0.4 mi S',
+        kind: 'market',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.3695, 47.6025],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'South Hill Dog Park (63rd & Regal)',
+        subtitle: '1.80 ac Fenced Off-Leash - Opened Oct 2024',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.3695, 47.5964],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Liberty Park $8M I-90 Land Bridge',
+        subtitle: '32.40 ac Park - Ben Burr & Underhill (19.29 ac) Connector',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.3887, 47.6520],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Appleway Trail Valley Greenway',
+        subtitle: '5.8 mi ($9.0M) - Class 1 & 2 E-Bikes OK - Restrooms Oct 16-Apr 14 Shut',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.2618, 47.6562],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Mirabeau Point & Centennial East',
+        subtitle: '55.51 ac Free TH (Zero Discover Pass) - Class 1 & 3 OK',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.2228, 47.6819],
+      },
+    },
   ],
 };
 

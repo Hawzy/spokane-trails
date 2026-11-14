@@ -160,20 +160,39 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
       bearing: 25,
     },
   },
+  {
+    id: 'valley-appleway',
+    label: 'Ben Burr, Appleway & Mirabeau Valley',
+    shortLabel: 'Valley / Appleway',
+    trailId: 'appleway-trail-valley-greenway',
+    trailheadId: 'appleway-trail-spokane-valley',
+    camera: {
+      center: [-117.2395, 47.6562],
+      zoom: 13.5,
+      pitch: 58,
+      bearing: 78,
+    },
+  },
 ];
 
 export const DEFAULT_ORIGIN: OriginLocation = {
-  label: 'South Hill — Rocket Market (E 43rd & Hatch)',
-  sublabel: '726 E 43rd Ave, Spokane, WA 99203',
-  lng: -117.39955,
-  lat: 47.61445,
+  label: 'South Hill Hub — 57th & Regal',
+  sublabel: 'E 57th Ave & S Regal St, Spokane, WA 99223',
+  lng: -117.3695,
+  lat: 47.6025,
 };
 
 export const ADDRESS_PRESETS: OriginLocation[] = [
   DEFAULT_ORIGIN,
   {
+    label: 'South Hill — Rocket Market (E 43rd & Hatch)',
+    sublabel: '726 E 43rd Ave, Spokane, WA 99203',
+    lng: -117.39955,
+    lat: 47.61445,
+  },
+  {
     label: 'Manito Park & Japanese Gardens',
-    sublabel: '1702 S Grand Blvd, South Hill, Spokane, WA',
+    sublabel: '1702 S Grand Blvd, South Hill, Spokane, WA 99203',
     lng: -117.4118,
     lat: 47.6372,
   },
@@ -184,8 +203,8 @@ export const ADDRESS_PRESETS: OriginLocation[] = [
     lat: 47.6608,
   },
   {
-    label: 'Spokane Valley — Sullivan & Sprague',
-    sublabel: '15400 E Sprague Ave, Spokane Valley, WA',
+    label: 'Spokane Valley — Appleway & Sullivan',
+    sublabel: '15400 E Sprague Ave, Spokane Valley, WA 99037',
     lng: -117.2395,
     lat: 47.6572,
   },
@@ -415,7 +434,205 @@ export const SPOKANE_LOCAL_PLACES: OriginLocation[] = [
     lng: -117.8303,
     lat: 47.3674,
   },
+  {
+    label: 'South Hill Dog Park (E 63rd & S Regal — 1.80 ac)',
+    sublabel: '6301 S Regal St, Spokane, WA 99223 (Opened Oct 2024)',
+    lng: -117.3695,
+    lat: 47.5964,
+  },
+  {
+    label: 'Liberty Park & Ben Burr Trailhead ($8M Land Bridge Site)',
+    sublabel: '1300 E 5th Ave / S Perry St, Spokane, WA 99202 (32.40 ac)',
+    lng: -117.3887,
+    lat: 47.6520,
+  },
+  {
+    label: 'Underhill Park — Ben Burr SE Bluff Trailhead',
+    sublabel: '2910 E Hartson Ave, Spokane, WA 99202 (19.29 ac)',
+    lng: -117.3682,
+    lat: 47.6497,
+  },
+  {
+    label: 'Lincoln Park (Upper & Lower — 57.92 ac)',
+    sublabel: '2221 E Southeast Blvd / E 17th Ave, Spokane, WA 99203',
+    lng: -117.3775,
+    lat: 47.6382,
+  },
+  {
+    label: 'Edwidge Woldson Park & Tiger Trail (Cliff Park Rim)',
+    sublabel: '2025 S Bernard St / W 13th Ave, Spokane, WA 99203 (12.60 ac)',
+    lng: -117.4165,
+    lat: 47.6435,
+  },
+  {
+    label: 'Appleway Trail — University Gateway & Balfour Park',
+    sublabel: 'S University Rd & E Sprague Ave, Spokane Valley, WA 99206',
+    lng: -117.2618,
+    lat: 47.6562,
+  },
+  {
+    label: 'Mirabeau Point Park & Centennial Trail East (Free TH)',
+    sublabel: '2426 N Discovery Pl, Spokane Valley, WA 99216 (55.51 ac)',
+    lng: -117.2228,
+    lat: 47.6819,
+  },
+  {
+    label: 'MacKenzie Natural Area & Idaho Rd Free Bypass (Liberty Lake)',
+    sublabel: 'S Idaho Rd & S Zephyr Rd, Liberty Lake, WA 99019 (110 ac Free)',
+    lng: -117.0718,
+    lat: 47.6395,
+  },
 ];
+
+export type CompassDirection = 'HERE' | 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
+
+const COMPASS_SECTORS: Array<{ dir: Exclude<CompassDirection, 'HERE'>; arrow: string }> = [
+  { dir: 'N', arrow: '↑' },
+  { dir: 'NE', arrow: '↗' },
+  { dir: 'E', arrow: '→' },
+  { dir: 'SE', arrow: '↘' },
+  { dir: 'S', arrow: '↓' },
+  { dir: 'SW', arrow: '↙' },
+  { dir: 'W', arrow: '←' },
+  { dir: 'NW', arrow: '↖' },
+];
+
+export type SouthHillAreaId =
+  | 'south_hill_core'
+  | 'dishman_tower_east'
+  | 'valley_saltese_liberty'
+  | 'mica_freeman_palouse'
+  | 'west_rim_fishlake'
+  | 'scablands_turnbull_sw'
+  | 'north_basin_mt_spokane'
+  | 'idaho_stateline_cda';
+
+export interface SouthHillAreaMeta {
+  id: SouthHillAreaId;
+  shortLabel: string;
+  label: string;
+  compassHint: string;
+  summary: string;
+}
+
+export const SOUTH_HILL_AREAS: SouthHillAreaMeta[] = [
+  {
+    id: 'south_hill_core',
+    shortLabel: 'South Hill & I-90 Bluff',
+    label: 'South Hill Core, High Drive, Manito & Ben Burr',
+    compassHint: '0–12m • N/NW',
+    summary:
+      '57th & Regal backyard: Hazel’s Creek, High Drive Bluff, Rocket Gulch, Manito (85 ac), Tiger Trail & Ben Burr / Liberty Park',
+  },
+  {
+    id: 'dishman_tower_east',
+    shortLabel: 'Dishman, Glenrose & Caro',
+    label: 'Dishman Hills, Glenrose, Iller Cr & Camp Caro',
+    compassHint: '8–16m • E/SE',
+    summary:
+      'Glenrose Cliffs, Phillips Creek, Iller Creek / Rocks of Sharon, Stevens Creek, Wilson CA & 530-ac Camp Caro',
+  },
+  {
+    id: 'valley_saltese_liberty',
+    shortLabel: 'Valley, Saltese & Liberty Lk',
+    label: 'Appleway Greenway, Mirabeau, Saltese & Liberty Lake',
+    compassHint: '14–26m • NE/E',
+    summary:
+      'Appleway 5.8-mi Greenway, Mirabeau / Centennial East, Saltese Uplands (606 ac) & Liberty Lake / MacKenzie',
+  },
+  {
+    id: 'mica_freeman_palouse',
+    shortLabel: 'Mica Peak, Freeman & Slavin',
+    label: 'Mica Peak, Slavin CA & Freeman Palouse',
+    compassHint: '16–32m • SE/S',
+    summary:
+      'Mica Peak Belmont Rd (3,295 ac), Slavin CA (628 ac) & Valleyford / Rockford Palouse backroads',
+  },
+  {
+    id: 'west_rim_fishlake',
+    shortLabel: 'West Rim, Gorge & Fish Lake',
+    label: 'High Bridge, Finch, Thorpe, Palisades & Fish Lake',
+    compassHint: '11–20m • W/NW',
+    summary:
+      'People’s Park / Sandifur Bridge, Finch Arboretum, Thorpe, Palisades / Mystic Falls & Fish Lake Rail-Trail',
+  },
+  {
+    id: 'scablands_turnbull_sw',
+    shortLabel: 'Turnbull, Cheney & Scablands',
+    label: 'Columbia Plateau, Cheney Wetlands, Turnbull & Fishtrap',
+    compassHint: '22–44m • SW',
+    summary:
+      'Columbia Plateau MP 365–342, Cheney Wetlands, Turnbull NWR (3,300-ac public zone) & BLM Fishtrap / Hog Canyon',
+  },
+  {
+    id: 'north_basin_mt_spokane',
+    shortLabel: 'Beacon, Riverside & Mt. Spokane',
+    label: 'Beacon Hill, Riverside SP, Little Spokane & Mt. Spokane',
+    compassHint: '18–48m • N/NE',
+    summary:
+      'Beacon Hill MTB, Bowl & Pitcher, Little Spokane Knothead, Antoine Peak & Mount Spokane (5,883 ft)',
+  },
+  {
+    id: 'idaho_stateline_cda',
+    shortLabel: 'State Line, Post Falls & CdA (ID)',
+    label: 'Gateway State Line, Post Falls, Blossom Mtn & CdA',
+    compassHint: '28–52m • E',
+    summary:
+      'Gateway / NICT, Post Falls Forest & Q’emiln Gorge, Blossom Mtn, Cougar Bay, Tubbs Hill & Heyburn SP',
+  },
+];
+
+const TRAILHEAD_AREA_MAP: Record<string, SouthHillAreaId> = {
+  'rocket-gulch-market': 'south_hill_core',
+  'high-drive-polly-judd': 'south_hill_core',
+  'moran-south-hill-greenways': 'south_hill_core',
+  'manito-cannon-woldson-parks': 'south_hill_core',
+  'ben-burr-underhill-liberty': 'south_hill_core',
+
+  'dishman-hills-iller-creek': 'dishman_tower_east',
+  'dishman-stevens-creek': 'dishman_tower_east',
+  'wilson-conservation-dhc': 'dishman_tower_east',
+  'dishman-glenrose-phillips': 'dishman_tower_east',
+  'dishman-camp-caro-sargent': 'dishman_tower_east',
+  'spokane-temple-browns-pines': 'dishman_tower_east',
+
+  'appleway-trail-spokane-valley': 'valley_saltese_liberty',
+  'mirabeau-centennial-valley-east': 'valley_saltese_liberty',
+  'saltese-uplands-morrow': 'valley_saltese_liberty',
+  'liberty-lake-regional': 'valley_saltese_liberty',
+
+  'mica-peak-belmont': 'mica_freeman_palouse',
+  'valleyford-freeman-palouse': 'mica_freeman_palouse',
+  'slavin-conservation-area': 'mica_freeman_palouse',
+
+  'high-bridge-peoples-sandifur': 'west_rim_fishlake',
+  'thorpe-trolley-west-us195': 'west_rim_fishlake',
+  'finch-arboretum-sunset': 'west_rim_fishlake',
+  'palisades-indian-canyon': 'west_rim_fishlake',
+  'fish-lake-trail-milton': 'west_rim_fishlake',
+
+  'fish-lake-columbia-plateau': 'scablands_turnbull_sw',
+  'cheney-wetlands-ewu': 'scablands_turnbull_sw',
+  'turnbull-nwr-cheney': 'scablands_turnbull_sw',
+  'fishtrap-medical-lake-blm': 'scablands_turnbull_sw',
+
+  'beacon-hill-camp-sekani': 'north_basin_mt_spokane',
+  'riverside-bowl-and-pitcher': 'north_basin_mt_spokane',
+  'little-spokane-knothead': 'north_basin_mt_spokane',
+  'antoine-peak-west': 'north_basin_mt_spokane',
+  'mt-spokane-selkirk': 'north_basin_mt_spokane',
+
+  'heyburn-chatcolet-plummer': 'idaho_stateline_cda',
+  'cougar-bay-blackwell-cda': 'idaho_stateline_cda',
+  'tubbs-hill-cda': 'idaho_stateline_cda',
+  'mica-peak-idaho-blossom': 'idaho_stateline_cda',
+  'post-falls-community-forest': 'idaho_stateline_cda',
+  'gateway-stateline-nict': 'idaho_stateline_cda',
+};
+
+export function classifySouthHillArea(trailheadId: string): SouthHillAreaId {
+  return TRAILHEAD_AREA_MAP[trailheadId] || 'south_hill_core';
+}
 
 export function getTrailStartLngLat(feature: TrailFeature): [number, number] {
   const first = feature.geometry.coordinates[0] || [-117.39927, 47.61374, 711];
@@ -437,11 +654,24 @@ export function computeProximityStats(origin: OriginLocation, targetLngLat: [num
   const driveMins = Math.max(1, Math.round((roadMiles / 26) * 60 + 1));
   const bikeMins = Math.max(2, Math.round((roadMiles / 12) * 60));
   const walkMins = Math.max(3, Math.round(((straightMiles * 1.15) / 3.1) * 60));
+
+  const bearingDeg = (Math.round(turf.bearing(from, to)) + 360) % 360;
+  let compassDir: CompassDirection = 'HERE';
+  let compassArrow = '•';
+  if (straightMiles >= 0.2) {
+    const sector = COMPASS_SECTORS[Math.floor((bearingDeg + 22.5) / 45) % 8];
+    compassDir = sector.dir;
+    compassArrow = sector.arrow;
+  }
+
   return {
     distanceMi: Number(straightMiles.toFixed(1)),
     driveMins,
     bikeMins,
     walkMins,
+    bearingDeg,
+    compassDir,
+    compassArrow,
   };
 }
 

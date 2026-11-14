@@ -15,6 +15,7 @@ import {
   Navigation,
   Orbit,
   Play,
+  Radar,
   ShieldCheck,
   Sparkles,
   Square,
@@ -30,10 +31,12 @@ import type {
   TrailheadMetadata,
 } from '../types/trails';
 import {
+  classifySouthHillArea,
   computeProximityStats,
   downloadTrailGpx,
   estimateActivityStats,
   getTrailStartLngLat,
+  type CompassDirection,
 } from '../utils/geo';
 import { fetchSpokaneTelemetry } from '../utils/telemetry';
 import { ElevationProfileChart } from './ElevationProfileChart';
@@ -44,9 +47,24 @@ interface TrailWithDistance {
   driveMins: number;
   bikeMins: number;
   walkMins: number;
+  bearingDeg?: number;
+  compassDir?: CompassDirection;
+  compassArrow?: string;
 }
 
-type VibeFilter = 'all' | 'featured' | 'freeman' | 'idaho' | 'west' | 'dogs' | 'mtb' | 'free' | 'shaded';
+type VibeFilter =
+  | 'all'
+  | 'featured'
+  | 'south_hill'
+  | 'valley'
+  | 'freeman'
+  | 'idaho'
+  | 'west'
+  | 'dogs'
+  | 'mtb'
+  | 'free'
+  | 'shaded';
+type DrawerSortMode = 'drive' | 'short' | 'climb' | 'flat';
 
 interface TrailDrawerProps {
   trailsWithDistance: TrailWithDistance[];
@@ -59,6 +77,7 @@ interface TrailDrawerProps {
   onOpenAddressModal: () => void;
   onOpenWebcamModal: (trailheadId?: string) => void;
   onOpenCorridorGuide?: () => void;
+  onOpenCommandCenter?: () => void;
   hoverProfilePoint: ElevationProfilePoint | null;
   onHoverProfilePoint: (pt: ElevationProfilePoint | null) => void;
   onFocusWaypoint?: (pt: ElevationProfilePoint) => void;
@@ -114,6 +133,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
   onOpenAddressModal,
   onOpenWebcamModal,
   onOpenCorridorGuide,
+  onOpenCommandCenter,
   hoverProfilePoint,
   onHoverProfilePoint,
   onFocusWaypoint,
@@ -126,6 +146,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
   const [activeTab, setActiveTab] = useState<'overview' | 'trails-list' | 'conditions'>('overview');
   const [activityMode, setActivityMode] = useState<ActivityMode>('hike');
   const [vibeFilter, setVibeFilter] = useState<VibeFilter>('all');
+  const [drawerSort, setDrawerSort] = useState<DrawerSortMode>('drive');
   const [telemetry, setTelemetry] = useState<LiveTelemetry>({
     loading: true,
     tempF: 54,
@@ -169,6 +190,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
 
   const vibeCounts = useMemo(() => {
     let featured = 0;
+    let south_hill = 0;
+    let valley = 0;
     let freeman = 0;
     let idaho = 0;
     let west = 0;
@@ -178,7 +201,17 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     let shaded = 0;
     for (const { trail } of trailsWithDistance) {
       const th = trailheadById.get(trail.properties.trailhead_id);
+      const areaId = classifySouthHillArea(trail.properties.trailhead_id);
       if (trail.properties.hero) featured++;
+      if (
+        (th && th.corridor_tier === 'south_hill_valley_corridor') ||
+        areaId === 'south_hill_core'
+      ) {
+        south_hill++;
+      }
+      if (areaId === 'valley_saltese_liberty' || areaId === 'dishman_tower_east') {
+        valley++;
+      }
       if (
         th &&
         (th.corridor_tier === 'freeman_sd_358' ||
@@ -204,6 +237,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     return {
       all: trailsWithDistance.length,
       featured,
+      south_hill,
+      valley,
       freeman,
       idaho,
       west,
@@ -215,9 +250,19 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
   }, [trailsWithDistance, trailheadById]);
 
   const filteredClosestTrails = useMemo(() => {
-    return trailsWithDistance.filter(({ trail }) => {
+    const filtered = trailsWithDistance.filter(({ trail }) => {
       const th = trailheadById.get(trail.properties.trailhead_id);
+      const areaId = classifySouthHillArea(trail.properties.trailhead_id);
       if (vibeFilter === 'featured') return trail.properties.hero;
+      if (vibeFilter === 'south_hill') {
+        return (
+          (th ? th.corridor_tier === 'south_hill_valley_corridor' : false) ||
+          areaId === 'south_hill_core'
+        );
+      }
+      if (vibeFilter === 'valley') {
+        return areaId === 'valley_saltese_liberty' || areaId === 'dishman_tower_east';
+      }
       if (vibeFilter === 'freeman') {
         return th
           ? th.corridor_tier === 'freeman_sd_358' ||
@@ -241,7 +286,18 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
       if (vibeFilter === 'shaded') return th ? th.shade_pct >= 62 : false;
       return true;
     });
-  }, [trailsWithDistance, trailheadById, vibeFilter]);
+
+    if (drawerSort === 'drive') return filtered;
+    const sorted = [...filtered];
+    sorted.sort((a, b) => {
+      if (drawerSort === 'short') return a.trail.properties.length_mi - b.trail.properties.length_mi;
+      if (drawerSort === 'climb') {
+        return b.trail.properties.elevation_gain_ft - a.trail.properties.elevation_gain_ft;
+      }
+      return a.trail.properties.max_grade_pct - b.trail.properties.max_grade_pct;
+    });
+    return sorted;
+  }, [trailsWithDistance, trailheadById, vibeFilter, drawerSort]);
 
   if (!selectedTrail || !selectedTrailhead) return null;
 
@@ -754,20 +810,34 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
         {/* TAB 2: EXPLORE CLOSEST TRAILS + 1-CLICK VIBE & COMPANION FILTERS */}
         {activeTab === 'trails-list' && (
           <div data-testid="closest-trails-list" className="space-y-2.5">
-            <div className="flex items-center justify-between rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs">
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5 text-xs">
               <div className="min-w-0">
                 <div className="text-[10px] uppercase font-semibold text-amber-300">
                   Sorted Closest To Home Base Pin:
                 </div>
                 <div className="font-bold text-white truncate">{origin.label}</div>
               </div>
-              <button
-                type="button"
-                onClick={onOpenAddressModal}
-                className="rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-basalt-950 hover:bg-amber-400 transition shrink-0"
-              >
-                Change Pin
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {onOpenCommandCenter && (
+                  <button
+                    type="button"
+                    data-testid="drawer-open-command-center-btn"
+                    onClick={onOpenCommandCenter}
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-2 py-1 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/30 transition"
+                    title="Open South Hill Radial Command Center Table"
+                  >
+                    <Radar className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span>Command Center</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onOpenAddressModal}
+                  className="rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-basalt-950 hover:bg-amber-400 transition shrink-0"
+                >
+                  Change Pin
+                </button>
+              </div>
             </div>
 
             {/* AllTrails-Style Interactive Vibe & Companion Filter Chips with Live Counts */}
@@ -776,6 +846,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                 [
                   { id: 'all', label: `All (${vibeCounts.all})` },
                   { id: 'featured', label: `⭐ Featured (${vibeCounts.featured})` },
+                  { id: 'south_hill', label: `⛰️ South Hill / I-90 (${vibeCounts.south_hill})` },
+                  { id: 'valley', label: `🏞️ Valley / Saltese (${vibeCounts.valley})` },
                   { id: 'freeman', label: `🧭 Palouse / FSD (${vibeCounts.freeman})` },
                   { id: 'idaho', label: `🌲 West CdA / ID (${vibeCounts.idaho})` },
                   { id: 'west', label: `🦅 West / Scablands (${vibeCounts.west})` },
@@ -804,8 +876,42 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
               })}
             </div>
 
+            {/* Fast Sort Strip */}
+            <div
+              className="grid grid-cols-4 gap-1 rounded-xl border border-slate-800/90 bg-basalt-950/80 p-1 text-[10.5px]"
+              role="group"
+              aria-label="Fast sort nearby trails"
+            >
+              {(
+                [
+                  ['drive', 'Closest'],
+                  ['short', 'Quickest'],
+                  ['climb', 'Most Climb'],
+                  ['flat', 'Flattest'],
+                ] as Array<[DrawerSortMode, string]>
+              ).map(([mode, label]) => {
+                const active = drawerSort === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    data-testid={`drawer-sort-${mode}`}
+                    aria-pressed={active}
+                    onClick={() => setDrawerSort(mode)}
+                    className={`rounded-lg py-1 font-bold transition ${
+                      active
+                        ? 'bg-amber-400 text-basalt-950'
+                        : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+
             <div className="space-y-1.5">
-              {filteredClosestTrails.slice(0, 35).map(({ trail, distanceMi, driveMins }) => {
+              {filteredClosestTrails.slice(0, 35).map(({ trail, distanceMi, driveMins, compassDir, compassArrow }) => {
                 const isSelected = trail.properties.id === selectedTrail.properties.id;
                 const th = trailheadById.get(trail.properties.trailhead_id);
                 const est = estimateActivityStats(
@@ -813,6 +919,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                   activityMode,
                   th ? th.rules.bikes_allowed : true
                 );
+                const zoneLabel = trail.properties.zone.replace(/#(\d+)/g, '$1');
                 return (
                   <button
                     key={trail.properties.id}
@@ -836,11 +943,13 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                         <span className="text-xs font-bold truncate">{trail.properties.name}</span>
                       </div>
                       <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono font-semibold text-emerald-300 shrink-0">
-                        {distanceMi} mi
+                        {compassArrow ? `${compassArrow} ` : ''}
+                        {distanceMi} mi {compassDir && compassDir !== 'HERE' ? `${compassDir} ` : ''}•{' '}
+                        {driveMins}m
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-[11px] text-slate-400 mt-1">
-                      <span className="truncate">{trail.properties.zone}</span>
+                      <span className="truncate">{zoneLabel}</span>
                       <span className="font-mono shrink-0">
                         {trail.properties.length_mi} mi • +{trail.properties.elevation_gain_ft}&apos; •{' '}
                         {est.allowed ? est.formattedTime : `${driveMins}m drive`}

@@ -8,6 +8,7 @@ import {
   MapPin,
   Moon,
   Mountain,
+  Radar,
   RotateCw,
   ShieldAlert,
   Sliders,
@@ -40,6 +41,7 @@ import { TrailDrawer } from './components/TrailDrawer';
 import { AddressSearchModal } from './components/AddressSearchModal';
 import { WebcamModal } from './components/WebcamModal';
 import { CorridorGuideModal } from './components/CorridorGuideModal';
+import { CommandCenterModal } from './components/CommandCenterModal';
 
 function parseInitialUrlParams() {
   const params = new URLSearchParams(window.location.search);
@@ -102,6 +104,7 @@ export const App: React.FC = () => {
   const [isAddressModalOpen, setIsAddressModalOpen] = useState<boolean>(false);
   const [isWebcamModalOpen, setIsWebcamModalOpen] = useState<boolean>(false);
   const [isCorridorGuideOpen, setIsCorridorGuideOpen] = useState<boolean>(false);
+  const [isCommandCenterOpen, setIsCommandCenterOpen] = useState<boolean>(false);
   const [webcamModalTrailheadId, setWebcamModalTrailheadId] = useState<string | undefined>(
     undefined
   );
@@ -126,6 +129,18 @@ export const App: React.FC = () => {
   useEffect(() => {
     fetchSpokaneTelemetry(origin.lat, origin.lng, 2350).then(setHeaderTelemetry);
   }, [origin.lat, origin.lng]);
+
+  // Ctrl+K / Cmd+K toggles South Hill Command Center
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsCommandCenterOpen((v) => !v);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   // Load static 3D trails GeoJSON, private trails GeoJSON, and trailheads metadata (relative paths for GitHub Pages)
   useEffect(() => {
@@ -343,7 +358,7 @@ export const App: React.FC = () => {
               className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-basalt-950/90 px-2.5 py-1 text-left hover:border-amber-400 hover:bg-basalt-950 transition group"
             >
               <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0 group-hover:scale-110 transition-transform" />
-              <div className="min-w-0 max-w-[175px] sm:max-w-[195px]">
+              <div className="min-w-0 max-w-[150px] sm:max-w-[168px]">
                 <div className="text-[9.5px] uppercase tracking-wider font-semibold text-amber-300/90 leading-none">
                   Explore Near {radiusMiles ? `• ≤${radiusMiles} mi` : 'Address'}
                 </div>
@@ -377,6 +392,19 @@ export const App: React.FC = () => {
                   Sunset {goldenHourInfo.sunsetStr}
                 </div>
               </div>
+            </button>
+
+            {/* South Hill Command Center Hub Button */}
+            <button
+              type="button"
+              data-testid="open-command-center-btn"
+              aria-haspopup="dialog"
+              onClick={() => setIsCommandCenterOpen(true)}
+              className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 hover:border-emerald-300 hover:bg-emerald-500/25 transition shrink-0 whitespace-nowrap"
+              title="Open South Hill Radial Command Center & Sortable Dispatcher (Ctrl+K)"
+            >
+              <Radar className="h-3.5 w-3.5 text-emerald-300 shrink-0" aria-hidden="true" />
+              <span>Hub Sort</span>
             </button>
 
             {/* WA/ID Cross-Corridor 2026–2027 Field Guide Button */}
@@ -731,6 +759,7 @@ export const App: React.FC = () => {
           setIsWebcamModalOpen(true);
         }}
         onOpenCorridorGuide={() => setIsCorridorGuideOpen(true)}
+        onOpenCommandCenter={() => setIsCommandCenterOpen(true)}
         hoverProfilePoint={hoverProfilePoint}
         onHoverProfilePoint={setHoverProfilePoint}
         onFocusWaypoint={(pt) => {
@@ -785,6 +814,18 @@ export const App: React.FC = () => {
       <CorridorGuideModal
         isOpen={isCorridorGuideOpen}
         onClose={() => setIsCorridorGuideOpen(false)}
+        onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
+      />
+
+      {/* SOUTH HILL COMMAND CENTER RADIAL DISPATCHER MODAL */}
+      <CommandCenterModal
+        isOpen={isCommandCenterOpen}
+        onClose={() => setIsCommandCenterOpen(false)}
+        trailsWithDistance={trailsWithDistance}
+        trailheads={trailheads}
+        origin={origin}
+        onSelectOrigin={handleSelectOrigin}
+        onOpenAddressModal={() => setIsAddressModalOpen(true)}
         onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
       />
     </div>

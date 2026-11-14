@@ -26,6 +26,7 @@ import {
   SEASONAL_ACCESS_CALENDAR,
   SOUTHWEST_AGENCY_SPLITS,
   SOUTHWEST_TRANSECTS_AND_SUBTRAILS,
+  SOUTH_HILL_VALLEY_SUBTRAILS,
   type CalendarMonthStatus,
   type CorridorRouteBenchmark,
 } from '../data/palouseFreemanGuide';
@@ -54,10 +55,11 @@ type BenchmarkFilter =
   | 'old_palouse_gateway'
   | 'west_rim_latah_fishlake'
   | 'west_plains_scablands'
+  | 'south_hill_valley_corridor'
   | 'bikes'
   | 'equestrian';
 type BenchmarkSort = 'distance' | 'climb' | 'grade';
-type ZoneFilter = 'all' | 4 | 5 | 1 | 2 | 3 | 6 | 7;
+type ZoneFilter = 'all' | 4 | 5 | 1 | 2 | 3 | 6 | 7 | 8;
 
 function StatusGlyph({ status }: { status: CalendarMonthStatus }) {
   if (status === 'open') {
@@ -154,6 +156,7 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
       if (benchmarkFilter === 'old_palouse_gateway') return r.tier === 'old_palouse_gateway';
       if (benchmarkFilter === 'west_rim_latah_fishlake') return r.tier === 'west_rim_latah_fishlake';
       if (benchmarkFilter === 'west_plains_scablands') return r.tier === 'west_plains_scablands';
+      if (benchmarkFilter === 'south_hill_valley_corridor') return r.tier === 'south_hill_valley_corridor';
       if (benchmarkFilter === 'bikes') return r.bikesAllowed;
       if (benchmarkFilter === 'equestrian') return r.equestrianFriendly;
       return true;
@@ -507,6 +510,7 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                       ['old_palouse_gateway', 'Old Palouse Corridor (6)'],
                       ['west_rim_latah_fishlake', 'Corridor 3: West Rim & Fish Lake (6)'],
                       ['west_plains_scablands', 'Corridor 4: Scablands & Turnbull (6)'],
+                      ['south_hill_valley_corridor', 'Corridor 5: South Hill–Valley–Mt. Spokane (7)'],
                       [
                         'bikes',
                         `Bikes Permitted (${CORRIDOR_BENCHMARK_ROUTES.filter((r) => r.bikesAllowed).length})`,
@@ -582,6 +586,8 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                       ? 'border-amber-500/45 bg-amber-500/15 text-amber-200'
                       : route.tier === 'west_plains_scablands'
                       ? 'border-orange-500/45 bg-orange-500/15 text-orange-200'
+                      : route.tier === 'south_hill_valley_corridor'
+                      ? 'border-teal-500/45 bg-teal-500/15 text-teal-200'
                       : 'border-slate-600 bg-slate-800/80 text-slate-200';
                   const barTone =
                     route.tier === 'west_cda_stateline_id'
@@ -596,6 +602,8 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                       ? 'bg-amber-400'
                       : route.tier === 'west_plains_scablands'
                       ? 'bg-orange-400'
+                      : route.tier === 'south_hill_valley_corridor'
+                      ? 'bg-teal-400'
                       : 'bg-slate-400';
 
                   return (
@@ -695,6 +703,7 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                       [3, 'Zone 3: Perimeter Preserves (4)'],
                       [6, 'Corridor 3: West Rim / Latah / Fish Lake (8)'],
                       [7, 'Corridor 4: Cheney / Turnbull / Fishtrap (7)'],
+                      [8, 'Zone 8: South Hill → Valley & Mt. Spokane (7)'],
                     ] as Array<[ZoneFilter, string]>
                   ).map(([z, label]) => (
                     <button
@@ -904,6 +913,52 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                               type="button"
                               onClick={() => jumpToTrail(sub.trailId)}
                               className="min-h-[26px] rounded border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-200 hover:bg-amber-500/30"
+                            >
+                              Fly
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
+
+              {/* Progressive Disclosure <details> for South Hill -> Valley & I-90 Capital Projects (4 rows) */}
+              <details className="rounded-xl border border-slate-800 bg-basalt-900/70 p-3.5" open>
+                <summary className="cursor-pointer select-none text-xs font-extrabold text-teal-300 hover:text-teal-200">
+                  South Hill, Camp Caro 9-Loop NRCA &amp; 2026–2030 I-90 / Valley Capital Projects
+                </summary>
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label="South Hill, Camp Caro, and I-90 Spokane Valley sub-trails and capital projects"
+                  className="mt-3 overflow-x-auto rounded-lg border border-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <table className="w-full min-w-[700px] border-collapse text-left text-[11px]">
+                    <thead>
+                      <tr className="border-b border-slate-800 bg-basalt-950 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                        <th scope="col" className="px-3 py-2">Corridor / Capital Project</th>
+                        <th scope="col" className="px-3 py-2">Distance &amp; Profile</th>
+                        <th scope="col" className="px-3 py-2">Allowed Uses &amp; Status</th>
+                        <th scope="col" className="px-3 py-2">2026–2030 Rules &amp; Free Bypasses</th>
+                        <th scope="col" className="px-3 py-2 text-right">Map</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/80">
+                      {SOUTH_HILL_VALLEY_SUBTRAILS.map((sub) => (
+                        <tr key={sub.id} className="align-top">
+                          <th scope="row" className="px-3 py-2 font-bold text-white">
+                            {sub.name}
+                          </th>
+                          <td className="px-3 py-2 text-slate-300">{sub.distanceAndProfile}</td>
+                          <td className="px-3 py-2 text-slate-300">{sub.trailTypeAndDirection}</td>
+                          <td className="px-3 py-2 text-slate-200">{sub.accessRulesAndHighlights}</td>
+                          <td className="px-3 py-2 text-right">
+                            <button
+                              type="button"
+                              onClick={() => jumpToTrail(sub.trailId)}
+                              className="min-h-[26px] rounded border border-teal-500/40 bg-teal-500/15 px-2 py-0.5 text-[10px] font-bold text-teal-200 hover:bg-teal-500/30"
                             >
                               Fly
                             </button>

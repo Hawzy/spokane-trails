@@ -375,29 +375,32 @@ export const SPOKANE_TRAILHEADS = [
       pitch: 62,
       bearing: 155,
     },
-    pass_required: 'Seasonal County Fee ($10/day Mid-May–Sept at Zephyr Rd; $0 Off-Season / Idaho Rd)',
+    pass_required:
+      'Zephyr Lot: $10/day ($70/yr) Mid-May–Sept (Discover Pass NOT Valid) • Idaho Rd & 110-Ac MacKenzie: Free ($0) All Year',
     pass_type: 'seasonal_county',
     pass_details:
-      '$10/day ($70/yr) Spokane County Parks fee mid-May–Sept at 3707 S Zephyr Rd main lot ($0 free off-season and year-round at Idaho Rd & MacKenzie THs; WA Discover Pass NOT valid). Free online permit req. for Hughes Cabin / campground.',
+      '$10/day ($70 annual Spokane County Pass) mid-May–Sept at 3707 S Zephyr Rd main lot — Washington State Discover Pass is NOT valid at Liberty Lake Regional Park, and Zephyr gates close Sept 27, 2026–Spring 2027. FREE year-round bypass ($0): park at S Idaho Rd or 110-ac MacKenzie Natural Area. Free online permit required for Camp Hughes backcountry camping (campfires prohibited). Nearby Liberty Lake ORV Park (340 ac) reopened Oct 16, 2026.',
     rules: {
       dogs: 'Allowed (Leash Required)',
       dogs_allowed: true,
       bikes: 'Allowed (Edith Hansen & Split Creek Loop)',
       bikes_allowed: true,
       horses: 'Allowed',
-      warning_badge: 'Mid-May–Sept: $10/day County Fee at Zephyr Lot (Idaho Rd Free)',
+      warning_badge:
+        'Mid-May–Sep: $10/day Zephyr (Discover Pass Invalid) • Free Year-Round at Idaho Rd / MacKenzie • ORV Reopened Oct 16, 2026',
     },
-    post_hike_poi: 'Old-growth western red cedars (87-ac Cedar Grove), Split Creek & Hughes Cabin.',
+    post_hike_poi: 'Old-growth western red cedars (87-ac Cedar Grove), Split Creek waterfalls, Hughes Cabin & 340-ac ORV Park.',
     summary:
-      '~2,722 GIS ac Park + 87-ac Cedar Grove Conservation Area in Central Valley SD #356: 8.4-mi Liberty Lake loop (1,500 ft gain) connecting across Mica Peak’s 6.0-mile park line.',
+      '~2,722 GIS ac Park + 87-ac Cedar Grove CA + 110-ac MacKenzie Natural Area (3.6-mi / 508-ft Split Creek loop; 8.4-mi / 1,500-ft Liberty Lake Loop; Camp Hughes free permit camp) connecting across Mica Peak’s 6.0-mile park line.',
     surface: 'Cedar boardwalks, rooty forest singletrack & mountain granite',
     shade_pct: 84,
-    corridor_tier: 'freeman_perimeter',
+    corridor_tier: 'south_hill_valley_corridor',
     school_district: 'Central Valley SD #356',
-    address: '3707 S Zephyr Rd, Liberty Lake, WA 99019',
-    acreage_label: '~2,722 ac Park + 87 ac Cedar Grove CA',
+    address: '3707 S Zephyr Rd (Fee) / S Idaho Rd & MacKenzie Natural Area (Free Year-Round)',
+    acreage_label: '~2,722 ac Park + 87 ac Cedar Grove + 110 ac MacKenzie + 340 ac ORV Park',
     land_manager: 'Spokane County Parks',
-    seasonal_status_2026: '$10/day Zephyr lot mid-May–Sept; County restrooms closed Sept 27–Spring 2027',
+    seasonal_status_2026:
+      'Zephyr $10 May–Sep (gates close Sept 27, 2026–Spring 2027); Idaho Rd / MacKenzie free year-round; ORV Park reopened Oct 16, 2026',
     ebike_rule: 'Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle',
     google_place_id: 'ChIJf7p1h34pY1MR0b1c2D3e4fG',
     links: {
@@ -441,23 +444,29 @@ export const SPOKANE_TRAILHEADS = [
       bearing: 70,
     },
     pass_required:
-      'Seasonal: Apr 1–Nov 30 Discover Pass ($45/yr) | Dec 1–Mar 31 WA Sno-Park Permit ($25/day)',
+      'Seasonal: Apr 1–Nov 30 Discover Pass ($45/yr or $10/day) | Dec 1–Mar 31 WA Sno-Park Permit ($25/day)',
     pass_type: 'seasonal_snopark',
     pass_details:
-      'Apr 1–Nov 30: WA Discover Pass ($45/yr or $10/day). Dec 1–Mar 31: WA Sno-Park Permit ($25/day or $50 seasonal + $70 Groomed Sticker required at Selkirk Lodge Nordic Center).',
+      'Apr 1–Nov 30: WA Discover Pass ($45/yr or $10/day). Dec 1–Mar 31: WA Sno-Park Permit ($25/day or $50 seasonal + $70 Groomed Sticker required at Selkirk Lodge Nordic Center). IEP Selkirk Lodge boundary gate is closed to public vehicles; winter IEP Nordic ski trails are exempt from IEP permits.',
     rules: {
       dogs: 'Allowed Summer; Prohibited on Groomed Nordic Trails Dec–Mar',
       dogs_allowed: true,
       bikes: 'Allowed (World-Class Subalpine Singletrack)',
       bikes_allowed: true,
       horses: 'Allowed on Kit Carson Loop',
-      warning_badge: 'Seasonal Pass Shift: Discover Pass (Apr–Nov) / Sno-Park Permit (Dec–Mar)',
+      warning_badge:
+        'Largest WA State Park (13,919 ac) • Discover Pass (Apr–Nov) / Sno-Park (Dec–Mar) • Winter IEP Nordic Trails Exempt',
     },
-    post_hike_poi: 'Historic 1933 stone CCC Vista House at 5,883 ft summit & Selkirk Lodge.',
+    post_hike_poi: 'Historic 1933 stone CCC Vista House at 5,883 ft summit, Kit Carson overlook (5,282 ft) & Selkirk Lodge.',
     summary:
-      'Rising to 5,883 feet in the Selkirk Crest with subalpine beargrass & huckleberry meadows, stone CCC lookouts, and deep spruce-fir loops.',
+      '13,919-ac Mount Spokane State Park (largest in WA): 200+ mi summer / 100+ mi winter trails rising to 5,883 ft Vista House and 5,282 ft Mount Kit Carson across spruce-fir ridges.',
     surface: 'Subalpine granite singletrack & spruce-fir forest loam',
     shade_pct: 72,
+    corridor_tier: 'south_hill_valley_corridor',
+    acreage_label: '13,919 ac (Largest WA State Park • 200+ mi Summer / 100+ mi Winter)',
+    land_manager: 'Washington State Parks',
+    seasonal_status_2026:
+      'Discover Pass Apr 1–Nov 30; Sno-Park Dec 1–Mar 31; winter IEP Nordic trails permit-exempt; Selkirk IEP gate closed to vehicles',
     google_place_id: 'ChIJg8q2i48pY1MR1c2d3E4f5gH',
     links: {
       wta: 'https://www.wta.org/go-hiking/hikes/mount-spokane-upper-loop',
@@ -634,18 +643,18 @@ export const SPOKANE_TRAILHEADS = [
     pass_required: 'Free Year-Round ($0 County + DHC)',
     pass_type: 'free',
     pass_details:
-      'West lot: 3701/3707 S Thierman Rd (webcam). East lot behind Ponderosa Elementary: 4102 S Sunderland Dr (Phillips Creek intermittent cellular webcam). Note: Glenrose does not yet connect on the ground to Iller Creek.',
+      'West lot: 3701/3707 S Thierman Rd (webcam). East lot behind Ponderosa Elementary: 4102 S Sunderland Dr (Phillips Creek Verizon intermittent cellular webcam). Note: Glenrose does not yet connect on the ground to Iller Creek.',
     rules: {
       dogs: 'Allowed (Leash Required)',
       dogs_allowed: true,
       bikes: 'Allowed (Cliffs, Inside Passage, Flying L & Blue Bunch; Class 1/3 OK)',
       bikes_allowed: true,
       horses: 'Discouraged (Fragile Soils & Compact Trailheads)',
-      warning_badge: '2025 Fuels Work Complete • All Trails Open • No Ground Link to Iller Cr. Yet',
+      warning_badge: 'May 6, 2025 Fuels Work Complete • All Trails Open • No Ground Link to Iller Cr. Yet',
     },
     post_hike_poi: 'Views toward Browne’s Mountain & easy drop back to E 57th Ave / Moran Prairie.',
     summary:
-      '607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain). Spokane County GIS updated the official Glenrose Trail Map in April 2026.',
+      '607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): May 6, 2025 wildfire fuel-reduction complete (all trails reopened); 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain). Spokane County GIS updated the official Glenrose Trail Map in April 2026.',
     surface: 'Granite slabs, Ponderosa singletrack & steep cliff switchbacks',
     shade_pct: 60,
     corridor_tier: 'old_palouse_gateway',
@@ -654,7 +663,7 @@ export const SPOKANE_TRAILHEADS = [
     acreage_label: '607 ac County + 74 ac DHC + 114 ac additions',
     land_manager: 'Spokane County Parks & Dishman Hills Conservancy (DHC)',
     seasonal_status_2026:
-      '2025 fuels work complete & April 2026 GIS trail map published — all trails open year-round • Restrooms close Sep 27',
+      'May 6, 2025 fuels thinning complete & April 2026 GIS trail map published — all trails open year-round • Restrooms close Sep 27',
     ebike_rule: 'Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle',
     links: {
       wta: 'https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-glenrose',
@@ -741,24 +750,25 @@ export const SPOKANE_TRAILHEADS = [
     pass_required: 'Free Year-Round (City & County Parks)',
     pass_type: 'free',
     pass_details:
-      "Free access dawn–dusk: Hazel's Creek (~10 ac at 42nd & S Ray, street parking only), Prairie View Park (17.6 ac at 3724 E 61st, restrooms closed Sep 27–spring), Ben Burr Park (4401 S Havana) & 1900s Interurban segments, Hamblen Park (37th & Crestline), Upper Lincoln Park.",
+      "Free access dawn–dusk: Hazel's Creek (~10 ac at 42nd & S Ray, street parking only), NEW South Hill Dog Park (1.80 ac fenced off-leash park at E 63rd Ave & S Regal St, opened Oct 2024 — 0.5 mi south of 57th & Regal), Prairie View Park (17.6 ac at 3724 E 61st, restrooms closed Sep 27–spring), Ben Burr Park (4401 S Havana), Hamblen Park (37th & Crestline), Upper Lincoln Park, plus Ben Burr Rd 3.0-mi steep cycling climb (11–15% past KHQ tower).",
     rules: {
-      dogs: 'Allowed (Leash Required)',
+      dogs: 'Leashed on Trails • Off-Leash at 1.80-Ac South Hill Dog Park (63rd & Regal)',
       dogs_allowed: true,
-      bikes: "Ben Burr & Lincoln Paved OK; Hazel's Creek Pedestrians Only",
+      bikes: "Ben Burr & Lincoln Paved + Ben Burr Rd 11–15% Climb OK; Hazel's Creek Pedestrians Only",
       bikes_allowed: false,
       horses: 'No',
-      warning_badge: "No Bikes at Hazel's Creek • Ben Burr Segments Disconnected Across Private Lots",
+      warning_badge:
+        "No Bikes at Hazel's Creek • Ben Burr Segments Disconnected Across Private Lots • 63rd & Regal Dog Park Open",
     },
-    post_hike_poi: 'Landmark red barn at Hazel’s Creek & Moran Prairie Park-and-Ride coffee stops.',
+    post_hike_poi: 'Landmark red barn at Hazel’s Creek, 1.80-ac South Hill Dog Park (63rd & Regal) & 57th & Regal hub.',
     summary:
-      "Six flatter gateway greenways connecting Upper South Hill (E 57th Ave) to Old Palouse Hwy: Ice Age paleochannel paths at Hazel's Creek (1.3 mi flat), 1900s Palouse rail-trail segments, Prairie View (0.4 mi), Hamblen (1.0 mi) & Upper Lincoln (1.6 mi).",
+      "South Hill Hub (57th & Regal) gateway greenways: Ice Age paleochannel paths at Hazel's Creek (1.3 mi), South Hill Dog Park (1.80 ac, Oct 2024), Prairie View (0.4 mi), Hamblen (1.0 mi), Upper Lincoln (1.6 mi) & Ben Burr Rd (3.0-mi / 11–15% pitch cycling ascent past KHQ).",
     surface: 'Paved urban paths, elevated permeable boardwalks & pine needle dirt',
     shade_pct: 42,
     corridor_tier: 'old_palouse_gateway',
     school_district: 'Spokane SD #81',
-    address: '42nd Ave & S Ray St / 3724 E 61st Ave / 4401 S Havana St',
-    acreage_label: '62+ ac combined City & County greenways',
+    address: '42nd & S Ray / E 63rd & S Regal (Dog Park) / 3724 E 61st / 4401 S Havana',
+    acreage_label: '64+ ac combined City & County greenways + 1.80-ac Dog Park',
     land_manager: 'City of Spokane Parks / Stormwater & Spokane County Parks',
     seasonal_status_2026: 'Open year-round dawn–dusk; County seasonal restrooms closed Sep 27–spring',
     ebike_rule: "Pedestrian-only at Hazel's Creek; bikes & strollers on Ben Burr & Upper Lincoln paved",
@@ -837,27 +847,28 @@ export const SPOKANE_TRAILHEADS = [
     pass_required: 'Free Year-Round ($0 Conservation Futures)',
     pass_type: 'free',
     pass_details:
-      'Free year-round parking at 1305 S Henry Rd / 1330 S Henry Rd (Doris Morrison Learning Center opened 2023, Saltese Uplands webcam & 4.5-mi flat Graham Pond Saltese Flats dike loop) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27 (stay strictly on public gravel road walk past private parcels).',
+      'Free year-round parking at 1305 S Henry Rd / 1330 S Henry Rd (Doris Morrison Learning Center — DMLC winter hours effective Nov 1, 2026: Sat–Sun 10:00 a.m.–4:00 p.m. only + First Wednesday Bird Walks 8am–Noon; Saltese Uplands webcam & 4.5-mi flat Graham Pond Saltese Flats dike loop) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27.',
     rules: {
       dogs: 'Allowed (Leash Required)',
       dogs_allowed: true,
-      bikes: 'Uplands MTB & Flats Gravel OK (Verify TH Signage re: Trailforks No-Ebike Note); Hike Only at Morrow',
+      bikes: 'Uplands MTB OK • NO Bicycles Listed at Saltese Flats Wetlands (Hike/Birding/Horse)',
       bikes_allowed: true,
-      horses: 'Allowed at Saltese Uplands',
+      horses: 'Allowed at Saltese Uplands & Flats',
       warning_badge:
-        'Obey Private Signs Beyond Morrow Gate • Check Henry Rd TH Signs (County Class 1/3 vs Trailforks No-Ebike Note at Uplands)',
+        'DMLC Winter Hours Nov 1, 2026: Sat–Sun 10am–4pm Only • No Wetland Bikes at Saltese Flats • Check Uplands E-Bike Sign',
     },
-    post_hike_poi: 'Doris Morrison Learning Center (opened 2023) & panoramic views of 7,700-yr-old ash-bed Saltese Flats.',
+    post_hike_poi: 'Doris Morrison Learning Center (Nov 2026 winter wknd 10–4) & 7,700-yr-old Mt Mazama ash beneath 1.9 m peat.',
     summary:
-      'Central Valley SD #356 perimeter duo draining Mica Peak’s north flank: 606.47-ac Saltese Uplands (7.0 mi total / 5.9-mi INLC loop / 616–630 ft gain) + Saltese Flats 4.5-mi Graham Pond gravel loop (1330 S Henry Rd) + 40-ac Morrow Park Natural Area (donated 1961; 0.3-mi steep loop).',
+      'Central Valley SD #356 perimeter duo: 606.47-ac Saltese Uplands (552 ac + 2022 54.47-ac addition to 2,634-ft Carlson Hill; 7.0 mi total / 5.9-mi loop / 616 ft) + Saltese Flats 4.5-mi Graham Pond loop (7,700-yr Mazama ash; bikes barred on wetlands) + 40-ac Morrow Park.',
     surface: 'Compacted steppe dirt, gravel roadbed & wetland dike paths',
     shade_pct: 28,
-    corridor_tier: 'freeman_perimeter',
+    corridor_tier: 'south_hill_valley_corridor',
     school_district: 'Central Valley SD #356',
     address: '1305 / 1330 S Henry Rd (Saltese Uplands & Flats) / 5799 S Morrow Park Rd (Morrow)',
-    acreage_label: '606.47 ac Saltese Uplands + restored Flats (Graham Pond) + 40.0 ac Morrow Park',
+    acreage_label: '606.47 ac Saltese Uplands (to 2,634 ft Carlson Hill) + Flats + 40.0 ac Morrow',
     land_manager: 'Spokane County Parks',
-    seasonal_status_2026: 'Open year-round dawn–dusk • Summer restrooms closed Sep 27, 2026–Spring 2027',
+    seasonal_status_2026:
+      'DMLC winter hours Nov 1, 2026: Sat–Sun 10am–4pm only + 1st Wed Bird Walks (8am–Noon); Summer restrooms close Sep 27',
     ebike_rule:
       'Spokane County permits Class 1/3 pedal-assist on conservation bike trails unless posted, while Trailforks lists e-bikes prohibited at Saltese Uplands — verify Henry Rd TH signage',
     links: {
@@ -1229,7 +1240,7 @@ export const SPOKANE_TRAILHEADS = [
     pass_required: 'Free Year-Round ($0 — No Discover Pass Required)',
     pass_type: 'free',
     pass_details:
-      'Paved ~30–40 space lot at Historic 1925 Camp Caro Lodge (625 S Sargent Rd, 2.5–3.0 mi NW of Spokane WA Temple). Zero Discover Pass required. County seasonal flush restrooms closed Sept 27, 2026 until Spring 2027.',
+      'Paved ~30–40 space lot at Historic 1925 Camp Caro Lodge (625 S Sargent Rd, 50–75 seated capacity) plus Appleway & Sargent overflow lot. NOTE: Upper Camp Caro parking gate closes early fall through late spring — use the Appleway/Sargent lot off-season! Zero Discover Pass required. County seasonal flush restrooms closed Sept 27, 2026 until Spring 2027.',
     rules: {
       dogs: 'Allowed (Physical Leash Required at All Times)',
       dogs_allowed: true,
@@ -1237,11 +1248,11 @@ export const SPOKANE_TRAILHEADS = [
       bikes_allowed: false,
       horses: 'Prohibited',
       warning_badge:
-        'Hikers Only — All Bikes & E-Bikes Prohibited Inside Dishman Hills Natural Area (Use Glenrose, Iller Cr or Stevens Cr for MTB)',
+        'Hikers Only (No Bikes/Horses) • Upper Camp Caro Lot Gate Closed Early Fall–Late Spring (Use Sargent/Appleway Overflow)',
     },
-    post_hike_poi: '1925 stone Camp Caro Lodge & glacial pothole ponds 2.5 mi NW of Spokane WA Temple.',
+    post_hike_poi: '1925 stone Camp Caro Lodge (50–75 cap) & Pond/Nimbus/Eagle Peak/Goldback/Deep Ravine loops.',
     summary:
-      '530–534-ac Washington DNR NRCA / County Natural Area + 20-ac Camp Caro: foot-only granite knobs & deep ravines (Enchanted Ravine 1.0 mi; Eagle Peak & Pond Loop 4.5 mi / 800 ft; Full Combo 7.1 mi / 928 ft).',
+      '530-ac Dishman Hills NRCA (WA DNR / County / DHC) + 20-ac Camp Caro: 9 documented routes strictly for hikers only (Enchanted Ravine 1.0 mi; Camp Caro Pond 1.25 mi; Eagle Peak & Pond 1.86–4.5 mi / 800 ft; Full Outer/Inner Combo 7.10 mi / 928 ft).',
     surface: 'Glacial basalt & granite ledges, deep needle ravines & stair steps',
     shade_pct: 76,
     corridor_tier: 'temple_sr27_gateway',
@@ -1813,6 +1824,187 @@ export const SPOKANE_TRAILHEADS = [
         coordinates: [-117.8303, 47.3674],
       },
     ],
+  },
+  {
+    id: 'manito-cannon-woldson-parks',
+    name: 'Manito Park (85 ac), Cannon Hill & Edwidge Woldson Tiger Trail',
+    zone: 'Lower South Hill — Manito, Cliff & Woldson Parks',
+    hero: true,
+    coordinates: [-117.4118, 47.6358],
+    camera: {
+      center: [-117.4125, 47.6382],
+      zoom: 14.4,
+      pitch: 56,
+      bearing: 18,
+    },
+    pass_required: 'Free ($0 — City of Spokane Parks, 6am–11pm)',
+    pass_type: 'free',
+    pass_details:
+      'Free street and park lot access dawn to dusk (City parks open 6:00 a.m.–11:00 p.m.; Conservation/Natural areas 7:00 a.m.–10:00 p.m.). Gaiser Conservatory open 8:00 a.m.–4:00 p.m.; Nishinomiya Tsutakawa Japanese Garden seasonal Apr–Oct (opens 8:00 a.m.). Official Spokane Parks Master Plan Appendix A acreages: Manito Park (85.00 ac), Cannon Hill Park (10.88 official ac vs. 29-ac blog myth), Comstock Park (26.05 ac), Edwidge Woldson Park (12.60 ac — 2025 S Bernard St, historic 0.5-mi basalt Tiger Trail + funded Cliff Dr–to–7th Ave paved multi-use path), Cliff Park (5.64 ac, 2,331-ft overlook).',
+    rules: {
+      dogs: 'Allowed (6-ft Max Physical Leash)',
+      dogs_allowed: true,
+      bikes: 'Park Streets & Funded Cliff-to-7th Path OK (Walk in Botanical Beds / Japanese Garden)',
+      bikes_allowed: true,
+      horses: 'Prohibited',
+      warning_badge:
+        'Official Master Plan: Manito 85.00 ac • Cannon Hill 10.88 ac (not 29) • Woldson 12.60 ac (Tiger Trail) • Cliff 5.64 ac',
+    },
+    post_hike_poi: 'Park Bench Cafe, Duncan Renaissance Garden, Nishinomiya Tsutakawa Japanese Garden & Cliff Park basalt pinnacle.',
+    summary:
+      'Flagship Lower South Hill municipal park cluster anchored on 85.00-ac Manito Park (Mirror Pond, Duncan Garden, Japanese Garden & Conservatory), Cannon Hill (10.88 ac), Comstock (26.05 ac), Edwidge Woldson (12.60-ac Tiger Trail) & Cliff Park (5.64 ac, 2,331 ft).',
+    surface: 'Botanical paved paths, historic basalt Tiger Trail ledges & shaded lawns',
+    shade_pct: 68,
+    corridor_tier: 'south_hill_valley_corridor',
+    school_district: 'Spokane SD #81',
+    address: '4 W 21st Ave / 1702 S Grand Blvd (Manito) • 2025 S Bernard St (Woldson Tiger Trail)',
+    acreage_label: 'Manito 85.00 ac + Comstock 26.05 ac + Woldson 12.60 ac + Cannon Hill 10.88 ac + Cliff 5.64 ac',
+    land_manager: 'City of Spokane Parks & Recreation',
+    seasonal_status_2026: 'Parks open 6am–11pm year-round; Conservatory 8am–4pm; Japanese Garden Apr–Oct; Cliff-to-7th path funded',
+    ebike_rule: 'Class 1/2 allowed on City shared paths at courteous walking pace (no wheels inside fenced Japanese/Duncan gardens)',
+    links: {
+      wta: 'https://my.spokanecity.org/recreation/parks/manito/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6358,-117.4118',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6358,-117.4118',
+    },
+    webcams: [],
+  },
+  {
+    id: 'ben-burr-underhill-liberty',
+    name: 'Ben Burr Bluff Rail-Trail, Liberty Park ($8M Land Bridge) & Lincoln Park',
+    zone: 'Lower South Hill — Ben Burr, Liberty & Lincoln Parks',
+    hero: true,
+    coordinates: [-117.3887, 47.6520],
+    camera: {
+      center: [-117.3835, 47.6515],
+      zoom: 14.3,
+      pitch: 58,
+      bearing: -38,
+    },
+    pass_required: 'Free Year-Round ($0 — City Paved Rail-Trail & Parks)',
+    pass_type: 'free',
+    pass_details:
+      'Free parking at Underhill Park (2910 E Hartson Ave, 19.29 ac), Liberty Park (1300 E 5th Ave, 32.40 ac — site of the $8.0M 2026–2030 I-90 Land Bridge), and Lincoln Park (2221 E Southeast Blvd, 57.92 official ac — Upper Ponderosa overlooks closed to through traffic since 2005). CRITICAL GAP NOTE: Lower Ben Burr (1.0-mi bluff rail-trail on former Spokane & Inland Empire electric interurban grade -> 3.0-mi U-District Gateway Bridge / Iron Bridge network) does NOT continuously connect on-trail to upper Moran Prairie Ben Burr Park (4401 S Havana St).',
+    rules: {
+      dogs: 'Allowed (Leash Required)',
+      dogs_allowed: true,
+      bikes: 'Paved Rail-Trail, Altamont Bridge & U-District Gateway Crossing',
+      bikes_allowed: true,
+      horses: 'No',
+      warning_badge:
+        '2026–2030 Capital Corridor: $8.0M Liberty Park I-90 Land Bridge + $8.2M Pacific Greenway • No Continuous Trail to Moran Prairie',
+    },
+    post_hike_poi: 'Altamont Blvd historic rail bridge, University District Gateway Bridge & $8M Liberty Park I-90 Land Bridge corridor.',
+    summary:
+      '3.0-mi Ben Burr Trail & South Hill-to-I-90 urban greenway climbing the former 1907 Spokane & Inland Empire electric interurban railbed from Liberty Park (32.40 ac) across Altamont Bridge to Underhill Park (19.29 ac), near 57.92-ac Lincoln Park.',
+    surface: 'Paved rail-trail asphalt, concrete bridges & Lincoln Park Ponderosa dirt paths',
+    shade_pct: 48,
+    corridor_tier: 'south_hill_valley_corridor',
+    school_district: 'Spokane SD #81',
+    address: '2910 E Hartson Ave (Underhill) / 1300 E 5th Ave (Liberty) / 2221 E Southeast Blvd (Lincoln)',
+    acreage_label: 'Lincoln 57.92 ac + Liberty 32.40 ac + Underhill 19.29 ac ($8.0M I-90 Land Bridge)',
+    land_manager: 'City of Spokane Parks & Public Works',
+    seasonal_status_2026: 'Trails open year-round; 2026–2030 capital docket funds $8.0M I-90 Land Bridge & $8.198M Pacific Ave Greenway Ph 1–2',
+    ebike_rule: 'Class 1 & Class 2 commuter e-bikes permitted on paved Ben Burr greenway & U-District Gateway Bridge (yield on steep bluff grade)',
+    links: {
+      wta: 'https://www.traillink.com/trail/ben-burr-trail/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6520,-117.3887',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6520,-117.3887',
+    },
+    webcams: [],
+  },
+  {
+    id: 'appleway-trail-spokane-valley',
+    name: 'Appleway Trail (5.8-Mi Greenway), Balfour & Valley Mission Parks',
+    zone: 'Spokane Valley — Appleway Greenway & Municipal Parks',
+    hero: true,
+    coordinates: [-117.2618, 47.6562],
+    camera: {
+      center: [-117.2180, 47.6560],
+      zoom: 12.8,
+      pitch: 52,
+      bearing: 84,
+    },
+    pass_required: 'Free Year-Round ($0 — City of Spokane Valley Municipal Parks & Trail)',
+    pass_type: 'free',
+    pass_details:
+      '100% Free municipal greenway & park lots at University Rd TH (plaza, water & bike repair), Balfour Park (8.30 ac, $556K connector + Aug 2026 courts), Valley Mission Park (23.30 ac, 11123 E Mission Ave — Off-Leash Dog Park & Horse Arena), and Greenacres Park (8.30 ac, 1311 N Long Rd — Summer 2025 paved perimeter loop). Park hours: 6:00 a.m.–7:00 p.m. winter / 6:00 a.m.–9:00 p.m. summer; park restrooms closed Oct 16–Apr 14.',
+    rules: {
+      dogs: 'Leashed (<=6 ft) on Appleway; NO Dogs Inside Playgrounds/Courts/Splashpads (SVMC 6.05.070); Dog Park at Valley Mission',
+      dogs_allowed: true,
+      bikes: 'RCW 46.61.710: Class 1 & Class 2 E-Bikes Permitted on Appleway; Class 3 Barred on Non-Adjacent Shared Paths',
+      bikes_allowed: true,
+      horses: 'Equestrian Arena at Valley Mission Park (No Horses on Paved Appleway)',
+      warning_badge:
+        'Spokane Valley Restrooms Closed Oct 16–Apr 14 • Winter Hours 6am–7pm • Class 1/2 E-Bikes OK (Class 3 Barred) • Aug 2026 Balfour Courts',
+    },
+    post_hike_poi: 'Balfour Park ($556K connector & Aug 2026 pickleball courts), Valley Mission Dog Park & 5.8-mi flat Milwaukee RR greenway.',
+    summary:
+      'Spokane Valley’s $9.0M continuous 5.8-mi ADA paved rail-trail (completed 2015–2024 on former Milwaukee Road corridor from N/S Farr Rd east to S Tschirley Rd) linking University/Balfour Park (8.30 ac), Valley Mission (23.30 ac) & Greenacres Park (8.30 ac).',
+    surface: 'Continuous flat 12-ft paved asphalt greenway w/ signalized arterial crossings',
+    shade_pct: 22,
+    corridor_tier: 'south_hill_valley_corridor',
+    school_district: 'Central Valley SD #356 / East Valley / West Valley',
+    address: 'S University Rd & E Appleway Trail TH / 11123 E Mission Ave / 1311 N Long Rd',
+    acreage_label: '5.8-mi Linear Greenway ($9.0M) + Valley Mission 23.30 ac + Balfour 8.30 ac + Greenacres 8.30 ac',
+    land_manager: 'City of Spokane Valley Parks & Recreation',
+    seasonal_status_2026:
+      'Open year-round (6am–7pm winter / 6am–9pm summer); park restrooms closed Oct 16–Apr 14; Balfour Park courts completing Aug 2026',
+    ebike_rule:
+      'Per Spokane Valley / RCW 46.61.710: Class 1 & Class 2 e-bikes permitted on shared trails; Class 3 barred except segments immediately adjacent to a roadway',
+    links: {
+      wta: 'https://www.spokanevalleywa.gov/Facilities/Facility/Details/Appleway-Trail-1',
+      trailforks: 'https://www.traillink.com/trail/appleway-trail/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6562,-117.2618',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6562,-117.2618',
+    },
+    webcams: [],
+  },
+  {
+    id: 'mirabeau-centennial-valley-east',
+    name: 'Mirabeau Point (55.51 ac) & Spokane River Centennial Trail East',
+    zone: 'Spokane Valley & Liberty Lake — Centennial River Corridor',
+    hero: true,
+    coordinates: [-117.2228, 47.6819],
+    camera: {
+      center: [-117.1750, 47.6765],
+      zoom: 12.6,
+      pitch: 56,
+      bearing: 75,
+    },
+    pass_required: 'FREE Parking ($0) at Maringo, Islands, Mirabeau, Myrtle Pt, Barker & Harvard Rd (NO Discover Pass)',
+    pass_type: 'free',
+    pass_details:
+      'CRITICAL PASS RULE: Unlike Riverside State Park to the west, ALL Valley and Liberty Lake WA Spokane River Centennial State Park Trail trailheads — Maringo, Islands, Mirabeau Point (2426 N Discovery Pl), Myrtle Point, Barker Rd (2702 N Barker Rd) & Liberty Lake Harvard Rd (2663–2733 N Harvard Rd) — are FREE ($0, ZERO Discover Pass required)! Liberty Lake Municipal Parks (Pavillion 13 ac at 727 N Molter Rd, Orchard 15.6 ac at 20298 E Indiana Ave, Rocky Hill 13 ac, Town Square 2 ac) are also free w/ court gear lockboxes (5796 / 2350 / 3241).',
+    rules: {
+      dogs: 'Centennial: <=8-ft Leash • NO DOGS Inside Fenced Mirabeau Discovery Playground (SVMC 6.05.070)',
+      dogs_allowed: true,
+      bikes: 'WA Centennial State Park Trail: Class 1 & Class 3 Pedal-Assist Permitted; Class 2 Throttle Barred (15 mph Limit)',
+      bikes_allowed: true,
+      horses: 'Prohibited on Paved Mirabeau Trails',
+      warning_badge:
+        'ZERO Discover Pass East of Downtown (Mirabeau/Barker/Harvard FREE) • Class 1/3 E-Bikes OK / Class 2 Barred • No Dogs in Discovery Playground',
+    },
+    post_hike_poi: 'Mirabeau Springs Waterfall, 8-ac Discovery Playground (no dogs inside fence) & Liberty Lake Pavillion/Orchard parks.',
+    summary:
+      '55.51-ac Mirabeau Point Park (Mirabeau Springs Waterfall, CenterPlace & 2+ mi Mirabeau Trails Natural Area) anchoring the 37–40-mi WA Spokane River Centennial State Park Trail east across Barker Rd to Harvard Rd / Liberty Lake.',
+    surface: 'Paved 12-ft Centennial greenway, basalt river ledges & 2+ mi natural area loops',
+    shade_pct: 44,
+    corridor_tier: 'south_hill_valley_corridor',
+    school_district: 'Central Valley SD #356 / East Valley',
+    address: '2426 N Discovery Pl (Mirabeau) • 2702 N Barker Rd • 2663–2733 N Harvard Rd (Free THs)',
+    acreage_label: '55.51 ac Mirabeau Point + 37–40 mi WA Centennial Trail + 43.6 ac Liberty Lake City Parks',
+    land_manager: 'WA State Parks (Centennial), City of Spokane Valley & City of Liberty Lake',
+    seasonal_status_2026: 'Trailheads free & open dawn–dusk year-round; Spokane Valley park restrooms closed Oct 16–Apr 14',
+    ebike_rule:
+      'WA State Centennial State Park Trail: Class 1 & Class 3 pedal-assist permitted, Class 2 throttle barred; OPDMDs <=15 mph (5 mph within 30 ft of pedestrians); 15 mph trail speed limit',
+    links: {
+      wta: 'https://www.spokanevalleywa.gov/Facilities/Facility/Details/Mirabeau-Point-Park-20',
+      trailforks: 'https://spokanecentennialtrail.org/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6819,-117.2228',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6819,-117.2228',
+    },
+    webcams: [],
   },
 ];
 
@@ -2475,15 +2667,41 @@ const CURATED_HERO_TRAILS = [
   },
   {
     id: 'liberty-lake-cedar-falls-loop',
-    name: 'Liberty Lake Cedar Grove & Edith Hansen Ridge Loop',
+    name: 'Liberty Lake Cedar Grove, Waterfalls & Edith Hansen Loop (8.4-Mi Classic)',
     zone: 'Liberty Lake Regional Park',
     trailhead_id: 'liberty-lake-regional',
-    hero: false,
-    surface: 'Old-growth cedar singletrack & creek bridges',
-    insider_tip: '84% forest canopy shade makes this Spokane’s coolest sanctuary on 90°F+ August afternoons.',
+    hero: true,
+    surface: 'Old-growth cedar singletrack, creek bridges & granite ridge climb',
+    insider_tip:
+      '84% canopy shade! $10/day (mid-May–Sep, Discover Pass NOT valid) at 3707 S Zephyr Rd (gates close Sept 27, 2026–Spring 2027); bypass fee year-round via free S Idaho Rd or 110-ac MacKenzie Natural Area. Camp Hughes overnight camp requires free online permit.',
     description:
-      'Follows Liberty Creek into an ancient western red cedar grove and waterfalls before climbing Edith Hansen Ridge.',
-    rawWaypoints: [],
+      '8.4-mi (1,500-ft gain) Liberty Lake classic climbing past Split Creek & Upper Liberty Creek Falls through the 87-ac ancient western red cedar grove to Hughes Cabin & Edith Hansen Ridge.',
+    rawWaypoints: [
+      {
+        id: 'll-zephyr',
+        label: 'Zephyr Rd Lot ($10 May–Sep) / Free Idaho Rd Connector',
+        shortLabel: 'Liberty TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Discover Pass NOT valid here; Zephyr gates lock Sept 27, 2026–Spring 2027',
+      },
+      {
+        id: 'll-cedars',
+        label: '87-Ac Ancient Cedar Grove & Upper Falls Creek Bridges',
+        shortLabel: 'Cedar Grove',
+        kind: 'water',
+        ratio: 0.45,
+        detail: 'Microspikes advised late fall–spring for frosted footbridges',
+      },
+      {
+        id: 'll-eddie',
+        label: 'Camp Hughes Free Permit Camp & Edith Hansen Ridge',
+        shortLabel: 'Camp Hughes',
+        kind: 'summit',
+        ratio: 0.72,
+        detail: 'Connects 6.0 mi across park boundary into Mica Peak Conservation Area',
+      },
+    ],
     osmWayIds: [1301613626, 1301613627, 351503225],
     coordinates: [
       [-117.0815, 47.6245],
@@ -4486,6 +4704,363 @@ const CURATED_HERO_TRAILS = [
       [-117.86279, 47.33420],
     ],
   },
+  {
+    id: 'manito-mirror-pond-gardens-loop',
+    name: 'Manito Park Botanical, Mirror Pond & Japanese Garden Loop (85.00 Ac)',
+    zone: 'Lower South Hill — Manito, Cliff & Woldson Parks',
+    trailhead_id: 'manito-cannon-woldson-parks',
+    hero: true,
+    surface: 'Botanical park paths, pond boardwalk & shaded lilac terrace',
+    insider_tip:
+      'Official Spokane Master Plan lists Manito at 85.00 ac (and Cannon Hill nearby at 10.88 official ac vs. 29-ac blog myth). 12 min NW of 57th & Regal; free dawn–dusk (Conservatory 8–4, Japanese Garden Apr–Oct). Nearby Edwidge Woldson Park (12.60 ac) adds the 0.5-mi basalt Tiger Trail.',
+    description:
+      'Circumnavigates Spokane’s 85.00-acre flagship botanical park connecting Mirror Pond, Rose Hill, Gaiser Conservatory, Duncan Formal Garden, and Nishinomiya Tsutakawa Japanese Garden.',
+    rawWaypoints: [
+      {
+        id: 'mp-pond',
+        label: 'Mirror Pond South Bench & Park Bench Cafe',
+        shortLabel: 'Mirror Pond',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Free lot off E Manito Blvd; leashed dogs 6-ft max (excluded inside fenced gardens)',
+      },
+      {
+        id: 'mp-duncan',
+        label: 'Duncan Renaissance Garden & Gaiser Conservatory (8am–4pm)',
+        shortLabel: 'Duncan Garden',
+        kind: 'view',
+        ratio: 0.45,
+        detail: '3-acre European formal bedding garden & glass conservatory',
+      },
+      {
+        id: 'mp-japanese',
+        label: 'Nishinomiya Tsutakawa Japanese Garden (Apr–Oct)',
+        shortLabel: 'Japanese Garden',
+        kind: 'junction',
+        ratio: 0.78,
+        detail: 'Koi pond & waterfall garden on west terrace before returning along Manito Blvd',
+      },
+    ],
+    coordinates: [
+      [-117.4106, 47.6388],
+      [-117.4084, 47.6384],
+      [-117.4079, 47.6371],
+      [-117.4095, 47.6365],
+      [-117.4114, 47.6352],
+      [-117.4117, 47.6334],
+      [-117.4126, 47.6336],
+      [-117.4129, 47.6356],
+      [-117.4143, 47.6369],
+      [-117.4126, 47.6378],
+      [-117.4121, 47.6389],
+      [-117.4106, 47.6388],
+    ],
+  },
+  {
+    id: 'ben-burr-underhill-liberty-udistrict',
+    name: 'Ben Burr Bluff Rail-Trail (Underhill to Liberty Park & U-District)',
+    zone: 'Lower South Hill — Ben Burr, Liberty & Lincoln Parks',
+    trailhead_id: 'ben-burr-underhill-liberty',
+    hero: true,
+    surface: 'Paved 1907 electric interurban railbed, Altamont bridge & U-District cycletrack',
+    insider_tip:
+      'Traces the 1907 Spokane & Inland Empire electric interurban rail-trail past the $8.0M 2026–2030 Liberty Park I-90 Land Bridge site. Disconnected from upper Moran Prairie Ben Burr Park (4401 S Havana St) across unbridged bluff slopes.',
+    description:
+      '2.6-mile lower South Hill-to-I-90 urban greenway descending gently from Underhill Park (19.29 ac, 2910 E Hartson Ave) over Altamont Bridge through Liberty Park (32.40 ac, 1300 E 5th Ave) to the University District Gateway Bridge.',
+    rawWaypoints: [
+      {
+        id: 'bb-underhill',
+        label: 'Underhill Park SE Bluff TH (2910 E Hartson Ave • 19.29 ac)',
+        shortLabel: 'Underhill TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Free lot above Altamont rail cut; discontinued south of Hartson toward Moran Prairie',
+      },
+      {
+        id: 'bb-liberty',
+        label: 'Liberty Park & $8.0M I-90 Land Bridge Site (1300 E 5th Ave)',
+        shortLabel: 'Liberty / I-90',
+        kind: 'bridge',
+        ratio: 0.48,
+        detail: '2026–2030 capital docket funds $8.0M I-90 Land Bridge & $8.2M Pacific Greenway',
+      },
+      {
+        id: 'bb-udistrict',
+        label: 'University District Gateway Bridge & Centennial Approach',
+        shortLabel: 'U-District Br',
+        kind: 'end',
+        ratio: 1.0,
+        detail: 'Connects north across BNSF tracks directly to Spokane River Centennial & Iron Bridge',
+      },
+    ],
+    osmWayIds: [
+      508499719,
+      43675097,
+      43675096,
+      448740920,
+      515137719,
+      591666414,
+      591666415,
+      762098689,
+      762098690,
+      762098694,
+      762098695,
+      591666416,
+      515137724,
+      595233210,
+    ],
+    coordinates: [
+      [-117.36582, 47.64576],
+      [-117.37542, 47.64763],
+      [-117.38866, 47.65197],
+      [-117.39405, 47.65670],
+      [-117.39470, 47.65903],
+    ],
+  },
+  {
+    id: 'camp-caro-outer-inner-combo',
+    name: 'Camp Caro Full Outer/Inner Combo (Pond, Nimbus, Eagle Peak & Ravine)',
+    zone: 'Dishman Hills Natural Area (Camp Caro)',
+    trailhead_id: 'dishman-camp-caro-sargent',
+    hero: true,
+    surface: 'Granite slabs, deep conifer ravines & historic 1925 lodge steps',
+    insider_tip:
+      '530-ac Dishman Hills NRCA is STRICTLY HIKER-ONLY (no bikes or horses). Upper Camp Caro lot gate locks early fall through late spring — use the Sargent Rd / Appleway overflow lot. Combines routes from the 9-loop Camp Caro table.',
+    description:
+      'Signature full-reserve loop linking Camp Caro Loop (0.29 mi), Pond Loop (1.25 mi), Nimbus Knob (1.03 mi), Eagle Peak (1.86 mi), Goldback (0.44 mi), and Deep Ravine (1.35 mi) inside hiker-only Dishman Hills NRCA.',
+    rawWaypoints: [
+      {
+        id: 'cc-lodge',
+        label: 'Camp Caro Lodge & Sargent Overflow Lot (625 S Sargent Rd)',
+        shortLabel: 'Camp Caro TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Upper gate closed fall–spring; flush restrooms closed Sep 27–Spring 2027',
+      },
+      {
+        id: 'cc-nimbus',
+        label: 'Nimbus Knob & Eagle Peak Granite Crest (~2,510 ft)',
+        shortLabel: 'Eagle Peak',
+        kind: 'summit',
+        ratio: 0.48,
+        detail: 'Glacial scabland granite dome views above Dishman Ravine; foot-only',
+      },
+      {
+        id: 'cc-ravine',
+        label: 'Deep Ravine & Camp Caro Glacial Pothole Pond Return',
+        shortLabel: 'Deep Ravine',
+        kind: 'water',
+        ratio: 0.85,
+        detail: 'Cool shaded cedar draw returning past Frog Pond to Camp Caro Lodge',
+      },
+    ],
+    osmWayIds: [
+      206172377,
+      409426880,
+      629788694,
+      629788693,
+      227884271,
+      227883689,
+      227888113,
+      227887963,
+      1219425633,
+      227887959,
+      457632126,
+      409426870,
+      1219425631,
+    ],
+    coordinates: [
+      [-117.28953, 47.65324],
+      [-117.29266, 47.65139],
+      [-117.29654, 47.64823],
+      [-117.28902, 47.64123],
+      [-117.28047, 47.64281],
+      [-117.28679, 47.65256],
+      [-117.28932, 47.65226],
+    ],
+  },
+  {
+    id: 'appleway-trail-valley-greenway',
+    name: 'Appleway Trail — 5.8-Mi Paved Spokane Valley Greenway (Farr to Tschirley)',
+    zone: 'Spokane Valley — Appleway Greenway & Municipal Parks',
+    trailhead_id: 'appleway-trail-spokane-valley',
+    hero: true,
+    surface: 'Flat 12-ft paved Milwaukee Road rail-trail asphalt',
+    insider_tip:
+      '$9.0M continuous 5.8-mi ADA greenway across Spokane Valley! Class 1 & 2 e-bikes OK (Class 3 barred off-road); restrooms closed Oct 16–Apr 14. Detour south 0.1 mi at University for the $556K Balfour Park gateway (new courts Aug 2026).',
+    description:
+      'Runs straight east along the historic 1909 Milwaukee Road railway right-of-way from N/S Farr Rd past University Rd / Balfour Park (8.30 ac) and Evergreen Rd to S Tschirley Rd near Greenacres Park (8.30 ac).',
+    rawWaypoints: [
+      {
+        id: 'app-farr',
+        label: 'Farr Rd West Trailhead (Free Greenway Start)',
+        shortLabel: 'Farr Rd TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Class 1/2 e-bikes legal per RCW 46.61.710; winter park hours 6am–7pm',
+      },
+      {
+        id: 'app-univ',
+        label: 'University Rd Plaza & $556K Balfour Park Connector',
+        shortLabel: 'University / Balfour',
+        kind: 'junction',
+        ratio: 0.25,
+        detail: 'Bike repair station, drinking water & Aug 2026 Balfour courts (restrooms Oct 16–Apr 14 closed)',
+      },
+      {
+        id: 'app-tschirley',
+        label: 'Greenacres / S Tschirley Rd East Terminus',
+        shortLabel: 'Tschirley East',
+        kind: 'end',
+        ratio: 1.0,
+        detail: '5.8 mi continuous grade-separated/signalized linear corridor',
+      },
+    ],
+    dynamicOsmByName: 'Appleway Trail',
+    coordinates: [
+      [-117.27750, 47.65508],
+      [-117.26164, 47.65512],
+      [-117.23950, 47.65520],
+      [-117.21100, 47.65540],
+      [-117.17515, 47.65560],
+      [-117.16825, 47.65714],
+      [-117.15905, 47.65909],
+      [-117.13350, 47.66060],
+    ],
+  },
+  {
+    id: 'centennial-trail-mirabeau-harvard-east',
+    name: 'Spokane River Centennial Trail East — Mirabeau Point to Harvard Rd (Free THs)',
+    zone: 'Spokane Valley & Liberty Lake — Centennial River Corridor',
+    trailhead_id: 'mirabeau-centennial-valley-east',
+    hero: true,
+    surface: '12-ft paved Centennial State Park greenway along Spokane River',
+    insider_tip:
+      'ZERO Discover Pass required at Mirabeau Point, Barker Rd (2702 N Barker) or Liberty Lake Harvard Rd (2663–2733 N Harvard)! Class 1 & 3 e-bikes OK, Class 2 throttle barred; OPDMDs <=15 mph (5 mph w/in 30 ft). NO dogs inside fenced Discovery Playground (SVMC 6.05.070).',
+    description:
+      '8.2-mile flat riverside greenway tracing the Spokane River east from 55.51-ac Mirabeau Point Park past Myrtle Point and Barker Rd directly to Harvard Rd Trailhead near Liberty Lake’s municipal parks.',
+    rawWaypoints: [
+      {
+        id: 'ce-mirabeau',
+        label: 'Mirabeau Point Park Free TH (2426 N Discovery Pl • 55.51 ac)',
+        shortLabel: 'Mirabeau TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'NO Discover Pass needed; no dogs inside fenced Discovery Playground',
+      },
+      {
+        id: 'ce-barker',
+        label: 'Barker Rd Trailhead & Spokane River Riffles (2702 N Barker)',
+        shortLabel: 'Barker Rd TH',
+        kind: 'bridge',
+        ratio: 0.45,
+        detail: 'Free State Parks greenway lot; Class 1 & 3 e-bikes OK / Class 2 barred',
+      },
+      {
+        id: 'ce-harvard',
+        label: 'Liberty Lake Harvard Rd Free TH (2663–2733 N Harvard Rd)',
+        shortLabel: 'Harvard Rd TH',
+        kind: 'end',
+        ratio: 1.0,
+        detail: 'Gateway to Liberty Lake Pavillion (5796) & Orchard (2350) court lockboxes',
+      },
+    ],
+    osmWayIds: [40895788, 6148128, 607753805, 6147586],
+    coordinates: [
+      [-117.22285, 47.68194],
+      [-117.19454, 47.67141],
+      [-117.18399, 47.67001],
+      [-117.15292, 47.67704],
+      [-117.10500, 47.68450],
+      [-117.07150, 47.68900],
+      [-117.05788, 47.69346],
+    ],
+  },
+  {
+    id: 'mackenzie-zephyr-split-creek-loop',
+    name: 'MacKenzie Free Bypass, Zephyr Shoreline & Split Creek Loop (3.6 Mi)',
+    zone: 'Liberty Lake Regional Park',
+    trailhead_id: 'liberty-lake-regional',
+    hero: true,
+    surface: 'Forest singletrack, wetland shoreline boardwalk & cedar creek footbridges',
+    insider_tip:
+      'Skip the $10 May–Sep Zephyr fee (Discover Pass NOT valid) year-round via free S Idaho Rd or 110-ac MacKenzie Natural Area! Split Creek Loop (3.6 mi / 508 ft) freezes icy on footbridges Nov–Mar (pack microspikes). Liberty Lake ORV Park (340 ac) reopened Oct 16, 2026.',
+    description:
+      'Links the free year-round MacKenzie Natural Area (110 ac) south along Zephyr Shoreline Connector into the mossy, western-red-cedar Split Creek canyon loop above Liberty Lake.',
+    rawWaypoints: [
+      {
+        id: 'mk-start',
+        label: 'MacKenzie Natural Area / S Idaho Rd Free TH (No Pass Needed)',
+        shortLabel: 'MacKenzie Free',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Always free year-round even when Zephyr gates charge $10 (May–Sep) or lock (Sep 27+)',
+      },
+      {
+        id: 'mk-zephyr',
+        label: 'Zephyr Shoreline Connector Bench',
+        shortLabel: 'Zephyr Bench',
+        kind: 'view',
+        ratio: 0.45,
+        detail: 'Elevated eastern shoreline views across Liberty Lake',
+      },
+      {
+        id: 'mk-split',
+        label: 'Split Creek Mossy Canyon & Cedar Bridges (+508 ft)',
+        shortLabel: 'Split Creek',
+        kind: 'water',
+        ratio: 0.82,
+        detail: '84% forest shade; bridges frost over Nov–Mar',
+      },
+    ],
+    osmWayIds: [1300579652, 1278696127, 1301596923, 1278696128, 453954717, 351503229],
+    coordinates: [
+      [-117.06686, 47.64935],
+      [-117.06046, 47.64064],
+      [-117.05584, 47.63084],
+      [-117.05848, 47.63085],
+      [-117.05526, 47.62305],
+      [-117.06131, 47.62672],
+    ],
+  },
+  {
+    id: 'mt-spokane-kit-carson-trail-110',
+    name: 'Mount Spokane Trail 110 & Mount Kit Carson Loop (5,282-Ft Ridge)',
+    zone: 'Mount Spokane State Park',
+    trailhead_id: 'mt-spokane-selkirk',
+    hero: true,
+    surface: 'Subalpine MTB/hike singletrack & forest service ridge track',
+    insider_tip:
+      'Inside 13,919-ac Mount Spokane SP (largest WA State Park, 200+ mi summer / 100+ mi winter). Discover Pass Apr–Nov / Sno-Park Dec–Mar; winter IEP Nordic ski trails exempt from IEP fee. Classic 5,282-ft Kit Carson loop.',
+    description:
+      'Circuits Mount Kit Carson (5,282 ft) and Trail 110 through subalpine hemlock, beargrass meadows, and Selkirk granite ridges with sweeping panoramas across the Spokane Valley toward Coeur d’Alene.',
+    rawWaypoints: [
+      {
+        id: 'kc-start',
+        label: 'Trail 110 Junction off Selkirk / Smith Gap Corridor',
+        shortLabel: 'Trail 110 Jct',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Requires Discover Pass Apr–Nov; Sno-Park permit Dec–Mar',
+      },
+      {
+        id: 'kc-overlook',
+        label: 'Mount Kit Carson West Ridge Loop (5,282 ft Shoulder)',
+        shortLabel: 'Kit Carson 5,282′',
+        kind: 'summit',
+        ratio: 0.55,
+        detail: 'Grand Selkirk overlook across Spokane Basin toward Mica Peak',
+      },
+    ],
+    osmWayIds: [312003092, 6157040, 437111433],
+    coordinates: [
+      [-117.12768, 47.90548],
+      [-117.13398, 47.91867],
+      [-117.12278, 47.91760],
+      [-117.14440, 47.90397],
+      [-117.12476, 47.90449],
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -4937,6 +5512,16 @@ async function fetchSouthwestSpokaneOsmSupplement() {
   ]);
 }
 
+async function fetchSouthHillValleyOsmSupplement() {
+  return fetchOsmSupplementByBboxes('osm-south-hill-valley-supplement.json', 'South Hill / Valley', [
+    { label: 'Appleway West (Farr to Pines)', box: '-117.280,47.652,-117.225,47.661' },
+    { label: 'Appleway Central (Pines to Evergreen)', box: '-117.225,47.652,-117.175,47.661' },
+    { label: 'Appleway East (Evergreen to Tschirley)', box: '-117.175,47.652,-117.130,47.661' },
+    { label: 'Mirabeau Point & Centennial Valley', box: '-117.235,47.674,-117.205,47.690' },
+    { label: 'Ben Burr North / Liberty / Underhill / U-District', box: '-117.402,47.648,-117.362,47.666' },
+  ]);
+}
+
 function classifyZoneAndTrailhead(lng, lat, name = '') {
   const lower = name.toLowerCase();
   // North Idaho & WA/ID State Line MUST be evaluated before WA latitude/longitude fallbacks
@@ -5002,8 +5587,62 @@ function classifyZoneAndTrailhead(lng, lat, name = '') {
       trailhead_id: 'spokane-temple-browns-pines',
     };
   }
+  // Appleway Trail & Spokane Valley Municipal Parks (Farr Rd to Tschirley Rd)
+  if (
+    lower.includes('appleway') ||
+    (lat >= 47.651 && lat <= 47.662 && lng >= -117.282 && lng <= -117.130)
+  ) {
+    return {
+      zone: 'Spokane Valley — Appleway Greenway & Municipal Parks',
+      trailhead_id: 'appleway-trail-spokane-valley',
+    };
+  }
+  // Mirabeau Point & WA Centennial Trail East (Maringo / Mirabeau / Barker / Harvard Rd)
+  if (
+    lower.includes('mirabeau') ||
+    (lower.includes('centennial') && lng >= -117.260 && lng <= -117.045) ||
+    (lat >= 47.672 && lat <= 47.698 && lng >= -117.260 && lng <= -117.055)
+  ) {
+    return {
+      zone: 'Spokane Valley & Liberty Lake — Centennial River Corridor',
+      trailhead_id: 'mirabeau-centennial-valley-east',
+    };
+  }
   if (lower.includes('ben burr')) {
+    if (lat >= 47.642) {
+      return {
+        zone: 'Lower South Hill — Ben Burr, Liberty & Lincoln Parks',
+        trailhead_id: 'ben-burr-underhill-liberty',
+      };
+    }
     return { zone: 'Moran Prairie & South Hill Greenways', trailhead_id: 'moran-south-hill-greenways' };
+  }
+  // Lower South Hill — Ben Burr North, Underhill, Liberty Park & Lincoln Park
+  if (
+    lower.includes('liberty park') ||
+    lower.includes('underhill') ||
+    lower.includes('lincoln park') ||
+    (lat >= 47.634 && lat <= 47.666 && lng >= -117.402 && lng <= -117.362)
+  ) {
+    return {
+      zone: 'Lower South Hill — Ben Burr, Liberty & Lincoln Parks',
+      trailhead_id: 'ben-burr-underhill-liberty',
+    };
+  }
+  // Lower South Hill — Manito Park, Cannon Hill, Comstock, Tiger Trail (Edwidge Woldson) & Cliff Park
+  if (
+    lower.includes('manito') ||
+    lower.includes('tiger trail') ||
+    lower.includes('woldson') ||
+    lower.includes('cannon hill') ||
+    lower.includes('comstock') ||
+    lower.includes('cliff park') ||
+    (lat >= 47.628 && lat <= 47.648 && lng >= -117.428 && lng <= -117.400)
+  ) {
+    return {
+      zone: 'Lower South Hill — Manito, Cliff & Woldson Parks',
+      trailhead_id: 'manito-cannon-woldson-parks',
+    };
   }
   // West Plains / BLM Fishtrap / Medical Lake (westernmost corridor)
   if (
@@ -5382,12 +6021,49 @@ function stitchOsmWayChain(osmWayIds, osmById, startNear) {
   return stitched.length >= 2 ? stitched : null;
 }
 
+function stitchNamedCorridorWestToEast(trailName, rawElements) {
+  const matching = rawElements
+    .filter(
+      (el) =>
+        el &&
+        el.type === 'way' &&
+        (el.tags?.name || '').trim().toLowerCase() === trailName.toLowerCase() &&
+        Array.isArray(el.geometry) &&
+        el.geometry.length >= 2 &&
+        el.tags?.highway !== 'crossing'
+    )
+    .map((el) => {
+      let pts = el.geometry.map((p) => [p.lon, p.lat]);
+      if (pts[pts.length - 1][0] < pts[0][0]) pts = [...pts].reverse();
+      return { minLon: Math.min(...pts.map((p) => p[0])), maxLon: Math.max(...pts.map((p) => p[0])), pts };
+    })
+    .sort((a, b) => a.minLon - b.minLon);
+
+  if (matching.length < 4) return null;
+  const merged = [];
+  for (const seg of matching) {
+    if (merged.length > 0) {
+      const gapM = haversineMeters(merged[merged.length - 1], seg.pts[0]);
+      if (gapM > 1400) continue; // Guard against faraway disjoint duplicates
+    }
+    for (const pt of seg.pts) {
+      if (merged.length === 0 || haversineMeters(merged[merged.length - 1], pt) > 0.5) {
+        merged.push(pt);
+      }
+    }
+  }
+  let totalM = 0;
+  for (let i = 1; i < merged.length; i++) totalM += haversineMeters(merged[i - 1], merged[i]);
+  return totalM >= 5500 ? merged : null;
+}
+
 async function buildTrailsPipeline() {
   console.log('=== Spokane Bluff & Basin 3D Trail Pipeline (V3 Survey-GPS + z14 DEM) ===');
   const overpassData = await fetchSpokaneOverpassWays();
   const supplementWays = await fetchPalouseFreemanOsmSupplement();
   const cdaTempleWays = await fetchCdaTempleOsmSupplement();
   const southwestWays = await fetchSouthwestSpokaneOsmSupplement();
+  const southHillValleyWays = await fetchSouthHillValleyOsmSupplement();
   const rawById = new Map();
   for (const el of overpassData.elements || []) {
     if (el && el.type === 'way') rawById.set(el.id, el);
@@ -5401,6 +6077,9 @@ async function buildTrailsPipeline() {
   for (const el of southwestWays) {
     if (el && el.type === 'way' && !rawById.has(el.id)) rawById.set(el.id, el);
   }
+  for (const el of southHillValleyWays) {
+    if (el && el.type === 'way' && !rawById.has(el.id)) rawById.set(el.id, el);
+  }
   const rawElements = Array.from(rawById.values());
   const osmById = new Map(rawElements.map((el) => [el.id, el]));
 
@@ -5409,11 +6088,9 @@ async function buildTrailsPipeline() {
 
   // 1. Process Curated Hero Trails first (stitched from real GPS OSM ways + z=14 Terrarium DEM sampled + Waypoints)
   for (const hero of CURATED_HERO_TRAILS) {
-    const osmStitched = stitchOsmWayChain(
-      hero.osmWayIds,
-      osmById,
-      hero.coordinates?.[0]
-    );
+    const osmStitched = hero.dynamicOsmByName
+      ? stitchNamedCorridorWestToEast(hero.dynamicOsmByName, rawElements)
+      : stitchOsmWayChain(hero.osmWayIds, osmById, hero.coordinates?.[0]);
     const base2D = osmStitched || hero.coordinates;
     const dense2D = densifyCoordinates(base2D, 28);
     const sampledHero2D =
@@ -5549,7 +6226,7 @@ async function buildTrailsPipeline() {
 
   let osmAddedCount = 0;
   for (const [, group] of mergedByNameZone) {
-    if (osmAddedCount >= 325) break;
+    if (osmAddedCount >= 355) break;
     group.segments.sort((a, b) => b.length - a.length);
     const primarySeg = group.segments[0];
     const slug = group.name
@@ -5949,6 +6626,27 @@ async function buildTrailsPipeline() {
           [-117.8124, 47.3767],
           [-117.8120, 47.3748],
           [-117.8124, 47.3733],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-ben-burr-moran-gap',
+      properties: {
+        id: 'private-ben-burr-moran-gap',
+        osm_id: 960849990,
+        name: 'Ben Burr Trail Unbuilt Bluff Gap (No Direct Trail Between Liberty/Underhill & Upper Moran Ben Burr Park)',
+        zone: 'Lower South Hill — Ben Burr, Liberty & Lincoln Parks',
+        access_tag: 'no',
+        restriction_note:
+          'Discontinuous corridor: Lower Ben Burr ends at Underhill Park (2910 E Hartson Ave) and does NOT connect on trail to upper Moran Prairie Ben Burr Park (4401 S Havana St); $8.0M Liberty Park I-90 Land Bridge planned 2026–2030',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.3658, 47.6458],
+          [-117.3585, 47.6345],
+          [-117.3490, 47.6195],
         ],
       },
     }

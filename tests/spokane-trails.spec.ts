@@ -35,7 +35,7 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await page.goto('/?trail=rocket-gulch', { waitUntil: 'networkidle' });
 
     await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
-    await expect(page.getByTestId('active-origin-label')).toContainText('Rocket Market');
+    await expect(page.getByTestId('active-origin-label')).toContainText('57th & Regal');
     await expect(page.getByTestId('header-live-conditions-pill')).toContainText('Sunset');
     await expect(page.getByTestId('elevation-profile-card')).toBeVisible();
     await expect(page.getByTestId('trail-waypoints-strip')).toContainText('85 Box-Steps');
@@ -305,6 +305,68 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       path: path.join(SCREENSHOT_DIR, '16-turnbull-scablands-3d.png'),
       fullPage: false,
     });
+
+    // -------------------------------------------------------------------------
+    // MILESTONE 9: South Hill Command Center (57th & Regal Hub), Accessible Sortable Dispatch & Zone 8
+    // -------------------------------------------------------------------------
+    await page.getByTestId('open-command-center-btn').click();
+    const ccDialog = page.getByTestId('command-center-modal');
+    await expect(ccDialog).toBeVisible();
+
+    await page.getByTestId('cc-origin-preset-0').click();
+    await expect(page.getByTestId('active-origin-label')).toContainText('57th & Regal');
+
+    const thDrive = page.locator('th:has([data-testid="cc-sort-drive"])');
+    const thGain = page.locator('th:has([data-testid="cc-sort-gain"])');
+    await expect(thDrive).toHaveAttribute('aria-sort', 'ascending');
+    expect(await thGain.getAttribute('aria-sort')).toBeNull();
+
+    await page.getByTestId('cc-sort-gain').click();
+    await expect(thGain).toHaveAttribute('aria-sort', 'ascending');
+    expect(await thDrive.getAttribute('aria-sort')).toBeNull();
+
+    await page.getByTestId('cc-sort-gain').click();
+    await expect(thGain).toHaveAttribute('aria-sort', 'descending');
+    await expect(page.getByTestId('cc-sort-status')).toContainText('Sorted by');
+
+    await page.getByTestId('cc-area-south_hill_core').click();
+    await page.waitForTimeout(250);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '17-south-hill-command-center.png'),
+      fullPage: false,
+    });
+
+    await page.getByTestId('cc-fly-ben-burr-underhill-liberty-udistrict').click();
+    await expect(ccDialog).toBeHidden();
+    await page.waitForTimeout(2600);
+
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Ben Burr');
+
+    const headerBoxM9 = await page.locator('header').first().boundingBox();
+    expect(headerBoxM9).not.toBeNull();
+    expect(headerBoxM9!.height).toBeLessThan(108);
+
+    const rulesBoxM9 = await page.getByTestId('local-rules-card').boundingBox();
+    expect(rulesBoxM9).not.toBeNull();
+    if (rulesBoxM9) {
+      expect(rulesBoxM9.y).toBeLessThan(860);
+    }
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '18-ben-burr-south-hill-3d.png'),
+      fullPage: false,
+    });
+
+    await page.getByTestId('open-corridor-guide-btn').click();
+    await expect(corridorDialog).toBeVisible();
+    await page.getByTestId('corridor-tab-reference').click();
+    await page.getByTestId('zone-filter-8').click();
+    await expect(corridorDialog).toContainText('85.00 ac');
+    await expect(corridorDialog).toContainText('10.88 ac');
+    await expect(corridorDialog).toContainText('Oct 16');
+    await page.getByTestId('close-corridor-guide-btn').click();
+    await expect(corridorDialog).toBeHidden();
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
