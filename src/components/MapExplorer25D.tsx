@@ -259,6 +259,78 @@ const SOUTH_HILL_LANDMARKS = {
         coordinates: [-116.75368, 47.37689],
       },
     },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Meadowlane Rd Bridge (301 E Meadowlane)',
+        subtitle: 'Hangman Creek Bluff Link - No Winter Golf Ski (Jan 2026)',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.4059, 47.6033],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Finch Arboretum (NO PETS Allowed)',
+        subtitle: '3404 W Woodland Blvd - Free 6am-10pm - Service Dogs Only',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.4628, 47.6435],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Palisades & Mystic Falls Rim',
+        subtitle: '700+ ac West Rim - Mar-Apr Trail 122 Flooding Warning',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.4814, 47.6715],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Fish Lake Trail Phase 1-2 Gap',
+        subtitle: 'S Milton Cir Toilets - Phase 1 Sep 2026-Feb 2027',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.4534, 47.6475],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Queen Lucas RR Fence Detour',
+        subtitle: 'Use 2.0-mi Cheney-Spokane Rd Shoulder to Fish Lake',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.5078, 47.5346],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Turnbull NWR HQ (Free - No Trail Bikes)',
+        subtitle: '26010 S Smith Rd - Bikes Auto Tour Only - Nesting Stay On Trail',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.5325, 47.4156],
+      },
+    },
   ],
 };
 

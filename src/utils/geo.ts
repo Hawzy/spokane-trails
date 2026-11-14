@@ -134,6 +134,32 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
       bearing: 155,
     },
   },
+  {
+    id: 'palisades-west-rim',
+    label: 'Palisades, Indian Canyon & Sunset Rim',
+    shortLabel: 'West Rim / Palisades',
+    trailId: 'palisades-rimrock-outer-loop',
+    trailheadId: 'palisades-indian-canyon',
+    camera: {
+      center: [-117.4876, 47.6672],
+      zoom: 13.8,
+      pitch: 60,
+      bearing: 75,
+    },
+  },
+  {
+    id: 'turnbull-scablands',
+    label: 'Turnbull NWR, Cheney & Scablands',
+    shortLabel: 'Turnbull / Scablands',
+    trailId: 'turnbull-stubblefield-pine-blackhorse',
+    trailheadId: 'turnbull-nwr-cheney',
+    camera: {
+      center: [-117.5325, 47.4156],
+      zoom: 13.4,
+      pitch: 56,
+      bearing: 25,
+    },
+  },
 ];
 
 export const DEFAULT_ORIGIN: OriginLocation = {
@@ -334,6 +360,60 @@ export const SPOKANE_LOCAL_PLACES: OriginLocation[] = [
     sublabel: '625 S Sargent Rd, Spokane Valley, WA 99212',
     lng: -117.2895,
     lat: 47.6547,
+  },
+  {
+    label: 'John A. Finch Arboretum (NO PETS)',
+    sublabel: '3404 W Woodland Blvd, Spokane, WA 99224 (Service Animals Only)',
+    lng: -117.4608,
+    lat: 47.6352,
+  },
+  {
+    label: 'Palisades Park / Rimrock CA & Mystic Falls',
+    sublabel: '2–198 S Rimrock Dr / 4812 W Canyon Dr, Spokane, WA 99224',
+    lng: -117.4876,
+    lat: 47.6672,
+  },
+  {
+    label: "High Bridge Park & People's Park (Sandifur)",
+    sublabel: '136 S A St / 330 S A St (9.3-ac Dog Park), Spokane, WA 99224',
+    lng: -117.4425,
+    lat: 47.6562,
+  },
+  {
+    label: 'Thorpe Natural Area (Westwood) & Trolley Trail',
+    sublabel: 'W Thorpe Rd Shoulder / S Assembly Rd & 35th Ave, Spokane, WA 99224',
+    lng: -117.4498,
+    lat: 47.6291,
+  },
+  {
+    label: 'Fish Lake Trailhead — S Milton Circle',
+    sublabel: 'S Milton Cir off S Lindeke & W 16th Ave (Only Trail Toilets), Spokane, WA',
+    lng: -117.4534,
+    lat: 47.6475,
+  },
+  {
+    label: 'Fish Lake Regional Park & Columbia Plateau MP 365',
+    sublabel: '14314 S Myers Park Rd, Cheney, WA 99004 (Free County / Pass at State CPT)',
+    lng: -117.5157,
+    lat: 47.5228,
+  },
+  {
+    label: 'Cheney Tertiary Wetlands & State CPT Cheney TH',
+    sublabel: '19087 S Cheney-Spangle Rd, Cheney, WA 99004 (Discover Pass Shared TH)',
+    lng: -117.5608,
+    lat: 47.4797,
+  },
+  {
+    label: 'Turnbull National Wildlife Refuge HQ (Free / No Pass)',
+    sublabel: '26010 S Smith Rd, Cheney, WA 99004 (Bikes Auto Tour Only)',
+    lng: -117.5325,
+    lat: 47.4156,
+  },
+  {
+    label: 'BLM Fishtrap Recreation Area & Hog Canyon (Free)',
+    sublabel: 'Folsom Farm TH / Miller Ranch Rd (I-90 Exit 254, No E-Bikes)',
+    lng: -117.8303,
+    lat: 47.3674,
   },
 ];
 

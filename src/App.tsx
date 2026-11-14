@@ -386,7 +386,7 @@ export const App: React.FC = () => {
               aria-haspopup="dialog"
               onClick={() => setIsCorridorGuideOpen(true)}
               className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-amber-500/45 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:border-amber-400 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap"
-              title="Open 2026–2027 West CdA–State Line & Temple–Freeman–Palouse Field Guide"
+              title="Open 2026–2027 West CdA–State Line, Freeman–Palouse & Southwest Spokane / Turnbull / Scablands Field Guide"
             >
               <Compass className="h-3.5 w-3.5 text-amber-400 shrink-0" aria-hidden="true" />
               <span>WA/ID Guide</span>

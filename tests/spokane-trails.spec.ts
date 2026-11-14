@@ -269,6 +269,43 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       fullPage: false,
     });
 
+    // Milestone 8: Southwest & West Spokane Trails, Turnbull NWR & Channeled Scablands
+    await page.getByTestId('open-corridor-guide-btn').click();
+    await expect(corridorDialog).toBeVisible();
+    await expect(corridorDialog).toContainText('Sep 2026');
+    await expect(corridorDialog).toContainText('Feb 2027');
+    await expect(corridorDialog).toContainText('Oct 19–23, 2026');
+
+    await page.getByTestId('corridor-tab-reference').click();
+    await page.getByTestId('zone-filter-7').click();
+    await expect(corridorDialog).toContainText('Turnbull National Wildlife Refuge');
+    await expect(corridorDialog).toContainText('Fishtrap');
+
+    await page.getByTestId('corridor-tab-benchmarks').click();
+    await page.getByTestId('benchmark-filter-west_plains_scablands').click();
+    await page.waitForTimeout(250);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '15-southwest-scablands-guide.png'),
+      fullPage: false,
+    });
+
+    await page.getByTestId('benchmark-fly-turnbull-stubblefield-pine-blackhorse').click();
+    await expect(corridorDialog).toBeHidden();
+    await page.waitForTimeout(2600);
+
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Turnbull');
+    await expect(page.getByTestId('trailhead-warning-badge')).toBeVisible();
+
+    const headerBoxM8 = await page.locator('header').first().boundingBox();
+    expect(headerBoxM8).not.toBeNull();
+    expect(headerBoxM8!.height).toBeLessThan(108);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '16-turnbull-scablands-3d.png'),
+      fullPage: false,
+    });
+
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
   });

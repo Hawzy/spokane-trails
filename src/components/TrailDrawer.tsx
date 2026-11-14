@@ -46,7 +46,7 @@ interface TrailWithDistance {
   walkMins: number;
 }
 
-type VibeFilter = 'all' | 'featured' | 'freeman' | 'idaho' | 'dogs' | 'mtb' | 'free' | 'shaded';
+type VibeFilter = 'all' | 'featured' | 'freeman' | 'idaho' | 'west' | 'dogs' | 'mtb' | 'free' | 'shaded';
 
 interface TrailDrawerProps {
   trailsWithDistance: TrailWithDistance[];
@@ -171,6 +171,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     let featured = 0;
     let freeman = 0;
     let idaho = 0;
+    let west = 0;
     let dogs = 0;
     let mtb = 0;
     let free = 0;
@@ -188,6 +189,13 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
         freeman++;
       }
       if (th && th.corridor_tier === 'west_cda_stateline_id') idaho++;
+      if (
+        th &&
+        (th.corridor_tier === 'west_rim_latah_fishlake' ||
+          th.corridor_tier === 'west_plains_scablands')
+      ) {
+        west++;
+      }
       if (!th || th.rules.dogs_allowed) dogs++;
       if (!th || th.rules.bikes_allowed) mtb++;
       if (!th || th.pass_type === 'free') free++;
@@ -198,6 +206,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
       featured,
       freeman,
       idaho,
+      west,
       dogs,
       mtb,
       free,
@@ -219,6 +228,12 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
       }
       if (vibeFilter === 'idaho') {
         return th ? th.corridor_tier === 'west_cda_stateline_id' : false;
+      }
+      if (vibeFilter === 'west') {
+        return th
+          ? th.corridor_tier === 'west_rim_latah_fishlake' ||
+              th.corridor_tier === 'west_plains_scablands'
+          : false;
       }
       if (vibeFilter === 'dogs') return th ? th.rules.dogs_allowed : true;
       if (vibeFilter === 'mtb') return th ? th.rules.bikes_allowed : true;
@@ -763,6 +778,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                   { id: 'featured', label: `⭐ Featured (${vibeCounts.featured})` },
                   { id: 'freeman', label: `🧭 Palouse / FSD (${vibeCounts.freeman})` },
                   { id: 'idaho', label: `🌲 West CdA / ID (${vibeCounts.idaho})` },
+                  { id: 'west', label: `🦅 West / Scablands (${vibeCounts.west})` },
                   { id: 'dogs', label: `🐕 Dog OK (${vibeCounts.dogs})` },
                   { id: 'mtb', label: `🚵 MTB (${vibeCounts.mtb})` },
                   { id: 'free', label: `🎟️ $0 Free (${vibeCounts.free})` },

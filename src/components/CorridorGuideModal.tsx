@@ -24,6 +24,8 @@ import {
   OPERATIONAL_CONDITIONS_2026,
   PRE_TRIP_CHECKLIST_2026,
   SEASONAL_ACCESS_CALENDAR,
+  SOUTHWEST_AGENCY_SPLITS,
+  SOUTHWEST_TRANSECTS_AND_SUBTRAILS,
   type CalendarMonthStatus,
   type CorridorRouteBenchmark,
 } from '../data/palouseFreemanGuide';
@@ -39,9 +41,9 @@ interface CorridorGuideModalProps {
 
 const TABS: Array<{ id: CorridorGuideTabId; label: string }> = [
   { id: 'calendar', label: '2026–27 Calendar & Checklist' },
-  { id: 'benchmarks', label: '23 Benchmark Routes' },
-  { id: 'reference', label: 'Master Reference (36 Sites)' },
-  { id: 'boundaries', label: 'WA vs. ID Rules & Boundaries' },
+  { id: 'benchmarks', label: `${CORRIDOR_BENCHMARK_ROUTES.length} Benchmark Routes` },
+  { id: 'reference', label: `Master Reference (${MASTER_ZONE_REFERENCE.length} Sites)` },
+  { id: 'boundaries', label: 'WA vs. ID & SW Agency Rules' },
 ];
 
 type BenchmarkFilter =
@@ -50,10 +52,12 @@ type BenchmarkFilter =
   | 'temple_sr27_gateway'
   | 'freeman_sd_358'
   | 'old_palouse_gateway'
+  | 'west_rim_latah_fishlake'
+  | 'west_plains_scablands'
   | 'bikes'
   | 'equestrian';
 type BenchmarkSort = 'distance' | 'climb' | 'grade';
-type ZoneFilter = 'all' | 4 | 5 | 1 | 2 | 3;
+type ZoneFilter = 'all' | 4 | 5 | 1 | 2 | 3 | 6 | 7;
 
 function StatusGlyph({ status }: { status: CalendarMonthStatus }) {
   if (status === 'open') {
@@ -148,6 +152,8 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
       if (benchmarkFilter === 'temple_sr27_gateway') return r.tier === 'temple_sr27_gateway';
       if (benchmarkFilter === 'freeman_sd_358') return r.tier === 'freeman_sd_358';
       if (benchmarkFilter === 'old_palouse_gateway') return r.tier === 'old_palouse_gateway';
+      if (benchmarkFilter === 'west_rim_latah_fishlake') return r.tier === 'west_rim_latah_fishlake';
+      if (benchmarkFilter === 'west_plains_scablands') return r.tier === 'west_plains_scablands';
       if (benchmarkFilter === 'bikes') return r.bikesAllowed;
       if (benchmarkFilter === 'equestrian') return r.equestrianFriendly;
       return true;
@@ -494,13 +500,21 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter benchmark routes">
                   {(
                     [
-                      ['all', 'All Routes (23)'],
+                      ['all', `All Routes (${CORRIDOR_BENCHMARK_ROUTES.length})`],
                       ['west_cda_stateline_id', 'Corridor 1: West CdA–State Line (8)'],
                       ['temple_sr27_gateway', 'Temple & SR 27 (1)'],
                       ['freeman_sd_358', 'Freeman SD #358 Only (4)'],
                       ['old_palouse_gateway', 'Old Palouse Corridor (6)'],
-                      ['bikes', 'Bikes Permitted (17)'],
-                      ['equestrian', 'Equestrian Friendly (7)'],
+                      ['west_rim_latah_fishlake', 'Corridor 3: West Rim & Fish Lake (6)'],
+                      ['west_plains_scablands', 'Corridor 4: Scablands & Turnbull (6)'],
+                      [
+                        'bikes',
+                        `Bikes Permitted (${CORRIDOR_BENCHMARK_ROUTES.filter((r) => r.bikesAllowed).length})`,
+                      ],
+                      [
+                        'equestrian',
+                        `Equestrian Friendly (${CORRIDOR_BENCHMARK_ROUTES.filter((r) => r.equestrianFriendly).length})`,
+                      ],
                     ] as Array<[BenchmarkFilter, string]>
                   ).map(([id, label]) => (
                     <button
@@ -564,6 +578,10 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                       ? 'border-sky-500/45 bg-sky-500/15 text-sky-200'
                       : route.tier === 'old_palouse_gateway'
                       ? 'border-cyan-500/45 bg-cyan-500/15 text-cyan-200'
+                      : route.tier === 'west_rim_latah_fishlake'
+                      ? 'border-amber-500/45 bg-amber-500/15 text-amber-200'
+                      : route.tier === 'west_plains_scablands'
+                      ? 'border-orange-500/45 bg-orange-500/15 text-orange-200'
                       : 'border-slate-600 bg-slate-800/80 text-slate-200';
                   const barTone =
                     route.tier === 'west_cda_stateline_id'
@@ -574,6 +592,10 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                       ? 'bg-sky-400'
                       : route.tier === 'old_palouse_gateway'
                       ? 'bg-cyan-400'
+                      : route.tier === 'west_rim_latah_fishlake'
+                      ? 'bg-amber-400'
+                      : route.tier === 'west_plains_scablands'
+                      ? 'bg-orange-400'
                       : 'bg-slate-400';
 
                   return (
@@ -665,17 +687,20 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                 <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter reference table by geographic zone">
                   {(
                     [
-                      ['all', 'All Zones (36)'],
+                      ['all', `All Zones (${MASTER_ZONE_REFERENCE.length})`],
                       [4, '1A–1B: West Lake CdA / Heyburn (7)'],
                       [5, '1C–1D: Selkirk ID / PF / State Line (7)'],
                       [1, 'Zone 1: Freeman SD #358 (8)'],
                       [2, 'Zone 2: Temple / Camp Caro / Palouse (10)'],
                       [3, 'Zone 3: Perimeter Preserves (4)'],
+                      [6, 'Corridor 3: West Rim / Latah / Fish Lake (8)'],
+                      [7, 'Corridor 4: Cheney / Turnbull / Fishtrap (7)'],
                     ] as Array<[ZoneFilter, string]>
                   ).map(([z, label]) => (
                     <button
                       key={String(z)}
                       type="button"
+                      data-testid={`zone-filter-${z}`}
                       aria-pressed={zoneFilter === z}
                       onClick={() => setZoneFilter(z)}
                       className={`min-h-[30px] rounded-lg px-2.5 py-1 text-[11px] font-bold transition ${
@@ -843,6 +868,52 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                   </table>
                 </div>
               </details>
+
+              {/* Progressive Disclosure <details> for Southwest & West Spokane Sub-Trails & Transects (5 rows) */}
+              <details className="rounded-xl border border-slate-800 bg-basalt-900/70 p-3.5" open>
+                <summary className="cursor-pointer select-none text-xs font-extrabold text-amber-300 hover:text-amber-200">
+                  Southwest &amp; West Spokane Sub-Trail Rosters (CPT MP 365–342, Turnbull 10-Trail &amp; BLM Fishtrap)
+                </summary>
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Southwest and West Spokane sub-trail and transect specifications"
+                  className="mt-3 overflow-x-auto rounded-lg border border-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <table className="w-full min-w-[700px] border-collapse text-left text-[11px]">
+                    <thead>
+                      <tr className="border-b border-slate-800 bg-basalt-950 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                        <th scope="col" className="px-3 py-2">Corridor / Sub-Trail Roster</th>
+                        <th scope="col" className="px-3 py-2">Distance &amp; Surface Zones</th>
+                        <th scope="col" className="px-3 py-2">Type &amp; Jurisdiction</th>
+                        <th scope="col" className="px-3 py-2">2026 Access Rules &amp; Highlights</th>
+                        <th scope="col" className="px-3 py-2 text-right">Map</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/80">
+                      {SOUTHWEST_TRANSECTS_AND_SUBTRAILS.map((sub) => (
+                        <tr key={sub.id} className="align-top">
+                          <th scope="row" className="px-3 py-2 font-bold text-white">
+                            {sub.name}
+                          </th>
+                          <td className="px-3 py-2 text-slate-300">{sub.distanceAndProfile}</td>
+                          <td className="px-3 py-2 text-slate-300">{sub.trailTypeAndDirection}</td>
+                          <td className="px-3 py-2 text-slate-200">{sub.accessRulesAndHighlights}</td>
+                          <td className="px-3 py-2 text-right">
+                            <button
+                              type="button"
+                              onClick={() => jumpToTrail(sub.trailId)}
+                              className="min-h-[26px] rounded border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-200 hover:bg-amber-500/30"
+                            >
+                              Fly
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </details>
             </section>
           )}
 
@@ -885,6 +956,41 @@ export const CorridorGuideModal: React.FC<CorridorGuideModalProps> = ({
                     </thead>
                     <tbody className="divide-y divide-slate-800/80">
                       {CROSS_BORDER_COMPARISON_ROWS.map((row) => (
+                        <tr key={row.id} className="align-top">
+                          <th scope="row" className="px-3 py-2.5 font-bold text-white whitespace-nowrap">
+                            {row.category}
+                          </th>
+                          <td className="px-3 py-2.5 text-slate-300">{row.washingtonPolicy}</td>
+                          <td className="px-3 py-2.5 text-slate-300">{row.idahoPolicy}</td>
+                          <td className="px-3 py-2.5 text-amber-200">{row.practicalTakeaway}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-slate-800 bg-basalt-900/75 p-3.5">
+                <h3 className="text-xs font-extrabold text-amber-300">
+                  Southwest Spokane Agency Splits: City, County, WA State Parks, USFWS Turnbull &amp; BLM
+                </h3>
+                <div
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Southwest Spokane multi-agency trail rules comparison table"
+                  className="mt-2.5 overflow-x-auto rounded-lg border border-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+                >
+                  <table className="w-full min-w-[740px] border-collapse text-left text-[11px]">
+                    <thead>
+                      <tr className="border-b border-slate-800 bg-basalt-950 text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                        <th scope="col" className="px-3 py-2">Rule Category</th>
+                        <th scope="col" className="px-3 py-2">Municipal / Federal Free Policy</th>
+                        <th scope="col" className="px-3 py-2">Restriction / Fee Exception</th>
+                        <th scope="col" className="px-3 py-2">Practical West Plains Takeaway</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/80">
+                      {SOUTHWEST_AGENCY_SPLITS.map((row) => (
                         <tr key={row.id} className="align-top">
                           <th scope="row" className="px-3 py-2.5 font-bold text-white whitespace-nowrap">
                             {row.category}

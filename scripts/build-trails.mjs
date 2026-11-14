@@ -44,16 +44,18 @@ export const SPOKANE_TRAILHEADS = [
     post_hike_poi:
       'Steps from Rocket Market (726 E 43rd Ave — wine/craft beer/fresh sandwiches) & South Hill cafes at 43rd & Hatch.',
     summary:
-      'The only public gateway to the High Drive Bluff south of 40th Ave: enters the 30-ft public right-of-way off S Hatch Rd just south of Rocket Market, descends the 85-box-step WTA & Friends of the Bluff staircase, and drops down Ponderosa & Murungu’s singletrack toward Hangman Creek.',
-    surface: 'Timber box-steps, basalt singletrack & ponderosa duff',
+      'The only public gateway to High Drive Bluff (591.1 ac Master Plan; 20–23+ mi) south of 40th Ave: enters the 30-ft public ROW off S Hatch Rd south of Rocket Market down the $65K WTA & Friends of the Bluff staircase (82–85 steps reported Jan 2026) toward Hangman Creek & the Meadowlane Rd Bridge Creekside Loop at 301 E Meadowlane Rd (watch Qualchan Golf gate closing hours; Jan 2026: all City golf courses closed to winter skiing/snowshoeing/sledding).',
+    surface: 'Timber box-steps, sandy basalt singletrack & Ponderosa duff',
     shade_pct: 68,
     corridor_tier: 'old_palouse_gateway',
     school_district: 'Spokane SD #81',
-    address: '726 E 43rd Ave / 57th & S Hatch Rd, Spokane, WA 99203',
-    acreage_label: '500+ ac',
+    address: '726 E 43rd Ave / 57th & S Hatch Rd / 301 E Meadowlane Rd, Spokane, WA 99203',
+    acreage_label: '591.1 ac Master Plan (500–600 ac) + 187.07-ac Qualchan + 22.69-ac Campion Park',
     land_manager: 'City of Spokane Parks & Friends of the Bluff',
-    seasonal_status_2026: 'Open year-round dawn–dusk',
-    ebike_rule: 'Class 1/3 pedal-assist allowed on bluff paths; no motorized/horses',
+    seasonal_status_2026:
+      'Bluff open year-round dawn–dusk; Jan 2026 shift: Qualchan & all City golf courses closed to winter ski/snowshoe/fat-bike/sledding; avoid 1.3-mi Hatch Rd shoulderless road climb (7–8% grade)',
+    ebike_rule:
+      'Trailforks lists e-bikes disallowed on High Drive Bluff trails; zero horses/motorized vehicles',
     google_place_id: 'ChIJN1t_tDeuEmsRUsoyG83frY4',
     links: {
       friends_of_bluff: 'https://www.friendsofthebluff.org/',
@@ -90,27 +92,27 @@ export const SPOKANE_TRAILHEADS = [
     pass_required: 'Free ($0 — City Park / Friends of the Bluff)',
     pass_type: 'free',
     pass_details:
-      'Free pullout parking along W High Drive from 29th Ave to Polly Judd Park (18th Ave & High Dr).',
+      'Free pullout parking along W High Drive from 29th Ave & Cedar, 37th Ave, and Bernard St north to Polly Judd Park (1800/1802 W 14th Ave w/ drinking water & playground), or bottomland access via Meadowlane Rd Bridge near Latah Creek (10.95-ac Latah Creek Park + 47-ac CF parcel 17-16).',
     rules: {
       dogs: 'Allowed (Leash Required)',
       dogs_allowed: true,
-      bikes: 'Allowed (Multi-Use Singletrack)',
+      bikes: 'Traditional MTB OK (E-Bikes Disallowed on Trailforks)',
       bikes_allowed: true,
       horses: 'No',
       warning_badge: null,
     },
-    post_hike_poi: '5 minutes from Manito Park, Cannon Hill Pond & Perry District coffee/tacos.',
+    post_hike_poi: '5 minutes from Manito Park, Cannon Hill Pond & Polly Judd 1930s hillside lilac remnants.',
     summary:
-      'Panoramic arrowleaf-balsamroot rim trails and flowing ponderosa benches hugging the west face of Spokane’s South Hill Bluff above Latah Creek.',
+      'Six Park Board-adopted trails (Polly Judd, Ponderosa, Balsamroot, Murungu’s, Creekside, Rocket Gulch) spanning 591.1 ac and 20–23+ mi along the South Hill rim up to 2,340 ft.',
     surface: 'Sandy ice-age flood loam, pine needles & basalt talus',
     shade_pct: 58,
-    corridor_tier: 'old_palouse_gateway',
+    corridor_tier: 'west_rim_latah_fishlake',
     school_district: 'Spokane SD #81',
-    address: '1800 W 14th Ave / Polly Judd Park, Spokane, WA 99224',
-    acreage_label: '500+ ac',
+    address: '1800/1802 W 14th Ave (Polly Judd Park), Spokane, WA 99224',
+    acreage_label: '591.1 ac Master Plan (20–23+ mi bluff network)',
     land_manager: 'City of Spokane Parks & Friends of the Bluff',
-    seasonal_status_2026: 'Open year-round dawn–dusk (no horses/motorized)',
-    ebike_rule: 'Class 1/3 pedal-assist allowed; Class 2 throttle prohibited',
+    seasonal_status_2026: 'Open year-round dawn–dusk; adjacent Qualchan & City golf courses closed to winter ski/snowshoe/sledding',
+    ebike_rule: 'Trailforks lists e-bikes disallowed on High Drive Bluff trails; no horses or motorized vehicles',
     google_place_id: 'ChIJwZ7_v3koY1MR2p4k9X6v7mI',
     links: {
       friends_of_bluff: 'https://www.friendsofthebluff.org/',
@@ -782,7 +784,7 @@ export const SPOKANE_TRAILHEADS = [
     pass_required: 'Free Year-Round ($0 Conservation Futures)',
     pass_type: 'free',
     pass_details:
-      'Free County parking lot at 12806 / 12900 S Keeney Rd (Spokane, WA 99224) with live trailhead webcam. Note: parcel assignments place Keeney Rd immediately west of FSD #358 inside Liberty SD #362.',
+      'Free County parking lot at 12806 / 12900 S Keeney Rd (Spokane, WA 99224) with live trailhead webcam. Note: parcel assignments place Keeney Rd immediately west of FSD #358 inside Liberty SD #362; County 194-ac Latah Creek Golf Course (2210 E Hangman Valley Rd) is closed over winter to protect turf until March; Spangle (US-195 & Paradise Rd / Liberty HS 6404 E Spangle-Waverly Rd) has road/gravel cycling loops but no public town hiking trails.',
     rules: {
       dogs: 'Allowed (Leash Required)',
       dogs_allowed: true,
@@ -791,9 +793,9 @@ export const SPOKANE_TRAILHEADS = [
       horses: 'Allowed (Spring Thaw Equestrian Ban Mar–May)',
       warning_badge: 'Spring Thaw Horse Ban (Mar–May) • INLC "Bikes OK" vs County No-MTB (Verify TH Signage)',
     },
-    post_hike_poi: '121 documented bird species, moose/elk marsh overlooks & quick access back to US 195.',
+    post_hike_poi: '121 documented bird species (Spokane Audubon Palouse to Pines Loop) & moose/elk marsh overlooks.',
     summary:
-      '628-ac Spokane County perimeter preserve in Liberty SD #362: 3.1-mi main figure-eight loop (548 ft gain; 2,320–2,500 ft) linking Quail, Goldeneye, Flicker Glade, Vireo E/W, Meadowlark & Redwing around a 5-acre lake.',
+      '628-ac Spokane County Conservation Futures preserve in Liberty SD #362: 3.54 mi County GIS total (3.1-mi loop, 548 ft gain; 2,320–2,500 ft) across 6 named trails (Goldeneye, Quail, Vireo E/W, Meadowlark, Redwing, Flicker Glade) & a 5-ac Rosa Butte lake.',
     surface: 'Rolled meadow grass, wetland dikes & Ponderosa duff doubletrack',
     shade_pct: 38,
     corridor_tier: 'freeman_perimeter',
@@ -1318,6 +1320,497 @@ export const SPOKANE_TRAILHEADS = [
         status_note: 'Spokane Valley Pines Rd / E 40th Ave & SR 27 south gateway corridor',
         elevation_ft: 2045,
         coordinates: [-117.2248, 47.6265],
+      },
+    ],
+  },
+  {
+    id: 'high-bridge-peoples-sandifur',
+    name: "High Bridge Park, People's Park & Sandifur Confluence",
+    zone: "High Bridge, People's Park & Vinegar Flats",
+    hero: true,
+    coordinates: [-117.4425, 47.6562],
+    camera: {
+      center: [-117.4418, 47.6552],
+      zoom: 14.3,
+      pitch: 58,
+      bearing: -35,
+    },
+    pass_required: 'Free Year-Round ($0 — City of Spokane Parks)',
+    pass_type: 'free',
+    pass_details:
+      'Free parking at High Bridge Park (136 S A St, open 5:00 a.m.–11:00 p.m.) and renovated 9.3-ac High Bridge Dog Park (330 S A St, expanded paved parking & separated large/small ADA enclosures). Connects across Sandifur Memorial Bridge to Centennial Trail Mi 24.5 and 1.44-mi South Gorge Trail (Peaceful Valley) east toward Glover Field. NOTE: $4.87M Fish Lake–Centennial Phase 1 construction along Government Way runs Sep 2026–Feb 2027, followed by Phase 2 (Proj #2023107) down High Bridge Park to Sandifur Apr–Jun 2027.',
+    rules: {
+      dogs: 'Leashed in Park • 9.3-Ac Off-Leash Dog Park at 330 S A St',
+      dogs_allowed: true,
+      bikes: 'Bikes Permitted (Watch Phase 1–2 Construction Detours)',
+      bikes_allowed: true,
+      horses: 'No',
+      warning_badge:
+        '$4.87M Centennial Connection Construction: Phase 1 (Sep 2026–Feb 2027) & Phase 2 High Bridge–Sandifur (Apr–Jun 2027)',
+    },
+    post_hike_poi: 'Historic Vinegar Flats (1890 Keller-Lorenz Vinegar Works at W 11th & Spruce) & downtown Peaceful Valley.',
+    summary:
+      '200.0-ac confluence hub (167.9 ac High Bridge + 32.1 ac People’s Park; 136.58 ac forested) w/ ~2.3-mi 18/19-hole disc golf (Fall 2026 design), 9.3-ac dog park, & 1.44-mi South Gorge Trail.',
+    surface: 'Dirt creekside paths, disc golf loops, Riverside Ave & paved South Gorge greenway',
+    shade_pct: 64,
+    corridor_tier: 'west_rim_latah_fishlake',
+    school_district: 'Spokane SD #81',
+    address: '136 S A St (Park) / 330 S A St (High Bridge Dog Park), Spokane, WA 99224',
+    acreage_label: "200.0 ac (167.9 ac High Bridge + 32.1 ac People's Park)",
+    land_manager: 'City of Spokane Parks & Recreation',
+    seasonal_status_2026: 'Phase 1 Gov Way Sep 2026–Feb 2027; Phase 2 High Bridge–Sandifur Apr–Jun 2027; 5am–11pm',
+    ebike_rule: 'Paved Centennial & South Gorge greenways (City e-bike class signage applies)',
+    links: {
+      wta: 'https://my.spokanecity.org/projects/fish-lake-trail-to-centennial-trail-connection/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6562,-117.4425',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6562,-117.4425',
+    },
+    webcams: [
+      {
+        id: 'high-bridge-confluence-cam',
+        title: 'Latah / Spokane River Confluence & Sunset Blvd Corridor Cam',
+        provider: 'City of Spokane / WSDOT',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'I-90 / Sunset Hill & High Bridge / Sandifur confluence approach',
+        elevation_ft: 1840,
+        coordinates: [-117.4425, 47.6562],
+      },
+    ],
+  },
+  {
+    id: 'thorpe-trolley-west-us195',
+    name: 'Thorpe (Westwood) Natural Area & Trolley Trail (West US-195)',
+    zone: 'West US-195 — Thorpe Natural Area & Trolley Trail',
+    hero: true,
+    coordinates: [-117.4498, 47.6291],
+    camera: {
+      center: [-117.4475, 47.6305],
+      zoom: 14.3,
+      pitch: 58,
+      bearing: 40,
+    },
+    pass_required: 'Free Year-Round ($0 — Thorpe Shoulder / Assembly Turnout)',
+    pass_type: 'free',
+    pass_details:
+      'Thorpe (Westwood) Natural Area (190 ac WA DNR transferring to City via 2026 BNR Trust Land Transfer ~$30M request after CPL Upthegrove canceled 2024 exchange in summer 2025): park free along W Thorpe Rd shoulder (47.6291, -117.4498) and enter LEFT of gate via legal public access easement ("tread lightly"). Trolley Trail CA (~15.8–16.1 ac; 1907–1922 WWP electric railbed): dirt turnout at S Assembly Rd & 35th Ave (+ Jan 2024 3.8-ac 08-21 addition via 18th St off S C St). Also nearby: 27.88-ac Qualchan Hills Park (May 2026 Together Spokane build — not North Spokane’s Meadowglen at 10890 N Indian Trail Rd which broke ground Jul 22, 2026) & Eagle Ridge (5 mi / 150 ac).',
+    rules: {
+      dogs: 'Allowed on Leash ("Tread Lightly" at Thorpe Easement)',
+      dogs_allowed: true,
+      bikes: 'MTB Permitted (Thorpe +258-ft Climb & Trolley Trail)',
+      bikes_allowed: true,
+      horses: 'Allowed on Trolley Trail CA',
+      warning_badge: 'Thorpe Easement Entry Left of Gate Only • Verify Shoulder Parking on W Thorpe Rd',
+    },
+    post_hike_poi: 'Direct adjoining connector to Fish Lake Trail and planned SRTC Qualchan/Cheney-Spokane path.',
+    summary:
+      '190-ac Thorpe Natural Area (~3.0-mi RT 270-deg view ridge; 2026 DNR Trust Land Transfer approval) + ~15.8–16.1-ac Trolley Trail CA (~1.7-mi / 3.4-mi RT 1907–1922 railbed w/ Jan 2024 3.8-ac addition).',
+    surface: 'Dirt/gravel forest track & soft-surface historic interurban railbed',
+    shade_pct: 66,
+    corridor_tier: 'west_rim_latah_fishlake',
+    school_district: 'Spokane SD #81',
+    address: 'W Thorpe Rd Shoulder (47.6291, -117.4498) & S Assembly Rd / 35th Ave, Spokane, WA 99224',
+    acreage_label: '190 ac Thorpe Natural Area + 15.8–16.1 ac Trolley Trail CA',
+    land_manager: 'WA DNR (Transferring to City of Spokane) & City Conservation Futures',
+    seasonal_status_2026: '2026 WA BNR priority Trust Land Transfer (~$30M FY27–29 request); Qualchan Hills active build',
+    ebike_rule: 'Traditional MTB permitted on Thorpe & Trolley Trail; verify posted City/CF easement signs',
+    links: {
+      wta: 'https://www.friendsofwestwood.org/',
+      trailforks: 'https://www.trailforks.com/region/south-hill-area/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6291,-117.4498',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6291,-117.4498',
+    },
+    webcams: [
+      {
+        id: 'thorpe-westwood-cam',
+        title: 'US-195 & Thorpe Rd / Latah Rim Recon',
+        provider: 'WSDOT / SRTC US-195 Corridor',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'US-195 / Thorpe Rd & Cheney-Spokane Rd junction conditions',
+        elevation_ft: 2140,
+        coordinates: [-117.4498, 47.6291],
+      },
+    ],
+  },
+  {
+    id: 'finch-arboretum-sunset',
+    name: 'John A. Finch Arboretum (Sunset Hill Botanical Reserve)',
+    zone: 'Sunset Hill — Finch Arboretum',
+    hero: true,
+    coordinates: [-117.4608, 47.6352],
+    camera: {
+      center: [-117.4615, 47.6358],
+      zoom: 15.0,
+      pitch: 56,
+      bearing: -65,
+    },
+    pass_required: 'Free Year-Round ($0 — City Urban Forestry)',
+    pass_type: 'free',
+    pass_details:
+      'Free parking off F Street / 3404 W Woodland Blvd (I-90 Exit 277 or Sunset Blvd; STA Routes 60 & 61 0.8 mi at Sunset & Rustle). Grounds open daily 6:00 a.m.–10:00 p.m.; restrooms open May 1–Oct 31; closer Lilac Ln / Corey Glen gate open weekdays 8:00 a.m.–3:00 p.m., Apr 1–Oct 31.',
+    rules: {
+      dogs: 'STRICTLY NO PETS / NO DOGS (Service Animals Only)',
+      dogs_allowed: false,
+      bikes: 'Restricted to Designated Roads & Trails Only',
+      bikes_allowed: true,
+      horses: 'No',
+      warning_badge: 'STRICTLY NO PETS ALLOWED AT ANY TIME (Service Animals Only — City Urban Forestry)',
+    },
+    post_hike_poi: '1972 Touch and See Braille Nature Trail (850 ft), Corey Glen rhododendrons, Street Tree Exhibit & Lindeke overpass to Fish Lake Trail.',
+    summary:
+      '63.55–65-ac City Urban Forestry preserve (est. 1907/1949) showcasing >2,000 trees across 600+ species/120 genera, 80+ lilacs, 70+ crabapples & Bamboo Springs along 1.25–2.0 mi of gentle creekside paths.',
+    surface: 'Lawn, gravel paths, paved walk & 850-ft rope/Braille Touch and See loop',
+    shade_pct: 78,
+    corridor_tier: 'west_rim_latah_fishlake',
+    school_district: 'Spokane SD #81',
+    address: '3404 W Woodland Blvd, Spokane, WA 99224',
+    acreage_label: '63.55–65 ac City Urban Forestry Reserve',
+    land_manager: 'City of Spokane Urban Forestry',
+    seasonal_status_2026: '6am–10pm daily; restrooms May 1–Oct 31; Lilac Ln gate Mon–Fri 8am–3pm Apr 1–Oct 31',
+    ebike_rule: 'Bicycles restricted to designated roads and paths; low pedestrian speed',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/finch-arboretum',
+      alltrails: 'https://my.spokanecity.org/urbanforestry/finch-arboretum/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6352,-117.4608',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6352,-117.4608',
+    },
+    webcams: [
+      {
+        id: 'finch-arboretum-cam',
+        title: 'Sunset Hill / I-90 Exit 277 & Garden Springs Cam',
+        provider: 'WSDOT Sunset Hill',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'US-2 / I-90 Sunset Hill & Garden Springs Creek conditions',
+        elevation_ft: 2040,
+        coordinates: [-117.4608, 47.6352],
+      },
+    ],
+  },
+  {
+    id: 'palisades-indian-canyon',
+    name: 'Palisades Park (Rimrock CA) & Indian Canyon Mystic Falls',
+    zone: 'West Spokane Rim — Palisades & Indian Canyon',
+    hero: true,
+    coordinates: [-117.4876, 47.6672],
+    camera: {
+      center: [-117.4855, 47.6645],
+      zoom: 13.9,
+      pitch: 62,
+      bearing: 75,
+    },
+    pass_required: 'Free Year-Round ($0 — No Discover Pass)',
+    pass_type: 'free',
+    pass_details:
+      'Main Palisades kiosk at Greenwood Rd & Rimrock Dr (2–198 S Rimrock Dr; secondary R2R lot 1100 N Houston Rd); Indian Canyon Park TH across Greenwood Rd at 4812 W Canyon Dr. Open 5:00 a.m.–8:00 p.m. Free (no Discover Pass). Note: Jan 2026 City closed adjacent Indian Canyon Golf Course to winter XC ski grooming/snowshoeing/sledding.',
+    rules: {
+      dogs: 'Allowed on Leash',
+      dogs_allowed: true,
+      bikes: 'MTB OK on Palisades (24 Trails / 13.0 mi); Foot-Oriented at Mystic Falls',
+      bikes_allowed: true,
+      horses: 'Allowed on Palisades',
+      warning_badge:
+        'Mar–Apr Spring Floods (Trail 122 Ankle–Foot Deep; Creeks 1.0–1.5 ft) • Indian Canyon Golf Winter Closed',
+    },
+    post_hike_poi: 'May 22, 2025 140-ac Rimrock-to-Riverside (R2R) expansion, Mima mounds & seasonal Mystic Falls basalt alcove.',
+    summary:
+      '515–700+ ac Palisades Rimrock CA (24 trails / 13.0 mi after 2022 114-ac & May 22, 2025 140-ac R2R acquisitions) + 155.7–183.5 ac Indian Canyon Park (~700–1,000 ac West Rim complex).',
+    surface: 'Wide gravel Rimrock Drive roadbed, basalt ledge singletrack & seasonal creek crossings',
+    shade_pct: 52,
+    corridor_tier: 'west_rim_latah_fishlake',
+    school_district: 'Spokane SD #81',
+    address: '2–198 S Rimrock Dr / 1100 N Houston Rd / 4812 W Canyon Dr, Spokane, WA 99224',
+    acreage_label: '515–700+ ac Palisades + 155.7–183.5 ac Indian Canyon (~700–1,000 ac total)',
+    land_manager: 'City of Spokane Parks & Friends of Palisades',
+    seasonal_status_2026: '5am–8pm daily; Trail 122 & creek crossings flood Mar–Apr; Mystic Falls freezes winter/dries summer',
+    ebike_rule: 'Multi-use MTB permitted in Palisades; Indian Canyon falls spurs are steep/foot-oriented',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/palisades-park',
+      trailforks: 'https://www.trailforks.com/region/palisades-park/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6672,-117.4876',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6672,-117.4876',
+    },
+    webcams: [
+      {
+        id: 'palisades-rimrock-cam',
+        title: 'Sunset Blvd / Rimrock West Rim Corridor Cam',
+        provider: 'WSDOT US-2 / West Plains',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'US-2 & Greenwood Rd approach below Palisades basalt cliffs',
+        elevation_ft: 2210,
+        coordinates: [-117.4876, 47.6672],
+      },
+    ],
+  },
+  {
+    id: 'fish-lake-trail-milton',
+    name: 'Fish Lake Rail-Trail (S Milton Circle & Scribner Rd TH)',
+    zone: 'Fish Lake & Marshall Rail-Trail Corridor',
+    hero: true,
+    coordinates: [-117.4534, 47.6475],
+    camera: {
+      center: [-117.4800, 47.5960],
+      zoom: 12.6,
+      pitch: 54,
+      bearing: 215,
+    },
+    pass_required: 'Free Year-Round ($0 — No Pass Required)',
+    pass_type: 'free',
+    pass_details:
+      'Main paved trailhead at S Milton Circle (47.6475, -117.4534 off S Lindeke St / W 16th Ave, 0.8 mi from I-90 Exit 279): FREE parking + vault & portable toilets (ONLY restrooms on trail). Small gravel Scribner Rd TH at Mi 7.6 (no toilets).',
+    rules: {
+      dogs: 'Allowed (Leash Required)',
+      dogs_allowed: true,
+      bikes: 'All Bikes OK (City E-Bike Class Rules Unstated; >=35 mm Tires Advised)',
+      bikes_allowed: true,
+      horses: 'Not Recommended (Asphalt Rail Grade)',
+      warning_badge:
+        'Phase 1 Construction Sep 2026–Feb 2027 (North) • 1.5–2.5 mi Unbuilt BNSF/UP Rail Gap at Queen Lucas (2-mi Road Detour)',
+    },
+    post_hike_poi: 'Paved Union Pacific grade past Marshall & Queen Lucas Lake; ~$4.87M north connection reaches Sandifur Bridge by June 2027.',
+    summary:
+      '7.6 mi official (~9.5–9.7 mi paved to Queen Lucas RR fence; +382 ft to 2,151 ft). South ~2.0-mi Cheney-Spokane Rd shoulder detour bridges the unbuilt $6M rail gap to Fish Lake Park & CPT.',
+    surface: 'Paved asphalt (sealed cracks/tree-root bumps mi 5–8; >=35 mm tires recommended)',
+    shade_pct: 48,
+    corridor_tier: 'west_rim_latah_fishlake',
+    school_district: 'Spokane SD #81 / Cheney SD #360',
+    address: 'S Milton Circle (off W 16th & S Lindeke) -> Scribner Rd TH (Cheney-Spokane Rd)',
+    acreage_label: 'Union Pacific Rail ROW (7.6 mi official / ~9.6 mi paved + Phase 1–2)',
+    land_manager: 'City of Spokane Parks & Streets',
+    seasonal_status_2026: 'Phase 1 Gov Way–Thorpe Tunnel Sep 2026–Feb 2027; Phase 2 Apr–Jun 2027; RR fence past Mi 9.5',
+    ebike_rule: 'Bikes permitted; City of Spokane municipal e-bike class policy unstated (verify Phase 1 signs)',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/fish-lake-trail',
+      trailforks: 'https://www.traillink.com/trail/fish-lake-trail/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6475,-117.4534',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6475,-117.4534',
+    },
+    webcams: [
+      {
+        id: 'fish-lake-milton-cam',
+        title: 'I-90 Exit 279 / Lindeke & Marshall Rail-Trail Gate Cam',
+        provider: 'WSDOT / City of Spokane Projects',
+        page_url: 'https://my.spokanecity.org/projects/fish-lake-trail-to-centennial-trail-connection/',
+        status_note: 'Phase 1 Centennial Connection work zone & Milton Circle TH status',
+        elevation_ft: 1920,
+        coordinates: [-117.4534, 47.6475],
+      },
+    ],
+  },
+  {
+    id: 'fish-lake-columbia-plateau',
+    name: 'Fish Lake Regional Park (County Free) & Columbia Plateau SP Trail',
+    zone: 'Columbia Plateau Rail-Trail (MP 365–342)',
+    hero: true,
+    coordinates: [-117.5157, 47.5228],
+    camera: {
+      center: [-117.5650, 47.4600],
+      zoom: 11.4,
+      pitch: 50,
+      bearing: 218,
+    },
+    pass_required: 'Free at County Fish Lake Lot • $45/yr Discover Pass at State CPT Lots',
+    pass_type: 'discover_pass',
+    pass_details:
+      'Dual-agency hub at 14314 S Myers Park Rd (MP 365): Spokane County’s 67.5-ac (77.58 GIS) Fish Lake Park offers 43 FREE parking stalls, vault toilet, BBQ, unguarded swim beach (shower to guard against swimmer’s itch) & non-motorized boat launch (electric motors only). IMMEDIATELY ADJACENT WA State Parks Columbia Plateau Trail THs (Fish Lake State TH, Cheney 19087 S Cheney-Spangle Rd, Amber Lake 47.3503/-117.7142, Martin Rd 47.2841/-117.8288) require the WA Discover Pass ($45/yr + $5 online/retail fee or $10/day + $1.50 fee as of Oct 1, 2025; no pass required to walk or bike in).',
+    rules: {
+      dogs: 'Leashed (Barred on Fish Lake Swim Beach)',
+      dogs_allowed: true,
+      bikes: 'Class 1 & 3 E-Bikes Permitted on All 129.8 Mi CPT • NO Class 2 Throttle',
+      bikes_allowed: true,
+      horses: 'Horses Permitted on 19.25-Mi Crushed-Rock CPT South of Cheney',
+      warning_badge:
+        'Discover Pass $45/yr ($10/day) at State CPT Lots (County Lot Free) • WDFW Fish Lake Rehab Oct 19–23, 2026',
+    },
+    post_hike_poi: '3.75 mi paved MP 365–361.25 (ONLY drinking fountain at MP 361.5!) + 19.25 mi gravel to Amber Lake & Martin Rd (MP 342).',
+    summary:
+      '23.0 continuous developed miles of the 130-mi (3,876-ac) Columbia Plateau SP Trail (6:30am–dusk): 3.75 mi ADA asphalt to Cheney + 19.25 mi loose 3/8" gravel/ballast (>=2.0" tires recommended) past Amber Lake to Martin Rd.',
+    surface: '3.75 mi smooth asphalt (MP 365–361.25) & 19.25 mi loose 3/8" crushed rock (MP 361.25–342.0)',
+    shade_pct: 24,
+    corridor_tier: 'west_plains_scablands',
+    school_district: 'Cheney SD #360 / Lincoln County Line',
+    address: '14314 S Myers Park Rd (MP 365) -> 47.3503,-117.7142 (Amber Lk) -> 47.2841,-117.8288 (Martin Rd)',
+    acreage_label: '67.5 ac Fish Lake County Park + 3,876-ac / 130-mi Columbia Plateau State Park Trail',
+    land_manager: 'Spokane County Parks (Fish Lake) & WA State Parks (CPT)',
+    seasonal_status_2026: 'County restrooms closed Sep 27, 2026; WDFW Fish Lake treatment Oct 19–23, 2026; MP 342 south gated/unimproved',
+    ebike_rule: 'WA State Parks CPT allows Class 1 & Class 3 pedal-assist only; Class 2 throttle e-bikes prohibited',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/columbia-plateau-amber-lake',
+      trailforks: 'https://parks.wa.gov/find-parks/state-parks/columbia-plateau-state-park-trail',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.5228,-117.5157',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5228,-117.5157',
+    },
+    webcams: [
+      {
+        id: 'columbia-plateau-fish-lake-cam',
+        title: 'SR 904 / Four Lakes & Fish Lake Corridor Weather Cam',
+        provider: 'WSDOT SR 904 / Cheney',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'Cheney-Spokane Rd / SR 904 & Scablands corridor surface weather',
+        elevation_ft: 2220,
+        coordinates: [-117.5157, 47.5228],
+      },
+    ],
+  },
+  {
+    id: 'cheney-wetlands-ewu',
+    name: 'Cheney Tertiary Wetlands & Cheney / EWU Prairie Corridor',
+    zone: 'Cheney Tertiary Wetlands & City Parks',
+    hero: true,
+    coordinates: [-117.5608, 47.4797],
+    camera: {
+      center: [-117.5540, 47.4820],
+      zoom: 14.1,
+      pitch: 52,
+      bearing: 30,
+    },
+    pass_required: 'WA Discover Pass ($45/yr or $10/day) at Shared State CPT Cheney TH',
+    pass_type: 'discover_pass',
+    pass_details:
+      'Shares parking, covered picnic tables, equestrian highline, and CXT toilets with the State Parks Cheney Trailhead (19087 S Cheney-Spangle Rd; WA Discover Pass required). Hike 0.25 mi NE on CPT to signed spur & kiosk. Note: ~120-ac EWU Palouse Prairie Restoration Project trails remain in Phase 3 design/fundraising ($1.4M campaign), NOT a completed public trail network in 2026; undeveloped 50.00-ac Betz Park planned for future links.',
+    rules: {
+      dogs: 'Allowed (Leash Required)',
+      dogs_allowed: true,
+      bikes: 'Foot & Wheelchair Primary (Specific Wetland Bike Rules Unstated)',
+      bikes_allowed: false,
+      horses: 'Equestrian Parking & Highline on Shared State CPT Lot',
+      warning_badge:
+        'Discover Pass Required at Shared State CPT Lot • EWU 120-Ac Prairie Trails Unbuilt (Phase 3 Design)',
+    },
+    post_hike_poi: 'Wheelchair-friendly Cheney paths at Salnave Park (35 S Presley Dr), Centennial (8.50 ac), Hagelin (3.95 ac) & Sutton Park (815 Washington St).',
+    summary:
+      '~100-ac constructed polishing marshes within ~400-ac City tract (completed 1995): 5.0 mi hardpacked gravel & basalt spurs (3.1-mi main loop, 124–200 ft gain) w/ waterfowl blinds, river otters, moose & goldeneyes.',
+    surface: 'Wheelchair-accessible hardpacked gravel dike loops & rocky spur paths',
+    shade_pct: 18,
+    corridor_tier: 'west_plains_scablands',
+    school_district: 'Cheney SD #360',
+    address: '19087 S Cheney-Spangle Rd, Cheney, WA 99004 (Shared State CPT TH)',
+    acreage_label: '~100 ac wetlands (~400-ac City tract) + 79.22-ac Cheney Park Inventory',
+    land_manager: 'City of Cheney & WA State Parks (Shared TH)',
+    seasonal_status_2026: 'Open year-round; optimal mid-Mar–mid-May & Sep–Nov bird migration; EWU Phase 3 unbuilt',
+    ebike_rule: 'Wheelchair/foot primary inside wetlands; Class 1 & 3 e-bikes permitted on adjoining CPT',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/cheney-tertiary-wetlands',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.4797,-117.5608',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4797,-117.5608',
+    },
+    webcams: [
+      {
+        id: 'cheney-wetlands-cam',
+        title: 'Cheney / SR 904 & Tertiary Wetlands Weather Cam',
+        provider: 'WSDOT Cheney / EWU',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'Cheney SR 904 & S Cheney-Spangle Rd seasonal conditions',
+        elevation_ft: 2345,
+        coordinates: [-117.5608, 47.4797],
+      },
+    ],
+  },
+  {
+    id: 'turnbull-nwr-cheney',
+    name: 'Turnbull National Wildlife Refuge (Public Use Area)',
+    zone: 'Turnbull National Wildlife Refuge (Channeled Scablands)',
+    hero: true,
+    coordinates: [-117.5325, 47.4156],
+    camera: {
+      center: [-117.5345, 47.4170],
+      zoom: 13.3,
+      pitch: 54,
+      bearing: 25,
+    },
+    pass_required: '100% Free Year-Round ($0 — NO WA Discover Pass; Legacy $3 Fee Eliminated)',
+    pass_type: 'free',
+    pass_details:
+      'Completely FREE year-round at 26010 S Smith Rd (2.5 mi east of Cheney-Plaza Rd) — NO Discover Pass required and legacy $3 spring–fall fee is eliminated! Open 6:00 a.m.–8:00 p.m. (Apr–Sep) / 6:00 a.m.–6:00 p.m. (Oct–Mar). Note: >23,000-ac Refuge keeps ~20,000 ac (incl. Philleo Lake) as closed sanctuary; public access covers the 3,300-ac Public Use Area (11.29 mi across 10 foot trails + 5.27-mi one-way Auto Tour Route + 1.83 mi entrance roads). Joint FY26 USFWS/State Parks Action B.3.vi targets CPT signage & potential paving through refuge.',
+    rules: {
+      dogs: 'Dogs <=6-ft Leash Strictly Required (Barred in Visitor HQ)',
+      dogs_allowed: true,
+      bikes: 'Bikes & E-Bikes STRICTLY Roads & 5.27-Mi Auto Tour ONLY (Barred on All 11.29 Mi Foot Trails)',
+      bikes_allowed: false,
+      horses: 'No Horses, No Fishing, No Drones, No Camping/Fires',
+      warning_badge:
+        'Bikes & E-Bikes Roads/Auto-Tour ONLY (NO Trails) • Stay on Trails Mar 1–Aug 15 • Abundant Ticks Spring–Summer',
+    },
+    post_hike_poi: '4.95-mi Stubblefield loop, newly connected 1.13-mi Blackhorse double-lollipop + ADA boardwalk, & 1.13-mi paved Pine Lake Loop.',
+    summary:
+      '>23,000-ac USFWS refuge (3,300-ac Public Use Area; 180–200 bird spp.): 11.29 mi across 10 foot trails + 5.27-mi Auto Tour Route; off-trail Nordic ski/snowshoe allowed Sep–Mar (~1 in 3 winters).',
+    surface: 'Paved ADA Pine Lake loop & Blackhorse boardwalk, hardpacked gravel & dirt pothole trails',
+    shade_pct: 40,
+    corridor_tier: 'west_plains_scablands',
+    school_district: 'Cheney SD #360',
+    address: '26010 S Smith Rd, Cheney, WA 99004',
+    acreage_label: '>23,000 ac Refuge (3,300-ac Public Use Area; ~20,000-ac Closed Sanctuary)',
+    land_manager: 'U.S. Fish & Wildlife Service (USFWS)',
+    seasonal_status_2026: '6am–8pm Apr–Sep / 6am–6pm Oct–Mar; Mar 1–Aug 15 on-trail nesting rule; seasonal hunts',
+    ebike_rule: 'Bicycles & e-bikes allowed strictly on S Smith Rd & 5.27-mi Auto Tour Route — barred on all 11.29 mi of foot trails',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/turnbull-national-wildlife-refuge',
+      alltrails: 'https://www.fws.gov/refuge/turnbull/visit-us/rules-policies',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.4156,-117.5325',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4156,-117.5325',
+    },
+    webcams: [
+      {
+        id: 'turnbull-nwr-cam',
+        title: 'Turnbull NWR Headquarters & Pine Lake Marsh Cam',
+        provider: 'USFWS Turnbull NWR / SR 904',
+        page_url: 'https://www.fws.gov/refuge/turnbull',
+        status_note: 'Cheney-Plaza Rd & S Smith Rd Scablands wetland gate conditions',
+        elevation_ft: 2295,
+        coordinates: [-117.5325, 47.4156],
+      },
+    ],
+  },
+  {
+    id: 'fishtrap-medical-lake-blm',
+    name: 'BLM Fishtrap Recreation Area (Hog Canyon) & Medical Lake',
+    zone: 'Channeled Scablands — BLM Fishtrap & Medical Lake',
+    hero: true,
+    coordinates: [-117.8303, 47.3674],
+    camera: {
+      center: [-117.8185, 47.3485],
+      zoom: 12.6,
+      pitch: 56,
+      bearing: 135,
+    },
+    pass_required: 'Free at All BLM Trailheads & Medical Lake • Pass ONLY at WDFW Boat Launches',
+    pass_type: 'free',
+    pass_details:
+      'I-90 Exit 254 (30 mi SW of Spokane): ZERO fee or Discover Pass at BLM Fishtrap THs — Folsom Farm TH (47.3674, -117.8303 w/ vault toilet & 0.25-mi Smick Meadows blind path), Fishtrap Rd TH (47.3608, -117.8310), Miller Ranch Rd TH (47.3206, -117.8423 w/ ADA toilet), Scroggie TH (47.3335, -117.7777). Discover Pass / WDFW Vehicle Access Pass required ONLY at WDFW concrete boat launches (Badger Lake 217 ac at 33821 S Aztec Ln, Williams Lake 319 ac; note 146-ac Chapman Lake has no trails/ramp & rattlesnake scrub scramble). In Medical Lake (I-90 Exit 272): early-2026 $2.6M+ acquisitions secured Waterfront Park (45–57.4 ac) & free 2.9–3.0-mi paved Loop + 0.9–1.0-mi Fox Hollow Trail.',
+    rules: {
+      dogs: 'Allowed on Leash (Check Medical Lake Park Signs)',
+      dogs_allowed: true,
+      bikes: 'Traditional MTB Permitted (ALL E-Bikes STRICTLY PROHIBITED on BLM Fishtrap)',
+      bikes_allowed: true,
+      horses: 'Allowed on BLM Fishtrap',
+      warning_badge:
+        'ALL E-Bikes Prohibited at BLM Fishtrap • Hog Canyon Falls Is Private (Rim View Only) • Blaze Orange Sep–Jan',
+    },
+    post_hike_poi: '5.3-mi Hog Canyon Loop (gated 2017 washout road), 8.0-mi Fishtrap kolk crater loops, 3.0-mi Scroggie Loop & Medical Lake 2026 paved path.',
+    summary:
+      '~9,000-ac BLM Channeled Scablands straddling Spokane/Lincoln lines (16.3 mi marked loops + ~50 mi ranch two-tracks; 14-day dispersed camping outside lots) + Medical Lake $2.6M+ permanent 2.9–3.0-mi paved lake trail.',
+    surface: 'Basalt scabland singletrack, historic ranch two-tracks & Medical Lake asphalt path',
+    shade_pct: 15,
+    corridor_tier: 'west_plains_scablands',
+    school_district: 'Sprague / Reardan / Medical Lake SD #326',
+    address: 'Folsom Farm TH (47.3674,-117.8303) / Miller Ranch TH (47.3206,-117.8423) / Medical Lake Waterfront Park',
+    acreage_label: '~9,000 ac BLM Fishtrap + 45–57.4 ac Medical Lake Waterfront + 10 ac trail',
+    land_manager: 'Bureau of Land Management (BLM) & City of Medical Lake',
+    seasonal_status_2026: 'Optimal Apr–May wildflowers & late-Oct aspens; blaze orange Sep–Jan; latch range gates; check spring ticks',
+    ebike_rule: 'ALL e-bikes strictly prohibited on BLM Fishtrap trails (Non-motorized/MTB/Horse only); Medical Lake rules unstated',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/fishtrap-lake-north',
+      trailforks: 'https://www.blm.gov/visit/fishtrap-recreation-area',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.3674,-117.8303',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.3674,-117.8303',
+    },
+    webcams: [
+      {
+        id: 'fishtrap-hog-canyon-cam',
+        title: 'I-90 Exit 254 / Sprague & Fishtrap Scablands Cam',
+        provider: 'WSDOT I-90 West Plains / Sprague',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'I-90 Exit 254 (Fishtrap / Hog Canyon) & Medical Lake SR 902 conditions',
+        elevation_ft: 2180,
+        coordinates: [-117.8303, 47.3674],
       },
     ],
   },
@@ -3418,6 +3911,581 @@ const CURATED_HERO_TRAILS = [
       [-117.2248, 47.6265],
     ],
   },
+  {
+    id: 'high-drive-bluff-long-loop',
+    name: 'High Drive Bluff Long Loop & Meadowlane Creekside Traverse',
+    zone: 'South Hill / High Drive Bluff',
+    trailhead_id: 'high-drive-polly-judd',
+    hero: true,
+    surface: 'Basalt bluff singletrack, Ponderosa duff & Latah Creek sand terrace',
+    insider_tip:
+      'Links the 2020 six Park Board official bluff names (High Drive, Polly Judd, Balsamroot, Ponderosa, Murungu’s, Creekside Loop) toward 301 E Meadowlane Rd Bridge. Note Jan 2026: Qualchan Golf (187.07 ac) & all City golf courses are closed to winter XC ski/snowshoe/sledding.',
+    description:
+      'Premier 9.71-mi (1,299-ft gain) full-bluff traverse spanning 591.1-ac High Drive Bluff Master Plan lands past mile 2.8 burn scar and mile 6–7 moose creek toward Meadowlane Rd Bridge (301 E Meadowlane Rd).',
+    rawWaypoints: [
+      {
+        id: 'hd-polly-th',
+        label: 'Polly Judd Park Trailhead (14th Ave & S Grand Blvd / High Dr)',
+        shortLabel: 'Polly Judd TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Northern gateway to 591.1-ac High Drive Bluff Master Plan singletrack',
+      },
+      {
+        id: 'hd-balsamroot-scar',
+        label: 'Balsamroot Bench & Burn Scar Overlook (Mile 2.8)',
+        shortLabel: 'Balsamroot Rim',
+        kind: 'view',
+        ratio: 0.55,
+        detail: 'Open spring wildflower slopes and Latah Creek valley overlooks',
+      },
+      {
+        id: 'hd-meadowlane-end',
+        label: 'South Bluff Convergence toward Meadowlane Rd Bridge (301 E Meadowlane)',
+        shortLabel: 'Meadowlane Link',
+        kind: 'junction',
+        ratio: 1.0,
+        detail: 'Watch Qualchan Golf gate hours; avoid Hatch Rd shoulderless climb',
+      },
+    ],
+    osmWayIds: [138523200, 138523186, 138638805, 155752592, 138523195, 138523191, 138523189, 138523193],
+    coordinates: [
+      [-117.43900, 47.64260],
+      [-117.43375, 47.63596],
+      [-117.43046, 47.63046],
+      [-117.42813, 47.62197],
+      [-117.41517, 47.61798],
+    ],
+  },
+  {
+    id: 'high-bridge-sandifur-south-gorge',
+    name: "High Bridge Park, People's Park & Sandifur South Gorge Loop",
+    zone: "High Bridge, People's Park & Vinegar Flats",
+    trailhead_id: 'high-bridge-peoples-sandifur',
+    hero: true,
+    surface: 'Asphalt greenway, Sandifur footbridge & sandy Latah confluence paths',
+    insider_tip:
+      'Crosses Sandifur Memorial Bridge into 200.0 ac of parkland (167.9-ac High Bridge + 32.1-ac People’s Park) with 9.3-ac High Bridge Dog Park (330 S A St) & ~2.3-mi disc golf course. Phase 2 (#2023107) connects Apr–Jun 2027.',
+    description:
+      'Follows Sandifur Memorial Bridge and the 1.44-mi South Gorge Trail at the Latah Creek–Spokane River confluence (3,000–4,000 CFS upper Keevey Rd whitewater reach / 500–1,500 CFS lower meander).',
+    rawWaypoints: [
+      {
+        id: 'hbs-sandifur',
+        label: 'Sandifur Memorial Bridge (Centennial Trail Crossing)',
+        shortLabel: 'Sandifur Bridge',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Links Kendall Yards / Centennial Trail directly into People’s Park & High Bridge',
+      },
+      {
+        id: 'hbs-peoples',
+        label: "People's Park & High Bridge 9.3-ac Dog Park Junction (330 S A St)",
+        shortLabel: "People's / Dog Pk",
+        kind: 'junction',
+        ratio: 0.35,
+        detail: 'Confluence of Latah Creek & Spokane River; watch spring floodwater flats',
+      },
+      {
+        id: 'hbs-south-gorge',
+        label: 'South Gorge Paved Rim Overlook (Peaceful Valley)',
+        shortLabel: 'South Gorge',
+        kind: 'view',
+        ratio: 1.0,
+        detail: '1.44-mi South Gorge greenway; Phase 2 Fish Lake link (#2023107) due Apr–Jun 2027',
+      },
+    ],
+    osmWayIds: [40031656, 935485847, 903192227],
+    coordinates: [
+      [-117.45370, 47.65783],
+      [-117.45458, 47.65615],
+      [-117.43748, 47.65978],
+      [-117.42671, 47.65911],
+    ],
+  },
+  {
+    id: 'thorpe-westwood-natural-area-loop',
+    name: 'Thorpe (Westwood) Natural Area Basalt & Pine Loop',
+    zone: 'West US-195 — Thorpe Natural Area & Trolley Trail',
+    trailhead_id: 'thorpe-trolley-west-us195',
+    hero: true,
+    surface: 'Basalt scree singletrack, Ponderosa pine bench & WA DNR forest doubletrack',
+    insider_tip:
+      '190-ac WA DNR parcel (47.6291, -117.4498) approved by WA BNR in 2026 as priority Trust Land Transfer (~$30M FY27–29 ask after summer 2025 CPL Upthegrove canceled 2024 exchange). Phase 1 lights the Thorpe BNSF tunnel Sep 2026–Feb 2027.',
+    description:
+      'West US-195 ~3.0-mi RT scabland forest loop featuring a punchy 1-mi (+258-ft) MTB/foot climb directly west of the Fish Lake Trail corridor.',
+    rawWaypoints: [
+      {
+        id: 'thp-start',
+        label: 'W Thorpe Rd / Westwood Shoulder Pullout (47.6291, -117.4498)',
+        shortLabel: 'Thorpe Shoulder',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Unimproved pullout near lighted BNSF tunnel (Phase 1 upgrade Sep 2026–Feb 2027)',
+      },
+      {
+        id: 'thp-ridge',
+        label: '190-ac DNR Ponderosa Crest & MTB Climb (+258 ft)',
+        shortLabel: 'Westwood Crest',
+        kind: 'view',
+        ratio: 0.55,
+        detail: 'Protected under 2026 WA BNR Trust Land Transfer priority docket',
+      },
+    ],
+    osmWayIds: [1339616985, 1339616989, 1339616984],
+    coordinates: [
+      [-117.45463, 47.62834],
+      [-117.45436, 47.62826],
+      [-117.44848, 47.62821],
+      [-117.44605, 47.61442],
+    ],
+  },
+  {
+    id: 'trolley-trail-conservation-traverse',
+    name: 'Trolley Trail Conservation Area Electric Interurban Grade',
+    zone: 'West US-195 — Thorpe Natural Area & Trolley Trail',
+    trailhead_id: 'thorpe-trolley-west-us195',
+    hero: true,
+    surface: 'Historic basalt railbed singletrack & dry meadow duff',
+    insider_tip:
+      '15.8–16.1-ac County Conservation Futures preserve (~1.7 mi one-way / ~3.4 mi RT) plus Jan 2024 3.8-ac Addition (08-21; 1,000 ft via 18th & S C St). Free county access (ZERO Discover Pass).',
+    description:
+      'Traces the early-1900s Medical Lake Electric Interurban trolley grade overlooking Latah Creek Valley and West Spokane rimlands.',
+    rawWaypoints: [
+      {
+        id: 'trl-north',
+        label: '18th & S C St / Trolley CA Entry (Jan 2024 3.8-ac Addition)',
+        shortLabel: 'Trolley North',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Conservation Futures preserve — foot/bike OK, motor vehicles barred',
+      },
+      {
+        id: 'trl-south',
+        label: 'Historic Medical Lake Interurban Grade SW',
+        shortLabel: 'Interurban Grade',
+        kind: 'view',
+        ratio: 1.0,
+        detail: 'Open bunchgrass and Ponderosa pine corridor above US-195',
+      },
+    ],
+    osmWayIds: [224532807],
+    coordinates: [
+      [-117.46120, 47.63210],
+      [-117.46840, 47.62750],
+      [-117.47570, 47.62260],
+    ],
+  },
+  {
+    id: 'finch-arboretum-woodland-loop',
+    name: 'John A. Finch Arboretum & Touch-and-See Botanical Loop',
+    zone: 'Sunset Hill — Finch Arboretum',
+    trailhead_id: 'finch-arboretum-sunset',
+    hero: true,
+    surface: 'Paved woodland paths, lawn tracks & 850-ft ADA Braille loop',
+    insider_tip:
+      'STRICT NO PETS policy (service animals only) inside 63.55–65-ac botanical collection! Open 6am–10pm daily at 3404 W Woodland Blvd (>2,000 labeled trees across >600 species / 120 genera).',
+    description:
+      'Sheltered Garden Springs Creek arboretum featuring 1.25–2.0 mi of quiet botanical walks, the 850-ft (0.2-mi) Touch and See Braille trail, and vibrant Oct–Nov maples.',
+    rawWaypoints: [
+      {
+        id: 'fin-start',
+        label: 'Touch & See Sensory Braille Trailhead (3404 W Woodland Blvd)',
+        shortLabel: 'Finch Braille TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Free lot off I-90 Exit 277B; STRICT NO PETS (service animals only)',
+      },
+      {
+        id: 'fin-loop',
+        label: 'Garden Springs Creek Arboretum Canopy Loop',
+        shortLabel: 'Arboretum Grove',
+        kind: 'view',
+        ratio: 0.6,
+        detail: '>2,000 cataloged specimen trees along cool creek bottom',
+      },
+    ],
+    osmWayIds: [451676147],
+    coordinates: [
+      [-117.46595, 47.64148],
+      [-117.46480, 47.64120],
+      [-117.46420, 47.64195],
+      [-117.46599, 47.64150],
+    ],
+  },
+  {
+    id: 'palisades-rimrock-outer-loop',
+    name: 'Palisades Park (Rimrock CA) Outer Cliff & Waterfall Loop',
+    zone: 'West Spokane Rim — Palisades & Indian Canyon',
+    trailhead_id: 'palisades-indian-canyon',
+    hero: true,
+    surface: 'Basalt rim singletrack, pine needles & seasonal creek crossings',
+    insider_tip:
+      '515–700+ ac expanded via Jul 2022 114-ac ($1.45M) & May 22, 2025 140-ac Rimrock-to-Riverside acquisitions + 1.5-mi loop. Watch Mar–Apr Trail 122 ponding & 1.0–1.5-ft creek crossings on Trails 104/120.',
+    description:
+      'Panoramic West Spokane Rim bench traverse inside the 24-trail (13.0-mi) Palisades network (outer loop 6.2–7.2 mi / 463–564 ft gain) overlooking Spokane Valley.',
+    rawWaypoints: [
+      {
+        id: 'pal-north',
+        label: 'Rimrock Drive / Palisades North Rim Overlook (Trail 122)',
+        shortLabel: 'Rimrock N TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Watch Mar–Apr spring runoff standing water along Trail 122',
+      },
+      {
+        id: 'pal-bench',
+        label: 'Basalt Cliff Rim Bench (Trail 101 Overlook)',
+        shortLabel: 'Basalt Cliffs',
+        kind: 'view',
+        ratio: 0.5,
+        detail: 'Sweeping views across Spokane River gorge toward Downtown & Mt. Spokane',
+      },
+      {
+        id: 'pal-south',
+        label: 'South Rimrock-to-Riverside Connector',
+        shortLabel: 'R2R Link',
+        kind: 'junction',
+        ratio: 1.0,
+        detail: 'Connects south toward 4812 W Canyon Dr / Indian Canyon Mystic Falls',
+      },
+    ],
+    osmWayIds: [404669810, 224809445, 224809449],
+    coordinates: [
+      [-117.48720, 47.66630],
+      [-117.48160, 47.67110],
+      [-117.48540, 47.66264],
+      [-117.48634, 47.65461],
+    ],
+  },
+  {
+    id: 'indian-canyon-mystic-falls',
+    name: 'Indian Canyon Park & Mystic Falls Basalt Grotto Trail',
+    zone: 'West Spokane Rim — Palisades & Indian Canyon',
+    trailhead_id: 'palisades-indian-canyon',
+    hero: true,
+    surface: 'Ravine singletrack & rocky basalt grotto scramble',
+    insider_tip:
+      'Short 0.56–0.8-mi RT (60–104 ft gain) walk off 4812 W Canyon Dr to seasonal 30–40-ft Mystic Falls waterfall grotto. Jan 2026: City ended Nordic grooming & closed Indian Canyon Golf to winter sledding/skiing.',
+    description:
+      'Shaded 155.7–183.5-ac Indian Canyon Park ravine linking the West Spokane Rim down to the seasonal Mystic Falls basalt amphitheater.',
+    rawWaypoints: [
+      {
+        id: 'ic-start',
+        label: 'W Canyon Dr / Sunset Gorge Connector (4812 W Canyon Dr)',
+        shortLabel: 'Canyon Dr TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Combine with adjacent Palisades Park (700–1,000+ ac combined corridor)',
+      },
+      {
+        id: 'ic-falls',
+        label: 'Mystic Falls Basalt Amphitheater (30–40 ft Seasonal Falls)',
+        shortLabel: 'Mystic Falls',
+        kind: 'view',
+        ratio: 1.0,
+        detail: 'Best flow March–May during snowmelt; free dawn–dusk access',
+      },
+    ],
+    osmWayIds: [935485861, 935485863],
+    coordinates: [
+      [-117.45620, 47.65004],
+      [-117.46128, 47.65527],
+      [-117.46483, 47.65701],
+    ],
+  },
+  {
+    id: 'fish-lake-rail-trail',
+    name: 'Fish Lake Paved Rail-Trail (Milton Circle to Scribner & RR Fence)',
+    zone: 'Fish Lake & Marshall Rail-Trail Corridor',
+    trailhead_id: 'fish-lake-trail-milton',
+    hero: true,
+    surface: 'Paved asphalt rail-trail (root frost heaves mi 5–8; >=35 mm tires)',
+    insider_tip:
+      '7.6 mi official to Scribner Rd (~9.5–9.7 mi paved to RR fence near Queen Lucas Lake, +382 ft to 2,151 ft). Only trailhead restrooms at S Milton Cir. South 1.5–2.5-mi rail gap ($6M BNSF/UP bridges) uses ~2.0-mi Cheney-Spokane Rd detour.',
+    description:
+      'Car-free Union Pacific/SP&S basalt-trench greenway rising gently through Marshall Canyon; Phase 1–2 ($4.87M) links Milton Circle to Centennial Trail at Sandifur Sep 2026–Jun 2027.',
+    rawWaypoints: [
+      {
+        id: 'fl-milton',
+        label: 'S Milton Circle Trailhead (Only Restrooms, Gov Way–Milton Phase 1)',
+        shortLabel: 'Milton Cir TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Free trailhead parking; Phase 1 (#2023106) active Sep 2026–Feb 2027',
+      },
+      {
+        id: 'fl-marshall',
+        label: 'Marshall Creek Basalt Rim Cut & Queen Lucas Grade',
+        shortLabel: 'Marshall Grade',
+        kind: 'view',
+        ratio: 0.55,
+        detail: 'Watch cracked root heaves miles 5–8; >=35 mm tires recommended',
+      },
+      {
+        id: 'fl-scribner',
+        label: 'Scribner Rd (7.6 mi) to RR Fence Terminus (~9.5–9.7 mi)',
+        shortLabel: 'Scribner / RR End',
+        kind: 'end',
+        ratio: 1.0,
+        detail: 'Unbridged 1.5–2.5-mi rail gap ahead — use Cheney-Spokane Rd (~2.0 mi) to Fish Lake',
+      },
+    ],
+    osmWayIds: [
+      6146915, 514313037, 67697360, 67697361, 67697364, 67697367, 67696297, 67699324, 361093033,
+      361093034, 67720126, 67720125, 140617076, 140617078, 140617077,
+    ],
+    coordinates: [
+      [-117.45341, 47.64750],
+      [-117.44925, 47.64087],
+      [-117.44227, 47.60432],
+      [-117.49815, 47.55692],
+      [-117.50782, 47.53456],
+    ],
+  },
+  {
+    id: 'columbia-plateau-fish-lake-amber',
+    name: 'Columbia Plateau Trail North (Fish Lake MP 365 to Turnbull & Amber Lake)',
+    zone: 'Columbia Plateau Rail-Trail (MP 365–342)',
+    trailhead_id: 'fish-lake-columbia-plateau',
+    hero: true,
+    surface: 'Asphalt MP 365–361.25 (3.75 mi) then coarse 3/8" ballast gravel MP 361.25–342',
+    insider_tip:
+      '23.0-mi northern spine: MP 365–361.25 paved (seasonal water at MP 361.5), then 19.25 mi deep loose 3/8" gravel (>=2.0" MTB tires essential) past Turnbull MP 358 summit & 91–117-ac Amber Lake. Discover Pass ($45/yr or $10/day) at State CPT lots; County Fish Lake free (Oct 19–23, 2026 WDFW lake treatment). Class 1 & 3 e-bikes OK, NO Class 2.',
+    description:
+      'Northern 23.0-mi developed core of the 3,876-ac / 130-mi Columbia Plateau State Park Trail cutting across Channeled Scablands basalt channels and pothole lakes.',
+    rawWaypoints: [
+      {
+        id: 'cpt-fishlake',
+        label: 'Fish Lake Regional Park (County Free) / State CPT Milepost 365',
+        shortLabel: 'MP 365 Fish Lake',
+        kind: 'start',
+        ratio: 0.0,
+        detail: '3.75 mi smooth asphalt south to Cheney TH (MP 361.25); water at MP 361.5',
+      },
+      {
+        id: 'cpt-turnbull',
+        label: 'Turnbull Corridor Summit (MP 358) — Transition to Loose 3/8" Gravel',
+        shortLabel: 'MP 358 Summit',
+        kind: 'junction',
+        ratio: 0.45,
+        detail: '11.75-mi Zone 2 coarse ballast requires >=2.0" MTB tires & self-sufficiency',
+      },
+      {
+        id: 'cpt-amber',
+        label: 'Amber Lake (91–117 ac Fly-Fishing) & Martin Rd Gate (MP 342)',
+        shortLabel: 'Amber Lake MP 349–342',
+        kind: 'end',
+        ratio: 1.0,
+        detail: 'South of Martin Rd: 85.8 mi unimproved w/ six unlit 200-ft-high viaducts (MTB only)',
+      },
+    ],
+    osmWayIds: [67730834, 6160906, 6155971, 140588687, 6155949, 781669786, 781669787, 781669795],
+    coordinates: [
+      [-117.51596, 47.52194],
+      [-117.56128, 47.47956],
+      [-117.63958, 47.40692],
+      [-117.68650, 47.35670],
+      [-117.73648, 47.34352],
+    ],
+  },
+  {
+    id: 'cheney-tertiary-wetlands-loop',
+    name: 'Cheney Tertiary Treatment Wetlands & Waterfowl Dike Loop',
+    zone: 'Cheney Tertiary Wetlands & City Parks',
+    trailhead_id: 'cheney-wetlands-ewu',
+    hero: true,
+    surface: 'Flat compacted gravel dikes & wetland boardwalk overlook',
+    insider_tip:
+      '5.0 mi total (3.1-mi loop, 124–200 ft gain) across ~100 ac wetlands in ~400-ac City tract (>200 bird spp.). Stages from State CPT Cheney lot (19087 S Cheney-Spangle Rd — Discover Pass $45/yr). Nearby ~120-ac EWU Prairie has $1.4M Phase 3 unbuilt.',
+    description:
+      'Top Cheney birding sanctuary looping raised dikes between cattail cells and basalt rimrock immediately adjacent to Columbia Plateau Trail MP 361.25.',
+    rawWaypoints: [
+      {
+        id: 'cw-start',
+        label: 'Cheney CPT Trailhead (19087 S Cheney-Spangle Rd — Discover Pass)',
+        shortLabel: 'Cheney CPT TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: '$45/yr or $10/day Discover Pass required at State CPT lot',
+      },
+      {
+        id: 'cw-dike',
+        label: 'Central Waterfowl Dike & Avian Observatory (>200 Species)',
+        shortLabel: 'Wetland Dikes',
+        kind: 'view',
+        ratio: 0.55,
+        detail: 'Class 1 & 3 pedal-assist OK on State CPT; bicycles yield to birders on dikes',
+      },
+    ],
+    osmWayIds: [927282600],
+    coordinates: [
+      [-117.55599, 47.48369],
+      [-117.55450, 47.48020],
+      [-117.55311, 47.47684],
+    ],
+  },
+  {
+    id: 'turnbull-stubblefield-pine-blackhorse',
+    name: 'Turnbull NWR — Stubblefield, Pine Lake & Headquarters Scablands Loop',
+    zone: 'Turnbull National Wildlife Refuge (Channeled Scablands)',
+    trailhead_id: 'turnbull-nwr-cheney',
+    hero: true,
+    surface: 'Crushed gravel levee paths, basalt rimrock & boardwalk',
+    insider_tip:
+      'FREE ($3 legacy fee eliminated)! >23,000-ac refuge (3,300-ac Public Use / ~20,000-ac closed sanctuary). Bikes/e-bikes STRICTLY Auto Tour & Roads ONLY (ZERO bikes on foot trails!). Mar 1–Aug 15: mandatory stay on trails; <=6-ft leash (no dogs in HQ).',
+    description:
+      'Signature Turnbull NWR loop uniting Stubblefield (4.95 mi), Pine Lake (1.13 mi), and Headquarters (0.36 mi) trails across glacier-carved basalt potholes and Ponderosa savanna (11.29 mi across 10 foot trails).',
+    rawWaypoints: [
+      {
+        id: 'tn-hq',
+        label: 'Turnbull NWR Headquarters & Visitor Center (26010 S Smith Rd)',
+        shortLabel: 'Turnbull HQ (Free)',
+        kind: 'start',
+        ratio: 0.0,
+        detail: '$0 Free Entry; no bikes on trails, no dogs inside HQ buildings, <=6-ft leash outside',
+      },
+      {
+        id: 'tn-stubblefield',
+        label: 'Stubblefield Lake Rim & Basalt Pothole Marsh (4.95-mi Loop)',
+        shortLabel: 'Stubblefield Marsh',
+        kind: 'view',
+        ratio: 0.55,
+        detail: 'Peak sandhill crane, moose & elk habitat; Mar 1–Aug 15 nesting stay-on-trail rule',
+      },
+      {
+        id: 'tn-pinelake',
+        label: 'Pine Lake Connector & Rim Overlook',
+        shortLabel: 'Pine Lake',
+        kind: 'view',
+        ratio: 1.0,
+        detail: '5.27-mi Auto Tour welcomes bikes/e-bikes on gravel loop road',
+      },
+    ],
+    osmWayIds: [1412520252, 1232300480],
+    coordinates: [
+      [-117.53180, 47.41450],
+      [-117.53638, 47.40738],
+      [-117.53640, 47.40250],
+    ],
+  },
+  {
+    id: 'turnbull-bluebird-kepple-loop',
+    name: 'Turnbull NWR — Bluebird, 30-Acre Lake & Kepple Overlook Traverse',
+    zone: 'Turnbull National Wildlife Refuge (Channeled Scablands)',
+    trailhead_id: 'turnbull-nwr-cheney',
+    hero: true,
+    surface: 'Dirt & basalt rim singletrack, aspen glades & wetland dikes',
+    insider_tip:
+      'HIKE ONLY (no bikes, no horses, no drones, no fishing). Connects Bluebird (1.79 mi) with 30-Acre Lake (0.75 mi), Blackhorse (1.13 mi + 0.11-mi boardwalk), Kepple Peninsula (0.50 mi / 0.44-mi interpretive) & Kepple Lookout (0.32 mi).',
+    description:
+      'Scabland wildlife corridor linking Turnbull HQ through western bluebird aspen groves and wetland overlooks toward Kepple Peninsula.',
+    rawWaypoints: [
+      {
+        id: 'tbk-start',
+        label: 'Bluebird Trail South Junction near Turnbull Auto Tour',
+        shortLabel: 'Bluebird TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Foot traffic only; stay on marked tread Mar 1–Aug 15',
+      },
+      {
+        id: 'tbk-end',
+        label: 'North Bluebird / Kepple & 30-Acre Lake Corridor',
+        shortLabel: 'Kepple Overlook',
+        kind: 'view',
+        ratio: 1.0,
+        detail: 'Links to 0.44-mi Kepple Interpretive Walk & 0.32-mi Lookout spur',
+      },
+    ],
+    osmWayIds: [1339991713, 1339991714, 6146397],
+    coordinates: [
+      [-117.53458, 47.41745],
+      [-117.52607, 47.42241],
+      [-117.52578, 47.42841],
+      [-117.52570, 47.43771],
+    ],
+  },
+  {
+    id: 'medical-lake-waterfront-loop',
+    name: 'Medical Lake Waterfront Park & Fox Hollow Shoreline Trail',
+    zone: 'Channeled Scablands — BLM Fishtrap & Medical Lake',
+    trailhead_id: 'fishtrap-medical-lake-blm',
+    hero: true,
+    surface: 'Paved waterfront greenway & packed basalt shore path',
+    insider_tip:
+      'FREE City parking! 2.9–3.0-mi shoreline trail + 0.9–1.0-mi Fox Hollow connector (10 ac). Early-2026 $2.6M+ grants secured permanently public 45–57.4-ac Waterfront Park.',
+    description:
+      'Family-friendly paved and basalt shoreline loop tracing historic mineral-lake cliffs and early-2026 grant-protected Medical Lake Waterfront Park.',
+    rawWaypoints: [
+      {
+        id: 'ml-start',
+        label: 'Medical Lake Waterfront Park (45–57.4 ac Free Municipal TH)',
+        shortLabel: 'Waterfront Park',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Secured in early 2026 via $2.6M+ state/local acquisition grants',
+      },
+      {
+        id: 'ml-north',
+        label: 'North Shoreline & Fox Hollow Trail Connector (0.9–1.0 mi)',
+        shortLabel: 'Fox Hollow Link',
+        kind: 'view',
+        ratio: 1.0,
+        detail: 'Restored mineral-lake overlook path; leashed dogs permitted',
+      },
+    ],
+    osmWayIds: [6148504],
+    coordinates: [
+      [-117.68382, 47.56625],
+      [-117.68750, 47.57200],
+      [-117.69176, 47.57840],
+    ],
+  },
+  {
+    id: 'fishtrap-hog-canyon-scablands-loop',
+    name: 'BLM Fishtrap Recreation Area — Miller Ranch & Hog Canyon Scablands Loop',
+    zone: 'Channeled Scablands — BLM Fishtrap & Medical Lake',
+    trailhead_id: 'fishtrap-medical-lake-blm',
+    hero: true,
+    surface: 'BLM singletrack, ancient basalt coulee floor & primitive two-tracks',
+    insider_tip:
+      '~9,000 ac free BLM access at Folsom Farm & Miller Ranch THs (Discover/WDFW Pass ONLY at WDFW boat launches like Badger 217 ac / Williams 319 ac). ALL e-bikes prohibited on BLM singletrack! Hog Canyon Falls is PRIVATE — view from rim at mi 2.2. Blaze orange Sep–Jan.',
+    description:
+      'Traverse through Missoula-Flood-carved coulees across ~9,000 ac of BLM Channeled Scablands featuring 16.3 mi of marked loops (8.0-mi Fishtrap N/S Loops ~4.0–4.5 mi each / 126 ft, 5.3-mi Hog Canyon Loop / 300 ft, 3.0-mi Scroggie Loop / 200 ft) & ~50 mi two-tracks.',
+    rawWaypoints: [
+      {
+        id: 'ft-miller',
+        label: 'Miller Ranch / BLM Folsom Farm Staging Area (Free — I-90 Exit 254)',
+        shortLabel: 'BLM Miller Ranch',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'No fee at BLM THs; ALL e-bikes barred on BLM non-motorized trails',
+      },
+      {
+        id: 'ft-north',
+        label: 'Fishtrap North Loop & Ponderosa Coulee Bench',
+        shortLabel: 'North Loop',
+        kind: 'view',
+        ratio: 0.55,
+        detail: 'Separate Hog Canyon Loop (5.3 mi) views PRIVATE Hog Canyon Falls at mi 2.2 rim',
+      },
+      {
+        id: 'ft-south',
+        label: 'Fishtrap South Loop Scablands Overlook',
+        shortLabel: 'South Loop',
+        kind: 'end',
+        ratio: 1.0,
+        detail: 'Watch ticks/rattlesnakes May–Sep; wear blaze orange Sep–Jan hunting seasons',
+      },
+    ],
+    osmWayIds: [411161124, 411161113, 411161112],
+    coordinates: [
+      [-117.83067, 47.36061],
+      [-117.82949, 47.35794],
+      [-117.84826, 47.34347],
+      [-117.86279, 47.33420],
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -3478,15 +4546,51 @@ const SOUTH_HILL_SECTORS = [
       'Hangman Valley Floor Singletrack',
     ],
   },
-  {
-    center: [-117.4005, 47.6025],
-    names: [
-      '57th Ave South Rim Connector',
-      'Qualchan Bluff Overlook Spur',
-      'South Bluff Pine Traverse',
-      'Palouse View Rim Singletrack',
-    ],
-  },
+      {
+        center: [-117.4005, 47.6025],
+        names: [
+          '57th Ave South Rim Connector',
+          'Qualchan Bluff Overlook Spur',
+          'South Bluff Pine Traverse',
+          'Palouse View Rim Singletrack',
+        ],
+      },
+      {
+        center: [-117.4820, 47.6620],
+        names: [
+          'Palisades Basalt Rim Path',
+          'Rimrock Waterfall Gulch Spur',
+          'Indian Canyon Rim Connector',
+          'West Rim Pine Bench Trail',
+        ],
+      },
+      {
+        center: [-117.4520, 47.6420],
+        names: [
+          'Latah Creek Confluence Path',
+          'Finch Woodland Botanical Spur',
+          'Sunset Gorge Terrace Link',
+          'Vinegar Flats Bluff Bench',
+        ],
+      },
+      {
+        center: [-117.5350, 47.4250],
+        names: [
+          'Turnbull Pothole Marsh Track',
+          'Cheney Basalt Coulee Trail',
+          'Ponderosa Savanna Meadow Spur',
+          'Kepple Wetland Overlook Walk',
+        ],
+      },
+      {
+        center: [-117.8300, 47.3600],
+        names: [
+          'Fishtrap Scablands Two-Track',
+          'Hog Canyon Coulee Rim Path',
+          'Miller Ranch Bunchgrass Loop',
+          'Channeled Basalt Bench Trail',
+        ],
+      },
 ];
 
 const sectorCounters = new Map();
@@ -3764,6 +4868,75 @@ async function fetchCdaTempleOsmSupplement() {
   ]);
 }
 
+async function fetchSouthwestSpokaneOsmSupplement() {
+  const cacheFileName = 'osm-southwest-spokane-supplement.json';
+  const cachePath = path.join(CACHE_DIR, cacheFileName);
+  const allowedHighways = new Set(['path', 'footway', 'track', 'bridleway', 'cycleway']);
+  if (fs.existsSync(cachePath)) {
+    console.log(`✓ Using cached Southwest / West Spokane OSM supplement from .cache/${cacheFileName}`);
+    const cached = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+    return (cached.elements || []).filter((el) => allowedHighways.has(el?.tags?.highway));
+  }
+
+  const query = `[out:json][timeout:60];(
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.640,-117.505,47.692,-117.410);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.575,-117.470,47.642,-117.405);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.505,-117.560,47.652,-117.455);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.445,-117.610,47.530,-117.515);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.380,-117.610,47.455,-117.480);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.300,-117.760,47.445,-117.580);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.550,-117.715,47.595,-117.655);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"](47.310,-117.900,47.415,-117.765);
+    way["highway"~"^(path|footway|track|bridleway|cycleway)$"]["name"~"Fish Lake|Columbia Plateau|Trolley Trail|Palisades|Mystic Falls|Turnbull|Fishtrap|Hog Canyon|Medical Lake|Finch Arboretum|Sandifur|People's|High Bridge"](47.27,-117.92,47.70,-117.40);
+  );out body geom;`;
+
+  for (const endpoint of OVERPASS_ENDPOINTS) {
+    try {
+      console.log(`→ Fetching Southwest / West Spokane trails from Overpass (${endpoint})...`);
+      const res = await fetchWithRetry(
+        endpoint,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'User-Agent': 'SpokaneBluffBasinTrailExplorer/2.0 (https://github.com/spokane-trails)',
+          },
+          body: `data=${encodeURIComponent(query)}`,
+        },
+        2,
+        1200
+      );
+      if (res.ok) {
+        const json = await res.json();
+        const ways = (json?.elements || []).filter(
+          (el) =>
+            el &&
+            el.type === 'way' &&
+            allowedHighways.has(el.tags?.highway) &&
+            Array.isArray(el.geometry) &&
+            el.geometry.length >= 2
+        );
+        if (ways.length > 0) {
+          fs.writeFileSync(cachePath, JSON.stringify({ elements: ways }));
+          console.log(`✓ Downloaded and cached ${ways.length} Southwest / West Spokane OSM ways.`);
+          return ways;
+        }
+      } else {
+        console.warn(`  Overpass ${endpoint} returned HTTP ${res.status}; trying next...`);
+      }
+    } catch (err) {
+      console.warn(`  Overpass ${endpoint} failed: ${err.message}`);
+    }
+  }
+
+  console.warn('! Overpass failed for Southwest supplement; falling back to rural OSM /api/0.6 bboxes.');
+  return fetchOsmSupplementByBboxes(cacheFileName, 'Southwest / West Spokane (rural)', [
+    { label: 'Turnbull National Wildlife Refuge', box: '-117.610,47.380,-117.480,47.455' },
+    { label: 'Columbia Plateau Trail South / Amber Lake', box: '-117.760,47.300,-117.580,47.445' },
+    { label: 'BLM Fishtrap & Hog Canyon', box: '-117.900,47.310,-117.765,47.415' },
+  ]);
+}
+
 function classifyZoneAndTrailhead(lng, lat, name = '') {
   const lower = name.toLowerCase();
   // North Idaho & WA/ID State Line MUST be evaluated before WA latitude/longitude fallbacks
@@ -3832,11 +5005,109 @@ function classifyZoneAndTrailhead(lng, lat, name = '') {
   if (lower.includes('ben burr')) {
     return { zone: 'Moran Prairie & South Hill Greenways', trailhead_id: 'moran-south-hill-greenways' };
   }
-  if (lower.includes('fish lake') || lower.includes('centennial')) {
-    if (lat < 47.66) {
-      return { zone: 'South Hill / High Drive Bluff', trailhead_id: 'high-drive-polly-judd' };
+  // West Plains / BLM Fishtrap / Medical Lake (westernmost corridor)
+  if (
+    lng <= -117.65 ||
+    lower.includes('fishtrap') ||
+    lower.includes('hog canyon') ||
+    lower.includes('hog lake') ||
+    lower.includes('medical lake') ||
+    lower.includes('fox hollow')
+  ) {
+    return {
+      zone: 'Channeled Scablands — BLM Fishtrap & Medical Lake',
+      trailhead_id: 'fishtrap-medical-lake-blm',
+    };
+  }
+  // Columbia Plateau State Park Trail (MP 365–342 through Cheney/Turnbull/Amber)
+  if (
+    lower.includes('columbia plateau') ||
+    (lat <= 47.53 && lng <= -117.51 && (lower.includes('plateau') || lng <= -117.59))
+  ) {
+    return {
+      zone: 'Columbia Plateau Rail-Trail (MP 365–342)',
+      trailhead_id: 'fish-lake-columbia-plateau',
+    };
+  }
+  // Turnbull National Wildlife Refuge
+  if (
+    (lat >= 47.375 && lat <= 47.456 && lng >= -117.60 && lng <= -117.475) ||
+    lower.includes('turnbull') ||
+    lower.includes('stubblefield') ||
+    lower.includes('kepple') ||
+    lower.includes('blackhorse') ||
+    lower.includes('30-acre')
+  ) {
+    return {
+      zone: 'Turnbull National Wildlife Refuge (Channeled Scablands)',
+      trailhead_id: 'turnbull-nwr-cheney',
+    };
+  }
+  // Cheney Tertiary Wetlands & EWU Prairie
+  if (
+    (lat >= 47.456 && lat <= 47.512 && lng >= -117.61 && lng <= -117.53) ||
+    lower.includes('cheney wetland')
+  ) {
+    return {
+      zone: 'Cheney Tertiary Wetlands & City Parks',
+      trailhead_id: 'cheney-wetlands-ewu',
+    };
+  }
+  // Fish Lake Rail-Trail & Fish Lake Regional Park
+  if (
+    lower.includes('fish lake') ||
+    (lat >= 47.512 && lat <= 47.536 && lng >= -117.535 && lng <= -117.500)
+  ) {
+    if (lat < 47.53) {
+      return {
+        zone: 'Columbia Plateau Rail-Trail (MP 365–342)',
+        trailhead_id: 'fish-lake-columbia-plateau',
+      };
     }
-    return { zone: 'Riverside State Park', trailhead_id: 'riverside-bowl-and-pitcher' };
+    return {
+      zone: 'Fish Lake & Marshall Rail-Trail Corridor',
+      trailhead_id: 'fish-lake-trail-milton',
+    };
+  }
+  if (lower.includes('centennial')) {
+    if (lat >= 47.66) {
+      return { zone: 'Riverside State Park', trailhead_id: 'riverside-bowl-and-pitcher' };
+    }
+    if (lng <= -117.42) {
+      return {
+        zone: "High Bridge, People's Park & Vinegar Flats",
+        trailhead_id: 'high-bridge-peoples-sandifur',
+      };
+    }
+    return { zone: 'South Hill / High Drive Bluff', trailhead_id: 'high-drive-polly-judd' };
+  }
+  // West Spokane Rim — Palisades Park & Indian Canyon Mystic Falls
+  if (lat >= 47.645 && lat < 47.690 && lng <= -117.460) {
+    return {
+      zone: 'West Spokane Rim — Palisades & Indian Canyon',
+      trailhead_id: 'palisades-indian-canyon',
+    };
+  }
+  // Sunset Hill — John A. Finch Arboretum
+  if (lat >= 47.634 && lat < 47.646 && lng >= -117.474 && lng <= -117.456) {
+    return {
+      zone: 'Sunset Hill — Finch Arboretum',
+      trailhead_id: 'finch-arboretum-sunset',
+    };
+  }
+  // High Bridge / People's Park / Sandifur Bridge Confluence
+  if (lat >= 47.645 && lat <= 47.665 && lng > -117.460 && lng <= -117.425) {
+    return {
+      zone: "High Bridge, People's Park & Vinegar Flats",
+      trailhead_id: 'high-bridge-peoples-sandifur',
+    };
+  }
+  // West US-195 — Thorpe (Westwood) Natural Area & Trolley Trail
+  if (lat >= 47.612 && lat < 47.636 && lng >= -117.482 && lng <= -117.442) {
+    return {
+      zone: 'West US-195 — Thorpe Natural Area & Trolley Trail',
+      trailhead_id: 'thorpe-trolley-west-us195',
+    };
   }
   // Freeman SD #358 — Mica Peak West & Ridge
   if (lat >= 47.55 && lat <= 47.60 && lng >= -117.16 && lng <= -117.07) {
@@ -4116,6 +5387,7 @@ async function buildTrailsPipeline() {
   const overpassData = await fetchSpokaneOverpassWays();
   const supplementWays = await fetchPalouseFreemanOsmSupplement();
   const cdaTempleWays = await fetchCdaTempleOsmSupplement();
+  const southwestWays = await fetchSouthwestSpokaneOsmSupplement();
   const rawById = new Map();
   for (const el of overpassData.elements || []) {
     if (el && el.type === 'way') rawById.set(el.id, el);
@@ -4124,6 +5396,9 @@ async function buildTrailsPipeline() {
     if (el && el.type === 'way' && !rawById.has(el.id)) rawById.set(el.id, el);
   }
   for (const el of cdaTempleWays) {
+    if (el && el.type === 'way' && !rawById.has(el.id)) rawById.set(el.id, el);
+  }
+  for (const el of southwestWays) {
     if (el && el.type === 'way' && !rawById.has(el.id)) rawById.set(el.id, el);
   }
   const rawElements = Array.from(rawById.values());
@@ -4274,7 +5549,7 @@ async function buildTrailsPipeline() {
 
   let osmAddedCount = 0;
   for (const [, group] of mergedByNameZone) {
-    if (osmAddedCount >= 235) break;
+    if (osmAddedCount >= 325) break;
     group.segments.sort((a, b) => b.length - a.length);
     const primarySeg = group.segments[0];
     const slug = group.name
@@ -4550,6 +5825,132 @@ async function buildTrailsPipeline() {
           [-116.8315, 47.6445],
         ],
       },
+    },
+    {
+      type: 'Feature',
+      id: 'private-fish-lake-rail-gap',
+      properties: {
+        id: 'private-fish-lake-rail-gap',
+        osm_id: 960849984,
+        name: 'Fish Lake–CPT Unbridged Rail Gap (1.5–2.5 mi Active BNSF/UP Closure)',
+        zone: 'Fish Lake & Marshall Rail-Trail Corridor',
+        access_tag: 'no',
+        restriction_note:
+          'Active BNSF/UP tracks ($6M bridges unfunded) — stop at Scribner/Queen Lucas RR fence and detour ~2.0 mi via Cheney-Spokane Rd shoulder to Fish Lake Regional Park',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.5078, 47.5346],
+          [-117.5118, 47.5285],
+          [-117.5159, 47.5220],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-qualchan-indian-canyon-winter-golf',
+      properties: {
+        id: 'private-qualchan-indian-canyon-winter-golf',
+        osm_id: 960849985,
+        name: 'The Creek at Qualchan (187.07 ac) & Indian Canyon Golf — Jan 2026 Winter Closure',
+        zone: 'South Hill / High Drive Bluff',
+        access_tag: 'no',
+        restriction_note:
+          'Jan 2026 Policy Shift: ALL City golf courses (incl. Qualchan & Indian Canyon) closed to winter XC ski, snowshoe, fat-bike & sledding; County 194-ac Latah Creek Golf closed until March',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.4190, 47.5945],
+          [-117.4235, 47.5920],
+          [-117.4275, 47.5905],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-latah-creek-barbed-wire',
+      properties: {
+        id: 'private-latah-creek-barbed-wire',
+        osm_id: 960849986,
+        name: 'Latah (Hangman) Creek Corridor — Private Parcel & Barbed-Wire Paddle Hazard',
+        zone: 'West US-195 — Thorpe Natural Area & Trolley Trail',
+        access_tag: 'private',
+        restriction_note:
+          'Streambank parcels above Keevey Rd/Meadowlane are mostly private farmland; paddlers face lowhead fences/barbed-wire hazards (3,000–4,000 CFS upper rapid / 500–1,500 CFS lower)',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.4360, 47.5750],
+          [-117.4310, 47.5810],
+          [-117.4265, 47.5875],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-turnbull-20k-sanctuary',
+      properties: {
+        id: 'private-turnbull-20k-sanctuary',
+        osm_id: 960849987,
+        name: 'Turnbull NWR Closed Sanctuary (~20,000 ac — Entry Strictly Prohibited)',
+        zone: 'Turnbull National Wildlife Refuge (Channeled Scablands)',
+        access_tag: 'no',
+        restriction_note:
+          'Out of >23,000 ac at Turnbull NWR, ~20,000 ac are closed wildlife sanctuary year-round; stay inside the 3,300-ac Public Use Area (no bikes on foot trails; Mar 1–Aug 15 on-trail rule)',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.5210, 47.3940],
+          [-117.5080, 47.3910],
+          [-117.4950, 47.3905],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-cpt-unimproved-trestles-mp342',
+      properties: {
+        id: 'private-cpt-unimproved-trestles-mp342',
+        osm_id: 960849988,
+        name: 'Columbia Plateau South of MP 342 — 85.8 mi Unimproved & Six 200-ft Viaducts',
+        zone: 'Columbia Plateau Rail-Trail (MP 365–342)',
+        access_tag: 'restricted',
+        restriction_note:
+          'South of Martin Rd (MP 342), 85.8 mi are unimproved coarse basalt ballast with six unlit ~200-ft-high Snake/Palouse-approach trestles (MTB only, no E-bike Class 2)',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.7365, 47.3435],
+          [-117.7650, 47.3260],
+          [-117.7950, 47.3050],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-hog-canyon-falls-private-parcel',
+      properties: {
+        id: 'private-hog-canyon-falls-private-parcel',
+        osm_id: 960849989,
+        name: 'Hog Canyon Falls Lower Parcel — Private Ranch (View from BLM Rim at Mile 2.2)',
+        zone: 'Channeled Scablands — BLM Fishtrap & Medical Lake',
+        access_tag: 'private',
+        restriction_note:
+          'Hog Canyon Falls itself sits on private ranch land — do NOT trespass down to base; view legally from the BLM rim overlook at mile 2.2 on the 5.3-mi Hog Canyon Loop',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.8124, 47.3767],
+          [-117.8120, 47.3748],
+          [-117.8124, 47.3733],
+        ],
+      },
     }
   );
 
@@ -4568,7 +5969,7 @@ async function buildTrailsPipeline() {
       generated_at: new Date().toISOString(),
       dem_source: 'AWS Open Data Terrain Tiles (Terrarium z13)',
       trail_count: features.length,
-      bbox: [-117.65, 47.32, -116.65, 47.95],
+      bbox: [-117.88, 47.27, -116.65, 47.95],
     },
     features,
   };

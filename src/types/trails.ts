@@ -52,6 +52,8 @@ export type CorridorTier =
   | 'freeman_sd_358'
   | 'old_palouse_gateway'
   | 'freeman_perimeter'
+  | 'west_rim_latah_fishlake'
+  | 'west_plains_scablands'
   | 'spokane_basin';
 
 export interface TrailheadMetadata {
