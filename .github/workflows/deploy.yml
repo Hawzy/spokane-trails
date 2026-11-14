@@ -4,6 +4,12 @@ on:
   push:
     branches: ['main']
   workflow_dispatch:
+    inputs:
+      rebuild_data:
+        description: 'Re-run OSM/DEM build:data pipeline before bundling'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,6 +34,7 @@ jobs:
           cache: 'npm'
 
       - name: Cache OSM & AWS Terrarium DEM Data
+        if: ${{ inputs.rebuild_data == true }}
         uses: actions/cache@v4
         with:
           path: .cache
@@ -36,10 +43,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build 3D Spokane Trail GeoJSON & DEM Pipeline
+      - name: Rebuild 3D Trail GeoJSON & DEM Pipeline (optional manual trigger)
+        if: ${{ inputs.rebuild_data == true }}
         run: npm run build:data
 
-      - name: Build Static Vite Bundle (relative base)
+      - name: Build Static Vite Bundle (relative base from committed public/data)
         env:
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}
         run: npm run build
