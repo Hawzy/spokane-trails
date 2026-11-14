@@ -32,6 +32,13 @@
     "summary": "The only public gateway to the High Drive Bluff south of 40th Ave: enters the 30-ft public right-of-way off S Hatch Rd just south of Rocket Market, descends the 85-box-step WTA & Friends of the Bluff staircase, and drops down Ponderosa & Murungu’s singletrack toward Hangman Creek.",
     "surface": "Timber box-steps, basalt singletrack & ponderosa duff",
     "shade_pct": 68,
+    "corridor_tier": "old_palouse_gateway",
+    "school_district": "Spokane SD #81",
+    "address": "726 E 43rd Ave / 57th & S Hatch Rd, Spokane, WA 99203",
+    "acreage_label": "500+ ac",
+    "land_manager": "City of Spokane Parks & Friends of the Bluff",
+    "seasonal_status_2026": "Open year-round dawn–dusk",
+    "ebike_rule": "Class 1/3 pedal-assist allowed on bluff paths; no motorized/horses",
     "google_place_id": "ChIJN1t_tDeuEmsRUsoyG83frY4",
     "links": {
       "friends_of_bluff": "https://www.friendsofthebluff.org/",
@@ -52,18 +59,6 @@
         "coordinates": [
           -117.39955,
           47.61445
-        ]
-      },
-      {
-        "id": "slavin-cam",
-        "title": "Slavin Conservation Area Trailhead Cam (Latah Valley South)",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Nearest Spokane County live trailhead camera down the US-195 / Latah Creek corridor",
-        "elevation_ft": 1960,
-        "coordinates": [
-          -117.4408,
-          47.5039
         ]
       }
     ]
@@ -101,6 +96,13 @@
     "summary": "Panoramic arrowleaf-balsamroot rim trails and flowing ponderosa benches hugging the west face of Spokane’s South Hill Bluff above Latah Creek.",
     "surface": "Sandy ice-age flood loam, pine needles & basalt talus",
     "shade_pct": 58,
+    "corridor_tier": "old_palouse_gateway",
+    "school_district": "Spokane SD #81",
+    "address": "1800 W 14th Ave / Polly Judd Park, Spokane, WA 99224",
+    "acreage_label": "500+ ac",
+    "land_manager": "City of Spokane Parks & Friends of the Bluff",
+    "seasonal_status_2026": "Open year-round dawn–dusk (no horses/motorized)",
+    "ebike_rule": "Class 1/3 pedal-assist allowed; Class 2 throttle prohibited",
     "google_place_id": "ChIJwZ7_v3koY1MR2p4k9X6v7mI",
     "links": {
       "friends_of_bluff": "https://www.friendsofthebluff.org/",
@@ -114,12 +116,12 @@
   },
   {
     "id": "dishman-hills-iller-creek",
-    "name": "Dishman Hills — Iller Creek & Rocks of Sharon",
+    "name": "Dishman Hills — Iller Creek & Tower Mtn Flank",
     "zone": "Dishman Hills",
     "hero": true,
     "coordinates": [
-      -117.28179,
-      47.60187
+      -117.2808,
+      47.6053
     ],
     "camera": {
       "center": [
@@ -132,26 +134,33 @@
     },
     "pass_required": "Free Year-Round ($0 Conservation Futures)",
     "pass_type": "free",
-    "pass_details": "Spokane County Conservation Futures trailhead. $0 free parking year-round at Holman Rd (Iller Creek), Stevens Creek, Camp Caro & Glenrose.",
+    "pass_details": "Spokane County Conservation Futures trailhead. $0 free parking year-round at 9001 E Holman Rd cul-de-sac (before Holman becomes Rockcrest). Top Tower Mtn communication-tower crest is closed private land.",
     "rules": {
       "dogs": "Allowed (Leash Required)",
       "dogs_allowed": true,
-      "bikes": "Foot Only on Iller Creek; Allowed at Glenrose",
-      "bikes_allowed": false,
-      "horses": "Designated Loops Only",
-      "warning_badge": "Conservation Area: Dogs Must Be Leashed; Check Spring Thaw Mud Status"
+      "bikes": "Allowed (MTB & Class 1/3 e-bike)",
+      "bikes_allowed": true,
+      "horses": "Not Listed on County Rules",
+      "warning_badge": "Trails Open All Year • County Restrooms Closed Sep 27–Spring • Tower Crest Private"
     },
     "post_hike_poi": "Minutes from Moran Prairie taprooms, South Hill bakeries & Dishman Mica.",
-    "summary": "Climbs through cool cedar/hemlock draws along Iller Creek to the towering 250-foot granite spires of the Rocks of Sharon (Big Rock) overlooking the Palouse.",
+    "summary": "966.62 County ac + DHC holdings (1,159+ ac unit): climbs beside seasonal Iller Creek past wildflowers to Rocks of Sharon (3,400–3,586 ft) and Tower Mtn flank (5.0 mi loop / 7.8 mi figure-eight).",
     "surface": "Granite bedrock, cedar draw duff & rocky singletrack",
     "shade_pct": 78,
+    "corridor_tier": "old_palouse_gateway",
+    "school_district": "Spokane SD #81 / East Valley",
+    "address": "9001 E Holman Rd, Spokane Valley, WA 99223",
+    "acreage_label": "1,159+ ac unit (966.62 County + DHC)",
+    "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+    "seasonal_status_2026": "Trails open year-round • Summer restrooms closed Sept 27, 2026–Spring 2027",
+    "ebike_rule": "Class 1/3 pedal-assist allowed; Class 2 throttle prohibited outside lots",
     "google_place_id": "ChIJp3r6b8gpY1MR4w7k9Z0x1aB",
     "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/iller-creek-conservation-area",
+      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-iller-creek",
       "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
       "alltrails": "https://www.alltrails.com/trail/us/washington/iller-creek-to-rocks-of-sharon-loop",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6004,-117.2721",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6004,-117.2721"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6053,-117.2808",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6053,-117.2808"
     },
     "webcams": [
       {
@@ -159,47 +168,11 @@
         "title": "Iller Creek Trailhead Parking & Conditions Cam",
         "provider": "Spokane County Parks",
         "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Spokane County live parking lot capacity & snow/mud camera (Holman Rd)",
+        "status_note": "Spokane County live parking lot capacity & snow/mud camera (9001 E Holman Rd)",
         "elevation_ft": 2460,
         "coordinates": [
-          -117.2721,
-          47.6004
-        ]
-      },
-      {
-        "id": "stevens-creek-cam",
-        "title": "Stevens Creek / Rocks of Sharon South Trailhead Cam",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "South Palouse access parking & granite ridge snowline conditions",
-        "elevation_ft": 2680,
-        "coordinates": [
-          -117.2835,
-          47.5765
-        ]
-      },
-      {
-        "id": "glenrose-cam",
-        "title": "Glenrose Unit Trailhead Cam (Thierman Rd)",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "East Dishman Hills / Glenrose MTB & hiker lot status",
-        "elevation_ft": 2410,
-        "coordinates": [
-          -117.2512,
-          47.6195
-        ]
-      },
-      {
-        "id": "phillips-creek-cam",
-        "title": "Phillips Creek Trailhead Cam",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "North Dishman Hills / Phillips Creek parking lot camera",
-        "elevation_ft": 2290,
-        "coordinates": [
-          -117.2695,
-          47.6285
+          -117.2808,
+          47.6053
         ]
       }
     ]
@@ -415,7 +388,7 @@
   },
   {
     "id": "liberty-lake-regional",
-    "name": "Liberty Lake Regional Park & Saltese Uplands",
+    "name": "Liberty Lake Regional Park & Cedar Grove CA",
     "zone": "Liberty Lake Regional Park",
     "hero": false,
     "coordinates": [
@@ -431,28 +404,35 @@
       "pitch": 62,
       "bearing": 155
     },
-    "pass_required": "Seasonal County Fee ($10/day May 15–Sept 27 at Zephyr Rd; $0 Off-Season)",
+    "pass_required": "Seasonal County Fee ($10/day Mid-May–Sept at Zephyr Rd; $0 Off-Season / Idaho Rd)",
     "pass_type": "seasonal_county",
-    "pass_details": "$10/day Spokane County Parks fee May 15–Sept 27 at Zephyr Rd main lot ($0 free off-season and year-round at Idaho Rd / McKenzie / Saltese Uplands; WA Discover Pass NOT valid).",
+    "pass_details": "$10/day ($70/yr) Spokane County Parks fee mid-May–Sept at 3707 S Zephyr Rd main lot ($0 free off-season and year-round at Idaho Rd & MacKenzie THs; WA Discover Pass NOT valid). Free online permit req. for Hughes Cabin / campground.",
     "rules": {
       "dogs": "Allowed (Leash Required)",
       "dogs_allowed": true,
-      "bikes": "Allowed on Edith Hansen & Split Creek Loop",
+      "bikes": "Allowed (Edith Hansen & Split Creek Loop)",
       "bikes_allowed": true,
       "horses": "Allowed",
-      "warning_badge": "May 15–Sept 27: $10 County Fee at Zephyr Rd (Discover Pass NOT Valid)"
+      "warning_badge": "Mid-May–Sept: $10/day County Fee at Zephyr Lot (Idaho Rd Free)"
     },
-    "post_hike_poi": "Old-growth western red cedars, cascading Liberty Creek waterfalls & lakefront beach.",
-    "summary": "Lush cedar-lined canyon ascending past waterfalls into the high subalpine ridges bridging Liberty Lake and Mica Peak.",
+    "post_hike_poi": "Old-growth western red cedars (87-ac Cedar Grove), Split Creek & Hughes Cabin.",
+    "summary": "~2,722 GIS ac Park + 87-ac Cedar Grove Conservation Area in Central Valley SD #356: 8.4-mi Liberty Lake loop (1,500 ft gain) connecting across Mica Peak’s 6.0-mile park line.",
     "surface": "Cedar boardwalks, rooty forest singletrack & mountain granite",
     "shade_pct": 84,
+    "corridor_tier": "freeman_perimeter",
+    "school_district": "Central Valley SD #356",
+    "address": "3707 S Zephyr Rd, Liberty Lake, WA 99019",
+    "acreage_label": "~2,722 ac Park + 87 ac Cedar Grove CA",
+    "land_manager": "Spokane County Parks",
+    "seasonal_status_2026": "$10/day Zephyr lot mid-May–Sept; County restrooms closed Sept 27–Spring 2027",
+    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
     "google_place_id": "ChIJf7p1h34pY1MR0b1c2D3e4fG",
     "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/liberty-lake-loop",
+      "wta": "https://www.wta.org/go-hiking/hikes/liberty-lake-loop-trail",
       "trailforks": "https://www.trailforks.com/region/liberty-lake-regional-park/",
       "alltrails": "https://www.alltrails.com/trail/us/washington/liberty-lake-loop-trail",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6245,-117.0815",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6245,-117.0815"
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6370,-117.0609",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6370,-117.0609"
     },
     "webcams": [
       {
@@ -460,7 +440,7 @@
         "title": "Liberty Lake / Idaho Rd Conservation Trailhead Cam",
         "provider": "Spokane County Parks",
         "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Live parking & weather conditions at Liberty Lake / McKenzie",
+        "status_note": "Free year-round TH parking & weather conditions at Idaho Rd / McKenzie",
         "elevation_ft": 2140,
         "coordinates": [
           -117.0685,
@@ -468,23 +448,11 @@
         ]
       },
       {
-        "id": "saltese-uplands-cam",
-        "title": "Saltese Uplands Conservation Area Trailhead Cam",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Henry Rd parking lot & Saltese Flats wetland overlook conditions",
-        "elevation_ft": 2120,
-        "coordinates": [
-          -117.1485,
-          47.6385
-        ]
-      },
-      {
         "id": "mckenzie-cam",
         "title": "McKenzie Conservation Area Trailhead Cam",
         "provider": "Spokane County Parks",
         "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "North Liberty Lake shore conservation lot camera",
+        "status_note": "North Liberty Lake shore free conservation lot camera",
         "elevation_ft": 2110,
         "coordinates": [
           -117.0785,
@@ -545,6 +513,449 @@
         "coordinates": [
           -117.1125,
           47.9218
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mica-peak-belmont",
+    "name": "Mica Peak Conservation Area (Belmont Rd TH)",
+    "zone": "Mica Peak / Freeman SD #358",
+    "hero": true,
+    "coordinates": [
+      -117.1355,
+      47.5744
+    ],
+    "camera": {
+      "center": [
+        -117.118,
+        47.578
+      ],
+      "zoom": 13.4,
+      "pitch": 62,
+      "bearing": 52
+    },
+    "pass_required": "Free Year-Round ($0 — IEP Permit-Exempt)",
+    "pass_type": "free",
+    "pass_details": "Free gravel lot for passenger cars, school buses & horse trailers + portable restroom (no webcam; Belmont Rd plowed & sanded in winter). Non-motorized walk-in/bike/horse access is explicitly IEP permit-exempt; Starr Rd / Radar Site Rd gate is locked to public vehicles.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (Silicate Slide is Bike-Only DH; Class 1/3 e-bike OK)",
+      "bikes_allowed": true,
+      "horses": "Allowed (Avoid Silicate Slide & Spring Thaw Mud)",
+      "warning_badge": "Alert: Lower California Cr. DNR Logging — Use Saltese Ridge • Reservation Hunt Oct 15–Dec 15 • FAA Summit 5,209 ft Closed"
+    },
+    "post_hike_poi": "4.1–4.5 mi east of SR 27 / Pines Rd in Mica; pairs with Saltese Flats & Liberty Lake.",
+    "summary": "1,794 County ac inside Freeman SD #358 anchoring a 5,000+ ac block with Liberty Lake & WA DNR/IEP flanks: 10.0 mi core hiking trails (26 mi w/ roads & MTB lines) climbing 2,800 to 5,100 ft near Windy Point.",
+    "surface": "Logging road approach, Ponderosa & larch singletrack, granite ridge",
+    "shade_pct": 68,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358 (Ridge → CVSD #356)",
+    "address": "20002 E Belmont Rd, Mica, WA 99023",
+    "acreage_label": "1,794 ac County (5,000+ ac block w/ DNR & IEP)",
+    "land_manager": "Spokane County Parks, WA DNR & Inland Empire Paper (IEP)",
+    "seasonal_status_2026": "Saltese Ridge open all yr; Lower CA Cr DNR closed Jan 23 2026–Jul+ (verify signage); Hunt Oct 15–Dec 15",
+    "ebike_rule": "Class 1/3 pedal-assist allowed on non-motorized trails; Class 2 throttle prohibited",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/mica-peak",
+      "trailforks": "https://www.trailforks.com/region/mica-peak-conservation-area-27246/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5744,-117.1355",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5744,-117.1355"
+    },
+    "webcams": []
+  },
+  {
+    "id": "dishman-stevens-creek",
+    "name": "Dishman Hills — Rocks of Sharon (Stevens Creek TH)",
+    "zone": "Dishman Hills / Freeman SD #358",
+    "hero": true,
+    "coordinates": [
+      -117.2897,
+      47.572
+    ],
+    "camera": {
+      "center": [
+        -117.287,
+        47.5795
+      ],
+      "zoom": 14.3,
+      "pitch": 62,
+      "bearing": 14
+    },
+    "pass_required": "Free Year-Round ($0 Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Opened Aug 2012 (9102 S Stevens Creek Rd, 5.9 mi SE of E 57th on Palouse Hwy, left 1.8 mi on gravel Stevens Creek Rd). Free parking w/ seasonal portable toilet & live County webcam.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (MTB & Class 1/3 e-bike)",
+      "bikes_allowed": true,
+      "horses": "Not Listed on County Rules",
+      "warning_badge": "Open Year-Round Dawn–Dusk • County Restrooms Closed Sep 27–Spring 2027 • Tower Crest Private"
+    },
+    "post_hike_poi": "10 minutes from Valleyford & Moran Prairie cafes along Old Palouse Highway.",
+    "summary": "Southern gateway into Dishman Hills inside Freeman SD #358: 3.3 mi RT (800–900 ft gain) via WTA switchbacks past 250-ft granite Big Rock & Rocks of Sharon with panoramic views to Steptoe Butte.",
+    "surface": "Old roadbed, WTA decomposed granite switchbacks & bedrock slabs",
+    "shade_pct": 64,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358",
+    "address": "9102 S Stevens Creek Rd, Spokane, WA 99223",
+    "acreage_label": "966.62 ac County + DHC (1,159+ ac unit)",
+    "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+    "seasonal_status_2026": "Open year-round dawn–dusk; seasonal restrooms closed Sep 27, 2026–Spring 2027",
+    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-rocks-of-sharon",
+      "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5720,-117.2897",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5720,-117.2897"
+    },
+    "webcams": [
+      {
+        "id": "stevens-creek-cam",
+        "title": "Stevens Creek / Rocks of Sharon South Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Live parking capacity & Tower Mtn south ridge conditions (9102 S Stevens Creek Rd)",
+        "elevation_ft": 2680,
+        "coordinates": [
+          -117.2897,
+          47.572
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wilson-conservation-dhc",
+    "name": "Wilson Conservation Area (Dishman Hills Conservancy)",
+    "zone": "Dishman Hills / Wilson (Freeman SD #358)",
+    "hero": true,
+    "coordinates": [
+      -117.31414,
+      47.56981
+    ],
+    "camera": {
+      "center": [
+        -117.3095,
+        47.5745
+      ],
+      "zoom": 14.5,
+      "pitch": 58,
+      "bearing": 32
+    },
+    "pass_required": "Free (Seasonal Gate — Mon–Thu 9am–3pm)",
+    "pass_type": "free",
+    "pass_details": "Owned & managed by Dishman Hills Conservancy (DHC). Gate opens seasonally Mon–Thu 9:00 a.m.–3:00 p.m. + Tuesday guided hikes; call 509-598-0003 (ed@dishmanhills.org) to verify gate access before driving.",
+    "rules": {
+      "dogs": "Check DHC Rules (Sensitive Wildlife Preserve)",
+      "dogs_allowed": false,
+      "bikes": "No (Hike, Birding & Nature Study Only)",
+      "bikes_allowed": false,
+      "horses": "No",
+      "warning_badge": "Seasonal Gate: Open Mon–Thu 9am–3pm (+ Tue Guided Hikes) • Call 509-598-0003"
+    },
+    "post_hike_poi": "Quiet Douglas fir & aspen songbird sanctuary above Willow Springs Rd.",
+    "summary": "137-ac DHC preserve inside Freeman SD #358: 2.5–3.0 mi RT trail completed July 2023 by Spokane Mountaineers gaining ~300 ft to the Overview at Wilson looking south across the Palouse.",
+    "surface": "Dirt & duff forest trail through Douglas fir, aspen & Ponderosa",
+    "shade_pct": 74,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358",
+    "address": "6712 E Willow Springs Rd, Spokane, WA 99223",
+    "acreage_label": "137 ac (Dishman Hills Conservancy)",
+    "land_manager": "Dishman Hills Conservancy (DHC)",
+    "seasonal_status_2026": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m.; call 509-598-0003",
+    "ebike_rule": "Bicycles & e-bikes not permitted (foot nature preserve)",
+    "links": {
+      "wta": "https://www.wta.org/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.56981,-117.31414",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.56981,-117.31414"
+    },
+    "webcams": []
+  },
+  {
+    "id": "dishman-glenrose-phillips",
+    "name": "Dishman Hills — Glenrose & Phillips Creek Unit",
+    "zone": "Dishman Hills / Glenrose",
+    "hero": true,
+    "coordinates": [
+      -117.3149,
+      47.621
+    ],
+    "camera": {
+      "center": [
+        -117.294,
+        47.62
+      ],
+      "zoom": 14,
+      "pitch": 62,
+      "bearing": 95
+    },
+    "pass_required": "Free Year-Round ($0 County + DHC)",
+    "pass_type": "free",
+    "pass_details": "West lot: 3701/3707 S Thierman Rd (webcam). East lot behind Ponderosa Elementary: 4102 S Sunderland Dr (Phillips Creek intermittent cellular webcam). Note: Glenrose does not yet connect on the ground to Iller Creek.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (Cliffs, Inside Passage, Flying L & Blue Bunch; Class 1/3 OK)",
+      "bikes_allowed": true,
+      "horses": "Discouraged (Fragile Soils & Compact Trailheads)",
+      "warning_badge": "2025 Fuels Work Complete • All Trails Open • No Ground Link to Iller Cr. Yet"
+    },
+    "post_hike_poi": "Views toward Browne’s Mountain & easy drop back to E 57th Ave / Moran Prairie.",
+    "summary": "607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain).",
+    "surface": "Granite slabs, Ponderosa singletrack & steep cliff switchbacks",
+    "shade_pct": 60,
+    "corridor_tier": "old_palouse_gateway",
+    "school_district": "Spokane SD #81 / East Valley",
+    "address": "West: 3701/3707 S Thierman Rd | East: 4102 S Sunderland Dr",
+    "acreage_label": "607 ac County + 74 ac DHC + 114 ac additions",
+    "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+    "seasonal_status_2026": "2025 fuels work complete — all trails open year-round • Restrooms close Sep 27",
+    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-glenrose",
+      "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6210,-117.3149",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6210,-117.3149"
+    },
+    "webcams": [
+      {
+        "id": "glenrose-cam",
+        "title": "Glenrose Unit West Trailhead Cam (Thierman Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "West Glenrose MTB & hiker parking lot status (3701 S Thierman Rd)",
+        "elevation_ft": 2410,
+        "coordinates": [
+          -117.3149,
+          47.621
+        ]
+      },
+      {
+        "id": "phillips-creek-cam",
+        "title": "Phillips Creek East Trailhead Cam (Sunderland Dr)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Intermittent cellular camera at Flying L east TH (4102 S Sunderland Dr)",
+        "elevation_ft": 2290,
+        "coordinates": [
+          -117.2736,
+          47.6194
+        ]
+      }
+    ]
+  },
+  {
+    "id": "valleyford-freeman-palouse",
+    "name": "Valleyford Park, Rockford Parks & Palouse Cycling Corridor",
+    "zone": "Freeman SD #358 — Valleyford & Palouse",
+    "hero": false,
+    "coordinates": [
+      -117.25199,
+      47.53042
+    ],
+    "camera": {
+      "center": [
+        -117.21,
+        47.5
+      ],
+      "zoom": 12.1,
+      "pitch": 48,
+      "bearing": 118
+    },
+    "pass_required": "Free (Valleyford Open May 1–Sep 30 Only)",
+    "pass_type": "free",
+    "pass_details": "Valleyford Community Park (11418 E Palouse Hwy, 509-291-3695) offers 15 free stalls May 1–Sep 30 (closed Oct 1–Apr 30). Rockford parks open year-round. Note: Freeman K–12 Campus (14626–15001 S Jackson Rd) enforces a Closed Campus (7am–5pm) w/ no public trail.",
+    "rules": {
+      "dogs": "Allowed on Leash (Parks & County ROW)",
+      "dogs_allowed": true,
+      "bikes": "Gravel/Road Loops on County ROW (No Bikes on Freeman Elem.)",
+      "bikes_allowed": true,
+      "horses": "Private Cropland — Stay Strictly on County ROW",
+      "warning_badge": "Seasonal Gate: Open May 1–Sep 30 Only (Locked Oct–Apr) • FSD #358 Operated"
+    },
+    "post_hike_poi": "Old Palouse Hwy valley drive linking Valleyford, Freeman K–12 & Rockford Town Park.",
+    "summary": "Agricultural heart of Freeman SD #358: 22-ac Valleyford Park along California Creek (May 1–Sep 30), flat town parks in Rockford (Shelley Altmeyer & Town Park), and 29.7–70+ mi gravel/road cycling loops across private Palouse farms.",
+    "surface": "Accessible paved paths, creekside dirt & County gravel/chipseal roads",
+    "shade_pct": 25,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358",
+    "address": "11418 E Palouse Hwy, Valleyford / 300 W Emma St, Rockford",
+    "acreage_label": "22 ac Valleyford + Town of Rockford Parks + County ROW",
+    "land_manager": "Freeman SD #358, Town of Rockford & Spokane County Public Works",
+    "seasonal_status_2026": "Valleyford closed Oct 1–Apr 30; Rockford & County roads open year-round",
+    "ebike_rule": "Standard bicycle rules on parks/roads; no bikes/wheels on Freeman Elem. grounds",
+    "links": {
+      "wta": "https://www.freemansd.org/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53042,-117.25199",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53042,-117.25199"
+    },
+    "webcams": []
+  },
+  {
+    "id": "moran-south-hill-greenways",
+    "name": "Moran Prairie & South Hill Greenways (Hazel's Cr / Ben Burr)",
+    "zone": "Moran Prairie & South Hill Greenways",
+    "hero": false,
+    "coordinates": [
+      -117.36327,
+      47.61684
+    ],
+    "camera": {
+      "center": [
+        -117.365,
+        47.6165
+      ],
+      "zoom": 13.4,
+      "pitch": 46,
+      "bearing": 25
+    },
+    "pass_required": "Free Year-Round (City & County Parks)",
+    "pass_type": "free",
+    "pass_details": "Free access dawn–dusk: Hazel's Creek (~10 ac at 42nd & S Ray, street parking only), Prairie View Park (17.6 ac at 3724 E 61st, restrooms closed Sep 27–spring), Ben Burr Park (4401 S Havana) & 1900s Interurban segments, Hamblen Park (37th & Crestline), Upper Lincoln Park.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Ben Burr & Lincoln Paved OK; Hazel's Creek Pedestrians Only",
+      "bikes_allowed": false,
+      "horses": "No",
+      "warning_badge": "No Bikes at Hazel's Creek • Ben Burr Segments Disconnected Across Private Lots"
+    },
+    "post_hike_poi": "Landmark red barn at Hazel’s Creek & Moran Prairie Park-and-Ride coffee stops.",
+    "summary": "Six flatter gateway greenways connecting Upper South Hill (E 57th Ave) to Old Palouse Hwy: Ice Age paleochannel paths at Hazel's Creek (1.3 mi flat), 1900s Palouse rail-trail segments, Prairie View (0.4 mi), Hamblen (1.0 mi) & Upper Lincoln (1.6 mi).",
+    "surface": "Paved urban paths, elevated permeable boardwalks & pine needle dirt",
+    "shade_pct": 42,
+    "corridor_tier": "old_palouse_gateway",
+    "school_district": "Spokane SD #81",
+    "address": "42nd Ave & S Ray St / 3724 E 61st Ave / 4401 S Havana St",
+    "acreage_label": "62+ ac combined City & County greenways",
+    "land_manager": "City of Spokane Parks / Stormwater & Spokane County Parks",
+    "seasonal_status_2026": "Open year-round dawn–dusk; County seasonal restrooms closed Sep 27–spring",
+    "ebike_rule": "Pedestrian-only at Hazel's Creek; bikes & strollers on Ben Burr & Upper Lincoln paved",
+    "links": {
+      "wta": "https://my.spokanecity.org/publicworks/stormwater/hazels-creek/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.61684,-117.36327",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.61684,-117.36327"
+    },
+    "webcams": []
+  },
+  {
+    "id": "slavin-conservation-area",
+    "name": "James T. Slavin Conservation Area (Keeney Rd TH)",
+    "zone": "Slavin Conservation Area (Liberty SD #362)",
+    "hero": true,
+    "coordinates": [
+      -117.41285,
+      47.53714
+    ],
+    "camera": {
+      "center": [
+        -117.4105,
+        47.5305
+      ],
+      "zoom": 14.2,
+      "pitch": 56,
+      "bearing": 180
+    },
+    "pass_required": "Free Year-Round ($0 Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Free County parking lot at 12806 / 12900 S Keeney Rd (Spokane, WA 99224) with live trailhead webcam. Note: parcel assignments place Keeney Rd immediately west of FSD #358 inside Liberty SD #362.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Verify TH Signage (INLC Map: Bikes OK; County Page Omits MTB)",
+      "bikes_allowed": true,
+      "horses": "Allowed (Spring Thaw Equestrian Ban Mar–May)",
+      "warning_badge": "Spring Thaw Horse Ban (Mar–May) • INLC \"Bikes OK\" vs County No-MTB (Verify TH Signage)"
+    },
+    "post_hike_poi": "121 documented bird species, moose/elk marsh overlooks & quick access back to US 195.",
+    "summary": "628-ac Spokane County perimeter preserve in Liberty SD #362: 3.1-mi main figure-eight loop (548 ft gain; 2,320–2,500 ft) linking Quail, Goldeneye, Flicker Glade, Vireo E/W, Meadowlark & Redwing around a 5-acre lake.",
+    "surface": "Rolled meadow grass, wetland dikes & Ponderosa duff doubletrack",
+    "shade_pct": 38,
+    "corridor_tier": "freeman_perimeter",
+    "school_district": "Liberty SD #362 (West of FSD #358 Line)",
+    "address": "12806 / 12900 S Keeney Rd, Spokane, WA 99224",
+    "acreage_label": "628 ac (Spokane County Conservation Futures)",
+    "land_manager": "Spokane County Parks",
+    "seasonal_status_2026": "Open dawn–dusk • Spring thaw horse ban Mar–May • County restrooms closed Sep 27–spring",
+    "ebike_rule": "Check trailhead signage (jurisdictional note between INLC & County MTB rules)",
+    "links": {
+      "wta": "https://www.spokanecounty.gov/facilities/facility/details/James-T-Slavin-Conservation-Area-65",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53714,-117.41285",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53714,-117.41285"
+    },
+    "webcams": [
+      {
+        "id": "slavin-cam",
+        "title": "James T. Slavin Conservation Area Trailhead Cam (Keeney Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Live parking & wetland trailhead conditions at 12806 S Keeney Rd (Liberty SD #362)",
+        "elevation_ft": 2350,
+        "coordinates": [
+          -117.41285,
+          47.53714
+        ]
+      }
+    ]
+  },
+  {
+    "id": "saltese-uplands-morrow",
+    "name": "Saltese Uplands & Morrow Park (Perimeter CVSD #356)",
+    "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+    "hero": true,
+    "coordinates": [
+      -117.11793,
+      47.63886
+    ],
+    "camera": {
+      "center": [
+        -117.121,
+        47.624
+      ],
+      "zoom": 13.7,
+      "pitch": 56,
+      "bearing": 190
+    },
+    "pass_required": "Free Year-Round ($0 Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Free year-round parking at 1305 S Henry Rd (Doris Morrison Learning Center & Saltese Uplands webcam) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27 (stay strictly on public gravel road walk past private parcels).",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed at Saltese Uplands (MTB & Gravel; Class 1/3 OK); Hike Only at Morrow",
+      "bikes_allowed": true,
+      "horses": "Allowed at Saltese Uplands",
+      "warning_badge": "Obey Private Property Signs Beyond Morrow Park Vehicle Gate • Dogs Leashed"
+    },
+    "post_hike_poi": "Doris Morrison Learning Center & panoramic views of 7,700-yr-old ash-bed Saltese Flats.",
+    "summary": "Central Valley SD #356 perimeter duo draining Mica Peak’s north flank: 606.47-ac Saltese Uplands (7.0 mi total / 5.9-mi INLC loop / 616–630 ft gain) plus 40-ac Morrow Park Natural Area (donated 1961; 0.3-mi steep wooded loop & sledding).",
+    "surface": "Compacted steppe dirt, gravel roadbed & wetland dike paths",
+    "shade_pct": 28,
+    "corridor_tier": "freeman_perimeter",
+    "school_district": "Central Valley SD #356",
+    "address": "1305 S Henry Rd (Saltese) / 5799 S Morrow Park Rd (Morrow)",
+    "acreage_label": "606.47 ac Saltese Uplands + restored Flats + 40.0 ac Morrow Park",
+    "land_manager": "Spokane County Parks",
+    "seasonal_status_2026": "Open year-round dawn–dusk • Summer restrooms closed Sep 27, 2026–Spring 2027",
+    "ebike_rule": "Class 1/3 pedal-assist permitted at Saltese Uplands; no Class 2 throttle",
+    "links": {
+      "wta": "https://www.spokanecounty.gov/facilities/facility/details/saltese-uplands-conservation-area-70",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.63886,-117.11793",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.63886,-117.11793"
+    },
+    "webcams": [
+      {
+        "id": "saltese-uplands-cam",
+        "title": "Saltese Uplands & Doris Morrison Learning Center Cam (Henry Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "1305 S Henry Rd parking lot & Saltese Flats wetland overlook conditions",
+        "elevation_ft": 2120,
+        "coordinates": [
+          -117.11793,
+          47.63886
         ]
       }
     ]

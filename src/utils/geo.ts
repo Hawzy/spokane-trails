@@ -95,6 +95,19 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
       bearing: 70,
     },
   },
+  {
+    id: 'mica-peak',
+    label: 'Mica Peak / Freeman SD #358',
+    shortLabel: 'Mica / Freeman',
+    trailId: 'mica-peak-california-saltese-loop',
+    trailheadId: 'mica-peak-belmont',
+    camera: {
+      center: [-117.1180, 47.5780],
+      zoom: 13.3,
+      pitch: 62,
+      bearing: 52,
+    },
+  },
 ];
 
 export const DEFAULT_ORIGIN: OriginLocation = {
@@ -139,6 +152,84 @@ export const SPOKANE_LOCAL_PLACES: OriginLocation[] = [
     sublabel: '5600 S Hatch Rd & E 57th Ave, Spokane, WA 99223',
     lng: -117.3947,
     lat: 47.6027,
+  },
+  {
+    label: 'Mica Peak Conservation Area — Belmont Rd TH',
+    sublabel: '20002 E Belmont Rd, Mica, WA 99023 (Freeman SD #358)',
+    lng: -117.1355,
+    lat: 47.5744,
+  },
+  {
+    label: 'Stevens Creek Trailhead — Rocks of Sharon',
+    sublabel: '9102 S Stevens Creek Rd, Spokane, WA 99223 (Freeman SD #358)',
+    lng: -117.2897,
+    lat: 47.5720,
+  },
+  {
+    label: 'Wilson Conservation Area (Dishman Hills Conservancy)',
+    sublabel: '6712 E Willow Springs Rd, Spokane, WA 99223 (Mon–Thu 9am–3pm)',
+    lng: -117.31414,
+    lat: 47.56981,
+  },
+  {
+    label: 'Valleyford Community Park (FSD #358)',
+    sublabel: '11418 E Palouse Hwy, Valleyford, WA 99036 (Open May 1–Sep 30)',
+    lng: -117.25199,
+    lat: 47.53042,
+  },
+  {
+    label: 'Freeman K–12 School Campus (SR 27)',
+    sublabel: '14626 S Jackson Rd / SR 27, Rockford, WA 99030 (Closed Campus)',
+    lng: -117.19713,
+    lat: 47.51866,
+  },
+  {
+    label: 'Shelley Altmeyer Park & Rockford Town Park',
+    sublabel: '300 W Emma St / 100 S First St, Rockford, WA 99030',
+    lng: -117.1371,
+    lat: 47.4514,
+  },
+  {
+    label: 'Dishman Hills — Glenrose Unit West TH',
+    sublabel: '3701 / 3707 S Thierman Rd, Spokane, WA 99223',
+    lng: -117.3149,
+    lat: 47.6210,
+  },
+  {
+    label: 'Dishman Hills — Phillips Creek TH (Flying L)',
+    sublabel: '4102 S Sunderland Dr, Spokane, WA 99206',
+    lng: -117.2736,
+    lat: 47.6194,
+  },
+  {
+    label: "Hazel's Creek Conservation Facility",
+    sublabel: '42nd Ave & S Ray St, Spokane, WA 99223 (Pedestrian Only)',
+    lng: -117.36327,
+    lat: 47.61684,
+  },
+  {
+    label: 'Ben Burr Park & Prairie View Community Park',
+    sublabel: '4401 S Havana St / 3724 E 61st Ave, Moran Prairie, WA 99223',
+    lng: -117.34641,
+    lat: 47.61407,
+  },
+  {
+    label: 'James T. Slavin Conservation Area',
+    sublabel: '12806 / 12900 S Keeney Rd, Spokane, WA 99224 (Liberty SD #362)',
+    lng: -117.41285,
+    lat: 47.53714,
+  },
+  {
+    label: 'Morrow Park Natural Area',
+    sublabel: '5799 S Morrow Park Rd off SR 27 & 46th Ave (CVSD #356)',
+    lng: -117.21453,
+    lat: 47.60968,
+  },
+  {
+    label: 'Saltese Uplands & Doris Morrison Learning Center',
+    sublabel: '1305 S Henry Rd, Spokane Valley, WA 99016 (CVSD #356)',
+    lng: -117.11793,
+    lat: 47.63886,
   },
   {
     label: 'Perry District — S Perry St & 9th Ave',

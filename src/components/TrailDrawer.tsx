@@ -46,7 +46,7 @@ interface TrailWithDistance {
   walkMins: number;
 }
 
-type VibeFilter = 'all' | 'featured' | 'dogs' | 'mtb' | 'free' | 'shaded';
+type VibeFilter = 'all' | 'featured' | 'freeman' | 'dogs' | 'mtb' | 'free' | 'shaded';
 
 interface TrailDrawerProps {
   trailsWithDistance: TrailWithDistance[];
@@ -58,6 +58,7 @@ interface TrailDrawerProps {
   radiusMiles: number | null;
   onOpenAddressModal: () => void;
   onOpenWebcamModal: (trailheadId?: string) => void;
+  onOpenCorridorGuide?: () => void;
   hoverProfilePoint: ElevationProfilePoint | null;
   onHoverProfilePoint: (pt: ElevationProfilePoint | null) => void;
   onFocusWaypoint?: (pt: ElevationProfilePoint) => void;
@@ -112,6 +113,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
   origin,
   onOpenAddressModal,
   onOpenWebcamModal,
+  onOpenCorridorGuide,
   hoverProfilePoint,
   onHoverProfilePoint,
   onFocusWaypoint,
@@ -167,6 +169,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
 
   const vibeCounts = useMemo(() => {
     let featured = 0;
+    let freeman = 0;
     let dogs = 0;
     let mtb = 0;
     let free = 0;
@@ -174,6 +177,14 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     for (const { trail } of trailsWithDistance) {
       const th = trailheadById.get(trail.properties.trailhead_id);
       if (trail.properties.hero) featured++;
+      if (
+        th &&
+        (th.corridor_tier === 'freeman_sd_358' ||
+          th.corridor_tier === 'old_palouse_gateway' ||
+          th.corridor_tier === 'freeman_perimeter')
+      ) {
+        freeman++;
+      }
       if (!th || th.rules.dogs_allowed) dogs++;
       if (!th || th.rules.bikes_allowed) mtb++;
       if (!th || th.pass_type === 'free') free++;
@@ -182,6 +193,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     return {
       all: trailsWithDistance.length,
       featured,
+      freeman,
       dogs,
       mtb,
       free,
@@ -193,6 +205,13 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
     return trailsWithDistance.filter(({ trail }) => {
       const th = trailheadById.get(trail.properties.trailhead_id);
       if (vibeFilter === 'featured') return trail.properties.hero;
+      if (vibeFilter === 'freeman') {
+        return th
+          ? th.corridor_tier === 'freeman_sd_358' ||
+              th.corridor_tier === 'old_palouse_gateway' ||
+              th.corridor_tier === 'freeman_perimeter'
+          : false;
+      }
       if (vibeFilter === 'dogs') return th ? th.rules.dogs_allowed : true;
       if (vibeFilter === 'mtb') return th ? th.rules.bikes_allowed : true;
       if (vibeFilter === 'free') return th ? th.pass_type === 'free' : true;
@@ -648,11 +667,61 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                 </div>
                 <details className="text-[11px] text-slate-300 pt-0.5">
                   <summary className="cursor-pointer font-semibold text-amber-300/90 hover:text-amber-200 select-none">
-                    Parking, Shade ({selectedTrailhead.shade_pct}%) &amp; Post-Hike Stops
+                    Parking, Shade ({selectedTrailhead.shade_pct}%) &amp; District / E-Bike Rules
                   </summary>
-                  <p className="mt-1 text-slate-300 leading-relaxed">
-                    {selectedTrailhead.pass_details} • {selectedTrailhead.post_hike_poi}
-                  </p>
+                  <div className="mt-1.5 space-y-1 text-slate-300 leading-relaxed">
+                    <p>
+                      {selectedTrailhead.pass_details} • {selectedTrailhead.post_hike_poi}
+                    </p>
+                    {(selectedTrailhead.school_district ||
+                      selectedTrailhead.acreage_label ||
+                      selectedTrailhead.land_manager ||
+                      selectedTrailhead.seasonal_status_2026 ||
+                      selectedTrailhead.ebike_rule) && (
+                      <ul className="space-y-0.5 border-t border-amber-500/20 pt-1 text-[10.5px] text-slate-300">
+                        {selectedTrailhead.school_district && (
+                          <li>
+                            <strong className="text-amber-200">District / Zone: </strong>
+                            {selectedTrailhead.school_district}
+                          </li>
+                        )}
+                        {selectedTrailhead.acreage_label && (
+                          <li>
+                            <strong className="text-amber-200">Acreage: </strong>
+                            {selectedTrailhead.acreage_label}
+                          </li>
+                        )}
+                        {selectedTrailhead.land_manager && (
+                          <li>
+                            <strong className="text-amber-200">Manager: </strong>
+                            {selectedTrailhead.land_manager}
+                          </li>
+                        )}
+                        {selectedTrailhead.seasonal_status_2026 && (
+                          <li>
+                            <strong className="text-amber-200">2026 Status: </strong>
+                            {selectedTrailhead.seasonal_status_2026}
+                          </li>
+                        )}
+                        {selectedTrailhead.ebike_rule && (
+                          <li>
+                            <strong className="text-amber-200">E-Bike Rule: </strong>
+                            {selectedTrailhead.ebike_rule}
+                          </li>
+                        )}
+                      </ul>
+                    )}
+                    {onOpenCorridorGuide && (
+                      <button
+                        type="button"
+                        data-testid="drawer-open-corridor-guide-btn"
+                        onClick={onOpenCorridorGuide}
+                        className="mt-1 inline-flex min-h-[28px] items-center gap-1 rounded-md border border-amber-400/50 bg-amber-400/15 px-2.5 py-1 text-[10.5px] font-bold text-amber-200 hover:bg-amber-400/25 transition"
+                      >
+                        Open 2026 Freeman #358 &amp; Palouse Calendar →
+                      </button>
+                    )}
+                  </div>
                 </details>
               </div>
             </div>
@@ -684,6 +753,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                 [
                   { id: 'all', label: `All (${vibeCounts.all})` },
                   { id: 'featured', label: `⭐ Featured (${vibeCounts.featured})` },
+                  { id: 'freeman', label: `🧭 Palouse / FSD (${vibeCounts.freeman})` },
                   { id: 'dogs', label: `🐕 Dog OK (${vibeCounts.dogs})` },
                   { id: 'mtb', label: `🚵 MTB (${vibeCounts.mtb})` },
                   { id: 'free', label: `🎟️ $0 Free (${vibeCounts.free})` },

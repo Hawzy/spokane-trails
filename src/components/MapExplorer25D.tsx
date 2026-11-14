@@ -163,6 +163,42 @@ const SOUTH_HILL_LANDMARKS = {
         coordinates: [-117.43922, 47.64339],
       },
     },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Mica Peak FAA Dome (5,209 ft)',
+        subtitle: 'Fenced Federal Summit - Closed / Stop at Windy Pt',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.0846, 47.5715],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Valleyford Park (FSD #358)',
+        subtitle: '11418 E Palouse Hwy - Open May 1-Sep 30 Only',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.25199, 47.53042],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Freeman K-12 Campus (SR 27)',
+        subtitle: '14626 S Jackson Rd - Closed Campus / No Public Trail',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.19713, 47.51866],
+      },
+    },
   ],
 };
 

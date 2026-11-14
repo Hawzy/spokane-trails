@@ -39,6 +39,7 @@ import { MapExplorer25D } from './components/MapExplorer25D';
 import { TrailDrawer } from './components/TrailDrawer';
 import { AddressSearchModal } from './components/AddressSearchModal';
 import { WebcamModal } from './components/WebcamModal';
+import { CorridorGuideModal } from './components/CorridorGuideModal';
 
 function parseInitialUrlParams() {
   const params = new URLSearchParams(window.location.search);
@@ -100,6 +101,7 @@ export const App: React.FC = () => {
 
   const [isAddressModalOpen, setIsAddressModalOpen] = useState<boolean>(false);
   const [isWebcamModalOpen, setIsWebcamModalOpen] = useState<boolean>(false);
+  const [isCorridorGuideOpen, setIsCorridorGuideOpen] = useState<boolean>(false);
   const [webcamModalTrailheadId, setWebcamModalTrailheadId] = useState<string | undefined>(
     undefined
   );
@@ -375,6 +377,19 @@ export const App: React.FC = () => {
                   Sunset {goldenHourInfo.sunsetStr}
                 </div>
               </div>
+            </button>
+
+            {/* Freeman SD #358 & Old Palouse Corridor 2026 Field Guide Button */}
+            <button
+              type="button"
+              data-testid="open-corridor-guide-btn"
+              aria-haspopup="dialog"
+              onClick={() => setIsCorridorGuideOpen(true)}
+              className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-amber-500/45 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:border-amber-400 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap"
+              title="Open 2026 Freeman SD #358 & Old Palouse Corridor Seasonal Calendar, Benchmarks & Reference"
+            >
+              <Compass className="h-3.5 w-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+              <span>Freeman #358 Guide</span>
             </button>
           </div>
 
@@ -715,6 +730,7 @@ export const App: React.FC = () => {
           setWebcamModalTrailheadId(thId);
           setIsWebcamModalOpen(true);
         }}
+        onOpenCorridorGuide={() => setIsCorridorGuideOpen(true)}
         hoverProfilePoint={hoverProfilePoint}
         onHoverProfilePoint={setHoverProfilePoint}
         onFocusWaypoint={(pt) => {
@@ -763,6 +779,13 @@ export const App: React.FC = () => {
         onClose={() => setIsWebcamModalOpen(false)}
         trailheads={trailheads}
         initialTrailheadId={webcamModalTrailheadId || selectedTrailhead?.id}
+      />
+
+      {/* FREEMAN SD #358 & OLD PALOUSE CORRIDOR 2026 FIELD GUIDE MODAL */}
+      <CorridorGuideModal
+        isOpen={isCorridorGuideOpen}
+        onClose={() => setIsCorridorGuideOpen(false)}
+        onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
       />
     </div>
   );

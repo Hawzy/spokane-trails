@@ -46,6 +46,12 @@ export interface CameraView {
   bearing: number;
 }
 
+export type CorridorTier =
+  | 'freeman_sd_358'
+  | 'old_palouse_gateway'
+  | 'freeman_perimeter'
+  | 'spokane_basin';
+
 export interface TrailheadMetadata {
   id: string;
   name: string;
@@ -62,6 +68,13 @@ export interface TrailheadMetadata {
   surface: string;
   shade_pct: number;
   google_place_id?: string;
+  address?: string;
+  acreage_label?: string;
+  land_manager?: string;
+  corridor_tier?: CorridorTier;
+  school_district?: string;
+  seasonal_status_2026?: string;
+  ebike_rule?: string;
   links: TrailheadLinks;
   webcams: WebcamInfo[];
 }

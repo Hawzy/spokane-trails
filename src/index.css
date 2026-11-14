@@ -38,3 +38,29 @@ dialog::backdrop {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(245, 158, 11, 0.8);
 }
+
+/* Native CSS Container Queries for CorridorGuideModal (MWG responsive-table pattern) */
+.corridor-cq-shell {
+  container-type: inline-size;
+}
+
+.corridor-cq-grid-2,
+.corridor-cq-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@container (min-width: 640px) {
+  .corridor-cq-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .corridor-cq-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 820px) {
+  .corridor-cq-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

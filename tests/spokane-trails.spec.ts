@@ -195,6 +195,42 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       fullPage: false,
     });
 
+    // -------------------------------------------------------------------------
+    // MILESTONE 6: Freeman SD #358 & Old Palouse Corridor Guide + Mica Peak 3D Jump
+    // -------------------------------------------------------------------------
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(800);
+
+    await page.getByTestId('open-corridor-guide-btn').click();
+    const corridorDialog = page.getByTestId('corridor-guide-modal');
+    await expect(corridorDialog).toBeVisible();
+    await expect(corridorDialog).toContainText('Valleyford Community Park');
+    await expect(corridorDialog).toContainText('Lower California Creek');
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '11-freeman-palouse-corridor-guide.png'),
+      fullPage: false,
+    });
+
+    await page.getByTestId('corridor-tab-reference').click();
+    await expect(corridorDialog).toContainText('Wilson Conservation Area');
+    await expect(corridorDialog).toContainText('509-598-0003');
+
+    await page.getByTestId('corridor-tab-benchmarks').click();
+    await page.getByTestId('benchmark-fly-mica-peak-california-saltese-loop').click();
+    await expect(corridorDialog).toBeHidden();
+    await page.waitForTimeout(2600);
+
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Mica Peak');
+    await expect(page.getByTestId('trailhead-warning-badge')).toContainText(
+      'California Cr. DNR Logging'
+    );
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '12-mica-peak-3d-belmont.png'),
+      fullPage: false,
+    });
+
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
   });
