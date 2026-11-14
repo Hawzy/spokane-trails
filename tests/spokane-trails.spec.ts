@@ -231,6 +231,44 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       fullPage: false,
     });
 
+    // Milestone 7: West Lake CdA–State Line (ID) & Temple/Camp Caro Corridor + Header Layout Guard
+    await page.getByTestId('open-corridor-guide-btn').click();
+    await expect(corridorDialog).toBeVisible();
+    await expect(corridorDialog).toContainText('Nov 9, 2026');
+    await expect(corridorDialog).toContainText('Oct 6, 2026');
+
+    await page.getByTestId('corridor-tab-boundaries').click();
+    await expect(corridorDialog).toContainText('Class 1');
+    await expect(corridorDialog).toContainText('Class 2');
+    await expect(corridorDialog).toContainText('16093 W Riverview Dr');
+    await expect(corridorDialog).toContainText('584-unit');
+
+    await page.getByTestId('corridor-tab-benchmarks').click();
+    await expect(corridorDialog).toContainText('73.2 mi');
+    await page.getByTestId('benchmark-filter-west_cda_stateline_id').click();
+    await page.waitForTimeout(250);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '13-west-cda-corridor-guide.png'),
+      fullPage: false,
+    });
+
+    await page.getByTestId('benchmark-fly-tubbs-hill-perimeter-loop').click();
+    await expect(corridorDialog).toBeHidden();
+    await page.waitForTimeout(2600);
+
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Tubbs Hill');
+    await expect(page.getByTestId('trailhead-warning-badge')).toBeVisible();
+
+    const headerBox = await page.locator('header').first().boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect(headerBox!.height).toBeLessThan(108);
+
+    await page.screenshot({
+      path: path.join(SCREENSHOT_DIR, '14-north-idaho-3d-explorer.png'),
+      fullPage: false,
+    });
+
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
   });

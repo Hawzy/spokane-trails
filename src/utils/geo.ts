@@ -108,6 +108,32 @@ export const QUICK_JUMP_PRESETS: QuickJumpPreset[] = [
       bearing: 52,
     },
   },
+  {
+    id: 'post-falls-id',
+    label: 'Post Falls Forest & Gorge (ID)',
+    shortLabel: 'Post Falls / ID',
+    trailId: 'post-falls-forest-yellow-red-loop',
+    trailheadId: 'post-falls-community-forest',
+    camera: {
+      center: [-116.9605, 47.6985],
+      zoom: 13.7,
+      pitch: 60,
+      bearing: 38,
+    },
+  },
+  {
+    id: 'tubbs-cougar-cda',
+    label: "Tubbs Hill & Cougar Bay (CdA, ID)",
+    shortLabel: 'Tubbs / CdA',
+    trailId: 'tubbs-hill-perimeter-loop',
+    trailheadId: 'tubbs-hill-cda',
+    camera: {
+      center: [-116.7785, 47.6675],
+      zoom: 14.3,
+      pitch: 60,
+      bearing: 155,
+    },
+  },
 ];
 
 export const DEFAULT_ORIGIN: OriginLocation = {
@@ -260,6 +286,54 @@ export const SPOKANE_LOCAL_PLACES: OriginLocation[] = [
     sublabel: '502 E Boone Ave, Spokane, WA 99258',
     lng: -117.4024,
     lat: 47.6672,
+  },
+  {
+    label: "Tubbs Hill & McEuen Park (Downtown Coeur d'Alene)",
+    sublabel: '210 S 3rd St, Coeur d’Alene, ID 83814',
+    lng: -116.7827,
+    lat: 47.6715,
+  },
+  {
+    label: 'Cougar Bay Preserve / BLM Pointner Sanctuary',
+    sublabel: 'US-95 S & W Horned Owl Rd, Coeur d’Alene, ID 83814',
+    lng: -116.83574,
+    lat: 47.65999,
+  },
+  {
+    label: 'Post Falls Community Forest — Upper TH (Free + Dogs OK)',
+    sublabel: '16093 W Riverview Dr, Post Falls, ID 83854',
+    lng: -116.9732,
+    lat: 47.6959,
+  },
+  {
+    label: "Q'emiln Park Trailhead (No Dogs Allowed)",
+    sublabel: '12201 W Parkway Dr, Post Falls, ID 83854',
+    lng: -116.9495,
+    lat: 47.7010,
+  },
+  {
+    label: "Heyburn State Park & Trail of the Coeur d'Alenes",
+    sublabel: '57 Chatcolet Rd, Plummer, ID 83851',
+    lng: -116.77194,
+    lat: 47.35333,
+  },
+  {
+    label: 'Gateway Regional Park & Laughing Dog Park (State Line)',
+    sublabel: '26715 E Appleway Ave, Liberty Lake, WA 99019',
+    lng: -117.0415,
+    lat: 47.6968,
+  },
+  {
+    label: 'Spokane WA Temple & Browns Park Gateway',
+    sublabel: '13710 E 40th Ave / 3101 S Pines Rd, Spokane Valley, WA 99206',
+    lng: -117.2248,
+    lat: 47.6265,
+  },
+  {
+    label: 'Camp Caro & Dishman Hills Natural Area',
+    sublabel: '625 S Sargent Rd, Spokane Valley, WA 99212',
+    lng: -117.2895,
+    lat: 47.6547,
   },
 ];
 

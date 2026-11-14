@@ -47,6 +47,8 @@ export interface CameraView {
 }
 
 export type CorridorTier =
+  | 'west_cda_stateline_id'
+  | 'temple_sr27_gateway'
   | 'freeman_sd_358'
   | 'old_palouse_gateway'
   | 'freeman_perimeter'
@@ -60,7 +62,15 @@ export interface TrailheadMetadata {
   coordinates: [number, number];
   camera: CameraView;
   pass_required: string;
-  pass_type: 'free' | 'discover_pass' | 'discover_pass_strict' | 'seasonal_county' | 'seasonal_snopark';
+  pass_type:
+    | 'free'
+    | 'discover_pass'
+    | 'discover_pass_strict'
+    | 'seasonal_county'
+    | 'seasonal_snopark'
+    | 'idaho_state_park'
+    | 'blm_day_use'
+    | 'city_seasonal';
   pass_details: string;
   rules: TrailheadRules;
   post_hike_poi: string;

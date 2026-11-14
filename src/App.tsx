@@ -379,24 +379,24 @@ export const App: React.FC = () => {
               </div>
             </button>
 
-            {/* Freeman SD #358 & Old Palouse Corridor 2026 Field Guide Button */}
+            {/* WA/ID Cross-Corridor 2026–2027 Field Guide Button */}
             <button
               type="button"
               data-testid="open-corridor-guide-btn"
               aria-haspopup="dialog"
               onClick={() => setIsCorridorGuideOpen(true)}
               className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-amber-500/45 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:border-amber-400 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap"
-              title="Open 2026 Freeman SD #358 & Old Palouse Corridor Seasonal Calendar, Benchmarks & Reference"
+              title="Open 2026–2027 West CdA–State Line & Temple–Freeman–Palouse Field Guide"
             >
               <Compass className="h-3.5 w-3.5 text-amber-400 shrink-0" aria-hidden="true" />
-              <span>Freeman #358 Guide</span>
+              <span>WA/ID Guide</span>
             </button>
           </div>
 
-          {/* Quick-Jump Spokane Neighbourhood Presets */}
+          {/* Quick-Jump Spokane & North Idaho Trail Zone Presets */}
           <nav
             aria-label="Spokane Trail Zone Quick-Jump Presets"
-            className="pointer-events-auto flex items-center gap-1 overflow-x-auto max-w-full rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-1.5 shadow-2xl backdrop-blur-xl"
+            className="pointer-events-auto flex min-w-0 items-center gap-1 overflow-x-auto max-w-full rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-1.5 shadow-2xl backdrop-blur-xl"
           >
             {QUICK_JUMP_PRESETS.map((preset) => {
               const isActive =

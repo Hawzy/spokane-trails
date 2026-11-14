@@ -643,7 +643,7 @@ export const SPOKANE_TRAILHEADS = [
     },
     post_hike_poi: 'Views toward Browne’s Mountain & easy drop back to E 57th Ave / Moran Prairie.',
     summary:
-      '607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain).',
+      '607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain). Spokane County GIS updated the official Glenrose Trail Map in April 2026.',
     surface: 'Granite slabs, Ponderosa singletrack & steep cliff switchbacks',
     shade_pct: 60,
     corridor_tier: 'old_palouse_gateway',
@@ -651,7 +651,8 @@ export const SPOKANE_TRAILHEADS = [
     address: 'West: 3701/3707 S Thierman Rd | East: 4102 S Sunderland Dr',
     acreage_label: '607 ac County + 74 ac DHC + 114 ac additions',
     land_manager: 'Spokane County Parks & Dishman Hills Conservancy (DHC)',
-    seasonal_status_2026: '2025 fuels work complete — all trails open year-round • Restrooms close Sep 27',
+    seasonal_status_2026:
+      '2025 fuels work complete & April 2026 GIS trail map published — all trails open year-round • Restrooms close Sep 27',
     ebike_rule: 'Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle',
     links: {
       wta: 'https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-glenrose',
@@ -834,27 +835,29 @@ export const SPOKANE_TRAILHEADS = [
     pass_required: 'Free Year-Round ($0 Conservation Futures)',
     pass_type: 'free',
     pass_details:
-      'Free year-round parking at 1305 S Henry Rd (Doris Morrison Learning Center & Saltese Uplands webcam) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27 (stay strictly on public gravel road walk past private parcels).',
+      'Free year-round parking at 1305 S Henry Rd / 1330 S Henry Rd (Doris Morrison Learning Center opened 2023, Saltese Uplands webcam & 4.5-mi flat Graham Pond Saltese Flats dike loop) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27 (stay strictly on public gravel road walk past private parcels).',
     rules: {
       dogs: 'Allowed (Leash Required)',
       dogs_allowed: true,
-      bikes: 'Allowed at Saltese Uplands (MTB & Gravel; Class 1/3 OK); Hike Only at Morrow',
+      bikes: 'Uplands MTB & Flats Gravel OK (Verify TH Signage re: Trailforks No-Ebike Note); Hike Only at Morrow',
       bikes_allowed: true,
       horses: 'Allowed at Saltese Uplands',
-      warning_badge: 'Obey Private Property Signs Beyond Morrow Park Vehicle Gate • Dogs Leashed',
+      warning_badge:
+        'Obey Private Signs Beyond Morrow Gate • Check Henry Rd TH Signs (County Class 1/3 vs Trailforks No-Ebike Note at Uplands)',
     },
-    post_hike_poi: 'Doris Morrison Learning Center & panoramic views of 7,700-yr-old ash-bed Saltese Flats.',
+    post_hike_poi: 'Doris Morrison Learning Center (opened 2023) & panoramic views of 7,700-yr-old ash-bed Saltese Flats.',
     summary:
-      'Central Valley SD #356 perimeter duo draining Mica Peak’s north flank: 606.47-ac Saltese Uplands (7.0 mi total / 5.9-mi INLC loop / 616–630 ft gain) plus 40-ac Morrow Park Natural Area (donated 1961; 0.3-mi steep wooded loop & sledding).',
+      'Central Valley SD #356 perimeter duo draining Mica Peak’s north flank: 606.47-ac Saltese Uplands (7.0 mi total / 5.9-mi INLC loop / 616–630 ft gain) + Saltese Flats 4.5-mi Graham Pond gravel loop (1330 S Henry Rd) + 40-ac Morrow Park Natural Area (donated 1961; 0.3-mi steep loop).',
     surface: 'Compacted steppe dirt, gravel roadbed & wetland dike paths',
     shade_pct: 28,
     corridor_tier: 'freeman_perimeter',
     school_district: 'Central Valley SD #356',
-    address: '1305 S Henry Rd (Saltese) / 5799 S Morrow Park Rd (Morrow)',
-    acreage_label: '606.47 ac Saltese Uplands + restored Flats + 40.0 ac Morrow Park',
+    address: '1305 / 1330 S Henry Rd (Saltese Uplands & Flats) / 5799 S Morrow Park Rd (Morrow)',
+    acreage_label: '606.47 ac Saltese Uplands + restored Flats (Graham Pond) + 40.0 ac Morrow Park',
     land_manager: 'Spokane County Parks',
     seasonal_status_2026: 'Open year-round dawn–dusk • Summer restrooms closed Sep 27, 2026–Spring 2027',
-    ebike_rule: 'Class 1/3 pedal-assist permitted at Saltese Uplands; no Class 2 throttle',
+    ebike_rule:
+      'Spokane County permits Class 1/3 pedal-assist on conservation bike trails unless posted, while Trailforks lists e-bikes prohibited at Saltese Uplands — verify Henry Rd TH signage',
     links: {
       wta: 'https://www.spokanecounty.gov/facilities/facility/details/saltese-uplands-conservation-area-70',
       google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.63886,-117.11793',
@@ -869,6 +872,452 @@ export const SPOKANE_TRAILHEADS = [
         status_note: '1305 S Henry Rd parking lot & Saltese Flats wetland overlook conditions',
         elevation_ft: 2120,
         coordinates: [-117.11793, 47.63886],
+      },
+    ],
+  },
+  // --- CORRIDOR 1 (WEST LAKE CDA TO WA STATE LINE) & TEMPLE SR 27 GATEWAY ---
+  {
+    id: 'heyburn-chatcolet-plummer',
+    name: "Heyburn State Park & Trail of the Coeur d'Alenes (Plummer / Chatcolet)",
+    zone: 'West Lake CdA — Heyburn SP & Plummer (ID)',
+    hero: true,
+    coordinates: [-116.77194, 47.35333],
+    camera: {
+      center: [-116.768, 47.358],
+      zoom: 13.3,
+      pitch: 62,
+      bearing: 28,
+    },
+    pass_required: 'Heyburn SP: $7/day MVEF ($10/yr ID Passport; $80/yr non-res) • Plummer TH: Free',
+    pass_type: 'idaho_state_park',
+    pass_details:
+      "Heyburn State Park (57 Chatcolet Rd, Plummer, ID 83851) charges $7/day Motor Vehicle Entrance Fee per vehicle ($10/yr Idaho State Parks Passport; $80/yr non-resident MVEF — daily fee was NOT doubled to $14). Trail of the Coeur d'Alenes Mile 0 (10th St & C St, Plummer) is free. Nearby Mowry SP (boat-in only) & Sun Up Bay (water/boat launch only, no overland trails) charge $10 ID / $20 non-ID launch fees.",
+    rules: {
+      dogs: 'Allowed (6-ft Max Physical Leash)',
+      dogs_allowed: true,
+      bikes: 'Trail of CdAs + Shoeffler/White Tail OK; No Bikes on Indian Cliffs & Cedar Loop',
+      bikes_allowed: true,
+      horses: 'Allowed on White Tail Loop (4.8–5.6 mi) & South Side Trail',
+      warning_badge:
+        'Indian Cliffs & Cedar Loop: Hikers Only (No Bikes) • Sun Up Bay & Mowry SP: Water/Boat Launch Only',
+    },
+    post_hike_poi: '3,100-ft historic Chatcolet rail-trail trestle over Benewah/Chatcolet Lakes & 1930s CCC picnic shelters.',
+    summary:
+      "8,076-ac Heyburn State Park (5,744 land / 2,332 water — Pacific NW's oldest state park, est. 1908) paired with Mile 0–15.3 of the 73.2-mi paved Trail of the Coeur d'Alenes.",
+    surface: 'Asphalt rail-trail, forested dirt singletrack & basalt bench paths',
+    shade_pct: 66,
+    corridor_tier: 'west_cda_stateline_id',
+    school_district: 'Plummer-Worley Jt. SD #44 (Benewah / Kootenai Co., ID)',
+    address: '57 Chatcolet Rd, Plummer, ID 83851 (Rail-Trail Mile 0: 10th & C St, Plummer)',
+    acreage_label: "8,076 ac (5,744 land / 2,332 water) + 73.2-mi Trail of the CdAs",
+    land_manager: "Idaho Dept. of Parks & Recreation (IDPR) & Coeur d'Alene Tribe",
+    seasonal_status_2026:
+      'Trails & Plummer–Harrison 15.3-mi rail-trail open year-round; Chatcolet Visitor Center off-season Mon–Fri 9am–4pm',
+    ebike_rule: "Class 1 & Class 2 e-bikes allowed on Trail of the Coeur d'Alenes & IDPR bike trails",
+    links: {
+      wta: 'https://parksandrecreation.idaho.gov/parks/heyburn/',
+      trailforks: 'https://www.trailforks.com/region/heyburn-state-park/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.35333,-116.77194',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.35333,-116.77194',
+    },
+    webcams: [
+      {
+        id: 'itd-us95-plummer-cam',
+        title: 'US-95 Plummer / Heyburn Corridor Weather & Road Cam',
+        provider: 'Idaho 511 (ITD)',
+        page_url: 'https://511.idaho.gov/',
+        status_note: 'Highway US-95 / SH-5 gateway to Heyburn SP & Plummer rail-trail Mile 0',
+        elevation_ft: 2220,
+        coordinates: [-116.8885, 47.3352],
+      },
+    ],
+  },
+  {
+    id: 'cougar-bay-blackwell-cda',
+    name: 'Cougar Bay Preserve (BLM Pointner Sanctuary) & Blackwell Island',
+    zone: 'West Lake CdA — Cougar Bay & West Shore (ID)',
+    hero: true,
+    coordinates: [-116.83574, 47.65999],
+    camera: {
+      center: [-116.828, 47.662],
+      zoom: 13.8,
+      pitch: 60,
+      bearing: 62,
+    },
+    pass_required: 'Cougar Bay: Free ($0) • Blackwell Island BLM: $12/day • Mica Bay BLM: $5/day',
+    pass_type: 'free',
+    pass_details:
+      "Cougar Bay Preserve gravel pullout (~10 vehicles, no restrooms) at US-95 & W Horned Owl Rd is free year-round. Nearby BLM Blackwell Island (945 US-95, 0.25-mi ADA boardwalk) is $12/day ($80 season) late May–mid-Oct; BLM Mica Bay Boater Park (8340 S Tall Pines Rd, gated gravel walk-in) is $5/day ($20/night camp). Both BLM sites were winterized Oct 6, 2026. West-Shore Gap: Across ~16 shoreline miles between Sun Up Bay and Mica Bay, Windy Bay, Rockford Bay, Loff's Bay & Kidd Island have NO public overland hiking trails.",
+    rules: {
+      dogs: 'Allowed at Cougar Bay (Mandatory Leash — Ground-Nesting Waterfowl)',
+      dogs_allowed: true,
+      bikes: 'Prohibited at Cougar Bay Preserve (Foot Traffic Only)',
+      bikes_allowed: false,
+      horses: 'Not Permitted',
+      warning_badge:
+        'Hikers Only (No Bikes) • ~10-Car Lot / No Restrooms • BLM Blackwell & Mica Bay Winterized Oct 6, 2026',
+    },
+    post_hike_poi: 'Elevated Osprey & bald eagle wetland boardwalks overlooking Lake Coeur d’Alene outlet.',
+    summary:
+      '243.5-ac sanctuary (88-ac Nature Conservancy + 155.5-ac BLM Pointner Sanctuary): 2.2-mi BLM / 2.6-mi GPS forested ridge & marsh loop with 262–462 ft gain.',
+    surface: 'Forest singletrack, wetland viewing decks & grassy meadow bench',
+    shade_pct: 64,
+    corridor_tier: 'west_cda_stateline_id',
+    school_district: "Coeur d'Alene SD #271 (Kootenai Co., ID)",
+    address: 'US-95 S at S McAvoy Rd / W Horned Owl Rd (Blackwell: 945 US-95)',
+    acreage_label: '243.5 ac (88 ac TNC + 155.5 ac BLM Pointner Sanctuary)',
+    land_manager: 'Bureau of Land Management (BLM CdA) & The Nature Conservancy',
+    seasonal_status_2026:
+      'Cougar Bay open year-round (icy/muddy Nov–Apr); BLM Blackwell Island (Site 07) & Mica Bay Boater (Site 02) winterized Oct 6, 2026',
+    ebike_rule: 'All bicycles and e-bikes strictly prohibited inside Cougar Bay Preserve',
+    links: {
+      wta: 'https://www.blm.gov/visit/john-c-pointner-memorial-wildlife-sanctuary-cougar-bay',
+      alltrails: 'https://www.alltrails.com/trail/us/idaho/cougar-bay-nature-trail',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.65999,-116.83574',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.65999,-116.83574',
+    },
+    webcams: [
+      {
+        id: 'cda-resort-lake-cam',
+        title: "Lake Coeur d'Alene North Shore & Outlet Live Cam",
+        provider: 'City of CdA / Idaho 511',
+        page_url: 'https://www.cdaid.org/',
+        status_note: 'West Lake CdA outlet, US-95 Cougar Bay approach & wind conditions',
+        elevation_ft: 2130,
+        coordinates: [-116.8172, 47.6743],
+      },
+    ],
+  },
+  {
+    id: 'tubbs-hill-cda',
+    name: "Tubbs Hill Natural Area & McEuen Park (Downtown Coeur d'Alene)",
+    zone: "Downtown Coeur d'Alene — Tubbs Hill (ID)",
+    hero: true,
+    coordinates: [-116.7827, 47.6715],
+    camera: {
+      center: [-116.7785, 47.6675],
+      zoom: 14.8,
+      pitch: 63,
+      bearing: 135,
+    },
+    pass_required: 'Trail Access Free ($0) • Paid Downtown / McEuen Metered Parking',
+    pass_type: 'free',
+    pass_details:
+      'Zero trail entry fee year-round. Metered parking at McEuen Park (420 E Front Ave) & 210 S 3rd St West TH; limited street spaces at East TH (S 10th St & E Lakeshore Dr). Dedicated fenced off-leash dog park located inside McEuen Park at the hill base.',
+    rules: {
+      dogs: 'Allowed on Tubbs Hill (Strict Leash Required; Off-Leash Park at McEuen Base)',
+      dogs_allowed: true,
+      bikes: 'Strictly Prohibited (All Bikes, E-Bikes, Scooters & Skateboards Banned)',
+      bikes_allowed: false,
+      horses: 'Prohibited',
+      warning_badge:
+        'Hikers Only — Bikes, E-Bikes & Motorized Devices Strictly Prohibited • No Fires, Smoking or Alcohol',
+    },
+    post_hike_poi: '22.5-ac McEuen Park off-leash dog park & downtown Sherman Ave cafes immediately north of trailhead.',
+    summary:
+      '165-ac public lakefront peninsula surrounded on three sides by Lake Coeur d’Alene: classic 2.2-mi granite shoreline perimeter loop (260–300 ft gain to 2,503-ft summit spur) with suspension bridge & historic pump house.',
+    surface: 'Exposed granite promontories, Ponderosa needles & rooty shoreline tread',
+    shade_pct: 58,
+    corridor_tier: 'west_cda_stateline_id',
+    school_district: "Coeur d'Alene SD #271 (Kootenai Co., ID)",
+    address: "West TH: 210 S 3rd St (McEuen Park) • East TH: S 10th St & E Lakeshore Dr, CdA, ID",
+    acreage_label: '165 ac Public Peninsula + 22.5-ac McEuen Park',
+    land_manager: "City of Coeur d'Alene Parks & Recreation",
+    seasonal_status_2026: 'Open year-round; north-facing granite roots glaze with ice Nov–Mar (traction advised)',
+    ebike_rule: 'Strictly prohibited inside Tubbs Hill Natural Area; allowed on nearby NICT paved greenway (Class 1 & 2, 15 mph)',
+    links: {
+      wta: 'https://www.cdaid.org/782/departments/parks/tubbs-hill',
+      alltrails: 'https://www.alltrails.com/trail/us/idaho/tubbs-hill-trail',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6715,-116.7827',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6715,-116.7827',
+    },
+    webcams: [
+      {
+        id: 'tubbs-hill-harbor-cam',
+        title: 'Tubbs Hill & Downtown CdA Harbor Cam',
+        provider: 'City of CdA / Idaho 511',
+        page_url: 'https://511.idaho.gov/',
+        status_note: "Live McEuen Park / Tubbs Hill west trailhead & Lake Coeur d'Alene harbor conditions",
+        elevation_ft: 2155,
+        coordinates: [-116.7827, 47.6715],
+      },
+    ],
+  },
+  {
+    id: 'mica-peak-idaho-blossom',
+    name: 'Idaho Mica Peak (Signal Point Rd) & Blossom Mountain IDL',
+    zone: 'Westward Selkirk Crest — Mica Peak ID & Blossom Mtn',
+    hero: true,
+    coordinates: [-116.98849, 47.62219],
+    camera: {
+      center: [-116.982, 47.612],
+      zoom: 13.0,
+      pitch: 64,
+      bearing: 175,
+    },
+    pass_required:
+      'Signal Pt & Blossom IDL: Free ($0) • Adjacent IEP Weller Rd (Bozard Cr): Paid Permit ($4/day–$86/yr)',
+    pass_type: 'free',
+    pass_details:
+      'Signal Point Rd gate (~6 gravel pullout spaces, no restrooms, unplowed in winter) and Blossom Mountain IDL Endowment land require no pass. CRITICAL CONTRAST: Unlike WA Mica Peak (IEP permit-exempt), Inland Empire Paper’s Idaho Bozard Creek–Mica tract (Weller Rd off W Elder Rd — Closed gate) requires a paid IEP access permit ($4/day foot/bike, $18/day vehicle, $55/yr indiv., $86/yr family + tax).',
+    rules: {
+      dogs: 'Allowed (Leash / Under Control; Watch Wildlife & Active Timber Haul)',
+      dogs_allowed: true,
+      bikes: 'Allowed (Signal Pt Forest Rd Climb + 7 Unsanctioned Blossom Mtn Enduro Lines)',
+      bikes_allowed: true,
+      horses: 'Signal Point Forest Road Passable',
+      warning_badge:
+        'FAA Summit Fenced • Blossom Mtn: 7 Unsanctioned IDL Trails (Ride at Own Risk) • IEP Weller Rd Gate Closed / Permit Req',
+    },
+    post_hike_poi: 'Passes historic 1938–1942 Signal Point Ski Lodge ruins (47.6275, -116.9813) climbing toward the 5,241-ft ID ridge.',
+    summary:
+      'Idaho Mica Peak via Signal Point Rd climbs 11.8 mi RT (+1,800 ft) to 5,241 ft along the Selkirk crest; north at Blossom Mountain (4,377 ft), 7 unsanctioned IDL enduro lines drop 1,482 vertical ft.',
+    surface: 'Steep gated logging road (Signal Pt) & unsanctioned IDL forest loam',
+    shade_pct: 62,
+    corridor_tier: 'west_cda_stateline_id',
+    school_district: 'Post Falls SD #273 / CdA SD #271 (Kootenai Co., ID)',
+    address: 'Signal Point Rd Gate via W Riverview Dr, Post Falls, ID (Blossom Peak: 47.6587, -116.9641)',
+    acreage_label: 'IDL Endowment Timberland + Mixed Timber Ridge (IEP Adjacent Requires Permit)',
+    land_manager: 'Idaho Dept. of Lands (IDL) & Mixed Timberland (IEP Bozard Cr Permit Required)',
+    seasonal_status_2026:
+      'Prime June–Oct; snow-covered 3,400–5,241 ft Nov–May (Signal Pt Rd unplowed); check active IDL logging & IEP fire closures',
+    ebike_rule: 'Standard non-motorized road/trail use; paid IEP permit mandatory on IEP Weller Rd / Bozard Creek parcels',
+    links: {
+      wta: 'https://www.alltrails.com/trail/us/idaho/mica-peak-via-signal-point-road',
+      trailforks: 'https://www.trailforks.com/region/blossom-mountain/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.62219,-116.98849',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.62219,-116.98849',
+    },
+    webcams: [
+      {
+        id: 'itd-i90-stateline-pf-cam',
+        title: 'I-90 Post Falls / Selkirk South Rim Weather Cam',
+        provider: 'Idaho 511 (ITD)',
+        page_url: 'https://511.idaho.gov/',
+        status_note: 'Cloud deck & lower snowline visibility toward Blossom Mountain & Signal Point',
+        elevation_ft: 2180,
+        coordinates: [-116.9885, 47.6980],
+      },
+    ],
+  },
+  {
+    id: 'post-falls-community-forest',
+    name: "Post Falls Community Forest, Q'emiln Park & Gorge River Parks",
+    zone: 'Post Falls Gorge & Community Forest (ID)',
+    hero: true,
+    coordinates: [-116.9732, 47.6959],
+    camera: {
+      center: [-116.9605, 47.6975],
+      zoom: 14.1,
+      pitch: 63,
+      bearing: 118,
+    },
+    pass_required:
+      "Upper Riverview TH: Free Year-Round ($0) • Q'emiln Lot: Free Off-Season ($6 PF / $10 Non-Res Summer)",
+    pass_type: 'city_seasonal',
+    pass_details:
+      "Upper Forest TH (16093 W Riverview Dr) is ALWAYS FREE and allows leashed dogs. Lower Q'emiln Park (12201 W Parkway Dr) is FREE Labor Day–Memorial Day ($6 PF resident / $10 non-res weekends May 1–Mem Day & daily Mem Day–Labor Day; boat launch closed Nov 9, 2026). Nearby Post Falls river parks — Ross Point BLM, Kiwanis, Black Bay (1200 E 3rd Ave, new boardwalk Jul 28, 2026), Falls Park (305 W 4th Ave, pond reopened Oct 21, 2026), Treaty Rock (705 N Compton St, 1871 carvings) & 2.60-ac Corbin Dog Park — are all free.",
+    rules: {
+      dogs: "SPLIT RULE: Leashed Dogs OK from 16093 W Riverview Dr • NO DOGS Inside Q'emiln Park (12201 W Parkway Dr)",
+      dogs_allowed: true,
+      bikes: "Allowed on Community Forest Multi-Use Loops (No Bikes on Q'emiln Beach / Crag Stairs)",
+      bikes_allowed: true,
+      horses: 'Not Recommended (Granite Stairs & Cliff Edges)',
+      warning_badge:
+        "CRITICAL DOG SPLIT: Dogs Banned Inside Q'emiln Park (12201 W Parkway Dr) — Park at 16093 W Riverview Dr w/ Dog • Launch Closed Nov 9, 2026",
+    },
+    post_hike_poi: 'Post Falls hydroelectric gorge cliffs, 1871 Treaty Rock petroglyph & Black Bay 2026 boardwalk.',
+    summary:
+      "479.34-ac forested granite headland + 40.88–78.5-ac Q'emiln Park: 3.43-mi Yellow+Red rim loop (682 ft gain) overlooking Spokane River basalt cliffs.",
+    surface: 'Granite slabs, pine duff singletrack & gorge overlook spurs',
+    shade_pct: 66,
+    corridor_tier: 'west_cda_stateline_id',
+    school_district: 'Post Falls SD #273 (Kootenai Co., ID)',
+    address: "Upper (Dog OK): 16093 W Riverview Dr • Lower Q'emiln (No Dogs): 12201 W Parkway Dr, Post Falls, ID",
+    acreage_label: "479.34-ac Community Forest + 40.88–78.5-ac Q'emiln + 5 River Parks",
+    land_manager: 'City of Post Falls Parks & Recreation (208-773-0539) & Avista FERC License',
+    seasonal_status_2026:
+      "Q'emiln boat launch closed Nov 9, 2026 (off-season parking free thru Memorial Day); Black Bay boardwalk opened Jul 28, 2026; Falls Park pond reopened Oct 21, 2026",
+    ebike_rule: 'Post Falls paved city paths & NICT allow Class 1 & Class 2 e-bikes (15 mph max speed)',
+    links: {
+      wta: 'https://www.postfalls.gov/194/Qemiln-Park',
+      trailforks: 'https://www.trailforks.com/region/post-falls-community-forest/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6959,-116.9732',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6959,-116.9732',
+    },
+    webcams: [
+      {
+        id: 'post-falls-i90-river-cam',
+        title: 'Post Falls Spokane River Gorge & I-90 Exit 5 Cam',
+        provider: 'Idaho 511 (ITD)',
+        page_url: 'https://511.idaho.gov/',
+        status_note: 'Spokane River gorge corridor near Falls Park & Q’emiln Community Forest',
+        elevation_ft: 2175,
+        coordinates: [-116.9535, 47.7082],
+      },
+    ],
+  },
+  {
+    id: 'gateway-stateline-nict',
+    name: 'Gateway Regional Park (WA/ID State Line) & North Idaho Centennial Trail',
+    zone: 'WA/ID State Line — Gateway Regional Park & NICT',
+    hero: true,
+    coordinates: [-117.0415, 47.6968],
+    camera: {
+      center: [-117.032, 47.698],
+      zoom: 13.8,
+      pitch: 58,
+      bearing: 82,
+    },
+    pass_required: 'Free Year-Round ($0 — No WA Discover Pass Required)',
+    pass_type: 'free',
+    pass_details:
+      'Operated by Spokane County Parks at 26715 E Appleway Ave (I-90 Exit 299): ZERO fee and NO WA Discover Pass required (Discover Pass applies only much farther west in Riverside SP). Features the fenced 3-ac Patricia Simonet Laughing Dog Park (small/large dog areas) and seamless linkage onto the 23–24-mi North Idaho Centennial Trail (NICT), 4.0–5.4-mi Prairie Trail & 2.5-mi Karen Streeter Trail.',
+    rules: {
+      dogs: 'Allowed (Leashed on Trails; Off-Leash in 3-ac Laughing Dog Park)',
+      dogs_allowed: true,
+      bikes: 'Allowed (Seamless 63+ Mi WA+ID Paved Greenway; 15 mph in ID Cities)',
+      bikes_allowed: true,
+      horses: 'Not on Paved Greenway',
+      warning_badge:
+        'Cross-Border E-Bike Rule Shift: ID NICT Allows Class 1 & 2 (15 mph); WA County Allows Class 1 & 3',
+    },
+    post_hike_poi: 'Fenced 3-ac Patricia Simonet Laughing Dog Park & Spokane River state-line bridge.',
+    summary:
+      '50-ac Gateway Regional Park + 7-ac Conservation Area bridging WA & ID Centennial Trails (2.14-mi park loop + 1.8-mi Stateline trail + 23–24-mi NICT to Higgins Point).',
+    surface: 'Wide asphalt rail-trail greenway & cobblestone Spokane River beach loops',
+    shade_pct: 32,
+    corridor_tier: 'west_cda_stateline_id',
+    school_district: 'Central Valley SD #356 (WA) / Post Falls SD #273 (ID)',
+    address: '26715 E Appleway Ave, Liberty Lake, WA 99019 (I-90 Exit 299)',
+    acreage_label: '50-ac Regional Park + 7-ac Conservation Area (3-ac Dog Park) + 23–24-mi NICT',
+    land_manager: 'Spokane County Parks (WA) & NICT Foundation / Post Falls / CdA / BLM (ID)',
+    seasonal_status_2026: 'Trails & Laughing Dog Park open year-round; County seasonal flush restrooms closed Sep 27–Spring 2027',
+    ebike_rule: 'ID NICT/Prairie allows Class 1 & 2 (15 mph limit); WA County Centennial allows Class 1 & 3 pedal-assist',
+    links: {
+      wta: 'https://www.spokanecounty.gov/facilities/facility/details/gateway-regional-park-29',
+      trailforks: 'https://www.trailforks.com/trails/north-idaho-centennial-trail/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6968,-117.0415',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6968,-117.0415',
+    },
+    webcams: [
+      {
+        id: 'wsdot-i90-stateline-cam',
+        title: 'I-90 MP 299 WA/ID State Line & Spokane River Cam',
+        provider: 'WSDOT Eastern Region',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'I-90 Exit 299 Gateway Regional Park & WA/ID state-line weather',
+        elevation_ft: 2075,
+        coordinates: [-117.0415, 47.6985],
+      },
+    ],
+  },
+  {
+    id: 'dishman-camp-caro-sargent',
+    name: 'Dishman Hills Natural Area & Camp Caro (Sargent Rd TH)',
+    zone: 'Dishman Hills Natural Area (Camp Caro)',
+    hero: true,
+    coordinates: [-117.2895, 47.6547],
+    camera: {
+      center: [-117.2855, 47.6485],
+      zoom: 14.5,
+      pitch: 63,
+      bearing: 162,
+    },
+    pass_required: 'Free Year-Round ($0 — No Discover Pass Required)',
+    pass_type: 'free',
+    pass_details:
+      'Paved ~30–40 space lot at Historic 1925 Camp Caro Lodge (625 S Sargent Rd, 2.5–3.0 mi NW of Spokane WA Temple). Zero Discover Pass required. County seasonal flush restrooms closed Sept 27, 2026 until Spring 2027.',
+    rules: {
+      dogs: 'Allowed (Physical Leash Required at All Times)',
+      dogs_allowed: true,
+      bikes: 'Strictly Prohibited (Hikers Only — No Mountain Bikes or E-Bikes)',
+      bikes_allowed: false,
+      horses: 'Prohibited',
+      warning_badge:
+        'Hikers Only — All Bikes & E-Bikes Prohibited Inside Dishman Hills Natural Area (Use Glenrose, Iller Cr or Stevens Cr for MTB)',
+    },
+    post_hike_poi: '1925 stone Camp Caro Lodge & glacial pothole ponds 2.5 mi NW of Spokane WA Temple.',
+    summary:
+      '530–534-ac Washington DNR NRCA / County Natural Area + 20-ac Camp Caro: foot-only granite knobs & deep ravines (Enchanted Ravine 1.0 mi; Eagle Peak & Pond Loop 4.5 mi / 800 ft; Full Combo 7.1 mi / 928 ft).',
+    surface: 'Glacial basalt & granite ledges, deep needle ravines & stair steps',
+    shade_pct: 76,
+    corridor_tier: 'temple_sr27_gateway',
+    school_district: 'West Valley SD #363 / Central Valley SD #356 Border (Near Temple)',
+    address: '625 S Sargent Rd, Spokane Valley, WA 99212',
+    acreage_label: '530–534 ac Natural Area (NRCA + County) + 20 ac Historic Camp Caro',
+    land_manager: 'Spokane County Parks, WA DNR & Dishman Hills Conservancy',
+    seasonal_status_2026: 'Trails open year-round; Camp Caro seasonal restrooms closed Sep 27, 2026–Spring 2027',
+    ebike_rule: 'All bicycles and e-bikes prohibited inside Dishman Hills Natural Area',
+    links: {
+      wta: 'https://www.wta.org/go-hiking/hikes/dishman-hills-natural-area',
+      alltrails: 'https://www.alltrails.com/trail/us/washington/dishman-hills-natural-area',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6547,-117.2895',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6547,-117.2895',
+    },
+    webcams: [
+      {
+        id: 'camp-caro-appleway-cam',
+        title: 'Dishman / Appleway & Sprague Basin Recon Cam',
+        provider: 'SRTC / WSDOT Spokane Valley',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'Corridor visibility at Appleway Blvd & Dishman Hills north trailhead',
+        elevation_ft: 2060,
+        coordinates: [-117.2895, 47.6547],
+      },
+    ],
+  },
+  {
+    id: 'spokane-temple-browns-pines',
+    name: 'Spokane WA Temple Gateway — Browns Park & Morningside (SR 27)',
+    zone: 'Spokane WA Temple & SR 27 Gateway (CVSD #356)',
+    hero: true,
+    coordinates: [-117.2248, 47.6265],
+    camera: {
+      center: [-117.2225, 47.6215],
+      zoom: 14.3,
+      pitch: 58,
+      bearing: 145,
+    },
+    pass_required: 'Free Year-Round ($0 — 81 Paved Parking Spaces at Browns Park)',
+    pass_type: 'free',
+    pass_details:
+      'Browns Park (3101 S Pines Rd, 0.9 mi NNW of Spokane WA Temple at 13710 E 40th Ave) provides 81 spaces, a lighted paved walking loop, and restrooms Apr 15–Oct 15 (Horizon MS track at 3915 S Pines & Morningside Park 0.2 mi nearby). NON-PUBLIC / UNDEVELOPED WARNINGS: (1) Spokane Valley’s 17.7-ac Ponderosa Property at E 44th & S Bates Rd ($8.505M May 2026 Master Plan, unfunded) has zero trails in 2026; (2) the ~99–100-ac former Painted Hills Golf Course (4403 S Dishman-Mica Rd) is private land approved March 2024 for a 584-unit PRD.',
+    rules: {
+      dogs: 'Allowed on Leash at Browns & Morningside Parks (Temple Gardens: Worship Paths Only)',
+      dogs_allowed: true,
+      bikes: 'Paved Park Loops + SR 27 / Dishman-Mica Road Cycling South to Freeman',
+      bikes_allowed: true,
+      horses: 'Not Permitted',
+      warning_badge:
+        'Non-Trail Alert: Former Painted Hills Golf (584-Unit Private PRD) & E 44th/Bates (Undeveloped) Have NO Public Trails',
+    },
+    post_hike_poi: 'Closest public lighted loop to Spokane Washington Temple (13710 E 40th Ave) & SR 27 gateway south toward Mica Peak.',
+    summary:
+      '8.2-ac Browns Park (81 spaces, lighted paved loop, restrooms Apr 15–Oct 15) + Morningside Park (0.2 mi) anchoring Corridor 2 from 13710 E 40th Ave south to Freeman SD #358.',
+    surface: 'Lighted asphalt park perimeter loop & suburban greenway',
+    shade_pct: 36,
+    corridor_tier: 'temple_sr27_gateway',
+    school_district: 'Central Valley SD #356 (North of Freeman SD #358)',
+    address: '3101 S Pines Rd (Browns Park) • Anchor: 13710 E 40th Ave (Spokane WA Temple)',
+    acreage_label: '8.2-ac Browns Park (81 spaces) + Morningside Park',
+    land_manager: 'City of Spokane Valley Parks & Recreation',
+    seasonal_status_2026: 'Browns Park lighted loop open year-round; restrooms Apr 15–Oct 15 (closed for winter Oct 15, 2026)',
+    ebike_rule: 'Paved park walking loops (yield to foot traffic); SR 27 / Dishman-Mica shoulders south to Belmont & Valleyford',
+    links: {
+      wta: 'https://www.spokanevalleywa.gov/',
+      google_maps: 'https://www.google.com/maps/dir/?api=1&destination=47.6265,-117.2248',
+      street_view: 'https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6265,-117.2248',
+    },
+    webcams: [
+      {
+        id: 'spokane-valley-pines-sr27-cam',
+        title: 'SR 27 / S Pines Rd Corridor Traffic & Weather Cam',
+        provider: 'WSDOT / Spokane Valley',
+        page_url: 'https://wsdot.com/travel/real-time/cameras',
+        status_note: 'Spokane Valley Pines Rd / E 40th Ave & SR 27 south gateway corridor',
+        elevation_ft: 2045,
+        coordinates: [-117.2248, 47.6265],
       },
     ],
   },
@@ -2325,6 +2774,650 @@ const CURATED_HERO_TRAILS = [
       [-117.21453, 47.60968],
     ],
   },
+  // --- CORRIDOR 1 (WEST LAKE CDA TO STATE LINE) & CORRIDOR 2 (TEMPLE TO FREEMAN) ---
+  {
+    id: 'heyburn-shoeffler-butte',
+    name: 'Shoeffler Butte Summit Trail (Heyburn State Park)',
+    zone: 'West Lake CdA — Heyburn SP & Plummer (ID)',
+    trailhead_id: 'heyburn-chatcolet-plummer',
+    hero: true,
+    surface: 'Steep cedar-fir forest singletrack & basalt upland ridge',
+    insider_tip:
+      'Sharpest climb in Pacific NW’s oldest state park (est. 1908; 8,076 ac): 2.5 mi RT gaining 1,120 ft to 3,366 ft Shoeffler Butte, with loop option via Tera Point & Lakeshore.',
+    description:
+      'Steep forest ascent inside Heyburn State Park (57 Chatcolet Rd, Plummer) climbing 1,120 ft through Douglas fir & ponderosa pine to 3,366-ft Shoeffler Butte overlooking Benewah & Chatcolet Lakes.',
+    rawWaypoints: [
+      {
+        id: 'hsb-start',
+        label: 'Heyburn SP Trailhead (57 Chatcolet Rd • $7/day MVEF)',
+        shortLabel: 'Chatcolet TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: '$7/day IDPR MVEF ($10/yr ID Passport; daily fee NOT doubled to $14)',
+      },
+      {
+        id: 'hsb-summit',
+        label: 'Shoeffler Butte Crest (3,366 ft)',
+        shortLabel: 'Butte 3,366\'',
+        kind: 'summit',
+        ratio: 0.5,
+        detail: '+1,120 ft climb above Benewah & Chatcolet Lakes; 6-ft max leash',
+      },
+    ],
+    coordinates: [
+      [-116.77194, 47.35333],
+      [-116.7685, 47.3502],
+      [-116.7642, 47.3474],
+      [-116.7598, 47.3448],
+      [-116.7568, 47.3422],
+      [-116.7615, 47.3458],
+      [-116.7672, 47.3496],
+      [-116.77194, 47.35333],
+    ],
+  },
+  {
+    id: 'heyburn-indian-cliffs-ccc',
+    name: 'Indian Cliffs & CCC Nature Loop (Heyburn State Park — Foot Only)',
+    zone: 'West Lake CdA — Heyburn SP & Plummer (ID)',
+    trailhead_id: 'heyburn-chatcolet-plummer',
+    hero: true,
+    surface: 'Columnar basalt rim path, 1930s CCC stonework & Ponderosa pine duff',
+    insider_tip:
+      'Strictly HIKE-ONLY (bikes banned on Indian Cliffs & Cedar Loop; 6-ft max leash). Pair the 2.6-mi main ridge with the 0.75-mi 1930s CCC Nature Trail for 2.9–3.5 mi.',
+    description:
+      'Classic 2.6-mi (2.9–3.5 mi with 0.75-mi CCC Nature Trail) hiker-only basalt bluff loop climbing 520–686 ft to 2,730 ft panoramic overlooks above Lake Coeur d’Alene’s shallow south marshes.',
+    rawWaypoints: [
+      {
+        id: 'hic-th',
+        label: 'Rocky Point / Chatcolet Visitor TH ($7/day MVEF)',
+        shortLabel: 'Rocky Pt TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'No bikes permitted on Indian Cliffs or Cedar Loop; 6-ft max dog leash',
+      },
+      {
+        id: 'hic-cliffs',
+        label: 'Indian Cliffs Basalt Rim Overlook (2,730 ft)',
+        shortLabel: 'Cliffs 2,730\'',
+        kind: 'overlook',
+        ratio: 0.52,
+        detail: 'Bird-eye views across Benewah Lake, Chatcolet Trestle & St. Joe delta',
+      },
+    ],
+    coordinates: [
+      [-116.7565, 47.3675],
+      [-116.7528, 47.3702],
+      [-116.7475, 47.3728],
+      [-116.7438, 47.3706],
+      [-116.7482, 47.3672],
+      [-116.7532, 47.3660],
+      [-116.7565, 47.3675],
+    ],
+  },
+  {
+    id: 'trail-of-the-coeur-dalenes-chatcolet',
+    name: "Trail of the Coeur d'Alenes — Plummer to Chatcolet Bridge & Harrison",
+    zone: 'West Lake CdA — Heyburn SP & Plummer (ID)',
+    trailhead_id: 'heyburn-chatcolet-plummer',
+    hero: true,
+    surface: 'Continuous smooth paved asphalt rail-trail & 3,100-ft lake trestle',
+    insider_tip:
+      'Mile 0 starts FREE at 10th St & C St in Plummer, crosses the 3,100-ft Chatcolet Bridge at Mile 7.2, and reaches Harrison at Mile 15.3 (part of the 73.2-mi state-to-Silver-Valley paved corridor; Class 1 & 2 e-bikes OK).',
+    description:
+      '15.3-mile west anchor segment of the 73.2-mile paved Trail of the Coeur d’Alenes dropping from Plummer (Mile 0) through Heyburn State Park and over the 3,100-ft Chatcolet railroad trestle to Harrison.',
+    rawWaypoints: [
+      {
+        id: 'tcd-plummer',
+        label: 'Plummer Trailhead (Mile 0 — 10th St & C St • Free)',
+        shortLabel: 'Plummer Mi 0',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Zero fee at Plummer municipal lot; Class 1 & 2 e-bikes allowed',
+      },
+      {
+        id: 'tcd-bridge',
+        label: '3,100-ft Chatcolet Lake Trestle Bridge (Mile 7.2)',
+        shortLabel: 'Chatcolet Bridge',
+        kind: 'bridge',
+        ratio: 0.47,
+        detail: 'Iconic over-water rail trestle spanning Lake Coeur d’Alene / Chatcolet',
+      },
+      {
+        id: 'tcd-harrison',
+        label: 'Harrison Marina & Trailhead (Mile 15.3)',
+        shortLabel: 'Harrison Mi 15.3',
+        kind: 'junction',
+        ratio: 1.0,
+        detail: 'Continues east 57.9 more miles to Mullan at Montana border',
+      },
+    ],
+    coordinates: [
+      [-116.8858, 47.3338],
+      [-116.8420, 47.3455],
+      [-116.7985, 47.3598],
+      [-116.7712, 47.3672],
+      [-116.7628, 47.3722],
+      [-116.7525, 47.3775],
+      [-116.7482, 47.4125],
+      [-116.7568, 47.4485],
+      [-116.7845, 47.4842],
+    ],
+  },
+  {
+    id: 'cougar-bay-pointner-loop',
+    name: 'Cougar Bay Preserve & Pointner Sanctuary Loop',
+    zone: 'West Lake CdA — Cougar Bay & West Shore (ID)',
+    trailhead_id: 'cougar-bay-blackwell-cda',
+    hero: true,
+    surface: 'Forest singletrack, wetland viewing decks & grassy meadow bench',
+    insider_tip:
+      'Free year-round gravel lot (~10 vehicles, NO restrooms) at US-95 & W Horned Owl Rd. HIKE-ONLY (bikes banned; leashed dogs OK). Nearby BLM Blackwell Island ($12) & Mica Bay ($5) winterized Oct 6, 2026.',
+    description:
+      '243.5-acre Nature Conservancy & BLM John C. Pointner Memorial Wildlife Sanctuary: 2.2-mi official BLM (2.6-mi GPS) wetland boardwalk & forested hillside loop with 262–462 ft gain.',
+    rawWaypoints: [
+      {
+        id: 'cbp-th',
+        label: 'Cougar Bay BLM Pullout (~10 Cars / No Restrooms • Free)',
+        shortLabel: 'Cougar Bay TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Bikes prohibited; mandatory dog leash to protect waterfowl nesting',
+      },
+      {
+        id: 'cbp-overlook',
+        label: 'Osprey Wetland Deck & Forest Ridge Loop',
+        shortLabel: 'Wetland Overlook',
+        kind: 'overlook',
+        ratio: 0.55,
+        detail: 'Views across Cougar Bay & Blackwell Island outlet into Lake CdA',
+      },
+    ],
+    coordinates: [
+      [-116.83574, 47.65999],
+      [-116.8332, 47.6582],
+      [-116.8285, 47.6558],
+      [-116.8245, 47.6542],
+      [-116.8278, 47.6578],
+      [-116.8318, 47.6595],
+      [-116.83574, 47.65999],
+    ],
+  },
+  {
+    id: 'tubbs-hill-perimeter-loop',
+    name: "Tubbs Hill Main Perimeter Loop (Downtown Coeur d'Alene)",
+    zone: "Downtown Coeur d'Alene — Tubbs Hill (ID)",
+    trailhead_id: 'tubbs-hill-cda',
+    hero: true,
+    surface: 'Granite shoreline ledges, rooty lakefront singletrack & Ponderosa needles',
+    insider_tip:
+      '165-ac public lakefront gem: 2.2 mi RT / +260–300 ft gain (2,503-ft summit spur) + suspension bridge. Bikes, e-bikes, scooters & fires strictly banned; fenced off-leash dog park sits right at McEuen Park base!',
+    description:
+      'Classic 2.2-mile coastal perimeter loop circling downtown Coeur d’Alene’s 165-acre Tubbs Hill peninsula above emerald coves, historic 1891 pump house ruins, and Ponderosa granite bluffs.',
+    rawWaypoints: [
+      {
+        id: 'thp-west',
+        label: 'West TH / McEuen Off-Leash Dog Park (210 S 3rd St)',
+        shortLabel: 'West TH / McEuen',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Free trail entry; metered downtown/McEuen lots nearby; bikes banned',
+      },
+      {
+        id: 'thp-summit',
+        label: 'South Cove Cliffs & 2,503-ft Summit Spur',
+        shortLabel: 'South Overlook',
+        kind: 'overlook',
+        ratio: 0.48,
+        detail: '260–300 ft cumulative climb over Lake Coeur d’Alene',
+      },
+      {
+        id: 'thp-east',
+        label: 'East TH / 10th & Lakeshore Return',
+        shortLabel: 'East TH / 10th St',
+        kind: 'junction',
+        ratio: 0.82,
+        detail: 'Returns across base path past McEuen Park',
+      },
+    ],
+    coordinates: [
+      [-116.78186, 47.67054],
+      [-116.78134, 47.66959],
+      [-116.78186, 47.66840],
+      [-116.78243, 47.66810],
+      [-116.78214, 47.66704],
+      [-116.78284, 47.66657],
+      [-116.78267, 47.66471],
+      [-116.78252, 47.66397],
+      [-116.78174, 47.66387],
+      [-116.78033, 47.66363],
+      [-116.77924, 47.66292],
+      [-116.77835, 47.66249],
+      [-116.77804, 47.66182],
+      [-116.77702, 47.66194],
+      [-116.77572, 47.66184],
+      [-116.77425, 47.66209],
+      [-116.77324, 47.66236],
+      [-116.77268, 47.66283],
+      [-116.77283, 47.66396],
+      [-116.77304, 47.66466],
+      [-116.77220, 47.66500],
+      [-116.77226, 47.66559],
+      [-116.77254, 47.66625],
+      [-116.77342, 47.66719],
+      [-116.77441, 47.66734],
+      [-116.77560, 47.66758],
+      [-116.77680, 47.66790],
+      [-116.77800, 47.66856],
+      [-116.77807, 47.66903],
+      [-116.77826, 47.66952],
+      [-116.77809, 47.66956],
+      [-116.77803, 47.66983],
+      [-116.77819, 47.66992],
+      [-116.77867, 47.67024],
+      [-116.77964, 47.67018],
+      [-116.78100, 47.67016],
+      [-116.78186, 47.67054],
+    ],
+  },
+  {
+    id: 'mica-peak-idaho-signal-point',
+    name: 'Idaho Mica Peak Summit via Signal Point Road (Selkirk Crest)',
+    zone: 'Westward Selkirk Crest — Mica Peak ID & Blossom Mtn',
+    trailhead_id: 'mica-peak-idaho-blossom',
+    hero: true,
+    surface: 'Gated timber haul road & subalpine ridge saddle',
+    insider_tip:
+      '11.8 mi RT (+1,800 ft) from Signal Point Rd gate (~6 cars, unplowed, no toilets) passing historic 1938–1942 Signal Point Ski Lodge site (47.6275, -116.9813) to 5,241 ft ID ridge. Contrast: adjacent IEP Weller Rd Bozard Creek requires paid IEP permit!',
+    description:
+      'Steady 5.9-mile one-way (11.8-mi RT) gated road climb gaining 1,800 ft to the 5,241-ft Idaho Mica Peak crest (distinct from WA’s 5,209-ft Mica Peak 5.49 miles west; stay outside fenced FAA radar facilities).',
+    rawWaypoints: [
+      {
+        id: 'mpi-gate',
+        label: 'Signal Point Rd Gate (Free • Unplowed Winter)',
+        shortLabel: 'Signal Pt Gate',
+        kind: 'start',
+        ratio: 0.0,
+        detail: '~6-vehicle gravel pullout via Riverview Dr; high-clearance advised',
+      },
+      {
+        id: 'mpi-lodge',
+        label: '1938–1942 Signal Point Ski Lodge Site',
+        shortLabel: 'Historic Lodge',
+        kind: 'junction',
+        coordinates: [-116.9813, 47.6275],
+        ratio: 0.25,
+        detail: 'Former pre-WWII rope-tow ski slope clearing on north flank',
+      },
+      {
+        id: 'mpi-summit',
+        label: 'Idaho Mica Peak Ridge (5,241 ft)',
+        shortLabel: 'ID Peak 5,241\'',
+        kind: 'summit',
+        ratio: 0.50,
+        detail: '5.49 mi east of WA Mica Peak dome; stay clear of fenced radar compound',
+      },
+    ],
+    coordinates: [
+      [-116.98849, 47.62219],
+      [-116.9813, 47.6275],
+      [-116.9795, 47.6140],
+      [-116.9822, 47.5985],
+      [-116.9868, 47.5842],
+      [-116.9822, 47.5985],
+      [-116.9795, 47.6140],
+      [-116.98849, 47.62219],
+    ],
+  },
+  {
+    id: 'blossom-mountain-green-tunnel',
+    name: 'Blossom Mountain IDL Enduro Climb (Green Tunnel & Tree Stand)',
+    zone: 'Westward Selkirk Crest — Mica Peak ID & Blossom Mtn',
+    trailhead_id: 'mica-peak-idaho-blossom',
+    hero: false,
+    surface: 'Unsanctioned Idaho Dept. of Lands timber roads & steep loam DH lines',
+    insider_tip:
+      'Contains 7 unsanctioned trails (~12 mi total: Green Tunnel, Push Up, Tree Stand, etc.) dropping 1,482 vertical ft from 4,377-ft Blossom Peak. Ride at your own risk; yield immediately to active IDL logging.',
+    description:
+      'Steep Idaho Department of Lands (IDL) Endowment timberland mountain bike ascent and unsanctioned enduro descent network below 4,377-ft Blossom Peak south of Post Falls.',
+    rawWaypoints: [
+      {
+        id: 'blm-base',
+        label: 'Lower IDL Forest Rd Approach',
+        shortLabel: 'IDL Base',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Free IDL endowment entry; watch for timber haul trucks',
+      },
+      {
+        id: 'blm-peak',
+        label: 'Blossom Mountain Summit Ridge (4,377 ft)',
+        shortLabel: 'Blossom 4,377\'',
+        kind: 'summit',
+        ratio: 0.52,
+        detail: '1,482-ft vertical relief above Post Falls & Spokane River valley',
+      },
+    ],
+    coordinates: [
+      [-116.9685, 47.6745],
+      [-116.9668, 47.6692],
+      [-116.9652, 47.6638],
+      [-116.96413, 47.65869],
+      [-116.9598, 47.6645],
+      [-116.9642, 47.6710],
+      [-116.9685, 47.6745],
+    ],
+  },
+  {
+    id: 'post-falls-forest-yellow-red-loop',
+    name: 'Post Falls Community Forest — Yellow & Red Rim Loop (Riverview Dr)',
+    zone: 'Post Falls Gorge & Community Forest (ID)',
+    trailhead_id: 'post-falls-community-forest',
+    hero: true,
+    surface: 'Ice Age granite erratics, Ponderosa pine duff & bluff singletrack',
+    insider_tip:
+      'CRITICAL DOG & FEE TIP: Upper TH (16093 W Riverview Dr) is ALWAYS FREE and welcomes leashed dogs! Do NOT park inside lower Q’emiln Park (12201 W Parkway Dr) if bringing a dog.',
+    description:
+      '3.43-mile RT (682 ft gain) Yellow & Red trail loop through the 479.34-acre Post Falls Community Forest, weaving past glacial granite boulders and high basalt rim overlooks above the Spokane River.',
+    rawWaypoints: [
+      {
+        id: 'pff-riverview',
+        label: 'Upper Riverview Dr TH (16093 W Riverview Dr • Free + Dogs OK)',
+        shortLabel: 'Riverview TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Always free & dog-friendly entry vs. no-dog Q’emiln Park below',
+      },
+      {
+        id: 'pff-rim',
+        label: 'Red Trail Basalt Gorge Overlook',
+        shortLabel: 'Gorge Rim',
+        kind: 'overlook',
+        ratio: 0.48,
+        detail: 'Views across Spokane River canyon walls & Post Falls climbing crags',
+      },
+    ],
+    coordinates: [
+      [-116.9732, 47.6959],
+      [-116.9675, 47.6948],
+      [-116.9612, 47.6962],
+      [-116.9562, 47.6986],
+      [-116.9608, 47.6942],
+      [-116.9682, 47.6938],
+      [-116.9732, 47.6959],
+    ],
+  },
+  {
+    id: 'post-falls-qemiln-black-bay-gorge',
+    name: "Q'emiln Gorge Walls, Falls Park & Black Bay Boardwalk (2026 Updates)",
+    zone: 'Post Falls Gorge & Community Forest (ID)',
+    trailhead_id: 'post-falls-community-forest',
+    hero: false,
+    surface: 'Granite gorge steps, July 2026 Black Bay boardwalk & paved waterfront path',
+    insider_tip:
+      "NO DOGS in Q’emiln Park (12201 W Parkway Dr; boat launch closed Nov 9, 2026; parking FREE Labor Day–Memorial Day, $6 PF / $10 non-res summer). Across river: Black Bay boardwalk opened Jul 28, 2026 & Falls Park pond reopened Oct 21, 2026!",
+    description:
+      'Scenic gorge corridor connecting Q’emiln basalt climbing crags (NO dogs inside Q’emiln), Falls Park (305 W 4th Ave), 1871 Treaty Rock (705 N Compton St) & Black Bay Park’s July 2026 boardwalk (1200 E 3rd Ave).',
+    rawWaypoints: [
+      {
+        id: 'pqg-qemiln',
+        label: "Q'emiln Park (12201 W Parkway Dr • NO Dogs • Free Off-Season)",
+        shortLabel: "Q'emiln (No Dogs)",
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Boat launch closed Nov 9, 2026; summer $6 PF / $10 non-res fee',
+      },
+      {
+        id: 'pqg-falls',
+        label: 'Falls Park Dam & Reconstructed Fishing Pond (Reopened Oct 21, 2026)',
+        shortLabel: 'Falls Park',
+        kind: 'water',
+        ratio: 0.50,
+        detail: '305 W 4th Ave — dramatic Spokane River sluiceways & gorge overlook',
+      },
+      {
+        id: 'pqg-blackbay',
+        label: 'Black Bay Park Boardwalk (Opened Jul 28, 2026)',
+        shortLabel: 'Black Bay 2026',
+        kind: 'bridge',
+        ratio: 1.0,
+        detail: '1200 E 3rd Ave — new wetland boardwalk & shelter along south channel',
+      },
+    ],
+    coordinates: [
+      [-116.9495, 47.7010],
+      [-116.9512, 47.7038],
+      [-116.9522, 47.7058],
+      [-116.9445, 47.7066],
+      [-116.9355, 47.7042],
+      [-116.9295, 47.7025],
+    ],
+  },
+  {
+    id: 'gateway-stateline-riverfront-loop',
+    name: 'Gateway Regional Park & Stateline Spokane River Loop',
+    zone: 'WA/ID State Line — Gateway Regional Park & NICT',
+    trailhead_id: 'gateway-stateline-nict',
+    hero: true,
+    surface: 'Wide paved asphalt riverfront greenway & gravel cobblestone terrace',
+    insider_tip:
+      'At I-90 Exit 299 (26715 E Appleway Ave): $0 FREE year-round with NO WA Discover Pass! Features the fenced 3-ac Patricia Simonet Laughing Dog Park + bridge straight onto North Idaho Centennial Trail.',
+    description:
+      '50-acre Gateway Regional Park + 7-acre Conservation Area combining the 2.14-mi riverfront park loop & 1.8-mi Stateline trail right where the WA Centennial Trail crosses into Idaho.',
+    rawWaypoints: [
+      {
+        id: 'gsr-park',
+        label: 'Gateway Park & Laughing Dog Park (26715 E Appleway • Free)',
+        shortLabel: 'Gateway TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'No Discover Pass; 3-ac fenced off-leash dog park + County lot',
+      },
+      {
+        id: 'gsr-stateline',
+        label: 'WA / ID State Line Riverfront Bridge',
+        shortLabel: 'WA/ID State Line',
+        kind: 'bridge',
+        ratio: 0.55,
+        detail: 'Links 40-mi WA Centennial Trail seamlessly with 23–24-mi NICT',
+      },
+    ],
+    coordinates: [
+      [-117.0415, 47.6968],
+      [-117.0392, 47.6982],
+      [-117.0352, 47.6988],
+      [-117.0308, 47.6976],
+      [-117.0348, 47.6958],
+      [-117.0415, 47.6968],
+    ],
+  },
+  {
+    id: 'north-idaho-centennial-trail-west',
+    name: 'North Idaho Centennial Trail — State Line to Post Falls & CdA',
+    zone: 'WA/ID State Line — Gateway Regional Park & NICT',
+    trailhead_id: 'gateway-stateline-nict',
+    hero: true,
+    surface: 'Continuous Class 1/2 e-bike friendly paved asphalt greenway (15 mph limit)',
+    insider_tip:
+      'Full 23.0–24.0 mi NICT (+333 ft total gain) links Gateway Exit 299 through Post Falls (plus 4.0–5.4-mi Prairie Trail & 2.5-mi Karen Streeter Trail) east to Downtown CdA & Higgins Point. ID allows Class 1 & 2 e-bikes (15 mph max)!',
+    description:
+      '23–24-mile flagship North Idaho paved rail-trail & riverfront greenway linking the WA State Line (Gateway Regional Park) through Post Falls and Downtown Coeur d’Alene out to Higgens Point.',
+    rawWaypoints: [
+      {
+        id: 'nict-line',
+        label: 'WA/ID State Line Junction (Gateway Exit 299)',
+        shortLabel: 'State Line',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Class 1/2 e-bikes allowed east of WA line (15 mph max in PF/CdA)',
+      },
+      {
+        id: 'nict-pf',
+        label: 'Post Falls Riverfront & Corbin / Treaty Rock Connector',
+        shortLabel: 'Post Falls',
+        kind: 'junction',
+        ratio: 0.35,
+        detail: 'Connects to 2.6-ac Corbin Dog Park & 4.0–5.4-mi Prairie Trail',
+      },
+      {
+        id: 'nict-cda',
+        label: "Downtown CdA Waterfront / Tubbs Hill Base",
+        shortLabel: "Coeur d'Alene",
+        kind: 'overlook',
+        ratio: 0.85,
+        detail: 'Passes McEuen Park & Atlas waterfront; continues to Higgins Point',
+      },
+    ],
+    coordinates: [
+      [-117.04158, 47.69542],
+      [-117.02957, 47.69792],
+      [-117.01572, 47.70254],
+      [-117.00018, 47.70735],
+      [-116.98221, 47.70941],
+      [-116.96188, 47.71321],
+      [-116.94806, 47.70987],
+      [-116.93286, 47.70926],
+      [-116.91587, 47.70999],
+      [-116.88500, 47.70350],
+      [-116.85000, 47.69600],
+      [-116.82050, 47.68950],
+      [-116.80146, 47.67611],
+      [-116.79690, 47.67497],
+      [-116.79234, 47.67391],
+      [-116.78708, 47.67401],
+      [-116.78256, 47.67205],
+      [-116.77796, 47.67205],
+      [-116.77393, 47.67325],
+      [-116.76908, 47.67293],
+      [-116.75800, 47.67080],
+      [-116.74350, 47.66560],
+      [-116.73100, 47.65920],
+      [-116.71850, 47.65080],
+      [-116.70180, 47.63920],
+    ],
+  },
+  {
+    id: 'dishman-camp-caro-eagle-peak',
+    name: 'Dishman Hills Natural Area — Camp Caro, Enchanted Ravine & Eagle Peak',
+    zone: 'Dishman Hills Natural Area (Camp Caro)',
+    trailhead_id: 'dishman-camp-caro-sargent',
+    hero: true,
+    surface: 'Glacial basalt steps, shaded cedar ravine & Ponderosa dome slabs',
+    insider_tip:
+      'HIKERS ONLY — bikes & e-bikes strictly prohibited (use Glenrose, Iller Cr or Stevens Cr for MTB). Free year-round paved lot at 625 S Sargent Rd (~30–40 cars; restrooms closed Sep 27–Spring). Pairs 1.0-mi Enchanted Ravine, 4.5-mi/800-ft Eagle Peak & Pond Loop, or 7.1-mi/928-ft Full Combo.',
+    description:
+      'Classic 4.5-mile (+800 ft) foot-only loop from historic 1925 Camp Caro Lodge (625 S Sargent Rd) climbing through Enchanted Ravine’s mossy basalt corridor to Eagle Peak and glacial pothole ponds inside the 530–534-ac Natural Area.',
+    rawWaypoints: [
+      {
+        id: 'dcc-lodge',
+        label: 'Camp Caro Lodge TH (625 S Sargent Rd • Free • No Bikes)',
+        shortLabel: 'Camp Caro TH',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'No WA Discover Pass; leashed dogs OK; all bikes/e-bikes banned',
+      },
+      {
+        id: 'dcc-ravine',
+        label: 'Enchanted Ravine Basalt Corridor (1.0-mi Loop)',
+        shortLabel: 'Enchanted Ravine',
+        kind: 'overlook',
+        ratio: 0.30,
+        detail: 'Cool fern canyon & glacial flood-scoured granite outcrops',
+      },
+      {
+        id: 'dcc-eagle',
+        label: 'Eagle Peak Granite Dome & Pond Overlook (4.5-mi / 800-ft)',
+        shortLabel: 'Eagle Peak',
+        kind: 'summit',
+        ratio: 0.62,
+        detail: 'Can extend east to 7.1-mi / 928-ft Full Combo across Sargent Rd units',
+      },
+    ],
+    coordinates: [
+      [-117.2895, 47.6547],
+      [-117.2872, 47.6512],
+      [-117.2845, 47.6478],
+      [-117.2812, 47.6442],
+      [-117.2858, 47.6435],
+      [-117.2898, 47.6488],
+      [-117.2895, 47.6547],
+    ],
+  },
+  {
+    id: 'saltese-flats-graham-pond-loop',
+    name: 'Saltese Flats Wetland & Graham Pond Loop (Doris Morrison Center)',
+    zone: 'Saltese Uplands & Morrow Park (CVSD #356)',
+    trailhead_id: 'saltese-uplands-morrow',
+    hero: true,
+    surface: 'Flat crushed gravel conservation dikes & waterfowl viewing boardwalks',
+    insider_tip:
+      'Level 4.5-mile (~50 ft gain) gravel wetland loop around restored Graham Pond starting from 1330 S Henry Rd / Doris Morrison Learning Center (opened 2023) — ideal winter/shoulder alternative to muddy ridge climbs.',
+    description:
+      'Accessible 4.5-mile flat gravel dike loop circling restored Graham Pond and 7,700-year-old Mazama ash-bed marshes beneath Saltese Uplands and Mica Peak.',
+    rawWaypoints: [
+      {
+        id: 'sfg-dmlc',
+        label: 'Saltese Flats / Doris Morrison Center (1330 S Henry Rd • Free)',
+        shortLabel: 'Flats / DMLC',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Doris Morrison Center opened 2023; free County parking; dogs leashed',
+      },
+      {
+        id: 'sfg-pond',
+        label: 'Graham Pond Waterfowl Dike Overlook',
+        shortLabel: 'Graham Pond',
+        kind: 'water',
+        ratio: 0.50,
+        detail: 'Flat 4.5-mi wetland perimeter looking up toward Saltese Uplands & Mica Peak',
+      },
+    ],
+    coordinates: [
+      [-117.1318, 47.6445],
+      [-117.1435, 47.6458],
+      [-117.1558, 47.6422],
+      [-117.1572, 47.6365],
+      [-117.1455, 47.6352],
+      [-117.1342, 47.6392],
+      [-117.1318, 47.6445],
+    ],
+  },
+  {
+    id: 'spokane-temple-browns-park-loop',
+    name: 'Browns Park Lighted Loop & Morningside Walk (Temple Gateway)',
+    zone: 'Spokane WA Temple & SR 27 Gateway (CVSD #356)',
+    trailhead_id: 'spokane-temple-browns-pines',
+    hero: false,
+    surface: 'Accessible lighted asphalt perimeter loop & neighborhood park path',
+    insider_tip:
+      'Closest public park loop to the Spokane Washington Temple (13710 E 40th Ave): 8.2 ac, 81 paved stalls, restrooms Apr 15–Oct 15. Reminder: nearby E 44th/Bates Ponderosa lot (17.7 ac) & Painted Hills (4403 S Dishman-Mica, 584-unit PRD) have NO public trails!',
+    description:
+      'Year-round lighted paved perimeter walking path inside 8.2-acre Browns Park (3101 S Pines Rd) linking the Spokane WA Temple / Horizon MS (3915 S Pines Rd) / Morningside Park (0.2 mi) corridor down SR 27 to Freeman.',
+    rawWaypoints: [
+      {
+        id: 'stb-browns',
+        label: 'Browns Park Lot (3101 S Pines Rd • 81 Stalls • Restrooms Apr 15–Oct 15)',
+        shortLabel: 'Browns Park',
+        kind: 'start',
+        ratio: 0.0,
+        detail: 'Lighted accessible paved loop open dawn–dusk year-round',
+      },
+      {
+        id: 'stb-temple',
+        label: 'E 40th & S Pines Corridor near Spokane WA Temple (Non-Trail Warnings S)',
+        shortLabel: 'Temple Corridor',
+        kind: 'junction',
+        ratio: 0.65,
+        detail: 'Head south on SR 27 / Dishman-Mica to Mica Peak or west to Camp Caro/Glenrose',
+      },
+    ],
+    coordinates: [
+      [-117.2248, 47.6265],
+      [-117.2232, 47.6266],
+      [-117.2230, 47.6251],
+      [-117.2249, 47.6251],
+      [-117.2248, 47.6265],
+    ],
+  },
 ];
 
 // ---------------------------------------------------------------------------
@@ -2584,29 +3677,13 @@ async function fetchSpokaneOverpassWays() {
   return { elements: [] };
 }
 
-async function fetchPalouseFreemanOsmSupplement() {
-  const cachePath = path.join(CACHE_DIR, 'osm-palouse-freeman-supplement.json');
+async function fetchOsmSupplementByBboxes(cacheFileName, label, bboxes) {
+  const cachePath = path.join(CACHE_DIR, cacheFileName);
   if (fs.existsSync(cachePath)) {
-    console.log(
-      '✓ Using cached Freeman / Palouse OSM supplement from .cache/osm-palouse-freeman-supplement.json'
-    );
+    console.log(`✓ Using cached ${label} OSM supplement from .cache/${cacheFileName}`);
     const cached = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
     return cached.elements || [];
   }
-
-  const bboxes = [
-    { label: 'Mica Peak West / Belmont / Silicate / California Cr', box: '-117.155,47.560,-117.080,47.595' },
-    { label: 'Stevens Creek / Rocks of Sharon South', box: '-117.305,47.565,-117.265,47.595' },
-    { label: 'Glenrose / Phillips Creek', box: '-117.322,47.610,-117.265,47.630' },
-    { label: 'Slavin Conservation Area (Keeney Rd)', box: '-117.425,47.522,-117.395,47.548' },
-    { label: 'Saltese Uplands (Henry Rd)', box: '-117.140,47.620,-117.095,47.650' },
-    { label: 'Morrow Park Natural Area', box: '-117.222,47.604,-117.205,47.618' },
-    { label: 'Hazels Creek & Ben Burr Park', box: '-117.368,47.608,-117.340,47.622' },
-    { label: 'Hamblen & Upper Lincoln Park', box: '-117.386,47.617,-117.368,47.642' },
-    { label: 'Prairie View Community Park', box: '-117.362,47.593,-117.348,47.603' },
-    { label: 'Valleyford Community Park', box: '-117.258,47.526,-117.245,47.536' },
-    { label: 'Rockford Municipal Parks', box: '-117.145,47.448,-117.125,47.456' },
-  ];
 
   const waysById = new Map();
   for (const item of bboxes) {
@@ -2652,12 +3729,106 @@ async function fetchPalouseFreemanOsmSupplement() {
 
   const ways = Array.from(waysById.values());
   fs.writeFileSync(cachePath, JSON.stringify({ elements: ways }));
-  console.log(`✓ Cached ${ways.length} Freeman / Palouse OSM supplement ways.`);
+  console.log(`✓ Cached ${ways.length} ${label} OSM supplement ways.`);
   return ways;
+}
+
+async function fetchPalouseFreemanOsmSupplement() {
+  return fetchOsmSupplementByBboxes('osm-palouse-freeman-supplement.json', 'Freeman / Palouse', [
+    { label: 'Mica Peak West / Belmont / Silicate / California Cr', box: '-117.155,47.560,-117.080,47.595' },
+    { label: 'Stevens Creek / Rocks of Sharon South', box: '-117.305,47.565,-117.265,47.595' },
+    { label: 'Glenrose / Phillips Creek', box: '-117.322,47.610,-117.265,47.630' },
+    { label: 'Slavin Conservation Area (Keeney Rd)', box: '-117.425,47.522,-117.395,47.548' },
+    { label: 'Saltese Uplands (Henry Rd)', box: '-117.140,47.620,-117.095,47.650' },
+    { label: 'Morrow Park Natural Area', box: '-117.222,47.604,-117.205,47.618' },
+    { label: 'Hazels Creek & Ben Burr Park', box: '-117.368,47.608,-117.340,47.622' },
+    { label: 'Hamblen & Upper Lincoln Park', box: '-117.386,47.617,-117.368,47.642' },
+    { label: 'Prairie View Community Park', box: '-117.362,47.593,-117.348,47.603' },
+    { label: 'Valleyford Community Park', box: '-117.258,47.526,-117.245,47.536' },
+    { label: 'Rockford Municipal Parks', box: '-117.145,47.448,-117.125,47.456' },
+  ]);
+}
+
+async function fetchCdaTempleOsmSupplement() {
+  return fetchOsmSupplementByBboxes('osm-cda-temple-supplement.json', 'West CdA / Temple', [
+    { label: 'Tubbs Hill CdA', box: '-116.788,47.661,-116.768,47.675' },
+    { label: 'Cougar Bay Preserve BLM', box: '-116.848,47.648,-116.815,47.670' },
+    { label: "Post Falls Community Forest & Q'emiln", box: '-116.982,47.685,-116.942,47.712' },
+    { label: 'Post Falls Black Bay & Treaty Rock', box: '-116.955,47.702,-116.925,47.724' },
+    { label: 'Blossom Mtn & Signal Point ID', box: '-117.002,47.575,-116.945,47.668' },
+    { label: 'Heyburn SP — Chatcolet & Indian Cliffs', box: '-116.805,47.335,-116.735,47.382' },
+    { label: 'Gateway Regional Park & Stateline', box: '-117.055,47.690,-117.015,47.706' },
+    { label: 'Dishman Hills Natural Area / Camp Caro', box: '-117.305,47.640,-117.272,47.659' },
+    { label: 'Saltese Flats / Graham Pond', box: '-117.175,47.632,-117.135,47.658' },
+    { label: 'Spokane WA Temple / Browns Park', box: '-117.232,47.612,-117.195,47.632' },
+  ]);
 }
 
 function classifyZoneAndTrailhead(lng, lat, name = '') {
   const lower = name.toLowerCase();
+  // North Idaho & WA/ID State Line MUST be evaluated before WA latitude/longitude fallbacks
+  if (lng > -117.045) {
+    if (lat < 47.48) {
+      return {
+        zone: 'West Lake CdA — Heyburn SP & Plummer (ID)',
+        trailhead_id: 'heyburn-chatcolet-plummer',
+      };
+    }
+    if (lng >= -116.805 && lat >= 47.655 && lat <= 47.680) {
+      return {
+        zone: "Downtown Coeur d'Alene — Tubbs Hill (ID)",
+        trailhead_id: 'tubbs-hill-cda',
+      };
+    }
+    if (lng >= -116.865 && lng < -116.805 && lat >= 47.58 && lat <= 47.68) {
+      return {
+        zone: 'West Lake CdA — Cougar Bay & West Shore (ID)',
+        trailhead_id: 'cougar-bay-blackwell-cda',
+      };
+    }
+    if (lat < 47.672 && lng < -116.92) {
+      return {
+        zone: 'Westward Selkirk Crest — Mica Peak ID & Blossom Mtn',
+        trailhead_id: 'mica-peak-idaho-blossom',
+      };
+    }
+    if (
+      lower.includes('centennial') ||
+      lower.includes('prairie') ||
+      lower.includes('gateway') ||
+      lng <= -117.005
+    ) {
+      return {
+        zone: 'WA/ID State Line — Gateway Regional Park & NICT',
+        trailhead_id: 'gateway-stateline-nict',
+      };
+    }
+    return {
+      zone: 'Post Falls Gorge & Community Forest (ID)',
+      trailhead_id: 'post-falls-community-forest',
+    };
+  }
+  // Dishman Hills Natural Area / Camp Caro (Sargent Rd TH)
+  if (lat >= 47.640 && lat <= 47.660 && lng >= -117.306 && lng <= -117.272) {
+    return {
+      zone: 'Dishman Hills Natural Area (Camp Caro)',
+      trailhead_id: 'dishman-camp-caro-sargent',
+    };
+  }
+  // Saltese Flats / Graham Pond
+  if (lat >= 47.632 && lat <= 47.660 && lng >= -117.180 && lng <= -117.138) {
+    return {
+      zone: 'Saltese Uplands & Morrow Park (CVSD #356)',
+      trailhead_id: 'saltese-uplands-morrow',
+    };
+  }
+  // Spokane WA Temple & Browns Park Gateway
+  if (lat >= 47.612 && lat <= 47.634 && lng >= -117.235 && lng <= -117.195) {
+    return {
+      zone: 'Spokane WA Temple & SR 27 Gateway (CVSD #356)',
+      trailhead_id: 'spokane-temple-browns-pines',
+    };
+  }
   if (lower.includes('ben burr')) {
     return { zone: 'Moran Prairie & South Hill Greenways', trailhead_id: 'moran-south-hill-greenways' };
   }
@@ -2944,11 +4115,15 @@ async function buildTrailsPipeline() {
   console.log('=== Spokane Bluff & Basin 3D Trail Pipeline (V3 Survey-GPS + z14 DEM) ===');
   const overpassData = await fetchSpokaneOverpassWays();
   const supplementWays = await fetchPalouseFreemanOsmSupplement();
+  const cdaTempleWays = await fetchCdaTempleOsmSupplement();
   const rawById = new Map();
   for (const el of overpassData.elements || []) {
     if (el && el.type === 'way') rawById.set(el.id, el);
   }
   for (const el of supplementWays) {
+    if (el && el.type === 'way' && !rawById.has(el.id)) rawById.set(el.id, el);
+  }
+  for (const el of cdaTempleWays) {
     if (el && el.type === 'way' && !rawById.has(el.id)) rawById.set(el.id, el);
   }
   const rawElements = Array.from(rawById.values());
@@ -3050,7 +4225,7 @@ async function buildTrailsPipeline() {
       osmId: el.id,
       hasExplicitName: hasName,
       name: hasName
-        ? tags.name.trim()
+        ? tags.name.trim().replace(/#(\d+)/g, 'No. $1')
         : inSouthHillBluff
         ? deriveAuthenticBluffName(mid[0], mid[1])
         : null,
@@ -3099,7 +4274,7 @@ async function buildTrailsPipeline() {
 
   let osmAddedCount = 0;
   for (const [, group] of mergedByNameZone) {
-    if (osmAddedCount >= 185) break;
+    if (osmAddedCount >= 235) break;
     group.segments.sort((a, b) => b.length - a.length);
     const primarySeg = group.segments[0];
     const slug = group.name
@@ -3288,6 +4463,93 @@ async function buildTrailsPipeline() {
           [-117.0898, 47.5612],
         ],
       },
+    },
+    {
+      type: 'Feature',
+      id: 'private-painted-hills-prd',
+      properties: {
+        id: 'private-painted-hills-prd',
+        osm_id: 960849980,
+        name: 'Former Painted Hills Golf Course — Private 584-Unit PRD (No Public Trails)',
+        zone: 'Spokane WA Temple & SR 27 Gateway (CVSD #356)',
+        access_tag: 'private',
+        restriction_note:
+          'Private Property (~99–100 ac, 4403 S Dishman-Mica Rd) — Approved March 2024 for 584-unit Planned Residential Development; NOT a public park',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.2145, 47.6152],
+          [-117.2098, 47.6148],
+          [-117.2065, 47.6118],
+          [-117.2102, 47.6105],
+          [-117.2145, 47.6152],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-ponderosa-bates-undeveloped',
+      properties: {
+        id: 'private-ponderosa-bates-undeveloped',
+        osm_id: 960849981,
+        name: 'Spokane Valley Ponderosa Parcel (E 44th & S Bates — Undeveloped / No Trails)',
+        zone: 'Spokane WA Temple & SR 27 Gateway (CVSD #356)',
+        access_tag: 'no',
+        restriction_note:
+          'Undeveloped 17.7-ac City Parcel ($8.505M May 2026 Master Plan unfunded) — Zero trails or parking in 2026',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.2162, 47.6148],
+          [-117.2128, 47.6148],
+          [-117.2128, 47.6132],
+          [-117.2162, 47.6148],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-iep-weller-rd-idaho',
+      properties: {
+        id: 'private-iep-weller-rd-idaho',
+        osm_id: 960849982,
+        name: 'IEP Bozard Creek — Weller Rd Closed Gate (Paid IEP Permit Required)',
+        zone: 'Westward Selkirk Crest — Mica Peak ID & Blossom Mtn',
+        access_tag: 'no',
+        restriction_note:
+          'Closed Gate & Paid IEP Permit Required ($4/day foot/bike, $18/day vehicle, $55–$86/yr) — Unlike WA Mica Peak, Idaho IEP land is NOT permit-exempt',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-117.0285, 47.6185],
+          [-117.0220, 47.6150],
+          [-117.0155, 47.6115],
+        ],
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'private-cougar-bay-south',
+      properties: {
+        id: 'private-cougar-bay-south',
+        osm_id: 960849983,
+        name: 'South of Cougar Bay Preserve — Private West Shore Parcels (No Overland Trail)',
+        zone: 'West Lake CdA — Cougar Bay & West Shore (ID)',
+        access_tag: 'private',
+        restriction_note:
+          'Private Land Beyond BLM Boundary — No public overland trail along the 16-mile west shore between Mica Bay and Sun Up Bay',
+      },
+      geometry: {
+        type: 'LineString',
+        coordinates: [
+          [-116.8355, 47.6495],
+          [-116.8335, 47.6470],
+          [-116.8315, 47.6445],
+        ],
+      },
     }
   );
 
@@ -3306,7 +4568,7 @@ async function buildTrailsPipeline() {
       generated_at: new Date().toISOString(),
       dem_source: 'AWS Open Data Terrain Tiles (Terrarium z13)',
       trail_count: features.length,
-      bbox: [-117.62, 47.43, -117.02, 47.95],
+      bbox: [-117.65, 47.32, -116.65, 47.95],
     },
     features,
   };

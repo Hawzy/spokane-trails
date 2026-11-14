@@ -199,6 +199,66 @@ const SOUTH_HILL_LANDMARKS = {
         coordinates: [-117.19713, 47.51866],
       },
     },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Spokane WA Temple (13710 E 40th)',
+        subtitle: 'Browns Park Loop Nearby - E 44th/Bates Unbuilt',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.2243, 47.6216],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Former Painted Hills Golf (Private PRD)',
+        subtitle: '4403 S Dishman-Mica - 584-Unit Private Site / No Trail',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-117.2145, 47.6152],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Qemiln Park TH (No Dogs Allowed)',
+        subtitle: '12201 W Parkway Dr - Use Riverview Dr With Dogs',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-116.9495, 47.7010],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Riverview Dr TH (Free + Dogs OK)',
+        subtitle: '16093 W Riverview Dr - Post Falls Community Forest',
+        kind: 'trailhead',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-116.9732, 47.6959],
+      },
+    },
+    {
+      type: 'Feature' as const,
+      properties: {
+        title: 'Chatcolet Trestle (3,100-ft Bridge)',
+        subtitle: 'Trail of the Coeur dAlenes Mile 7.2 Over Lake',
+        kind: 'overlook',
+      },
+      geometry: {
+        type: 'Point' as const,
+        coordinates: [-116.75368, 47.37689],
+      },
+    },
   ],
 };
 
