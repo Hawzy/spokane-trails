@@ -46,6 +46,16 @@ export interface CameraView {
   bearing: number;
 }
 
+export type SouthHillAreaId =
+  | 'south_hill_core'
+  | 'dishman_tower_east'
+  | 'valley_saltese_liberty'
+  | 'mica_freeman_palouse'
+  | 'west_rim_fishlake'
+  | 'scablands_turnbull_sw'
+  | 'north_basin_mt_spokane'
+  | 'idaho_stateline_cda';
+
 export type CorridorTier =
   | 'west_cda_stateline_id'
   | 'temple_sr27_gateway'
@@ -61,6 +71,7 @@ export interface TrailheadMetadata {
   id: string;
   name: string;
   zone: string;
+  area_id?: SouthHillAreaId;
   hero: boolean;
   coordinates: [number, number];
   camera: CameraView;
@@ -163,6 +174,24 @@ export interface PrivateTrailsGeoJSON {
     private_way_count: number;
   };
   features: PrivateTrailFeature[];
+}
+
+export interface LandmarkFeature {
+  type: 'Feature';
+  properties: {
+    title: string;
+    subtitle: string;
+    kind: string;
+  };
+  geometry: {
+    type: 'Point';
+    coordinates: [number, number];
+  };
+}
+
+export interface LandmarksGeoJSON {
+  type: 'FeatureCollection';
+  features: LandmarkFeature[];
 }
 
 export interface OriginLocation {
