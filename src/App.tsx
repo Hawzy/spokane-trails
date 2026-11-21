@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Building2,
   Camera,
@@ -36,13 +36,61 @@ import {
   getTrailStartLngLat,
   QUICK_JUMP_PRESETS,
 } from './utils/geo';
+import { prefetchSpokaneGuide } from './utils/guideLoader';
 import { computeSpokaneGoldenHour, fetchSpokaneTelemetry } from './utils/telemetry';
+import {
+  createStage2NetworkLoader,
+  mergeTrailFeatureCollections,
+  resolveSelectedTrail,
+  shouldAccelerateNetworkLoad,
+  type NetworkLoadStatus,
+  type Stage2NetworkResult,
+} from './utils/trailHydration';
 import { MapExplorer25D } from './components/MapExplorer25D';
 import { TrailDrawer } from './components/TrailDrawer';
-import { AddressSearchModal } from './components/AddressSearchModal';
-import { WebcamModal } from './components/WebcamModal';
-import { CorridorGuideModal } from './components/CorridorGuideModal';
-import { CommandCenterModal } from './components/CommandCenterModal';
+
+const loadAddressSearchModal = () =>
+  import('./components/AddressSearchModal').then((m) => ({ default: m.AddressSearchModal }));
+const loadWebcamModal = () =>
+  import('./components/WebcamModal').then((m) => ({ default: m.WebcamModal }));
+const loadCorridorGuideModal = () =>
+  import('./components/CorridorGuideModal').then((m) => ({ default: m.CorridorGuideModal }));
+const loadCommandCenterModal = () =>
+  import('./components/CommandCenterModal').then((m) => ({ default: m.CommandCenterModal }));
+
+const LazyAddressSearchModal = React.lazy(loadAddressSearchModal);
+const LazyWebcamModal = React.lazy(loadWebcamModal);
+const LazyCorridorGuideModal = React.lazy(loadCorridorGuideModal);
+const LazyCommandCenterModal = React.lazy(loadCommandCenterModal);
+
+const prefetchAddressModal = () => {
+  void loadAddressSearchModal();
+};
+const prefetchWebcamModal = () => {
+  void loadWebcamModal();
+};
+const prefetchCorridorGuide = () => {
+  void loadCorridorGuideModal();
+  prefetchSpokaneGuide();
+};
+const prefetchCommandCenter = () => {
+  void loadCommandCenterModal();
+};
+
+const ModalLoadingPill: React.FC<{ label: string }> = ({ label }) => (
+  <div
+    role="status"
+    aria-live="polite"
+    data-testid="modal-chunk-loading-pill"
+    className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-basalt-950/95 px-3.5 py-2 text-xs font-semibold text-amber-200 shadow-2xl backdrop-blur-md"
+  >
+    <span
+      className="h-3.5 w-3.5 rounded-full border-2 border-amber-400 border-t-transparent motion-safe:animate-spin"
+      aria-hidden="true"
+    />
+    <span>{label}</span>
+  </div>
+);
 
 function parseInitialUrlParams() {
   const params = new URLSearchParams(window.location.search);
@@ -86,8 +134,27 @@ export const App: React.FC = () => {
   );
   const [landmarksGeoJSON, setLandmarksGeoJSON] = useState<LandmarksGeoJSON | null>(null);
   const [trailheads, setTrailheads] = useState<TrailheadMetadata[]>([]);
+  const [networkStatus, setNetworkStatus] = useState<NetworkLoadStatus>('idle');
   const [selectedTrailId, setSelectedTrailId] = useState<string>(initial.trailId);
   const [hoveredTrailId, setHoveredTrailId] = useState<string | null>(null);
+
+  const featuredTrailsRef = useRef<TrailsGeoJSON | null>(null);
+  const networkTrailsRef = useRef<TrailsGeoJSON | null>(null);
+  const isMountedRef = useRef<boolean>(true);
+  const hasCenteredInitialDeepLinkRef = useRef<boolean>(false);
+  const idleHandleRef = useRef<number | null>(null);
+  const timerHandleRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelScheduledStage2 = useCallback(() => {
+    if (idleHandleRef.current !== null && typeof window.cancelIdleCallback === 'function') {
+      window.cancelIdleCallback(idleHandleRef.current);
+      idleHandleRef.current = null;
+    }
+    if (timerHandleRef.current !== null) {
+      clearTimeout(timerHandleRef.current);
+      timerHandleRef.current = null;
+    }
+  }, []);
 
   const [origin, setOrigin] = useState<OriginLocation>({
     ...DEFAULT_ORIGIN,
@@ -107,6 +174,10 @@ export const App: React.FC = () => {
   const [isWebcamModalOpen, setIsWebcamModalOpen] = useState<boolean>(false);
   const [isCorridorGuideOpen, setIsCorridorGuideOpen] = useState<boolean>(false);
   const [isCommandCenterOpen, setIsCommandCenterOpen] = useState<boolean>(false);
+  const [openedAddress, setOpenedAddress] = useState<boolean>(false);
+  const [openedWebcam, setOpenedWebcam] = useState<boolean>(false);
+  const [openedCorridorGuide, setOpenedCorridorGuide] = useState<boolean>(false);
+  const [openedCommandCenter, setOpenedCommandCenter] = useState<boolean>(false);
   const [webcamModalTrailheadId, setWebcamModalTrailheadId] = useState<string | undefined>(
     undefined
   );
@@ -128,6 +199,98 @@ export const App: React.FC = () => {
 
   const googleMapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 
+  const openAddressModal = useCallback(() => {
+    setOpenedAddress(true);
+    setIsAddressModalOpen(true);
+  }, []);
+
+  const openWebcamModal = useCallback((trailheadId?: string) => {
+    setWebcamModalTrailheadId(trailheadId);
+    setOpenedWebcam(true);
+    setIsWebcamModalOpen(true);
+  }, []);
+
+  const openCorridorGuide = useCallback(() => {
+    prefetchSpokaneGuide();
+    setOpenedCorridorGuide(true);
+    setIsCorridorGuideOpen(true);
+  }, []);
+
+  const openCommandCenter = useCallback(() => {
+    setOpenedCommandCenter(true);
+    setIsCommandCenterOpen(true);
+  }, []);
+
+  const toggleCommandCenter = useCallback(() => {
+    setOpenedCommandCenter(true);
+    setIsCommandCenterOpen((v) => !v);
+  }, []);
+
+  const applyStage2Result = useCallback(
+    (result: Stage2NetworkResult<TrailsGeoJSON, PrivateTrailsGeoJSON>) => {
+      if (!isMountedRef.current) return;
+      if (networkTrailsRef.current === result.networkGeoJSON) {
+        return;
+      }
+      networkTrailsRef.current = result.networkGeoJSON;
+      const featured = featuredTrailsRef.current;
+      if (featured) {
+        const mergedFeatures = mergeTrailFeatureCollections(
+          featured.features,
+          result.networkGeoJSON.features || []
+        );
+        setTrailsGeoJSON({
+          ...featured,
+          metadata: {
+            ...featured.metadata,
+            trail_count: mergedFeatures.length,
+          },
+          features: mergedFeatures,
+        });
+      } else {
+        setTrailsGeoJSON(result.networkGeoJSON);
+      }
+      if (result.privateGeoJSON) {
+        setPrivateTrailsGeoJSON(result.privateGeoJSON);
+      }
+    },
+    []
+  );
+
+  const stage2LoaderRef = useRef<ReturnType<
+    typeof createStage2NetworkLoader<TrailsGeoJSON, PrivateTrailsGeoJSON>
+  > | null>(null);
+  if (!stage2LoaderRef.current) {
+    stage2LoaderRef.current = createStage2NetworkLoader<TrailsGeoJSON, PrivateTrailsGeoJSON>(
+      fetch,
+      {
+        onLoaded: applyStage2Result,
+        onStatusChange: (nextStatus) => {
+          if (isMountedRef.current) {
+            setNetworkStatus(nextStatus);
+          }
+        },
+      }
+    );
+  }
+
+  const loadFullNetwork = useCallback(() => {
+    cancelScheduledStage2();
+    const loader = stage2LoaderRef.current;
+    if (!loader) return;
+    void loader
+      .load()
+      .then((result) => {
+        applyStage2Result(result);
+        if (isMountedRef.current && loader.getStatus() === 'loaded') {
+          setNetworkStatus('loaded');
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load Spokane regional trail network:', err);
+      });
+  }, [applyStage2Result, cancelScheduledStage2]);
+
   useEffect(() => {
     fetchSpokaneTelemetry(origin.lat, origin.lng, 2350).then(setHeaderTelemetry);
   }, [origin.lat, origin.lng]);
@@ -137,35 +300,87 @@ export const App: React.FC = () => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setIsCommandCenterOpen((v) => !v);
+        toggleCommandCenter();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [toggleCommandCenter]);
 
-  // Load static 3D trails GeoJSON, private trails GeoJSON, landmarks GeoJSON, and trailheads metadata (relative paths for GitHub Pages)
+  // Two-stage hydration: Stage 1 (featured + trailheads + landmarks) immediately,
+  // Stage 2 (full OSM network + private tracks) on idle or accelerated on demand.
   useEffect(() => {
+    isMountedRef.current = true;
+    let cancelled = false;
+
     Promise.all([
-      fetch('./data/spokane-trails.geojson').then((r) => r.json()),
-      fetch('./data/spokane-trailheads.json').then((r) => r.json()),
-      fetch('./data/spokane-private-trails.geojson')
-        .then((r) => (r.ok ? r.json() : null))
-        .catch(() => null),
+      fetch('./data/spokane-featured.geojson').then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<TrailsGeoJSON>;
+      }),
+      fetch('./data/spokane-trailheads.json').then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json() as Promise<TrailheadMetadata[]>;
+      }),
       fetch('./data/spokane-landmarks.geojson')
-        .then((r) => (r.ok ? r.json() : null))
+        .then((r) => (r.ok ? (r.json() as Promise<LandmarksGeoJSON>) : null))
         .catch(() => null),
     ])
-      .then(([geojson, ths, privateGeojson, landmarksGeojson]) => {
-        setTrailsGeoJSON(geojson);
+      .then(([featuredGeojson, ths, landmarksGeojson]) => {
+        if (cancelled) return;
+        featuredTrailsRef.current = featuredGeojson;
+        const existingNetwork = networkTrailsRef.current;
+        if (existingNetwork) {
+          const mergedFeatures = mergeTrailFeatureCollections(
+            featuredGeojson.features,
+            existingNetwork.features || []
+          );
+          setTrailsGeoJSON({
+            ...featuredGeojson,
+            metadata: {
+              ...featuredGeojson.metadata,
+              trail_count: mergedFeatures.length,
+            },
+            features: mergedFeatures,
+          });
+        } else {
+          setTrailsGeoJSON(featuredGeojson);
+        }
         setTrailheads(ths);
-        setPrivateTrailsGeoJSON(privateGeojson);
         setLandmarksGeoJSON(landmarksGeojson);
+
+        const featuredIds = new Set(featuredGeojson.features.map((f) => f.properties.id));
+        if (shouldAccelerateNetworkLoad({ initialTrailId: initial.trailId, featuredIds })) {
+          loadFullNetwork();
+        } else if (typeof window.requestIdleCallback === 'function') {
+          idleHandleRef.current = window.requestIdleCallback(
+            () => {
+              idleHandleRef.current = null;
+              if (!cancelled && stage2LoaderRef.current?.getStatus() === 'idle') {
+                loadFullNetwork();
+              }
+            },
+            { timeout: 1500 }
+          );
+        } else {
+          timerHandleRef.current = setTimeout(() => {
+            timerHandleRef.current = null;
+            if (!cancelled && stage2LoaderRef.current?.getStatus() === 'idle') {
+              loadFullNetwork();
+            }
+          }, 300);
+        }
       })
       .catch((err) => {
-        console.error('Failed to load Spokane trail data:', err);
+        console.error('Failed to load Spokane Stage 1 trail data:', err);
       });
-  }, []);
+
+    return () => {
+      cancelled = true;
+      isMountedRef.current = false;
+      cancelScheduledStage2();
+    };
+  }, [initial.trailId, loadFullNetwork, cancelScheduledStage2]);
 
   // Sync URL query parameters (GitHub Pages static routing compatibility — no SPA 404s)
   useEffect(() => {
@@ -212,15 +427,49 @@ export const App: React.FC = () => {
     return mapped;
   }, [trailsGeoJSON, origin, radiusMiles]);
 
-  const selectedTrail: TrailFeature | null = useMemo(() => {
+  const resolvedSelection = useMemo(() => {
     const features = trailsGeoJSON?.features || [];
-    return (
-      features.find((f) => f.properties.id === selectedTrailId) ||
-      features.find((f) => f.properties.id === 'rocket-gulch') ||
-      features[0] ||
-      null
-    );
-  }, [trailsGeoJSON, selectedTrailId]);
+    return resolveSelectedTrail(features, selectedTrailId, networkStatus);
+  }, [trailsGeoJSON, selectedTrailId, networkStatus]);
+
+  const selectedTrail: TrailFeature | null = resolvedSelection.displayTrail;
+
+  useEffect(() => {
+    if (
+      networkStatus === 'loaded' &&
+      trailsGeoJSON &&
+      !resolvedSelection.preserveRequestedId &&
+      resolvedSelection.resolvedId &&
+      resolvedSelection.resolvedId !== selectedTrailId
+    ) {
+      setSelectedTrailId(resolvedSelection.resolvedId);
+    }
+  }, [
+    networkStatus,
+    trailsGeoJSON,
+    resolvedSelection.preserveRequestedId,
+    resolvedSelection.resolvedId,
+    selectedTrailId,
+  ]);
+
+  useEffect(() => {
+    if (
+      !hasCenteredInitialDeepLinkRef.current &&
+      initial.trailId !== 'rocket-gulch' &&
+      selectedTrailId === initial.trailId &&
+      selectedTrail?.properties.id === initial.trailId &&
+      trailheads.length > 0
+    ) {
+      hasCenteredInitialDeepLinkRef.current = true;
+      const th = trailheads.find((t) => t.id === selectedTrail.properties.trailhead_id);
+      if (th?.camera) {
+        setCameraTarget({
+          camera: th.camera,
+          timestamp: Date.now(),
+        });
+      }
+    }
+  }, [initial.trailId, selectedTrailId, selectedTrail, trailheads]);
 
   const selectedTrailhead: TrailheadMetadata | null = useMemo(() => {
     if (!trailheads.length) return null;
@@ -256,6 +505,8 @@ export const App: React.FC = () => {
           timestamp: Date.now(),
         });
       }
+    } else {
+      loadFullNetwork();
     }
   };
 
@@ -360,7 +611,9 @@ export const App: React.FC = () => {
             <button
               type="button"
               data-testid="explore-near-address-pill"
-              onClick={() => setIsAddressModalOpen(true)}
+              onClick={openAddressModal}
+              onMouseEnter={prefetchAddressModal}
+              onFocus={prefetchAddressModal}
               className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-basalt-950/90 px-2.5 py-1 text-left hover:border-amber-400 hover:bg-basalt-950 transition group"
             >
               <MapPin className="h-3.5 w-3.5 text-amber-400 shrink-0 group-hover:scale-110 transition-transform" />
@@ -382,10 +635,9 @@ export const App: React.FC = () => {
             <button
               type="button"
               data-testid="header-live-conditions-pill"
-              onClick={() => {
-                setWebcamModalTrailheadId(selectedTrailhead?.id);
-                setIsWebcamModalOpen(true);
-              }}
+              onClick={() => openWebcamModal(selectedTrailhead?.id)}
+              onMouseEnter={prefetchWebcamModal}
+              onFocus={prefetchWebcamModal}
               className="hidden xl:flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-basalt-950/90 px-2.5 py-1 text-left hover:border-emerald-400/60 transition shrink-0"
               title="Spokane Live Trailhead Weather, Smoke AQI & Golden Hour Sunset"
             >
@@ -405,7 +657,9 @@ export const App: React.FC = () => {
               type="button"
               data-testid="open-command-center-btn"
               aria-haspopup="dialog"
-              onClick={() => setIsCommandCenterOpen(true)}
+              onClick={openCommandCenter}
+              onMouseEnter={prefetchCommandCenter}
+              onFocus={prefetchCommandCenter}
               className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 hover:border-emerald-300 hover:bg-emerald-500/25 transition shrink-0 whitespace-nowrap"
               title="Open South Hill Radial Command Center & Sortable Dispatcher (Ctrl+K)"
             >
@@ -418,7 +672,9 @@ export const App: React.FC = () => {
               type="button"
               data-testid="open-corridor-guide-btn"
               aria-haspopup="dialog"
-              onClick={() => setIsCorridorGuideOpen(true)}
+              onClick={openCorridorGuide}
+              onMouseEnter={prefetchCorridorGuide}
+              onFocus={prefetchCorridorGuide}
               className="hidden sm:inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border border-amber-500/45 bg-amber-500/15 px-2.5 py-1 text-[11px] font-bold text-amber-200 hover:border-amber-400 hover:bg-amber-500/25 transition shrink-0 whitespace-nowrap"
               title="Open 2026–2027 West CdA–State Line, Freeman–Palouse & Southwest Spokane / Turnbull / Scablands Field Guide"
             >
@@ -695,10 +951,9 @@ export const App: React.FC = () => {
           <button
             type="button"
             data-testid="dock-webcam-btn"
-            onClick={() => {
-              setWebcamModalTrailheadId(selectedTrailhead?.id);
-              setIsWebcamModalOpen(true);
-            }}
+            onClick={() => openWebcamModal(selectedTrailhead?.id)}
+            onMouseEnter={prefetchWebcamModal}
+            onFocus={prefetchWebcamModal}
             className="min-h-[26px] inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 bg-basalt-800 px-2 py-1 text-[10px] font-bold text-slate-200 hover:border-amber-400 hover:text-white transition"
           >
             <Camera aria-hidden="true" className="h-3 w-3 text-amber-400 shrink-0" />
@@ -760,13 +1015,16 @@ export const App: React.FC = () => {
         onSelectTrail={handleSelectTrail}
         origin={origin}
         radiusMiles={radiusMiles}
-        onOpenAddressModal={() => setIsAddressModalOpen(true)}
-        onOpenWebcamModal={(thId) => {
-          setWebcamModalTrailheadId(thId);
-          setIsWebcamModalOpen(true);
-        }}
-        onOpenCorridorGuide={() => setIsCorridorGuideOpen(true)}
-        onOpenCommandCenter={() => setIsCommandCenterOpen(true)}
+        onOpenAddressModal={openAddressModal}
+        onOpenWebcamModal={openWebcamModal}
+        onOpenCorridorGuide={openCorridorGuide}
+        onOpenCommandCenter={openCommandCenter}
+        networkStatus={networkStatus}
+        onRequireFullNetwork={loadFullNetwork}
+        onPrefetchAddressModal={prefetchAddressModal}
+        onPrefetchWebcamModal={prefetchWebcamModal}
+        onPrefetchCorridorGuide={prefetchCorridorGuide}
+        onPrefetchCommandCenter={prefetchCommandCenter}
         hoverProfilePoint={hoverProfilePoint}
         onHoverProfilePoint={setHoverProfilePoint}
         onFocusWaypoint={(pt) => {
@@ -799,42 +1057,77 @@ export const App: React.FC = () => {
         }}
       />
 
-      {/* DOORDASH-STYLE ADDRESS SEARCH MODAL */}
-      <AddressSearchModal
-        isOpen={isAddressModalOpen}
-        onClose={() => setIsAddressModalOpen(false)}
-        currentOrigin={origin}
-        onSelectOrigin={handleSelectOrigin}
-        radiusMiles={radiusMiles}
-        onSelectRadius={setRadiusMiles}
-      />
+      {/* DOORDASH-STYLE ADDRESS SEARCH MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
+      {openedAddress && (
+        <Suspense
+          fallback={
+            isAddressModalOpen ? <ModalLoadingPill label="Loading address search…" /> : null
+          }
+        >
+          <LazyAddressSearchModal
+            isOpen={isAddressModalOpen}
+            onClose={() => setIsAddressModalOpen(false)}
+            currentOrigin={origin}
+            onSelectOrigin={handleSelectOrigin}
+            radiusMiles={radiusMiles}
+            onSelectRadius={setRadiusMiles}
+          />
+        </Suspense>
+      )}
 
-      {/* SPOKANE COUNTY & MT. SPOKANE TRAILHEAD WEBCAM MODAL */}
-      <WebcamModal
-        isOpen={isWebcamModalOpen}
-        onClose={() => setIsWebcamModalOpen(false)}
-        trailheads={trailheads}
-        initialTrailheadId={webcamModalTrailheadId || selectedTrailhead?.id}
-      />
+      {/* SPOKANE COUNTY & MT. SPOKANE TRAILHEAD WEBCAM MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
+      {openedWebcam && (
+        <Suspense
+          fallback={
+            isWebcamModalOpen ? <ModalLoadingPill label="Loading trailhead cams…" /> : null
+          }
+        >
+          <LazyWebcamModal
+            isOpen={isWebcamModalOpen}
+            onClose={() => setIsWebcamModalOpen(false)}
+            trailheads={trailheads}
+            initialTrailheadId={webcamModalTrailheadId || selectedTrailhead?.id}
+          />
+        </Suspense>
+      )}
 
-      {/* FREEMAN SD #358 & OLD PALOUSE CORRIDOR 2026 FIELD GUIDE MODAL */}
-      <CorridorGuideModal
-        isOpen={isCorridorGuideOpen}
-        onClose={() => setIsCorridorGuideOpen(false)}
-        onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
-      />
+      {/* FREEMAN SD #358 & OLD PALOUSE CORRIDOR 2026 FIELD GUIDE MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
+      {openedCorridorGuide && (
+        <Suspense
+          fallback={
+            isCorridorGuideOpen ? <ModalLoadingPill label="Loading WA/ID Field Guide…" /> : null
+          }
+        >
+          <LazyCorridorGuideModal
+            isOpen={isCorridorGuideOpen}
+            onClose={() => setIsCorridorGuideOpen(false)}
+            onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
+          />
+        </Suspense>
+      )}
 
-      {/* SOUTH HILL COMMAND CENTER RADIAL DISPATCHER MODAL */}
-      <CommandCenterModal
-        isOpen={isCommandCenterOpen}
-        onClose={() => setIsCommandCenterOpen(false)}
-        trailsWithDistance={trailsWithDistance}
-        trailheads={trailheads}
-        origin={origin}
-        onSelectOrigin={handleSelectOrigin}
-        onOpenAddressModal={() => setIsAddressModalOpen(true)}
-        onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
-      />
+      {/* SOUTH HILL COMMAND CENTER RADIAL DISPATCHER MODAL (LAZY + HOVER/FOCUS/CTRL+K PREFETCH) */}
+      {openedCommandCenter && (
+        <Suspense
+          fallback={
+            isCommandCenterOpen ? <ModalLoadingPill label="Loading Command Center…" /> : null
+          }
+        >
+          <LazyCommandCenterModal
+            isOpen={isCommandCenterOpen}
+            onClose={() => setIsCommandCenterOpen(false)}
+            trailsWithDistance={trailsWithDistance}
+            trailheads={trailheads}
+            origin={origin}
+            onSelectOrigin={handleSelectOrigin}
+            onOpenAddressModal={openAddressModal}
+            onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
+            networkStatus={networkStatus}
+            onRequireFullNetwork={loadFullNetwork}
+            onPrefetchAddressModal={prefetchAddressModal}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

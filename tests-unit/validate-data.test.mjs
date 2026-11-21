@@ -513,4 +513,15 @@ describe('pipeline data & artifact validator', () => {
       'Expected out-of-sync SOUTH_HILL_AREAS error'
     );
   });
+
+  it('rejects legacy public/data/spokane-trails.geojson if present', () => {
+    const rootLegacy = createValidFixtureRoot();
+    writeJson(path.join(rootLegacy, 'public', 'data', 'spokane-trails.geojson'), {
+      type: 'FeatureCollection',
+      features: [],
+    });
+    const res = validateBuiltArtifacts(rootLegacy);
+    assert.ok(res.errors.length > 0, 'Expected legacy spokane-trails.geojson error');
+    assert.match(res.errors.join('\n'), /spokane-trails\.geojson/);
+  });
 });

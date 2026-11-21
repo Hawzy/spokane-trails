@@ -563,6 +563,13 @@ export function validateRegistry(rootDir) {
 export function validateBuiltArtifacts(rootDir) {
   const errors = [];
 
+  const legacyMonolithPath = path.join(rootDir, 'public', 'data', 'spokane-trails.geojson');
+  if (fs.existsSync(legacyMonolithPath)) {
+    errors.push(
+      `Legacy file public/data/spokane-trails.geojson must be removed (superseded by spokane-featured.geojson + spokane-network.geojson)`
+    );
+  }
+
   const featured = readJsonSafe(
     path.join(rootDir, 'public', 'data', 'spokane-featured.geojson'),
     'public/data/spokane-featured.geojson',

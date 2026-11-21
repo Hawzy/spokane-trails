@@ -14,6 +14,11 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
   }) => {
     const pageErrors: string[] = [];
     const consoleErrors: string[] = [];
+    const requestedUrls: string[] = [];
+
+    page.on('request', (req) => {
+      requestedUrls.push(req.url());
+    });
 
     page.on('pageerror', (err) => {
       pageErrors.push(err.message);
@@ -33,6 +38,14 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     // -------------------------------------------------------------------------
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/?trail=rocket-gulch', { waitUntil: 'networkidle' });
+
+    expect(requestedUrls.some((u) => u.includes('spokane-featured.geojson'))).toBe(true);
+    expect(requestedUrls.some((u) => u.includes('spokane-trails.geojson'))).toBe(false);
+    expect(requestedUrls.some((u) => u.includes('spokane-guide.json'))).toBe(false);
+    expect(requestedUrls.some((u) => u.includes('CorridorGuideModal'))).toBe(false);
+    expect(requestedUrls.some((u) => u.includes('CommandCenterModal'))).toBe(false);
+    expect(requestedUrls.some((u) => u.includes('AddressSearchModal'))).toBe(false);
+    expect(requestedUrls.some((u) => u.includes('WebcamModal'))).toBe(false);
 
     await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
     await expect(page.getByTestId('active-origin-label')).toContainText('57th & Regal');
@@ -115,6 +128,10 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await page.getByTestId('drawer-tab-trails-list').click();
     const listContainer = page.getByTestId('closest-trails-list');
     await expect(listContainer).toBeVisible();
+    await expect(page.getByTestId('drawer-tab-trails-list')).toContainText('Explore (419)', {
+      timeout: 10000,
+    });
+    await expect(page.getByTestId('vibe-chip-all')).toContainText('All (419)');
     await expect(page.getByTestId('vibe-chip-dogs')).toContainText(/\(\d+\)/);
     await expect(page.getByTestId('vibe-chip-free')).toContainText(/\(\d+\)/);
 
@@ -367,6 +384,113 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await expect(corridorDialog).toContainText('Oct 16');
     await page.getByTestId('close-corridor-guide-btn').click();
     await expect(corridorDialog).toBeHidden();
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
+
+  test('Two-stage hydration, non-hero deep link (?trail=iller-creek-loop), lazy modals, and Stage 2 retry recovery', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+
+    // 1) Stage 1 renders 51 featured trails immediately before Stage 2 finishes, then Explore settles to 419
+    let releaseNetworkGate: (() => void) | null = null;
+    const networkGate = new Promise<void>((resolve) => {
+      releaseNetworkGate = resolve;
+    });
+    await page.route('**/data/spokane-network.geojson', async (route) => {
+      await networkGate;
+      await route.continue();
+    });
+
+    const bootUrls: string[] = [];
+    page.on('request', (req) => {
+      bootUrls.push(req.url());
+    });
+
+    await page.goto('/?trail=rocket-gulch');
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+    await expect(page.getByTestId('drawer-tab-trails-list')).toContainText('Explore (51)');
+    expect(bootUrls.some((u) => u.includes('spokane-featured.geojson'))).toBe(true);
+    expect(bootUrls.some((u) => u.includes('spokane-guide.json'))).toBe(false);
+    expect(bootUrls.some((u) => u.includes('CorridorGuideModal'))).toBe(false);
+    expect(bootUrls.some((u) => u.includes('CommandCenterModal'))).toBe(false);
+
+    await page.getByTestId('drawer-tab-trails-list').click();
+    await expect(page.getByTestId('drawer-network-loading')).toBeVisible();
+    releaseNetworkGate?.();
+    await expect(page.getByTestId('drawer-tab-trails-list')).toContainText('Explore (419)', {
+      timeout: 10000,
+    });
+    await page.unroute('**/data/spokane-network.geojson');
+
+    // 2) Failed Stage 2 request clears in-flight lock so Retry recovers cleanly
+    let failNetwork = true;
+    await page.route('**/data/spokane-network.geojson', async (route) => {
+      if (failNetwork) {
+        await route.fulfill({
+          status: 503,
+          contentType: 'text/plain',
+          body: 'Simulated Stage 2 error',
+        });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/?trail=rocket-gulch');
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+    await page.getByTestId('drawer-tab-trails-list').click();
+    await expect(page.getByTestId('drawer-network-error')).toBeVisible({ timeout: 10000 });
+    failNetwork = false;
+    await page.getByTestId('drawer-network-retry-btn').click();
+    await expect(page.getByTestId('drawer-tab-trails-list')).toContainText('Explore (419)', {
+      timeout: 10000,
+    });
+    await page.unroute('**/data/spokane-network.geojson');
+
+    // 3) Non-hero deep link (/?trail=iller-creek-loop) + Ctrl+K lazy Command Center with zero console/page errors
+    const pageErrors: string[] = [];
+    const consoleErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && !msg.text().includes('favicon')) {
+        consoleErrors.push(msg.text());
+      }
+    });
+
+    let releaseDeepLinkGate: (() => void) | null = null;
+    const deepLinkGate = new Promise<void>((resolve) => {
+      releaseDeepLinkGate = resolve;
+    });
+    await page.route('**/data/spokane-network.geojson', async (route) => {
+      await deepLinkGate;
+      await route.continue();
+    });
+
+    await page.goto('/?trail=iller-creek-loop');
+    // Visual fallback shows Rocket Gulch while URL deep-link remains intact pending Stage 2
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+    expect(page.url()).toContain('trail=iller-creek-loop');
+
+    releaseDeepLinkGate?.();
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Iller Creek Loop', {
+      timeout: 10000,
+    });
+    expect(page.url()).toContain('trail=iller-creek-loop');
+    await page.unroute('**/data/spokane-network.geojson');
+
+    // Verify Ctrl+K mounts lazy CommandCenterModal and All 419 Trails displays Iller Creek Loop
+    await page.keyboard.press('Control+k');
+    const ccDialog = page.getByTestId('command-center-modal');
+    await expect(ccDialog).toBeVisible();
+    await page.getByTestId('cc-scope-all').click();
+    await expect(page.getByTestId('cc-scope-all')).toContainText('All 419 Trails');
+    await page.getByTestId('cc-search-input').fill('Iller Creek Loop');
+    await expect(page.getByTestId('cc-fly-iller-creek-loop')).toBeVisible();
+    await page.getByTestId('close-command-center').click();
+    await expect(ccDialog).toBeHidden();
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);

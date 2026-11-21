@@ -47,6 +47,9 @@ jobs:
         if: ${{ inputs.rebuild_data == true }}
         run: npm run build:data
 
+      - name: Validate Data Registry & Built Static Artifacts
+        run: npm run validate:data -- --built
+
       - name: Build Static Vite Bundle (relative base from committed public/data)
         env:
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY }}

@@ -23,6 +23,7 @@ import {
   type CompassDirection,
   type SouthHillAreaId,
 } from '../utils/geo';
+import type { NetworkLoadStatus } from '../utils/trailHydration';
 
 export interface CommandCenterTrailItem {
   trail: TrailFeature;
@@ -44,6 +45,9 @@ interface CommandCenterModalProps {
   onSelectOrigin: (origin: OriginLocation) => void;
   onOpenAddressModal: () => void;
   onSelectTrailAndFly: (trailId: string) => void;
+  networkStatus?: NetworkLoadStatus;
+  onRequireFullNetwork?: () => void;
+  onPrefetchAddressModal?: () => void;
 }
 
 type DriveRingFilter = 'all' | '10' | '20' | '35' | 'long';
@@ -81,6 +85,9 @@ export const CommandCenterModal: React.FC<CommandCenterModalProps> = ({
   onSelectOrigin,
   onOpenAddressModal,
   onSelectTrailAndFly,
+  networkStatus,
+  onRequireFullNetwork,
+  onPrefetchAddressModal,
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -371,6 +378,8 @@ export const CommandCenterModal: React.FC<CommandCenterModalProps> = ({
                 onClose();
                 onOpenAddressModal();
               }}
+              onMouseEnter={onPrefetchAddressModal}
+              onFocus={onPrefetchAddressModal}
               className="min-h-[28px] inline-flex items-center gap-1 rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/25 transition"
             >
               <MapPin className="h-3 w-3" aria-hidden="true" />
@@ -430,14 +439,21 @@ export const CommandCenterModal: React.FC<CommandCenterModalProps> = ({
                   type="button"
                   data-testid="cc-scope-all"
                   aria-pressed={scope === 'all'}
-                  onClick={() => setScope('all')}
+                  onClick={() => {
+                    setScope('all');
+                    onRequireFullNetwork?.();
+                  }}
                   className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
                     scope === 'all'
                       ? 'bg-amber-400 text-basalt-950'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  All {trailsWithDistance.length} Trails
+                  {networkStatus === 'loading'
+                    ? `All ${trailsWithDistance.length} Trails (Loading…)`
+                    : networkStatus === 'error'
+                    ? `All ${trailsWithDistance.length} Trails (Retry)`
+                    : `All ${trailsWithDistance.length} Trails`}
                 </button>
               </div>
 
@@ -455,6 +471,42 @@ export const CommandCenterModal: React.FC<CommandCenterModalProps> = ({
               </div>
             </div>
           </div>
+
+          {scope === 'all' && networkStatus === 'loading' && (
+            <div
+              role="status"
+              aria-live="polite"
+              data-testid="cc-network-loading"
+              className="flex items-center gap-2 rounded-xl border border-sky-500/35 bg-sky-500/10 px-3 py-2 text-xs text-sky-200"
+            >
+              <span
+                className="h-3.5 w-3.5 shrink-0 rounded-full border-2 border-sky-400 border-t-transparent motion-safe:animate-spin"
+                aria-hidden="true"
+              />
+              <span>Loading full Spokane &amp; North Idaho trail network…</span>
+            </div>
+          )}
+
+          {scope === 'all' && networkStatus === 'error' && (
+            <div
+              role="status"
+              aria-live="polite"
+              data-testid="cc-network-error"
+              className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+            >
+              <span>Could not load full regional trail network.</span>
+              {onRequireFullNetwork && (
+                <button
+                  type="button"
+                  data-testid="cc-network-retry-btn"
+                  onClick={onRequireFullNetwork}
+                  className="rounded-lg bg-rose-500/25 px-2.5 py-1 text-[11px] font-bold text-rose-100 hover:bg-rose-500/40 transition"
+                >
+                  Retry
+                </button>
+              )}
+            </div>
+          )}
 
           {/* 8 RADIAL SECTORS AROUND SOUTH HILL */}
           <div className="space-y-1.5">

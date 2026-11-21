@@ -39,6 +39,7 @@ import {
   type CompassDirection,
 } from '../utils/geo';
 import { fetchSpokaneTelemetry } from '../utils/telemetry';
+import type { NetworkLoadStatus } from '../utils/trailHydration';
 import { ElevationProfileChart } from './ElevationProfileChart';
 
 interface TrailWithDistance {
@@ -85,6 +86,12 @@ interface TrailDrawerProps {
   onToggleOrbit: () => void;
   isFlyingTrail: boolean;
   onToggleFlyTrail: () => void;
+  networkStatus?: NetworkLoadStatus;
+  onRequireFullNetwork?: () => void;
+  onPrefetchAddressModal?: () => void;
+  onPrefetchWebcamModal?: () => void;
+  onPrefetchCorridorGuide?: () => void;
+  onPrefetchCommandCenter?: () => void;
 }
 
 const INITIAL_COMMUNITY_NOTES: Record<
@@ -141,6 +148,12 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
   onToggleOrbit,
   isFlyingTrail,
   onToggleFlyTrail,
+  networkStatus,
+  onRequireFullNetwork,
+  onPrefetchAddressModal,
+  onPrefetchWebcamModal,
+  onPrefetchCorridorGuide,
+  onPrefetchCommandCenter,
 }) => {
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'trails-list' | 'conditions'>('overview');
@@ -406,7 +419,10 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
           <button
             type="button"
             data-testid="drawer-tab-trails-list"
-            onClick={() => setActiveTab('trails-list')}
+            onClick={() => {
+              setActiveTab('trails-list');
+              onRequireFullNetwork?.();
+            }}
             className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
               activeTab === 'trails-list'
                 ? 'bg-amber-500 text-basalt-950 shadow-sm'
@@ -433,6 +449,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
           type="button"
           data-testid="open-webcam-modal-btn"
           onClick={() => onOpenWebcamModal(selectedTrailhead.id)}
+          onMouseEnter={onPrefetchWebcamModal}
+          onFocus={onPrefetchWebcamModal}
           className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 transition"
           title="Open Spokane Trailhead Aerial Recon & Webcams"
         >
@@ -795,6 +813,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                         type="button"
                         data-testid="drawer-open-corridor-guide-btn"
                         onClick={onOpenCorridorGuide}
+                        onMouseEnter={onPrefetchCorridorGuide}
+                        onFocus={onPrefetchCorridorGuide}
                         className="mt-1 inline-flex min-h-[28px] items-center gap-1 rounded-md border border-amber-400/50 bg-amber-400/15 px-2.5 py-1 text-[10.5px] font-bold text-amber-200 hover:bg-amber-400/25 transition"
                       >
                         Open WA/ID Cross-Corridor Guide &amp; 2026 Calendar →
@@ -823,6 +843,8 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                     type="button"
                     data-testid="drawer-open-command-center-btn"
                     onClick={onOpenCommandCenter}
+                    onMouseEnter={onPrefetchCommandCenter}
+                    onFocus={onPrefetchCommandCenter}
                     className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/50 bg-emerald-500/20 px-2 py-1 text-[11px] font-bold text-emerald-200 hover:bg-emerald-500/30 transition"
                     title="Open South Hill Radial Command Center Table"
                   >
@@ -833,12 +855,50 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = ({
                 <button
                   type="button"
                   onClick={onOpenAddressModal}
+                  onMouseEnter={onPrefetchAddressModal}
+                  onFocus={onPrefetchAddressModal}
                   className="rounded-lg bg-amber-500 px-2.5 py-1 text-[11px] font-bold text-basalt-950 hover:bg-amber-400 transition shrink-0"
                 >
                   Change Pin
                 </button>
               </div>
             </div>
+
+            {networkStatus === 'loading' && (
+              <div
+                role="status"
+                aria-live="polite"
+                data-testid="drawer-network-loading"
+                className="flex items-center gap-2 rounded-lg border border-sky-500/35 bg-sky-500/10 px-2.5 py-1.5 text-[11px] font-medium text-sky-200"
+              >
+                <span
+                  className="h-3 w-3 shrink-0 rounded-full border-2 border-sky-400 border-t-transparent motion-safe:animate-spin"
+                  aria-hidden="true"
+                />
+                <span>Loading full regional trail network…</span>
+              </div>
+            )}
+
+            {networkStatus === 'error' && (
+              <div
+                role="status"
+                aria-live="polite"
+                data-testid="drawer-network-error"
+                className="flex items-center justify-between gap-2 rounded-lg border border-rose-500/40 bg-rose-500/10 px-2.5 py-1.5 text-[11px] text-rose-200"
+              >
+                <span>Regional trail network failed to load.</span>
+                {onRequireFullNetwork && (
+                  <button
+                    type="button"
+                    data-testid="drawer-network-retry-btn"
+                    onClick={onRequireFullNetwork}
+                    className="rounded-md bg-rose-500/25 px-2 py-0.5 text-[10.5px] font-bold text-rose-100 hover:bg-rose-500/40 transition"
+                  >
+                    Retry
+                  </button>
+                )}
+              </div>
+            )}
 
             {/* AllTrails-Style Interactive Vibe & Companion Filter Chips with Live Counts */}
             <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
