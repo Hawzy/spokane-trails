@@ -7,6 +7,7 @@ import type {
   BasemapMode,
   CameraView,
   ElevationProfilePoint,
+  LandmarksGeoJSON,
   LightingPreset,
   OriginLocation,
   PrivateTrailsGeoJSON,
@@ -27,7 +28,7 @@ const contourDemSource = new mlcontour.DemSource({
   url: 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png',
   encoding: 'terrarium',
   maxzoom: 14,
-  worker: false,
+  worker: true,
   cacheSize: 120,
 });
 
@@ -55,6 +56,7 @@ const CONTOUR_TILES_URL = contourDemSource.contourProtocolUrl({
 interface MapExplorer25DProps {
   trailsGeoJSON: TrailsGeoJSON | null;
   privateTrailsGeoJSON: PrivateTrailsGeoJSON | null;
+  landmarksGeoJSON?: LandmarksGeoJSON | null;
   trailheads: TrailheadMetadata[];
   selectedTrail: TrailFeature | null;
   hoveredTrailId: string | null;
@@ -100,303 +102,10 @@ const ROCKET_GULCH_STAIRCASE_GEOJSON = {
   ],
 };
 
-const SOUTH_HILL_LANDMARKS = {
-  type: 'FeatureCollection' as const,
-  features: [
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Rocket Market (726 E 43rd)',
-        subtitle: '43rd & Hatch Gateway • 2,345 ft',
-        kind: 'market',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.39978, 47.61457],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Manito Golf & Country Club',
-        subtitle: 'East of S Hatch Rd • 2,335 ft',
-        kind: 'golf',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.39462, 47.60981],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: '57th & Hatch Dirt Lot (25 Cars)',
-        subtitle: 'City Lot • Tuscan Ridge West = Private',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.39468, 47.60270],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'W High Drive Rim Pullout',
-        subtitle: 'Bernard–29th Flat Entry (No Stairs) • 2,265 ft',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.41442, 47.61818],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Polly Judd Park',
-        subtitle: 'North Bluff Trailhead • 1,985 ft',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.43922, 47.64339],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Mica Peak FAA Dome (5,209 ft)',
-        subtitle: 'Fenced Federal Summit - Closed / Stop at Windy Pt',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.0846, 47.5715],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Valleyford Park (FSD #358)',
-        subtitle: '11418 E Palouse Hwy - Open May 1-Sep 30 Only',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.25199, 47.53042],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Freeman K-12 Campus (SR 27)',
-        subtitle: '14626 S Jackson Rd - Closed Campus / No Public Trail',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.19713, 47.51866],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Spokane WA Temple (13710 E 40th)',
-        subtitle: 'Browns Park Loop Nearby - E 44th/Bates Unbuilt',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.2243, 47.6216],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Former Painted Hills Golf (Private PRD)',
-        subtitle: '4403 S Dishman-Mica - 584-Unit Private Site / No Trail',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.2145, 47.6152],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Qemiln Park TH (No Dogs Allowed)',
-        subtitle: '12201 W Parkway Dr - Use Riverview Dr With Dogs',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-116.9495, 47.7010],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Riverview Dr TH (Free + Dogs OK)',
-        subtitle: '16093 W Riverview Dr - Post Falls Community Forest',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-116.9732, 47.6959],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Chatcolet Trestle (3,100-ft Bridge)',
-        subtitle: 'Trail of the Coeur dAlenes Mile 7.2 Over Lake',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-116.75368, 47.37689],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Meadowlane Rd Bridge (301 E Meadowlane)',
-        subtitle: 'Hangman Creek Bluff Link - No Winter Golf Ski (Jan 2026)',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.4059, 47.6033],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Finch Arboretum (NO PETS Allowed)',
-        subtitle: '3404 W Woodland Blvd - Free 6am-10pm - Service Dogs Only',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.4628, 47.6435],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Palisades & Mystic Falls Rim',
-        subtitle: '700+ ac West Rim - Mar-Apr Trail 122 Flooding Warning',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.4814, 47.6715],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Fish Lake Trail Phase 1-2 Gap',
-        subtitle: 'S Milton Cir Toilets - Phase 1 Sep 2026-Feb 2027',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.4534, 47.6475],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Queen Lucas RR Fence Detour',
-        subtitle: 'Use 2.0-mi Cheney-Spokane Rd Shoulder to Fish Lake',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.5078, 47.5346],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Turnbull NWR HQ (Free - No Trail Bikes)',
-        subtitle: '26010 S Smith Rd - Bikes Auto Tour Only - Nesting Stay On Trail',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.5325, 47.4156],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'South Hill Hub - 57th & Regal',
-        subtitle: 'Central Command Reference - 6301 S Regal Dog Park 0.4 mi S',
-        kind: 'market',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.3695, 47.6025],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'South Hill Dog Park (63rd & Regal)',
-        subtitle: '1.80 ac Fenced Off-Leash - Opened Oct 2024',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.3695, 47.5964],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Liberty Park $8M I-90 Land Bridge',
-        subtitle: '32.40 ac Park - Ben Burr & Underhill (19.29 ac) Connector',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.3887, 47.6520],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Appleway Trail Valley Greenway',
-        subtitle: '5.8 mi ($9.0M) - Class 1 & 2 E-Bikes OK - Restrooms Oct 16-Apr 14 Shut',
-        kind: 'trailhead',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.2618, 47.6562],
-      },
-    },
-    {
-      type: 'Feature' as const,
-      properties: {
-        title: 'Mirabeau Point & Centennial East',
-        subtitle: '55.51 ac Free TH (Zero Discover Pass) - Class 1 & 3 OK',
-        kind: 'overlook',
-      },
-      geometry: {
-        type: 'Point' as const,
-        coordinates: [-117.2228, 47.6819],
-      },
-    },
-  ],
-};
-
 export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   trailsGeoJSON,
   privateTrailsGeoJSON,
+  landmarksGeoJSON,
   trailheads,
   selectedTrail,
   hoveredTrailId,
@@ -440,14 +149,14 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       sources: {
         'spokane-dem': {
           type: 'raster-dem',
-          tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+          tiles: [contourDemSource.sharedDemProtocolUrl],
           encoding: 'terrarium',
           tileSize: 256,
           maxzoom: 14,
         },
         'spokane-hillshade-dem': {
           type: 'raster-dem',
-          tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+          tiles: [contourDemSource.sharedDemProtocolUrl],
           encoding: 'terrarium',
           tileSize: 256,
           maxzoom: 14,
@@ -528,7 +237,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
         },
         'south-hill-landmarks': {
           type: 'geojson',
-          data: SOUTH_HILL_LANDMARKS,
+          data: (landmarksGeoJSON || {
+            type: 'FeatureCollection',
+            features: [],
+          }) as unknown as GeoJSON.FeatureCollection,
         },
         'spokane-trailheads': {
           type: 'geojson',
@@ -1201,6 +913,16 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       src.setData(privateTrailsGeoJSON as unknown as GeoJSON.FeatureCollection);
     }
   }, [mapLoaded, privateTrailsGeoJSON]);
+
+  // Update South Hill Landmarks GeoJSON data when loaded
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !mapLoaded || !landmarksGeoJSON) return;
+    const src = map.getSource('south-hill-landmarks') as maplibregl.GeoJSONSource | undefined;
+    if (src) {
+      src.setData(landmarksGeoJSON as unknown as GeoJSON.FeatureCollection);
+    }
+  }, [mapLoaded, landmarksGeoJSON]);
 
   // Update Trailheads GeoJSON
   useEffect(() => {

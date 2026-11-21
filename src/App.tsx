@@ -19,6 +19,7 @@ import type {
   BasemapMode,
   CameraView,
   ElevationProfilePoint,
+  LandmarksGeoJSON,
   LightingPreset,
   LiveTelemetry,
   OriginLocation,
@@ -83,6 +84,7 @@ export const App: React.FC = () => {
   const [privateTrailsGeoJSON, setPrivateTrailsGeoJSON] = useState<PrivateTrailsGeoJSON | null>(
     null
   );
+  const [landmarksGeoJSON, setLandmarksGeoJSON] = useState<LandmarksGeoJSON | null>(null);
   const [trailheads, setTrailheads] = useState<TrailheadMetadata[]>([]);
   const [selectedTrailId, setSelectedTrailId] = useState<string>(initial.trailId);
   const [hoveredTrailId, setHoveredTrailId] = useState<string | null>(null);
@@ -142,7 +144,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Load static 3D trails GeoJSON, private trails GeoJSON, and trailheads metadata (relative paths for GitHub Pages)
+  // Load static 3D trails GeoJSON, private trails GeoJSON, landmarks GeoJSON, and trailheads metadata (relative paths for GitHub Pages)
   useEffect(() => {
     Promise.all([
       fetch('./data/spokane-trails.geojson').then((r) => r.json()),
@@ -150,11 +152,15 @@ export const App: React.FC = () => {
       fetch('./data/spokane-private-trails.geojson')
         .then((r) => (r.ok ? r.json() : null))
         .catch(() => null),
+      fetch('./data/spokane-landmarks.geojson')
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
     ])
-      .then(([geojson, ths, privateGeojson]) => {
+      .then(([geojson, ths, privateGeojson, landmarksGeojson]) => {
         setTrailsGeoJSON(geojson);
         setTrailheads(ths);
         setPrivateTrailsGeoJSON(privateGeojson);
+        setLandmarksGeoJSON(landmarksGeojson);
       })
       .catch((err) => {
         console.error('Failed to load Spokane trail data:', err);
@@ -720,6 +726,7 @@ export const App: React.FC = () => {
         <MapExplorer25D
           trailsGeoJSON={trailsGeoJSON}
           privateTrailsGeoJSON={privateTrailsGeoJSON}
+          landmarksGeoJSON={landmarksGeoJSON}
           trailheads={trailheads}
           selectedTrail={selectedTrail}
           hoveredTrailId={hoveredTrailId}
