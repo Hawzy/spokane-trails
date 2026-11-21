@@ -1,0 +1,867 @@
+{
+  "sector": {
+    "id": "valley_saltese_liberty",
+    "shortLabel": "Valley, Saltese & Liberty Lk",
+    "label": "Appleway Greenway, Mirabeau, Saltese & Liberty Lake",
+    "compassHint": "14–26m • NE/E",
+    "summary": "Appleway 5.8-mi Greenway, Mirabeau / Centennial East, Saltese Uplands (606 ac) & Liberty Lake / MacKenzie",
+    "quickJumps": [
+      {
+        "id": "valley-appleway",
+        "label": "Ben Burr, Appleway & Mirabeau Valley",
+        "shortLabel": "Valley / Appleway",
+        "trailId": "appleway-trail-valley-greenway",
+        "trailheadId": "appleway-trail-spokane-valley",
+        "camera": {
+          "center": [
+            -117.2395,
+            47.6562
+          ],
+          "zoom": 13.5,
+          "pitch": 58,
+          "bearing": 78
+        },
+        "order": 11
+      }
+    ]
+  },
+  "trailheads": [
+    {
+      "id": "liberty-lake-regional",
+      "name": "Liberty Lake Regional Park & Cedar Grove CA",
+      "zone": "Liberty Lake Regional Park",
+      "hero": false,
+      "coordinates": [
+        -117.0815,
+        47.6245
+      ],
+      "camera": {
+        "center": [
+          -117.078,
+          47.612
+        ],
+        "zoom": 13.6,
+        "pitch": 62,
+        "bearing": 155
+      },
+      "pass_required": "Zephyr Lot: $10/day ($70/yr) Mid-May–Sept (Discover Pass NOT Valid) • Idaho Rd & 110-Ac MacKenzie: Free ($0) All Year",
+      "pass_type": "seasonal_county",
+      "pass_details": "$10/day ($70 annual Spokane County Pass) mid-May–Sept at 3707 S Zephyr Rd main lot — Washington State Discover Pass is NOT valid at Liberty Lake Regional Park, and Zephyr gates close Sept 27, 2026–Spring 2027. FREE year-round bypass ($0): park at S Idaho Rd or 110-ac MacKenzie Natural Area. Free online permit required for Camp Hughes backcountry camping (campfires prohibited). Nearby Liberty Lake ORV Park (340 ac) reopened Oct 16, 2026.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed (Edith Hansen & Split Creek Loop)",
+        "bikes_allowed": true,
+        "horses": "Allowed",
+        "warning_badge": "Mid-May–Sep: $10/day Zephyr (Discover Pass Invalid) • Free Year-Round at Idaho Rd / MacKenzie • ORV Reopened Oct 16, 2026"
+      },
+      "post_hike_poi": "Old-growth western red cedars (87-ac Cedar Grove), Split Creek waterfalls, Hughes Cabin & 340-ac ORV Park.",
+      "summary": "~2,722 GIS ac Park + 87-ac Cedar Grove CA + 110-ac MacKenzie Natural Area (3.6-mi / 508-ft Split Creek loop; 8.4-mi / 1,500-ft Liberty Lake Loop; Camp Hughes free permit camp) connecting across Mica Peak’s 6.0-mile park line.",
+      "surface": "Cedar boardwalks, rooty forest singletrack & mountain granite",
+      "shade_pct": 84,
+      "corridor_tier": "south_hill_valley_corridor",
+      "school_district": "Central Valley SD #356",
+      "address": "3707 S Zephyr Rd (Fee) / S Idaho Rd & MacKenzie Natural Area (Free Year-Round)",
+      "acreage_label": "~2,722 ac Park + 87 ac Cedar Grove + 110 ac MacKenzie + 340 ac ORV Park",
+      "land_manager": "Spokane County Parks",
+      "seasonal_status_2026": "Zephyr $10 May–Sep (gates close Sept 27, 2026–Spring 2027); Idaho Rd / MacKenzie free year-round; ORV Park reopened Oct 16, 2026",
+      "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+      "google_place_id": "ChIJf7p1h34pY1MR0b1c2D3e4fG",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/liberty-lake-loop-trail",
+        "trailforks": "https://www.trailforks.com/region/liberty-lake-regional-park/",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/liberty-lake-loop-trail",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6370,-117.0609",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6370,-117.0609"
+      },
+      "webcams": [
+        {
+          "id": "liberty-idaho-rd-cam",
+          "title": "Liberty Lake / Idaho Rd Conservation Trailhead Cam",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "Free year-round TH parking & weather conditions at Idaho Rd / McKenzie",
+          "elevation_ft": 2140,
+          "coordinates": [
+            -117.0685,
+            47.6485
+          ]
+        },
+        {
+          "id": "mckenzie-cam",
+          "title": "McKenzie Conservation Area Trailhead Cam",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "North Liberty Lake shore free conservation lot camera",
+          "elevation_ft": 2110,
+          "coordinates": [
+            -117.0785,
+            47.6565
+          ]
+        }
+      ],
+      "area_id": "valley_saltese_liberty"
+    },
+    {
+      "id": "saltese-uplands-morrow",
+      "name": "Saltese Uplands & Morrow Park (Perimeter CVSD #356)",
+      "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+      "hero": true,
+      "coordinates": [
+        -117.11793,
+        47.63886
+      ],
+      "camera": {
+        "center": [
+          -117.121,
+          47.624
+        ],
+        "zoom": 13.7,
+        "pitch": 56,
+        "bearing": 190
+      },
+      "pass_required": "Free Year-Round ($0 Conservation Futures)",
+      "pass_type": "free",
+      "pass_details": "Free year-round parking at 1305 S Henry Rd / 1330 S Henry Rd (Doris Morrison Learning Center — DMLC winter hours effective Nov 1, 2026: Sat–Sun 10:00 a.m.–4:00 p.m. only + First Wednesday Bird Walks 8am–Noon; Saltese Uplands webcam & 4.5-mi flat Graham Pond Saltese Flats dike loop) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Uplands MTB OK • NO Bicycles Listed at Saltese Flats Wetlands (Hike/Birding/Horse)",
+        "bikes_allowed": true,
+        "horses": "Allowed at Saltese Uplands & Flats",
+        "warning_badge": "DMLC Winter Hours Nov 1, 2026: Sat–Sun 10am–4pm Only • No Wetland Bikes at Saltese Flats • Check Uplands E-Bike Sign"
+      },
+      "post_hike_poi": "Doris Morrison Learning Center (Nov 2026 winter wknd 10–4) & 7,700-yr-old Mt Mazama ash beneath 1.9 m peat.",
+      "summary": "Central Valley SD #356 perimeter duo: 606.47-ac Saltese Uplands (552 ac + 2022 54.47-ac addition to 2,634-ft Carlson Hill; 7.0 mi total / 5.9-mi loop / 616 ft) + Saltese Flats 4.5-mi Graham Pond loop (7,700-yr Mazama ash; bikes barred on wetlands) + 40-ac Morrow Park.",
+      "surface": "Compacted steppe dirt, gravel roadbed & wetland dike paths",
+      "shade_pct": 28,
+      "corridor_tier": "south_hill_valley_corridor",
+      "school_district": "Central Valley SD #356",
+      "address": "1305 / 1330 S Henry Rd (Saltese Uplands & Flats) / 5799 S Morrow Park Rd (Morrow)",
+      "acreage_label": "606.47 ac Saltese Uplands (to 2,634 ft Carlson Hill) + Flats + 40.0 ac Morrow",
+      "land_manager": "Spokane County Parks",
+      "seasonal_status_2026": "DMLC winter hours Nov 1, 2026: Sat–Sun 10am–4pm only + 1st Wed Bird Walks (8am–Noon); Summer restrooms close Sep 27",
+      "ebike_rule": "Spokane County permits Class 1/3 pedal-assist on conservation bike trails unless posted, while Trailforks lists e-bikes prohibited at Saltese Uplands — verify Henry Rd TH signage",
+      "links": {
+        "wta": "https://www.spokanecounty.gov/facilities/facility/details/saltese-uplands-conservation-area-70",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.63886,-117.11793",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.63886,-117.11793"
+      },
+      "webcams": [
+        {
+          "id": "saltese-uplands-cam",
+          "title": "Saltese Uplands & Doris Morrison Learning Center Cam (Henry Rd)",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "1305 S Henry Rd parking lot & Saltese Flats wetland overlook conditions",
+          "elevation_ft": 2120,
+          "coordinates": [
+            -117.11793,
+            47.63886
+          ]
+        }
+      ],
+      "area_id": "valley_saltese_liberty"
+    },
+    {
+      "id": "appleway-trail-spokane-valley",
+      "name": "Appleway Trail (5.8-Mi Greenway), Balfour & Valley Mission Parks",
+      "zone": "Spokane Valley — Appleway Greenway & Municipal Parks",
+      "hero": true,
+      "coordinates": [
+        -117.2618,
+        47.6562
+      ],
+      "camera": {
+        "center": [
+          -117.218,
+          47.656
+        ],
+        "zoom": 12.8,
+        "pitch": 52,
+        "bearing": 84
+      },
+      "pass_required": "Free Year-Round ($0 — City of Spokane Valley Municipal Parks & Trail)",
+      "pass_type": "free",
+      "pass_details": "100% Free municipal greenway & park lots at University Rd TH (plaza, water & bike repair), Balfour Park (8.30 ac, $556K connector + Aug 2026 courts), Valley Mission Park (23.30 ac, 11123 E Mission Ave — Off-Leash Dog Park & Horse Arena), and Greenacres Park (8.30 ac, 1311 N Long Rd — Summer 2025 paved perimeter loop). Park hours: 6:00 a.m.–7:00 p.m. winter / 6:00 a.m.–9:00 p.m. summer; park restrooms closed Oct 16–Apr 14.",
+      "rules": {
+        "dogs": "Leashed (<=6 ft) on Appleway; NO Dogs Inside Playgrounds/Courts/Splashpads (SVMC 6.05.070); Dog Park at Valley Mission",
+        "dogs_allowed": true,
+        "bikes": "RCW 46.61.710: Class 1 & Class 2 E-Bikes Permitted on Appleway; Class 3 Barred on Non-Adjacent Shared Paths",
+        "bikes_allowed": true,
+        "horses": "Equestrian Arena at Valley Mission Park (No Horses on Paved Appleway)",
+        "warning_badge": "Spokane Valley Restrooms Closed Oct 16–Apr 14 • Winter Hours 6am–7pm • Class 1/2 E-Bikes OK (Class 3 Barred) • Aug 2026 Balfour Courts"
+      },
+      "post_hike_poi": "Balfour Park ($556K connector & Aug 2026 pickleball courts), Valley Mission Dog Park & 5.8-mi flat Milwaukee RR greenway.",
+      "summary": "Spokane Valley’s $9.0M continuous 5.8-mi ADA paved rail-trail (completed 2015–2024 on former Milwaukee Road corridor from N/S Farr Rd east to S Tschirley Rd) linking University/Balfour Park (8.30 ac), Valley Mission (23.30 ac) & Greenacres Park (8.30 ac).",
+      "surface": "Continuous flat 12-ft paved asphalt greenway w/ signalized arterial crossings",
+      "shade_pct": 22,
+      "corridor_tier": "south_hill_valley_corridor",
+      "school_district": "Central Valley SD #356 / East Valley / West Valley",
+      "address": "S University Rd & E Appleway Trail TH / 11123 E Mission Ave / 1311 N Long Rd",
+      "acreage_label": "5.8-mi Linear Greenway ($9.0M) + Valley Mission 23.30 ac + Balfour 8.30 ac + Greenacres 8.30 ac",
+      "land_manager": "City of Spokane Valley Parks & Recreation",
+      "seasonal_status_2026": "Open year-round (6am–7pm winter / 6am–9pm summer); park restrooms closed Oct 16–Apr 14; Balfour Park courts completing Aug 2026",
+      "ebike_rule": "Per Spokane Valley / RCW 46.61.710: Class 1 & Class 2 e-bikes permitted on shared trails; Class 3 barred except segments immediately adjacent to a roadway",
+      "links": {
+        "wta": "https://www.spokanevalleywa.gov/Facilities/Facility/Details/Appleway-Trail-1",
+        "trailforks": "https://www.traillink.com/trail/appleway-trail/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6562,-117.2618",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6562,-117.2618"
+      },
+      "webcams": [],
+      "area_id": "valley_saltese_liberty"
+    },
+    {
+      "id": "mirabeau-centennial-valley-east",
+      "name": "Mirabeau Point (55.51 ac) & Spokane River Centennial Trail East",
+      "zone": "Spokane Valley & Liberty Lake — Centennial River Corridor",
+      "hero": true,
+      "coordinates": [
+        -117.2228,
+        47.6819
+      ],
+      "camera": {
+        "center": [
+          -117.175,
+          47.6765
+        ],
+        "zoom": 12.6,
+        "pitch": 56,
+        "bearing": 75
+      },
+      "pass_required": "FREE Parking ($0) at Maringo, Islands, Mirabeau, Myrtle Pt, Barker & Harvard Rd (NO Discover Pass)",
+      "pass_type": "free",
+      "pass_details": "CRITICAL PASS RULE: Unlike Riverside State Park to the west, ALL Valley and Liberty Lake WA Spokane River Centennial State Park Trail trailheads — Maringo, Islands, Mirabeau Point (2426 N Discovery Pl), Myrtle Point, Barker Rd (2702 N Barker Rd) & Liberty Lake Harvard Rd (2663–2733 N Harvard Rd) — are FREE ($0, ZERO Discover Pass required)! Liberty Lake Municipal Parks (Pavillion 13 ac at 727 N Molter Rd, Orchard 15.6 ac at 20298 E Indiana Ave, Rocky Hill 13 ac, Town Square 2 ac) are also free w/ court gear lockboxes (5796 / 2350 / 3241).",
+      "rules": {
+        "dogs": "Centennial: <=8-ft Leash • NO DOGS Inside Fenced Mirabeau Discovery Playground (SVMC 6.05.070)",
+        "dogs_allowed": true,
+        "bikes": "WA Centennial State Park Trail: Class 1 & Class 3 Pedal-Assist Permitted; Class 2 Throttle Barred (15 mph Limit)",
+        "bikes_allowed": true,
+        "horses": "Prohibited on Paved Mirabeau Trails",
+        "warning_badge": "ZERO Discover Pass East of Downtown (Mirabeau/Barker/Harvard FREE) • Class 1/3 E-Bikes OK / Class 2 Barred • No Dogs in Discovery Playground"
+      },
+      "post_hike_poi": "Mirabeau Springs Waterfall, 8-ac Discovery Playground (no dogs inside fence) & Liberty Lake Pavillion/Orchard parks.",
+      "summary": "55.51-ac Mirabeau Point Park (Mirabeau Springs Waterfall, CenterPlace & 2+ mi Mirabeau Trails Natural Area) anchoring the 37–40-mi WA Spokane River Centennial State Park Trail east across Barker Rd to Harvard Rd / Liberty Lake.",
+      "surface": "Paved 12-ft Centennial greenway, basalt river ledges & 2+ mi natural area loops",
+      "shade_pct": 44,
+      "corridor_tier": "south_hill_valley_corridor",
+      "school_district": "Central Valley SD #356 / East Valley",
+      "address": "2426 N Discovery Pl (Mirabeau) • 2702 N Barker Rd • 2663–2733 N Harvard Rd (Free THs)",
+      "acreage_label": "55.51 ac Mirabeau Point + 37–40 mi WA Centennial Trail + 43.6 ac Liberty Lake City Parks",
+      "land_manager": "WA State Parks (Centennial), City of Spokane Valley & City of Liberty Lake",
+      "seasonal_status_2026": "Trailheads free & open dawn–dusk year-round; Spokane Valley park restrooms closed Oct 16–Apr 14",
+      "ebike_rule": "WA State Centennial State Park Trail: Class 1 & Class 3 pedal-assist permitted, Class 2 throttle barred; OPDMDs <=15 mph (5 mph within 30 ft of pedestrians); 15 mph trail speed limit",
+      "links": {
+        "wta": "https://www.spokanevalleywa.gov/Facilities/Facility/Details/Mirabeau-Point-Park-20",
+        "trailforks": "https://spokanecentennialtrail.org/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6819,-117.2228",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6819,-117.2228"
+      },
+      "webcams": [],
+      "area_id": "valley_saltese_liberty"
+    }
+  ],
+  "curatedTrails": [
+    {
+      "id": "liberty-lake-cedar-falls-loop",
+      "name": "Liberty Lake Cedar Grove, Waterfalls & Edith Hansen Loop (8.4-Mi Classic)",
+      "zone": "Liberty Lake Regional Park",
+      "trailhead_id": "liberty-lake-regional",
+      "hero": true,
+      "surface": "Old-growth cedar singletrack, creek bridges & granite ridge climb",
+      "insider_tip": "84% canopy shade! $10/day (mid-May–Sep, Discover Pass NOT valid) at 3707 S Zephyr Rd (gates close Sept 27, 2026–Spring 2027); bypass fee year-round via free S Idaho Rd or 110-ac MacKenzie Natural Area. Camp Hughes overnight camp requires free online permit.",
+      "description": "8.4-mi (1,500-ft gain) Liberty Lake classic climbing past Split Creek & Upper Liberty Creek Falls through the 87-ac ancient western red cedar grove to Hughes Cabin & Edith Hansen Ridge.",
+      "rawWaypoints": [
+        {
+          "id": "ll-zephyr",
+          "label": "Zephyr Rd Lot ($10 May–Sep) / Free Idaho Rd Connector",
+          "shortLabel": "Liberty TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Discover Pass NOT valid here; Zephyr gates lock Sept 27, 2026–Spring 2027"
+        },
+        {
+          "id": "ll-cedars",
+          "label": "87-Ac Ancient Cedar Grove & Upper Falls Creek Bridges",
+          "shortLabel": "Cedar Grove",
+          "kind": "water",
+          "ratio": 0.45,
+          "detail": "Microspikes advised late fall–spring for frosted footbridges"
+        },
+        {
+          "id": "ll-eddie",
+          "label": "Camp Hughes Free Permit Camp & Edith Hansen Ridge",
+          "shortLabel": "Camp Hughes",
+          "kind": "summit",
+          "ratio": 0.72,
+          "detail": "Connects 6.0 mi across park boundary into Mica Peak Conservation Area"
+        }
+      ],
+      "osmWayIds": [
+        1301613626,
+        1301613627,
+        351503225
+      ],
+      "coordinates": [
+        [
+          -117.0815,
+          47.6245
+        ],
+        [
+          -117.0792,
+          47.6202
+        ],
+        [
+          -117.0768,
+          47.6155
+        ],
+        [
+          -117.0742,
+          47.6108
+        ],
+        [
+          -117.0715,
+          47.6062
+        ],
+        [
+          -117.0765,
+          47.6048
+        ],
+        [
+          -117.0802,
+          47.6095
+        ],
+        [
+          -117.0824,
+          47.6152
+        ],
+        [
+          -117.0815,
+          47.6245
+        ]
+      ],
+      "order": 12
+    },
+    {
+      "id": "saltese-uplands-flats-loop",
+      "name": "Saltese Uplands & Flats Full Perimeter Loop (5.9-Mi / 616-Ft Climb)",
+      "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+      "trailhead_id": "saltese-uplands-morrow",
+      "hero": true,
+      "surface": "Smooth compacted upland steppe singletrack & flat wetland dike trails",
+      "insider_tip": "Fed by Saltese Creek draining Mica Peak’s north flank; restored Saltese Flats wetlands preserve 7,700-year-old Mount Mazama volcanic ash beds below Doris Morrison Learning Center.",
+      "description": "606.47-acre perimeter preserve in Central Valley SD #356 (7.0 mi network; 5.9-mi INLC full loop w/ 616 ft gain; 3.6-mi WTA Uplands loop) climbing gently from 2,200 to 2,600 ft above Saltese Flats.",
+      "rawWaypoints": [
+        {
+          "id": "su-henry",
+          "label": "Doris Morrison Center & Henry Rd TH (1305 S Henry Rd • Webcam)",
+          "shortLabel": "Henry Rd TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free County parking + trailhead camera overlooking Saltese Flats"
+        },
+        {
+          "id": "su-summit",
+          "label": "Saltese Uplands Ridge Crest (2,600 ft)",
+          "shortLabel": "Uplands Crest",
+          "kind": "summit",
+          "ratio": 0.52,
+          "detail": "Unobstructed views south to Mica Peak (5,209 ft) & across Saltese Flats"
+        }
+      ],
+      "osmWayIds": [
+        416501354,
+        1011980067,
+        1011980068,
+        416501351,
+        416501353,
+        1011980069
+      ],
+      "coordinates": [
+        [
+          -117.11793,
+          47.63886
+        ],
+        [
+          -117.1145,
+          47.6352
+        ],
+        [
+          -117.1128,
+          47.6295
+        ],
+        [
+          -117.1165,
+          47.6248
+        ],
+        [
+          -117.1218,
+          47.6285
+        ],
+        [
+          -117.1202,
+          47.6346
+        ],
+        [
+          -117.11793,
+          47.63886
+        ]
+      ],
+      "order": 29
+    },
+    {
+      "id": "morrow-park-natural-area-loop",
+      "name": "Morrow Park Natural Area — Steep Forested Loop (0.3-Mi + Road Walk)",
+      "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+      "trailhead_id": "saltese-uplands-morrow",
+      "hero": false,
+      "surface": "Gated gravel roadbed & steep shaded wooded hillside loop",
+      "insider_tip": "Just north of the Freeman SD line off SR 27 & 46th Ave (donated 1961): stay strictly on the public gravel road walk past private parcels beyond the vehicle gate.",
+      "description": "40.0-acre quiet Spokane County natural area in Central Valley SD #356 offering a gated gravel road approach to a steep 0.3-mile forested hillside loop and classic local winter sledding hill.",
+      "rawWaypoints": [
+        {
+          "id": "mr-gate",
+          "label": "5799 S Morrow Park Rd Gate (Obey Private Property Signs)",
+          "shortLabel": "Morrow Gate",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Walk strictly on public gravel road easement past adjoining residential lots"
+        },
+        {
+          "id": "mr-hill",
+          "label": "Donated 1961 Forested Hillside Loop (0.3-Mi)",
+          "shortLabel": "Hillside Loop",
+          "kind": "summit",
+          "ratio": 0.65,
+          "detail": "Wildlife viewing & neighborhood winter sledding slope"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.21453,
+          47.60968
+        ],
+        [
+          -117.2136,
+          47.6112
+        ],
+        [
+          -117.2124,
+          47.6122
+        ],
+        [
+          -117.2116,
+          47.6111
+        ],
+        [
+          -117.213,
+          47.6102
+        ],
+        [
+          -117.21453,
+          47.60968
+        ]
+      ],
+      "order": 30
+    },
+    {
+      "id": "saltese-flats-graham-pond-loop",
+      "name": "Saltese Flats Wetland & Graham Pond Loop (Doris Morrison Center)",
+      "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+      "trailhead_id": "saltese-uplands-morrow",
+      "hero": true,
+      "surface": "Flat crushed gravel conservation dikes & waterfowl viewing boardwalks",
+      "insider_tip": "Level 4.5-mile (~50 ft gain) gravel wetland loop around restored Graham Pond starting from 1330 S Henry Rd / Doris Morrison Learning Center (opened 2023) — ideal winter/shoulder alternative to muddy ridge climbs.",
+      "description": "Accessible 4.5-mile flat gravel dike loop circling restored Graham Pond and 7,700-year-old Mazama ash-bed marshes beneath Saltese Uplands and Mica Peak.",
+      "rawWaypoints": [
+        {
+          "id": "sfg-dmlc",
+          "label": "Saltese Flats / Doris Morrison Center (1330 S Henry Rd • Free)",
+          "shortLabel": "Flats / DMLC",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Doris Morrison Center opened 2023; free County parking; dogs leashed"
+        },
+        {
+          "id": "sfg-pond",
+          "label": "Graham Pond Waterfowl Dike Overlook",
+          "shortLabel": "Graham Pond",
+          "kind": "water",
+          "ratio": 0.5,
+          "detail": "Flat 4.5-mi wetland perimeter looking up toward Saltese Uplands & Mica Peak"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.1318,
+          47.6445
+        ],
+        [
+          -117.1435,
+          47.6458
+        ],
+        [
+          -117.1558,
+          47.6422
+        ],
+        [
+          -117.1572,
+          47.6365
+        ],
+        [
+          -117.1455,
+          47.6352
+        ],
+        [
+          -117.1342,
+          47.6392
+        ],
+        [
+          -117.1318,
+          47.6445
+        ]
+      ],
+      "order": 43
+    },
+    {
+      "id": "appleway-trail-valley-greenway",
+      "name": "Appleway Trail — 5.8-Mi Paved Spokane Valley Greenway (Farr to Tschirley)",
+      "zone": "Spokane Valley — Appleway Greenway & Municipal Parks",
+      "trailhead_id": "appleway-trail-spokane-valley",
+      "hero": true,
+      "surface": "Flat 12-ft paved Milwaukee Road rail-trail asphalt",
+      "insider_tip": "$9.0M continuous 5.8-mi ADA greenway across Spokane Valley! Class 1 & 2 e-bikes OK (Class 3 barred off-road); restrooms closed Oct 16–Apr 14. Detour south 0.1 mi at University for the $556K Balfour Park gateway (new courts Aug 2026).",
+      "description": "Runs straight east along the historic 1909 Milwaukee Road railway right-of-way from N/S Farr Rd past University Rd / Balfour Park (8.30 ac) and Evergreen Rd to S Tschirley Rd near Greenacres Park (8.30 ac).",
+      "rawWaypoints": [
+        {
+          "id": "app-farr",
+          "label": "Farr Rd West Trailhead (Free Greenway Start)",
+          "shortLabel": "Farr Rd TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Class 1/2 e-bikes legal per RCW 46.61.710; winter park hours 6am–7pm"
+        },
+        {
+          "id": "app-univ",
+          "label": "University Rd Plaza & $556K Balfour Park Connector",
+          "shortLabel": "University / Balfour",
+          "kind": "junction",
+          "ratio": 0.25,
+          "detail": "Bike repair station, drinking water & Aug 2026 Balfour courts (restrooms Oct 16–Apr 14 closed)"
+        },
+        {
+          "id": "app-tschirley",
+          "label": "Greenacres / S Tschirley Rd East Terminus",
+          "shortLabel": "Tschirley East",
+          "kind": "end",
+          "ratio": 1,
+          "detail": "5.8 mi continuous grade-separated/signalized linear corridor"
+        }
+      ],
+      "dynamicOsmByName": "Appleway Trail",
+      "coordinates": [
+        [
+          -117.2775,
+          47.65508
+        ],
+        [
+          -117.26164,
+          47.65512
+        ],
+        [
+          -117.2395,
+          47.6552
+        ],
+        [
+          -117.211,
+          47.6554
+        ],
+        [
+          -117.17515,
+          47.6556
+        ],
+        [
+          -117.16825,
+          47.65714
+        ],
+        [
+          -117.15905,
+          47.65909
+        ],
+        [
+          -117.1335,
+          47.6606
+        ]
+      ],
+      "order": 62
+    },
+    {
+      "id": "centennial-trail-mirabeau-harvard-east",
+      "name": "Spokane River Centennial Trail East — Mirabeau Point to Harvard Rd (Free THs)",
+      "zone": "Spokane Valley & Liberty Lake — Centennial River Corridor",
+      "trailhead_id": "mirabeau-centennial-valley-east",
+      "hero": true,
+      "surface": "12-ft paved Centennial State Park greenway along Spokane River",
+      "insider_tip": "ZERO Discover Pass required at Mirabeau Point, Barker Rd (2702 N Barker) or Liberty Lake Harvard Rd (2663–2733 N Harvard)! Class 1 & 3 e-bikes OK, Class 2 throttle barred; OPDMDs <=15 mph (5 mph w/in 30 ft). NO dogs inside fenced Discovery Playground (SVMC 6.05.070).",
+      "description": "8.2-mile flat riverside greenway tracing the Spokane River east from 55.51-ac Mirabeau Point Park past Myrtle Point and Barker Rd directly to Harvard Rd Trailhead near Liberty Lake’s municipal parks.",
+      "rawWaypoints": [
+        {
+          "id": "ce-mirabeau",
+          "label": "Mirabeau Point Park Free TH (2426 N Discovery Pl • 55.51 ac)",
+          "shortLabel": "Mirabeau TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "NO Discover Pass needed; no dogs inside fenced Discovery Playground"
+        },
+        {
+          "id": "ce-barker",
+          "label": "Barker Rd Trailhead & Spokane River Riffles (2702 N Barker)",
+          "shortLabel": "Barker Rd TH",
+          "kind": "bridge",
+          "ratio": 0.45,
+          "detail": "Free State Parks greenway lot; Class 1 & 3 e-bikes OK / Class 2 barred"
+        },
+        {
+          "id": "ce-harvard",
+          "label": "Liberty Lake Harvard Rd Free TH (2663–2733 N Harvard Rd)",
+          "shortLabel": "Harvard Rd TH",
+          "kind": "end",
+          "ratio": 1,
+          "detail": "Gateway to Liberty Lake Pavillion (5796) & Orchard (2350) court lockboxes"
+        }
+      ],
+      "osmWayIds": [
+        40895788,
+        6148128,
+        607753805,
+        6147586
+      ],
+      "coordinates": [
+        [
+          -117.22285,
+          47.68194
+        ],
+        [
+          -117.19454,
+          47.67141
+        ],
+        [
+          -117.18399,
+          47.67001
+        ],
+        [
+          -117.15292,
+          47.67704
+        ],
+        [
+          -117.105,
+          47.6845
+        ],
+        [
+          -117.0715,
+          47.689
+        ],
+        [
+          -117.05788,
+          47.69346
+        ]
+      ],
+      "order": 63
+    },
+    {
+      "id": "mackenzie-zephyr-split-creek-loop",
+      "name": "MacKenzie Free Bypass, Zephyr Shoreline & Split Creek Loop (3.6 Mi)",
+      "zone": "Liberty Lake Regional Park",
+      "trailhead_id": "liberty-lake-regional",
+      "hero": true,
+      "surface": "Forest singletrack, wetland shoreline boardwalk & cedar creek footbridges",
+      "insider_tip": "Skip the $10 May–Sep Zephyr fee (Discover Pass NOT valid) year-round via free S Idaho Rd or 110-ac MacKenzie Natural Area! Split Creek Loop (3.6 mi / 508 ft) freezes icy on footbridges Nov–Mar (pack microspikes). Liberty Lake ORV Park (340 ac) reopened Oct 16, 2026.",
+      "description": "Links the free year-round MacKenzie Natural Area (110 ac) south along Zephyr Shoreline Connector into the mossy, western-red-cedar Split Creek canyon loop above Liberty Lake.",
+      "rawWaypoints": [
+        {
+          "id": "mk-start",
+          "label": "MacKenzie Natural Area / S Idaho Rd Free TH (No Pass Needed)",
+          "shortLabel": "MacKenzie Free",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Always free year-round even when Zephyr gates charge $10 (May–Sep) or lock (Sep 27+)"
+        },
+        {
+          "id": "mk-zephyr",
+          "label": "Zephyr Shoreline Connector Bench",
+          "shortLabel": "Zephyr Bench",
+          "kind": "view",
+          "ratio": 0.45,
+          "detail": "Elevated eastern shoreline views across Liberty Lake"
+        },
+        {
+          "id": "mk-split",
+          "label": "Split Creek Mossy Canyon & Cedar Bridges (+508 ft)",
+          "shortLabel": "Split Creek",
+          "kind": "water",
+          "ratio": 0.82,
+          "detail": "84% forest shade; bridges frost over Nov–Mar"
+        }
+      ],
+      "osmWayIds": [
+        1300579652,
+        1278696127,
+        1301596923,
+        1278696128,
+        453954717,
+        351503229
+      ],
+      "coordinates": [
+        [
+          -117.06686,
+          47.64935
+        ],
+        [
+          -117.06046,
+          47.64064
+        ],
+        [
+          -117.05584,
+          47.63084
+        ],
+        [
+          -117.05848,
+          47.63085
+        ],
+        [
+          -117.05526,
+          47.62305
+        ],
+        [
+          -117.06131,
+          47.62672
+        ]
+      ],
+      "order": 64
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Appleway Trail Valley Greenway",
+        "subtitle": "5.8 mi ($9.0M) - Class 1 & 2 E-Bikes OK - Restrooms Oct 16-Apr 14 Shut",
+        "kind": "trailhead"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2618,
+          47.6562
+        ]
+      },
+      "order": 22
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Mirabeau Point & Centennial East",
+        "subtitle": "55.51 ac Free TH (Zero Discover Pass) - Class 1 & 3 OK",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2228,
+          47.6819
+        ]
+      },
+      "order": 23
+    }
+  ],
+  "zoneClassification": {
+    "rules": [
+      {
+        "priority": 80,
+        "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+        "trailhead_id": "saltese-uplands-morrow",
+        "minLat": 47.632,
+        "maxLat": 47.66,
+        "minLng": -117.18,
+        "maxLng": -117.138
+      },
+      {
+        "priority": 100,
+        "zone": "Spokane Valley — Appleway Greenway & Municipal Parks",
+        "trailhead_id": "appleway-trail-spokane-valley",
+        "anyOf": [
+          {
+            "nameIncludes": [
+              "appleway"
+            ]
+          },
+          {
+            "minLat": 47.651,
+            "maxLat": 47.662,
+            "minLng": -117.282,
+            "maxLng": -117.13
+          }
+        ]
+      },
+      {
+        "priority": 110,
+        "zone": "Spokane Valley & Liberty Lake — Centennial River Corridor",
+        "trailhead_id": "mirabeau-centennial-valley-east",
+        "anyOf": [
+          {
+            "nameIncludes": [
+              "mirabeau"
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "nameIncludes": [
+                  "centennial"
+                ]
+              },
+              {
+                "minLng": -117.26,
+                "maxLng": -117.045
+              }
+            ]
+          },
+          {
+            "minLat": 47.672,
+            "maxLat": 47.698,
+            "minLng": -117.26,
+            "maxLng": -117.055
+          }
+        ]
+      },
+      {
+        "priority": 340,
+        "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+        "trailhead_id": "saltese-uplands-morrow",
+        "anyOf": [
+          {
+            "minLat": 47.615,
+            "maxLat": 47.655,
+            "minLng": -117.145,
+            "maxLng": -117.095
+          },
+          {
+            "minLat": 47.6,
+            "maxLat": 47.62,
+            "minLng": -117.225,
+            "maxLng": -117.195
+          }
+        ]
+      },
+      {
+        "priority": 440,
+        "zone": "Liberty Lake Regional Park",
+        "trailhead_id": "liberty-lake-regional",
+        "minLat": 47.59,
+        "maxLat": 47.67,
+        "minLng": -117.17
+      }
+    ]
+  }
+}

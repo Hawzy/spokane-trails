@@ -1,0 +1,1487 @@
+{
+  "MONTH_LABELS": [
+    "Jan",
+    "Feb",
+    "Mar",
+    "Apr",
+    "May",
+    "Jun",
+    "Jul",
+    "Aug",
+    "Sep",
+    "Oct",
+    "Nov",
+    "Dec"
+  ],
+  "COUNTY_SEASON_NOTE_2026": "County Season Note: Spokane County summer park restroom and gate services ended Sept 27, 2026 until Spring 2027.",
+  "CROSS_CORRIDOR_KPIS": [
+    {
+      "id": "kpi-trail-cda",
+      "value": "73.2 mi",
+      "label": "Trail of the Coeur d'Alenes",
+      "sublabel": "Paved rail-trail (Plummer Mi 0 across 3,100-ft Chatcolet trestle to Harrison Mi 15.3 & Mullan)"
+    },
+    {
+      "id": "kpi-nict",
+      "value": "68+ mi",
+      "label": "Centennial & Valley Greenways",
+      "sublabel": "23.0-mi North ID + 40-mi WA Centennial (free Valley THs) + 5.8-mi Appleway + 1.73-mi Millwood"
+    },
+    {
+      "id": "kpi-max-climb",
+      "value": "2,600 ft",
+      "label": "Max Single-Hike Climb",
+      "sublabel": "Mica Peak Traverse (2,600 ft); Liberty Lk Cedar Falls (1,248 ft) & Mt. Spokane Kit Carson (1,246 ft)"
+    },
+    {
+      "id": "kpi-mica-block",
+      "value": "38 THs / 419",
+      "label": "8 Radial South Hill Sectors",
+      "sublabel": "57th & Regal Hub: 13,919-ac Mt. Spokane, 5,000+-ac Mica–Liberty Block & South Hill/Valley parks"
+    }
+  ],
+  "PRE_TRIP_CHECKLIST_2026": [
+    {
+      "id": "check-winterization",
+      "title": "1. Expect Self-Sufficiency After Sept 27 / Oct 6 / Nov 9",
+      "detail": "Spokane County flush restrooms & seasonal gates closed Sept 27, 2026; Browns Park restrooms Apr 15–Oct 15; BLM winterized Mica Bay (#02) & Blackwell Island (#07) Oct 6, 2026; Post Falls closed Q’emiln boat launch Nov 9, 2026 (Q’emiln parking free thru Memorial Day)."
+    },
+    {
+      "id": "check-hunt-logging",
+      "title": "2. Autumn Blaze Orange & Mica Logging Bypass",
+      "detail": "Carry hydration (zero water on Mica ridges), wear blaze orange Oct 15–Dec 15 during WDFW reservation hunts on WA Mica Peak (avoid A Cart before the Horse), and use Saltese Ridge bypass if lower California Creek DNR signs indicate active logging."
+    },
+    {
+      "id": "check-dogs",
+      "title": "3. Match Dog Rules to the Right Trailhead",
+      "detail": "With a dog at Post Falls Community Forest, skip no-dog Q’emiln Park (12201 W Parkway Dr) and start at free upper Riverview Dr (16093 W Riverview Dr). Dedicated fenced off-leash runs: 3-ac Laughing Dog Park (Gateway), 2.60-ac Corbin Dog Park (PF), McEuen Park (Tubbs base)."
+    },
+    {
+      "id": "check-traction-mud",
+      "title": "4. Winter Traction & Shoulder-Season Mud Etiquette",
+      "detail": "North-facing granite ledges at Tubbs Hill, Q’emiln, Rocks of Sharon & Dishman Hills (Camp Caro) glaze with ice Nov–Mar—carry microspikes. Pivot to paved NICT/Trail of CdAs/Browns Park or gravel Saltese Flats Graham Pond (4.5 mi) during wet thaw months."
+    }
+  ],
+  "CROSS_BORDER_COMPARISON_ROWS": [
+    {
+      "id": "cb-ebikes",
+      "category": "E-Bike Classes",
+      "washingtonPolicy": "Spokane County Conservation Areas allow Class 1 (<=20 mph) & Class 3 (<=28 mph) pedal-assist where bikes are permitted; Class 2 throttle prohibited (*Trailforks notes e-bikes banned at Saltese Uplands*).",
+      "idahoPolicy": "Idaho State Parks, Trail of the Coeur d’Alenes, NICT, Prairie (4.0–5.4 mi) & Karen Streeter (2.5 mi) allow Class 1 & Class 2 (15 mph city limit); strictly NO bikes/e-bikes on Tubbs Hill, Cougar Bay & Heyburn Indian Cliffs/Cedar Loop.",
+      "practicalTakeaway": "Crossing WA/ID State Line at Gateway Regional Park reverses Class 2 vs. Class 3 throttle/speed permissions."
+    },
+    {
+      "id": "cb-fees",
+      "category": "Entrance Fees & Passes",
+      "washingtonPolicy": "$0 Free / No WA Discover Pass across all Spokane County Conservation Areas (Gateway, Mica Peak WA, Stevens Cr, Iller Cr, Glenrose, Saltese, Slavin), Camp Caro, High Drive & Valleyford (May 1–Sep 30). Only Liberty Lake Zephyr lot charges $10/day ($70/yr) mid-May–Sep.",
+      "idahoPolicy": "Free at Cougar Bay BLM, Tubbs Hill trails, Signal Pt / Blossom IDL, Plummer TH & Post Falls upper Riverview Dr. Fees: Heyburn SP $7/day MVEF ($10/yr ID Passport / $80/yr non-res — NOT $14); Q’emiln $6 PF / $10 non-res (May–Labor Day); Blackwell $12/day; Mica Bay $5/day.",
+      "practicalTakeaway": "Off-season Q’emiln (Labor Day–Mem Day) and BLM walk-ins save daily fees; WA County lots need zero Discover Pass."
+    },
+    {
+      "id": "cb-dogs",
+      "category": "Dog Rules & Off-Leash Parks",
+      "washingtonPolicy": "Physical leash mandatory across Spokane County parks, Dishman Hills (Camp Caro/Iller/Stevens), Browns & Morningside. Off-leash fenced run inside 50+7 ac Gateway Regional Park (3-ac Patricia Simonet Laughing Dog Park).",
+      "idahoPolicy": "6-ft max leash in Heyburn SP & Trail of the CdAs; mandatory leash at Tubbs Hill & Cougar Bay. CRITICAL SPLIT: NO DOGS inside Q’emiln Park (12201 W Parkway Dr) — start at 16093 W Riverview Dr w/ leashed dogs. Off-leash parks: McEuen Park & 2.60-ac Corbin Dog Park.",
+      "practicalTakeaway": "Never park at Q’emiln lot with a dog; use upper Riverview Dr TH or stop at Laughing Dog / Corbin / McEuen."
+    },
+    {
+      "id": "cb-iep",
+      "category": "Inland Empire Paper (IEP)",
+      "washingtonPolicy": "WA Mica Peak Conservation Area non-motorized walk-in, bike & horse travel from 20002 E Belmont Rd is explicitly IEP permit-exempt (vehicle Starr Rd gate remains locked).",
+      "idahoPolicy": "Idaho IEP Bozard Creek–Mica tract (Weller Rd off W Elder Rd — \"Closed\" gate) REQUIRES a paid IEP access permit ($4/day foot/bike, $18/day vehicle, $55/yr indiv., $86/yr family + tax) + seasonal fire closures.",
+      "practicalTakeaway": "Hiking Signal Point Rd (IDL/mixed) or WA Belmont Rd stays $0 free; avoid gated IEP Weller Rd without an active IEP permit."
+    }
+  ],
+  "OPERATIONAL_CONDITIONS_2026": [
+    {
+      "id": "no-discover-pass",
+      "badge": "$0 Free Entry",
+      "tone": "emerald",
+      "title": "Zero Discover Pass or Parking Fees Across FSD #358 & Dishman",
+      "detail": "No Washington State Discover Pass or parking fee is required at any trailhead inside Freeman School District #358, Dishman Hills units, or South Hill city/county parks. Fees apply only mid-May through September at Liberty Lake Regional Park’s main Zephyr Road lot ($10/day, $70/yr)."
+    },
+    {
+      "id": "seasonal-gates",
+      "badge": "Seasonal Gates",
+      "tone": "amber",
+      "title": "Valleyford Park, County Restrooms & Wilson Gate Restrictions",
+      "detail": "Valleyford Community Park (managed by FSD #358, 509-291-3695) opens strictly May 1 – September 30 and locks Oct 1 – Apr 30. Spokane County Parks closed all park restrooms and seasonal gates Sept 27, 2026 until Spring 2027 (and removed trash cans). DHC’s Wilson Conservation Area gate opens seasonally Mon–Thu 9:00 a.m.–3:00 p.m. + Tue guided hikes; call 509-598-0003 (ed@dishmanhills.org)."
+    },
+    {
+      "id": "mica-logging-hunt",
+      "badge": "DNR Alert + Hunt",
+      "tone": "rose",
+      "title": "Mica Peak DNR Logging Closure & Oct 15 – Dec 15 Reservation Hunt",
+      "detail": "A County & WTA alert posted Jan 23, 2026 closed the WA DNR lower section of California Creek Trail \"until further notice\" for active timber harvest (projected July reopening, still listed on County/WTA alert feeds in fall 2026)—use Saltese Ridge Trail when signage is posted. WDFW Reservation Deer & Turkey Hunt runs Oct 15 – Dec 15 outside the 5-acre Belmont lot; wear blaze orange."
+    },
+    {
+      "id": "county-rules-ebikes",
+      "badge": "WA & ID Rules",
+      "tone": "sky",
+      "title": "Cross-Border E-Bike Shift, Leash Rule & Burn Ban (Jun 26, 2026)",
+      "detail": "WA Spokane County allows Class 1 & 3 pedal-assist where bikes are allowed (*Trailforks lists Saltese Uplands e-bike prohibited*) and bans Class 2 throttle. Idaho NICT (15 mph limit) & Trail of CdAs allow Class 1 & 2. Unincorporated Spokane County burn & charcoal BBQ ban ordered June 26, 2026; WA Mica Peak non-motorized entry is IEP permit-exempt (Idaho Weller Rd Bozard Creek IEP requires $4/day–$86/yr permit)."
+    },
+    {
+      "id": "idaho-2026-winterization",
+      "badge": "ID 2026 Dates",
+      "tone": "amber",
+      "title": "BLM Winterization (Oct 6) & Post Falls Late-2026 Updates",
+      "detail": "In North Idaho: Post Falls opened Black Bay Park’s new boardwalk (1200 E 3rd Ave) July 28, 2026 and reopened Falls Park’s fishing pond Oct 21, 2026. BLM winterized Mica Bay Boater Park (Site #02) & Blackwell Island (Site #07) Oct 6, 2026. Post Falls closed Q’emiln boat launch Nov 9, 2026 (Q’emiln parking is FREE Labor Day–Memorial Day; NO DOGS inside Q’emiln Park — use 16093 W Riverview Dr with dogs)."
+    },
+    {
+      "id": "temple-private-check",
+      "badge": "Corridor 2 Check",
+      "tone": "rose",
+      "title": "Spokane Temple Non-Trails & Strict No-Bike Sanctuaries",
+      "detail": "Near Spokane WA Temple (13710 E 40th Ave), use Browns Park (3101 S Pines, restrooms Apr 15–Oct 15). Two green parcels nearby have NO public trails in 2026: undeveloped 17.7-ac Ponderosa Parcel (E 44th & Bates, $8.505M May 2026 plan unfunded) and private ~99–100-ac former Painted Hills Golf Course (4403 S Dishman-Mica, approved Mar 2024 for 584-unit PRD). Strictly NO bikes/e-bikes: Tubbs Hill, Cougar Bay BLM, Heyburn Indian Cliffs & Dishman Hills Camp Caro (625 S Sargent Rd)."
+    },
+    {
+      "id": "fish-lake-centennial-2026-2027",
+      "badge": "2026–27 Gap Link",
+      "tone": "sky",
+      "title": "Fish Lake–Centennial Phases 1–2 ($4.87M) & South BNSF/UP Gap",
+      "detail": "Fish Lake–Centennial Connection Phase 1 (#2023106: Gov Way 5th Ave–Milton Circle + lighted Thorpe Rd BNSF tunnel) runs Sep 2026–Feb 2027; Phase 2 (#2023107: High Bridge Park–Sandifur Bridge) follows Apr–Jun 2027 ($4.87M total). At the south end past Scribner Rd (7.6 mi) and Queen Lucas RR fence (~9.5–9.7 mi), $6M BNSF/UP rail bridges remain unfunded across the 1.5–2.5-mi gap — use the ~2.0-mi Cheney-Spokane Rd shoulder detour to Fish Lake Regional Park."
+    },
+    {
+      "id": "city-golf-fishlake-2026",
+      "badge": "Jan / Oct 2026 Shifts",
+      "tone": "rose",
+      "title": "Jan 2026 City Golf Winter Closure & Oct 19–23 Fish Lake Treatment",
+      "detail": "Effective Jan 2026, City of Spokane ended Nordic ski grooming at Indian Canyon and CLOSED all City golf courses (including 187.07-ac Creek at Qualchan & Indian Canyon) to winter XC skiing, snowshoeing, fat-biking & sledding; County 194-ac Latah Creek Golf Course (2210 E Hangman Valley Rd) is also closed over winter until March. WDFW scheduled aquatic fishery treatment at Fish Lake (14314 S Myers Park Rd) Oct 19–23, 2026."
+    },
+    {
+      "id": "west-land-pass-2026",
+      "badge": "2026 Land & Pass",
+      "tone": "amber",
+      "title": "WA Discover Pass $45, Thorpe 190-ac Transfer & Free Turnbull/BLM",
+      "detail": "WA Discover Pass increased to $45/yr (+$5 fee) / $10/day (+$1.50 fee) eff. Oct 1, 2025 (walk/bike-in free); required at State CPT lots & WDFW boat launches (Badger 217 ac / Williams 319 ac), NOT at Fish Lake County Park, USFWS Turnbull ($0 free, $3 fee eliminated), Medical Lake ($2.6M+ early-2026 Waterfront Park grants), or BLM Fishtrap THs. WA BNR approved 190-ac Thorpe Natural Area Trust Land Transfer (~$30M FY27–29 request after 2024 exchange canceled summer 2025)."
+    },
+    {
+      "id": "south-hill-i90-capital-2026",
+      "badge": "2026–30 I-90 & Valley",
+      "tone": "sky",
+      "title": "South Hill Parks, $8.0M I-90 Land Bridge & Valley E-Bike Split",
+      "detail": "City of Spokane Appendix A verified acreages: Manito (85.00 ac), Lincoln (57.92 ac), Liberty (32.40 ac; $8.0M Liberty Park I-90 Land Bridge + $8.198M Pacific Ave Greenway Ph 1–2), Comstock (26.05 ac), Underhill (19.29 ac), Edwidge Woldson (12.60 ac; 0.5-mi Tiger Trail + funded Cliff-to-7th link), Cannon Hill (10.88 ac official vs. 29-ac myth), Cliff (5.64 ac / 2,331 ft), South Hill Dog Park (1.80 ac, E 63rd & S Regal). In Spokane Valley ($9.0M 5.8-mi Appleway + $6.727M 1.73-mi Millwood Trail), parks run 6am–7pm winter / 6am–9pm summer, restrooms close Oct 16–Apr 14, Appleway allows Class 1 & 2 e-bikes (Class 3 barred), and fenced Discovery Playground bans dogs (SVMC 6.05.070)."
+    },
+    {
+      "id": "saltese-liberty-orv-2026",
+      "badge": "Nov 2026 & Bypasses",
+      "tone": "emerald",
+      "title": "Saltese DMLC Winter Hours, Free MacKenzie Bypass & ORV Reopening",
+      "detail": "WA Centennial Trail East lots (Maringo, Islands, 55.51-ac Mirabeau Point, Myrtle, Barker, Harvard Rd) are FREE (ZERO Discover Pass; Class 1 & 3 e-bikes OK, OPDMDs <=15 mph / 5 mph w/in 30 ft). Saltese Uplands (606.47 ac / 2,634-ft Carlson Hill) & Flats sit over 7,700-yr Mazama ash beneath 1.9 m peat; DMLC winter hours eff. Nov 1, 2026 are Sat–Sun 10am–4pm only. Skip Liberty Lake’s $10/day Zephyr gate (closes Sep 27) via free year-round Idaho Rd / 110-ac MacKenzie TH; 340-ac Liberty Lake ORV Park reopened Oct 16, 2026; Mt. Spokane spans 13,919 ac (largest WA State Park, 5,883 ft; winter IEP Nordic trails permit-exempt)."
+    }
+  ],
+  "SEASONAL_ACCESS_CALENDAR": [
+    {
+      "id": "valleyford-park",
+      "name": "Valleyford Community Park (FSD #358)",
+      "subtitle": "Open May 1–Sep 30 • Gate locked Oct–Apr",
+      "trailheadId": "valleyford-freeman-palouse",
+      "trailId": "valleyford-california-creek-path",
+      "months": [
+        {
+          "status": "closed",
+          "code": "GATE",
+          "detail": "Gate locked Oct 1 – Apr 30 (Freeman School District #358 off-season)."
+        },
+        {
+          "status": "closed",
+          "code": "GATE",
+          "detail": "Gate locked Oct 1 – Apr 30 (Freeman School District #358 off-season)."
+        },
+        {
+          "status": "closed",
+          "code": "GATE",
+          "detail": "Gate locked Oct 1 – Apr 30 (Freeman School District #358 off-season)."
+        },
+        {
+          "status": "closed",
+          "code": "GATE",
+          "detail": "Gate locked Oct 1 – Apr 30; reopens May 1."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open May 1 – Sep 30, dawn to dusk (free 15 stalls, restrooms, creek path)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open May 1 – Sep 30, dawn to dusk."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open May 1 – Sep 30, dawn to dusk."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open May 1 – Sep 30, dawn to dusk."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open through Sept 30 before Oct 1 winter gate lock."
+        },
+        {
+          "status": "closed",
+          "code": "GATE",
+          "detail": "Gate locked Oct 1 – Apr 30."
+        },
+        {
+          "status": "closed",
+          "code": "GATE",
+          "detail": "Gate locked Oct 1 – Apr 30."
+        },
+        {
+          "status": "closed",
+          "code": "GATE",
+          "detail": "Gate locked Oct 1 – Apr 30."
+        }
+      ]
+    },
+    {
+      "id": "mica-saltese-upper",
+      "name": "Mica Peak – Saltese Ridge & Upper Trails",
+      "subtitle": "Belmont Rd plowed • Hunt Oct 15–Dec 15",
+      "trailheadId": "mica-peak-belmont",
+      "trailId": "mica-peak-california-saltese-loop",
+      "months": [
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open for snowshoeing & XC ski; Belmont Rd plowed & sanded in winter (no webcam)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open winter recreation; stay clear of FAA dome compound at 5,209 ft."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open; Saltese Ridge bypasses lower DNR timber harvest."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open; watch for muddy spring thaw ruts on logging road approaches."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open; Saltese Ridge wildflowers bloom (avoid Silicate Slide hikers — bike-only DH)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open across 1,794 County acres & 5,000+ ac contiguous block (burn ban June 26, 2026)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open summer alpine crest to Windy Point (4,800–5,100 ft)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open; zero water on mountain — carry all hydration."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open; larch & aspen start turning gold in late September."
+        },
+        {
+          "status": "restricted",
+          "code": "HUNT",
+          "detail": "WDFW Hunt by Reservation begins Oct 15–Dec 15; wear blaze orange."
+        },
+        {
+          "status": "restricted",
+          "code": "HUNT",
+          "detail": "WDFW Hunt by Reservation (deer/turkey) active; avoid A Cart before the Horse."
+        },
+        {
+          "status": "restricted",
+          "code": "HUNT",
+          "detail": "WDFW Hunt by Reservation runs through Dec 15; plowed winter lot afterward."
+        }
+      ]
+    },
+    {
+      "id": "mica-lower-ca-creek",
+      "name": "Mica Peak – Lower California Creek (DNR)",
+      "subtitle": "Closed Jan 23–Jul 2026 (DNR harvest)",
+      "trailheadId": "mica-peak-belmont",
+      "trailId": "mica-peak-california-saltese-loop",
+      "months": [
+        {
+          "status": "closed",
+          "code": "DNR",
+          "detail": "Closed Jan 23, 2026 for active DNR timber harvest; use Saltese Ridge bypass."
+        },
+        {
+          "status": "closed",
+          "code": "DNR",
+          "detail": "Closed for active DNR timber harvest; use Saltese Ridge bypass."
+        },
+        {
+          "status": "closed",
+          "code": "DNR",
+          "detail": "Closed for active DNR timber harvest; use Saltese Ridge bypass."
+        },
+        {
+          "status": "closed",
+          "code": "DNR",
+          "detail": "Closed for active DNR timber harvest; use Saltese Ridge bypass."
+        },
+        {
+          "status": "closed",
+          "code": "DNR",
+          "detail": "Closed for active DNR timber harvest until expected July 2026 reopening; use Saltese Ridge bypass."
+        },
+        {
+          "status": "closed",
+          "code": "DNR",
+          "detail": "Closed for active DNR timber harvest; verify County/WTA signage before entering."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Projected July reopening (verify County & WTA alert feeds in fall 2026)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open once logging gates clear (verify trailhead DNR signage)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open once logging gates clear (verify County/WTA alert feed)."
+        },
+        {
+          "status": "restricted",
+          "code": "HUNT",
+          "detail": "Oct 15–Dec 15 reservation hunt & adjacent state hunt seasons; check DNR logging notices."
+        },
+        {
+          "status": "restricted",
+          "code": "HUNT",
+          "detail": "Hunt season active; verify DNR logging closure status on County/WTA feeds."
+        },
+        {
+          "status": "restricted",
+          "code": "HUNT",
+          "detail": "Hunt season through Dec 15; verify DNR logging closure status."
+        }
+      ]
+    },
+    {
+      "id": "wilson-conservation",
+      "name": "Wilson Conservation Area (DHC)",
+      "subtitle": "Mon–Thu 9am–3pm seasonal • Call DHC",
+      "trailheadId": "wilson-conservation-dhc",
+      "trailId": "wilson-conservation-overview-loop",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "CALL",
+          "detail": "Call DHC (509-598-0003 / ed@dishmanhills.org) for winter gate hours."
+        },
+        {
+          "status": "restricted",
+          "code": "CALL",
+          "detail": "Call DHC (509-598-0003) before driving to Willow Springs Rd gate."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m. + Tue guided hikes; call to verify."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m. + Tue guided hikes."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m.; peak songbird migration."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m."
+        },
+        {
+          "status": "restricted",
+          "code": "M-TH",
+          "detail": "Seasonal gate Mon–Thu 9:00 a.m.–3:00 p.m.; call 509-598-0003 for late-fall shifts."
+        },
+        {
+          "status": "restricted",
+          "code": "CALL",
+          "detail": "Call DHC (509-598-0003) to verify winter/seasonal gate schedule."
+        },
+        {
+          "status": "restricted",
+          "code": "CALL",
+          "detail": "Call DHC (509-598-0003) to verify winter/seasonal gate schedule."
+        }
+      ]
+    },
+    {
+      "id": "iller-stevens-glenrose",
+      "name": "Iller Creek, Rocks of Sharon & Glenrose",
+      "subtitle": "Trails open all year • Restrooms end Sep 27",
+      "trailheadId": "dishman-hills-iller-creek",
+      "trailId": "stevens-creek-rocks-of-sharon",
+      "months": [
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; seasonal restrooms locked. Live webcams at Iller, Stevens, Glenrose."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; check trailhead webcams for ice/snowpack."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; trillium & early wildflowers emerge along Iller Creek."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; Glenrose 2025 wildfire fuels work complete, all trails open."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; peak balsamroot on West Ridge & Rocks of Sharon."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; aggressive biting flies on sunny Iller breaks in late spring."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; free dawn–dusk access, zero Discover Pass required."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; dry basalt & granite exposures."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open until Sep 27 county restroom/gate seasonal shutdown."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails remain open all year; County summer restrooms closed Sep 27–Spring 2027."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; carry traction on shaded granite/basalt stairs."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Trails open all year; inspect lot snow depth on Spokane County trailhead webcams."
+        }
+      ]
+    },
+    {
+      "id": "slavin-conservation",
+      "name": "James T. Slavin Conservation Area",
+      "subtitle": "Spring thaw horse ban (Mar–May)",
+      "trailheadId": "slavin-conservation-area",
+      "trailId": "slavin-conservation-figure-eight",
+      "months": [
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open for winter hiking, XC skiing & birding; webcam at Keeney Rd lot."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open winter preserve in Liberty SD #362; lake views across 628 acres."
+        },
+        {
+          "status": "restricted",
+          "code": "HORSE",
+          "detail": "Seasonal spring thaw equestrian restriction typically active Mar–May; hike OK."
+        },
+        {
+          "status": "restricted",
+          "code": "HORSE",
+          "detail": "Seasonal spring thaw equestrian restriction; muddy clay around 5-acre lake."
+        },
+        {
+          "status": "restricted",
+          "code": "HORSE",
+          "detail": "Spring thaw equestrian restriction continues; check County horse-ban alert lift."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open for hiking, equestrian & 121-species birding; check TH signage regarding MTB."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open daily dawn–dusk; free parking at 12806/12900 S Keeney Rd."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open; open meadows around Quail & Goldeneye Loops."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open; County summer restrooms close Sep 27."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open autumn meadow walk (no trash cans on site; pack-in pack-out)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open late autumn; check Keeney Rd webcam before driving."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Open winter preserve; XC ski & birding around wetlands."
+        }
+      ]
+    },
+    {
+      "id": "liberty-lake-main",
+      "name": "Liberty Lake Regional Park (Main Lot)",
+      "subtitle": "$10 Zephyr fee mid-May–Sep • Idaho Rd free",
+      "trailheadId": "liberty-lake-regional",
+      "trailId": "liberty-lake-cedar-falls-loop",
+      "months": [
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Off-season free parking at 3707 S Zephyr Rd & free Idaho Rd TH (webcam)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Off-season free entry; winter trail access toward Cedar Grove & Split Creek."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Off-season free entry until mid-May vehicle fee window."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Off-season free entry before mid-May gate fee begins."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "$10/day ($70/yr) vehicle fee mid-May–Sep at Zephyr lot; Idaho Rd & MacKenzie free."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "$10/day ($70/yr) fee at main Zephyr lot; free online permit req. for Hughes Cabin."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "$10/day ($70/yr) fee at Zephyr lot; Idaho Rd TH free year-round w/ webcam."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "$10/day ($70/yr) fee at Zephyr lot; Cedar Grove old-growth shade stay cool."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "$10/day ($70/yr) through Sep; County restrooms/seasonal gate close Sep 27."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Off-season free entry resumes Oct; autumn cedar & larch foliage."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Off-season free entry at both Zephyr Rd & Idaho Rd lots."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Off-season free entry; winter snowshoe & BC ski toward Mica Peak crest."
+        }
+      ]
+    },
+    {
+      "id": "post-falls-qemiln-vs-riverview",
+      "name": "Post Falls Community Forest (Q'emiln vs. Riverview Dr)",
+      "subtitle": "Riverview: Free + Dogs OK • Q'emiln: No Dogs / Launch Closed Nov 9",
+      "trailheadId": "post-falls-community-forest",
+      "trailId": "post-falls-forest-yellow-red-loop",
+      "months": [
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Q’emiln parking FREE off-season (dogs STILL banned in Q’emiln; use 16093 W Riverview Dr)."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Q’emiln FREE off-season; Riverview Dr always free & dog-friendly."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Free parking thru Apr 30; granite bluff sun warms south exposures."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Free parking thru Apr 30; Treaty Rock & NICT dry early."
+        },
+        {
+          "status": "restricted",
+          "code": "$6/$10",
+          "detail": "Q’emiln fee ($6 PF / $10 non-res) wknds May 1–Mem Day, daily Memorial Day+. Riverview FREE."
+        },
+        {
+          "status": "restricted",
+          "code": "$6/$10",
+          "detail": "Q’emiln daily parking fee thru Labor Day; NO DOGS inside Q’emiln Park."
+        },
+        {
+          "status": "restricted",
+          "code": "$6/$10",
+          "detail": "Daily parking fee; new Black Bay boardwalk opened July 28, 2026."
+        },
+        {
+          "status": "restricted",
+          "code": "$6/$10",
+          "detail": "Daily parking fee thru Labor Day; Yellow+Red rim loop dry & shaded."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Q’emiln parking turns FREE after Labor Day; no dogs rule remains year-round."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Free off-season parking; Falls Park reconstructed pond reopened Oct 21, 2026."
+        },
+        {
+          "status": "restricted",
+          "code": "BOAT",
+          "detail": "Q’emiln boat launch closed for season Nov 9, 2026; Forest & NICT remain open."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Q’emiln FREE off-season; bring traction for icy gorge crag stairs."
+        }
+      ]
+    },
+    {
+      "id": "blm-blackwell-mica-bay",
+      "name": "BLM Blackwell Island (#07) & Mica Bay Boater (#02)",
+      "subtitle": "Winterized Oct 6, 2026 • Cougar Bay BLM Free All Year",
+      "trailheadId": "cougar-bay-blackwell-cda",
+      "trailId": "cougar-bay-pointner-loop",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "WINT",
+          "detail": "BLM fee sites winterized Oct 6–May; Cougar Bay Preserve open year-round (icy/muddy)."
+        },
+        {
+          "status": "restricted",
+          "code": "WINT",
+          "detail": "Winterized docks/restrooms; walk-in allowed past Mica Bay gate; no Cougar Bay bikes."
+        },
+        {
+          "status": "restricted",
+          "code": "WINT",
+          "detail": "Winterized; Cougar Bay waterfowl nesting (mandatory dog leash)."
+        },
+        {
+          "status": "restricted",
+          "code": "WINT",
+          "detail": "Early spring waterfowl viewing along Cougar Bay & Blackwell sloughs."
+        },
+        {
+          "status": "restricted",
+          "code": "$12/$5",
+          "detail": "BLM fee season opens late May ($12/day Blackwell, $5/day Mica Bay); Cougar Bay $0."
+        },
+        {
+          "status": "restricted",
+          "code": "$12/$5",
+          "detail": "Blackwell 0.25-mi ADA boardwalk ($12/day, $80 season) & Mica Bay ($5/day) open."
+        },
+        {
+          "status": "restricted",
+          "code": "$12/$5",
+          "detail": "Peak lakefront season; zero overland trail south of Mica Bay for 16 miles."
+        },
+        {
+          "status": "restricted",
+          "code": "$12/$5",
+          "detail": "Warm summer lake outlet swimming; Cougar Bay lot holds ~10 cars (no restrooms)."
+        },
+        {
+          "status": "restricted",
+          "code": "$12/$5",
+          "detail": "Fee season runs into late Sept / Oct before Oct 6 winterization."
+        },
+        {
+          "status": "restricted",
+          "code": "WINT",
+          "detail": "BLM winterized Mica Bay (Site #02) & Blackwell Island (Site #07) Oct 6, 2026."
+        },
+        {
+          "status": "restricted",
+          "code": "WINT",
+          "detail": "Winterized Thru Spring; Cougar Bay foot trail open free."
+        },
+        {
+          "status": "restricted",
+          "code": "WINT",
+          "detail": "Winterized; bald eagle migration peaks around Lake CdA outlet."
+        }
+      ]
+    },
+    {
+      "id": "heyburn-sp-trail-cda",
+      "name": "Heyburn SP ($7 MVEF) & Trail of the CdAs (73.2 mi)",
+      "subtitle": "Open year-round • Indian Cliffs No Bikes • 6-ft Leash",
+      "trailheadId": "heyburn-chatcolet-plummer",
+      "trailId": "trail-of-the-coeur-dalenes-chatcolet",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open year-round; $7/day MVEF at Heyburn ($0 Plummer rail-trail TH); snow/ice on trestle."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open year-round; Chatcolet Visitor Center off-season Mon–Fri 9am–4pm."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; paved Trail of CdAs melts out earliest from Plummer to Chatcolet."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; waterfowl return to Benewah & Chatcolet marshes along 3,100-ft bridge."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; Indian Cliffs & Cedar Loop strictly HIKE-ONLY (no bikes; 6-ft leash)."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; $7/day MVEF ($10/yr ID Passport; NOT $14); Sun Up/Mowry are water-only."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; Class 1 & 2 e-bikes OK on Trail of CdAs & Shoeffler/White Tail routes."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; 8,076 ac oldest PNW state park (est. 1908)."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; quiet autumn rides across 15.3-mi Plummer–Harrison segment."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; golden western larch & cottonwoods at Chatcolet trestle."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open; bring layers for chilly Benewah Valley breezes."
+        },
+        {
+          "status": "restricted",
+          "code": "$7",
+          "detail": "Open year-round; $7/day MVEF at Heyburn SP (Plummer Mile 0 lot free)."
+        }
+      ]
+    },
+    {
+      "id": "browns-park-temple-sr27",
+      "name": "Spokane Valley Browns Park (3101 S Pines Rd)",
+      "subtitle": "Restrooms Apr 15–Oct 15 • Nearest Temple Loop (81 Spaces)",
+      "trailheadId": "spokane-temple-browns-pines",
+      "trailId": "spokane-temple-browns-park-loop",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "NO-RR",
+          "detail": "Lighted walking loop open; restrooms locked Oct 16–Apr 14 (0.9 mi NNW of Temple)."
+        },
+        {
+          "status": "restricted",
+          "code": "NO-RR",
+          "detail": "Lighted loop open; restrooms closed. Painted Hills/E 44th Bates have NO trails."
+        },
+        {
+          "status": "restricted",
+          "code": "NO-RR",
+          "detail": "Lighted loop open; restrooms unlock Apr 15."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Restrooms open Apr 15–Oct 15; 81 paved stalls at 3101 S Pines Rd."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Full park season + Memorial Day–Labor Day splash pad near Horizon MS track."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Full season dawn–dusk; access south down SR 27 to Mica Peak & Freeman."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Full season + lighted evening walking loop."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Full season; Camp Caro Hikers-Only (625 S Sargent Rd) is 2.5–3 mi NW."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Restrooms open; splash pad ends Labor Day."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Restrooms close Oct 15 for winter; lighted walking loop stays open."
+        },
+        {
+          "status": "restricted",
+          "code": "NO-RR",
+          "detail": "Lighted loop open; restrooms closed for winter until Apr 15."
+        },
+        {
+          "status": "restricted",
+          "code": "NO-RR",
+          "detail": "Lighted loop open winter evenings; leashed dogs permitted on paths."
+        }
+      ]
+    },
+    {
+      "id": "palisades-indian-canyon-cal",
+      "name": "Palisades Park (Rimrock CA) & Indian Canyon Mystic Falls",
+      "subtitle": "Trail 122 Flooding (Mar–Apr) • Indian Canyon Winter Golf Closure (Jan 2026)",
+      "trailheadId": "palisades-indian-canyon",
+      "trailId": "palisades-rimrock-outer-loop",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "NO-SKI",
+          "detail": "Rim trails open dawn–dusk; Jan 2026: Indian Canyon Golf closed to winter ski/sledding."
+        },
+        {
+          "status": "restricted",
+          "code": "MUD",
+          "detail": "Late-winter freeze-thaw on lower Indian Canyon & R2R expansions."
+        },
+        {
+          "status": "restricted",
+          "code": "FLOOD",
+          "detail": "Mar–Apr spring runoff ponds on Trail 122; 1.0–1.5-ft creek crossings on Trails 104/120."
+        },
+        {
+          "status": "restricted",
+          "code": "CREEK",
+          "detail": "Peak 30–40-ft Mystic Falls flow off 4812 W Canyon Dr; watch Trail 122 standing water."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Prime basalt wildflower rim & May 22, 2025 140-ac R2R expansion showcase."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "All 24 Palisades trails (13.0 mi) dry and firm; carry water on exposed rim."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Warm basalt rim; hike mornings toward shaded Mystic Falls grotto."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Dry summer singletrack; watch rattlesnakes on sunny basalt ledges."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Crisp early-autumn overlook views above Spokane Valley."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Clear Ponderosa pine singletrack along 6.2–7.2-mi outer loop."
+        },
+        {
+          "status": "restricted",
+          "code": "MUD",
+          "detail": "Early frost; Carry traction devices if shaded north ledges ice over."
+        },
+        {
+          "status": "restricted",
+          "code": "NO-SKI",
+          "detail": "Winter rim hiking OK; no City Nordic grooming or sledding at Indian Canyon Golf."
+        }
+      ]
+    },
+    {
+      "id": "finch-arboretum-cal",
+      "name": "John A. Finch Arboretum (3404 W Woodland Blvd)",
+      "subtitle": "Open 6am–10pm Year-Round • STRICT NO PETS (Service Animals Only)",
+      "trailheadId": "finch-arboretum-sunset",
+      "trailId": "finch-arboretum-woodland-loop",
+      "months": [
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Open 6am–10pm daily (Free); NO PETS year-round (service animals only)."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Quiet conifer & creekbed strolls; dogs prohibited to protect specimen beds."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Early magnolias/buds waking along Garden Springs Creek; no bikes/pets."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Spring flowering collection across 63.55–65 ac (>600 plant species)."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Peak lilacs & spring foliage; 850-ft Touch and See Braille loop open."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Cool shaded creek microclimate; zero fee, free I-90 Exit 277B lot."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Coolest summer walk in Sunset Gorge under >2,000 labeled specimen trees."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Irrigated lawns & deep tree canopy remain cool in August heat."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Early fall color transition across 120 tree genera; NO PETS enforced."
+        },
+        {
+          "status": "open",
+          "code": "PEAK",
+          "detail": "Peak Oct–Nov Japanese maple & ginkgo autumn color showcase; no dogs/bikes."
+        },
+        {
+          "status": "open",
+          "code": "PEAK",
+          "detail": "Late autumn color along Woodland Blvd; gates close 10pm."
+        },
+        {
+          "status": "open",
+          "code": "NO-DOG",
+          "detail": "Evergreen collection & winter bark interest; open daily 6am–10pm."
+        }
+      ]
+    },
+    {
+      "id": "fish-lake-cpt-cal",
+      "name": "Fish Lake Regional Park & Rail-Trail / State CPT",
+      "subtitle": "County Free vs State CPT $45 Pass • Phase 1 Sep 2026–Feb 2027 • WDFW Oct 19–23",
+      "trailheadId": "fish-lake-columbia-plateau",
+      "trailId": "fish-lake-rail-trail",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "PH-1",
+          "detail": "Phase 1 (#2023106) active Sep 2026–Feb 2027 (Milton–Thorpe); winter County gates shut."
+        },
+        {
+          "status": "restricted",
+          "code": "PH-1",
+          "detail": "Phase 1 completes Feb 2027; expect ~2.0-mi Cheney-Spokane Rd south gap detour."
+        },
+        {
+          "status": "restricted",
+          "code": "DRAIN",
+          "detail": "County seasonal restrooms stay locked until spring; watch frost heaves mi 5–8."
+        },
+        {
+          "status": "restricted",
+          "code": "PH-2",
+          "detail": "Phase 2 (#2023107) High Bridge–Sandifur runs Apr–Jun 2027; State CPT lots need $45 pass."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "MP 365–361.25 smooth asphalt; MP 361.5 seasonal water; County Fish Lake lot FREE."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "All 23.0 mi CPT north open (loose 3/8\" gravel south of MP 361.25 needs >=2.0\" tires)."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Early morning rides best before West Plains summer heat; carry 2L+ past Cheney."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Class 1 & 3 e-bikes OK on CPT (NO Class 2 throttle); walk/bike-in free."
+        },
+        {
+          "status": "open",
+          "code": "END",
+          "detail": "County Fish Lake seasonal gate & restrooms close Sep 27, 2026; Phase 1 begins."
+        },
+        {
+          "status": "restricted",
+          "code": "WDFW",
+          "detail": "WDFW fishery treatment at Fish Lake Oct 19–23, 2026; Phase 1 active at Milton."
+        },
+        {
+          "status": "restricted",
+          "code": "PH-1",
+          "detail": "Phase 1 construction Gov Way–Milton Circle + lighted Thorpe BNSF tunnel."
+        },
+        {
+          "status": "restricted",
+          "code": "PH-1",
+          "detail": "Winter surface; check frost on Queen Lucas Grade & Phase 1 work zone."
+        }
+      ]
+    },
+    {
+      "id": "turnbull-nwr-cal",
+      "name": "Turnbull National Wildlife Refuge (26010 S Smith Rd)",
+      "subtitle": "FREE ($0) • Mar 1–Aug 15 Nesting Stay-on-Trail • Bikes Auto Tour Only",
+      "trailheadId": "turnbull-nwr-cheney",
+      "trailId": "turnbull-stubblefield-pine-blackhorse",
+      "months": [
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Open dawn–dusk FREE ($3 legacy fee eliminated); Auto Tour plowed selectively."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Early waterfowl return to unfrozen potholes; bikes roads/Auto Tour only."
+        },
+        {
+          "status": "restricted",
+          "code": "NEST",
+          "detail": "Mar 1–Aug 15: Stay strictly on trails/roads for wildlife nesting; <=6-ft leash."
+        },
+        {
+          "status": "restricted",
+          "code": "NEST",
+          "detail": "Peak sandhill crane & migrating waterfowl along Stubblefield & Blackhorse boardwalk."
+        },
+        {
+          "status": "restricted",
+          "code": "NEST",
+          "detail": "Spring warblers & moose calf season; remain on 11.29 mi marked foot trails."
+        },
+        {
+          "status": "restricted",
+          "code": "NEST",
+          "detail": "Early summer pond blooms; HQ trails ban all dogs/bikes (bikes Auto Tour only)."
+        },
+        {
+          "status": "restricted",
+          "code": "NEST",
+          "detail": "Carry water/deet across exposed scabland ledges; zero horses or drones."
+        },
+        {
+          "status": "restricted",
+          "code": "NEST",
+          "detail": "Mar 1–Aug 15 stay-on-trail rule ends Aug 15; zero bikes on foot trails always."
+        },
+        {
+          "status": "open",
+          "code": "OPEN",
+          "detail": "Peak golden aspen foliage along Bluebird (1.79 mi) & 30-Acre Lake (0.75 mi)."
+        },
+        {
+          "status": "open",
+          "code": "ELK",
+          "detail": "Bull elk bugling at dusk inside ~20,000-ac closed sanctuary (Public Use stays open)."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Crisp migration viewing on Kepple Lookout (0.32 mi) & Pine Lake (1.13 mi)."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Quiet winter refuge hiking/snowshoeing across 3,300-ac Public Use Area."
+        }
+      ]
+    },
+    {
+      "id": "blm-fishtrap-cal",
+      "name": "BLM Fishtrap Recreation Area & Hog Canyon (I-90 Exit 254)",
+      "subtitle": "FREE at BLM Lots • ZERO E-Bikes • Blaze Orange Sep–Jan • Private Hog Falls",
+      "trailheadId": "fishtrap-medical-lake-blm",
+      "trailId": "fishtrap-hog-canyon-scablands-loop",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "ORANGE",
+          "detail": "Wear blaze orange through Jan hunting; Free at BLM Folsom Farm & Miller Ranch THs."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Cool low-elevation basalt coulees often clear early; zero e-bikes on trails."
+        },
+        {
+          "status": "open",
+          "code": "BLOOM",
+          "detail": "Desert buttercups & grass widows; watch muddy alkali potholes on ~50-mi two-tracks."
+        },
+        {
+          "status": "open",
+          "code": "PEAK",
+          "detail": "Prime scabland coulee season; Hog Canyon Falls seasonal flow viewed from mi 2.2 rim."
+        },
+        {
+          "status": "open",
+          "code": "PEAK",
+          "detail": "Spring wildflowers along 8.0-mi North/South Loops & 5.3-mi Hog Canyon Loop."
+        },
+        {
+          "status": "restricted",
+          "code": "HEAT",
+          "detail": "Check for ticks in tall bunchgrass & rattlesnakes on warm basalt talus slopes."
+        },
+        {
+          "status": "restricted",
+          "code": "HEAT",
+          "detail": "Very exposed desert coulees — hike early, carry 3L water & sun protection."
+        },
+        {
+          "status": "restricted",
+          "code": "HEAT",
+          "detail": "Dry summer grasses; strict wildfire prevention & rattlesnake awareness."
+        },
+        {
+          "status": "restricted",
+          "code": "ORANGE",
+          "detail": "Hunting season starts Sep — wear blaze orange; ALL e-bikes prohibited always."
+        },
+        {
+          "status": "restricted",
+          "code": "ORANGE",
+          "detail": "Cool autumn scabland hiking (3.0-mi Scroggie Loop); blaze orange recommended."
+        },
+        {
+          "status": "restricted",
+          "code": "ORANGE",
+          "detail": "Waterfowl & deer hunts active; Discover/WDFW Pass ONLY at WDFW boat ramps."
+        },
+        {
+          "status": "restricted",
+          "code": "ORANGE",
+          "detail": "Solitary winter two-track hikes; Hog Canyon Falls itself remains private ranch land."
+        }
+      ]
+    },
+    {
+      "id": "spokane-valley-parks-restrooms",
+      "name": "Spokane Valley Parks, Appleway (5.8 mi) & Mirabeau / East Centennial",
+      "subtitle": "Hours 6am–7pm Wint / 9pm Sum • Restrooms Shut Oct 16–Apr 14 • Free Valley THs",
+      "trailheadId": "appleway-trail-spokane-valley",
+      "trailId": "appleway-trail-valley-greenway",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "6am-7pm",
+          "detail": "Winter hours 6am–7pm; Appleway/Valley park restrooms closed Oct 16–Apr 14."
+        },
+        {
+          "status": "restricted",
+          "code": "6am-7pm",
+          "detail": "Centennial Valley lots (Mirabeau 55.51 ac, Maringo, Harvard) stay $0 FREE."
+        },
+        {
+          "status": "restricted",
+          "code": "6am-7pm",
+          "detail": "Class 1 & 2 OK on Appleway (RCW 46.61.710); Class 1 & 3 on WA Centennial Trail."
+        },
+        {
+          "status": "open",
+          "code": "APR 15",
+          "detail": "Valley Mission (23.30 ac) & Balfour (8.30 ac) restrooms reopen Apr 15; 6am–9pm summer."
+        },
+        {
+          "status": "open",
+          "code": "6am-9pm",
+          "detail": "Full summer hours 6am–9pm; zero dogs inside fenced Discovery Playground (SVMC 6.05.070)."
+        },
+        {
+          "status": "open",
+          "code": "6am-9pm",
+          "detail": "Greenacres Park (8.30 ac) Summer 2025 loop open; Mirabeau Meadows shaded walks."
+        },
+        {
+          "status": "open",
+          "code": "6am-9pm",
+          "detail": "Morning rides best along Appleway ($9.0M) & Millwood Trail ($6.727M / 1.73 mi)."
+        },
+        {
+          "status": "open",
+          "code": "AUG 26",
+          "detail": "Balfour Park ($556K courts & restrooms) completing Aug 2026; check irrigation hours."
+        },
+        {
+          "status": "open",
+          "code": "6am-9pm",
+          "detail": "Autumn color at Plante’s Ferry & Islands TH; Liberty Lk lockboxes: 5796/2350/3241."
+        },
+        {
+          "status": "restricted",
+          "code": "OCT 16",
+          "detail": "Spokane Valley park restrooms close Oct 16–Apr 14; 340-ac LL ORV reopened Oct 16, 2026."
+        },
+        {
+          "status": "restricted",
+          "code": "6am-7pm",
+          "detail": "Winter hours 6am–7pm resume; bring headlamp after 4:30 p.m. on paved greenways."
+        },
+        {
+          "status": "restricted",
+          "code": "6am-7pm",
+          "detail": "Dry winter pavement on Appleway & East Centennial; no Discover Pass at Valley lots."
+        }
+      ]
+    },
+    {
+      "id": "saltese-flats-dmlc-winter",
+      "name": "Saltese Uplands (606.47 ac) & Flats / Doris Morrison Learning Center",
+      "subtitle": "Free Entry • No Bikes on Wetlands • DMLC Nov 1, 2026 Winter Hours: Sat–Sun 10am–4pm",
+      "trailheadId": "saltese-uplands-morrow",
+      "trailId": "saltese-uplands-flats-loop",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "SAT-SUN",
+          "detail": "DMLC Sat–Sun 10am–4pm only; exposed Carlson Hill (2,634 ft) wind over Mazama ash basin."
+        },
+        {
+          "status": "restricted",
+          "code": "SAT-SUN",
+          "detail": "Early-season muddy clay in flats; uplands gravelly loam drains faster along E Ridge."
+        },
+        {
+          "status": "restricted",
+          "code": "SAT-SUN",
+          "detail": "Returning swans & waterfowl over 1.9 m peat layers; NO bikes on wetland dikes."
+        },
+        {
+          "status": "open",
+          "code": "BLOOM",
+          "detail": "Arrowleaf balsamroot begins on south-facing 606.47-ac Uplands; DMLC spring schedule."
+        },
+        {
+          "status": "open",
+          "code": "PEAK",
+          "detail": "Peak wildflower ridge hikes on Carlson Hill & Ponderosa loops; leash required."
+        },
+        {
+          "status": "open",
+          "code": "EARLY",
+          "detail": "Hike Uplands before 10am summer heat; 0 shade on west meadow bench."
+        },
+        {
+          "status": "restricted",
+          "code": "HEAT",
+          "detail": "Very exposed grasslands July–Aug; carry extra water; watch rattlesnakes on basalt."
+        },
+        {
+          "status": "open",
+          "code": "LATE",
+          "detail": "Evening sunset views across Saltese Lake toward Mica Peak & Tower Mtn."
+        },
+        {
+          "status": "open",
+          "code": "CRISP",
+          "detail": "Golden bunchgrass transition; Trailforks flags Saltese Uplands NO e-bikes."
+        },
+        {
+          "status": "open",
+          "code": "OWL",
+          "detail": "Late-fall short-eared owl & harrier foraging over Graham Pond marsh boardwalk."
+        },
+        {
+          "status": "restricted",
+          "code": "SAT-SUN",
+          "detail": "Eff. Nov 1, 2026: DMLC winter hours Sat–Sun 10am–4pm only; gates close at dusk."
+        },
+        {
+          "status": "restricted",
+          "code": "SAT-SUN",
+          "detail": "DMLC Sat–Sun 10am–4pm; check snow/ice on Morrow Park Rd approach."
+        }
+      ]
+    },
+    {
+      "id": "liberty-lake-zephyr-vs-mackenzie",
+      "name": "Liberty Lake ($10 Zephyr vs. $0 MacKenzie) & Mt. Spokane Kit Carson (#110)",
+      "subtitle": "Zephyr Closes Sep 27 • Idaho Rd / 110-ac MacKenzie Free • ORV Oct 16 • Mt. Spokane 13,919 ac",
+      "trailheadId": "liberty-lake-regional",
+      "trailId": "mackenzie-zephyr-split-creek-loop",
+      "months": [
+        {
+          "status": "restricted",
+          "code": "WINTER",
+          "detail": "Zephyr gate/restrooms shut winter; Idaho Rd/MacKenzie $0; Mt. Spokane IEP Nordic permit-exempt."
+        },
+        {
+          "status": "restricted",
+          "code": "WINTER",
+          "detail": "Snowshoe Cedar Falls / Split Cr.; $45 Discover Pass + Sno-Park pass req. on Mt. Spokane."
+        },
+        {
+          "status": "restricted",
+          "code": "SNOW",
+          "detail": "Lower MacKenzie dry early; upper Cedar Falls & Trail 110 hold crusty snowpack."
+        },
+        {
+          "status": "open",
+          "code": "THAW",
+          "detail": "Spring runoff swells Cedar Falls (1,248 ft gain / 3.2 mi); watch slick bridges."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "$10/day ($70/yr) begins mid-May at Zephyr; Idaho Rd / MacKenzie (110 ac) stays $0 FREE."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "Cedar Grove old-growth shadecoolest in summer; Camp Hughes free online permit."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "Peak July canyon humidity; Kit Carson (#110) alpine meadows bloom late June–July."
+        },
+        {
+          "status": "restricted",
+          "code": "$10",
+          "detail": "Split Creek / Edith Hansen dry singletrack; yield to downhill horses on canyon switches."
+        },
+        {
+          "status": "restricted",
+          "code": "SEP 27",
+          "detail": "Zephyr $10 fee & County seasonal gate/restrooms close Sep 27; Idaho Rd stays open."
+        },
+        {
+          "status": "open",
+          "code": "ORV 16",
+          "detail": "340-ac Liberty Lake ORV Park reopened Oct 16, 2026; larch glow on Mt. Spokane #110."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Off-season free parking at both Zephyr & MacKenzie; snow arrives above 3,500 ft."
+        },
+        {
+          "status": "open",
+          "code": "FREE",
+          "detail": "Winter quiet inside 13,919-ac Mt. Spokane SP (5,883 ft) & Cedar Grove snowshoes."
+        }
+      ]
+    }
+  ]
+}

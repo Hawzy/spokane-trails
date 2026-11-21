@@ -1,0 +1,1518 @@
+{
+  "sector": {
+    "id": "south_hill_core",
+    "shortLabel": "South Hill & I-90 Bluff",
+    "label": "South Hill Core, High Drive, Manito & Ben Burr",
+    "compassHint": "0–12m • N/NW",
+    "summary": "57th & Regal backyard: Hazel’s Creek, High Drive Bluff, Rocket Gulch, Manito (85 ac), Tiger Trail & Ben Burr / Liberty Park",
+    "quickJumps": [
+      {
+        "id": "south-hill",
+        "label": "South Hill / Rocket Gulch",
+        "shortLabel": "Rocket Gulch",
+        "trailId": "rocket-gulch",
+        "trailheadId": "rocket-gulch-market",
+        "camera": {
+          "center": [
+            -117.4058,
+            47.6136
+          ],
+          "zoom": 15.1,
+          "pitch": 64,
+          "bearing": -112
+        },
+        "order": 0
+      }
+    ]
+  },
+  "trailheads": [
+    {
+      "id": "rocket-gulch-market",
+      "name": "Rocket Gulch & High Drive Bluff (Rocket Market TH)",
+      "zone": "South Hill / High Drive Bluff",
+      "hero": true,
+      "coordinates": [
+        -117.39955,
+        47.61445
+      ],
+      "camera": {
+        "center": [
+          -117.4058,
+          47.6136
+        ],
+        "zoom": 15.1,
+        "pitch": 64,
+        "bearing": -112
+      },
+      "pass_required": "Free ($0 — No Pass Required)",
+      "pass_type": "free",
+      "pass_details": "Free neighborhood street parking on E 43rd Ave (726 E 43rd Ave by Rocket Market) & S Hatch Rd right at the 30-ft public Bluff right-of-way.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed (Note 85-Step Upper Staircase)",
+        "bikes_allowed": true,
+        "horses": "Not Recommended (Box Steps)",
+        "warning_badge": null
+      },
+      "post_hike_poi": "Steps from Rocket Market (726 E 43rd Ave — wine/craft beer/fresh sandwiches) & South Hill cafes at 43rd & Hatch.",
+      "summary": "The only public gateway to High Drive Bluff (591.1 ac Master Plan; 20–23+ mi) south of 40th Ave: enters the 30-ft public ROW off S Hatch Rd south of Rocket Market down the $65K WTA & Friends of the Bluff staircase (82–85 steps reported Jan 2026) toward Hangman Creek & the Meadowlane Rd Bridge Creekside Loop at 301 E Meadowlane Rd (watch Qualchan Golf gate closing hours; Jan 2026: all City golf courses closed to winter skiing/snowshoeing/sledding).",
+      "surface": "Timber box-steps, sandy basalt singletrack & Ponderosa duff",
+      "shade_pct": 68,
+      "corridor_tier": "old_palouse_gateway",
+      "school_district": "Spokane SD #81",
+      "address": "726 E 43rd Ave / 57th & S Hatch Rd / 301 E Meadowlane Rd, Spokane, WA 99203",
+      "acreage_label": "591.1 ac Master Plan (500–600 ac) + 187.07-ac Qualchan + 22.69-ac Campion Park",
+      "land_manager": "City of Spokane Parks & Friends of the Bluff",
+      "seasonal_status_2026": "Bluff open year-round dawn–dusk; Jan 2026 shift: Qualchan & all City golf courses closed to winter ski/snowshoe/fat-bike/sledding; avoid 1.3-mi Hatch Rd shoulderless road climb (7–8% grade)",
+      "ebike_rule": "Trailforks lists e-bikes disallowed on High Drive Bluff trails; zero horses/motorized vehicles",
+      "google_place_id": "ChIJN1t_tDeuEmsRUsoyG83frY4",
+      "links": {
+        "friends_of_bluff": "https://www.friendsofthebluff.org/",
+        "wta": "https://www.wta.org/go-hiking/hikes/high-drive-bluff",
+        "trailforks": "https://www.trailforks.com/region/south-hill-bluff-26942/",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/high-drive-bluff-trail",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.61445,-117.39955",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.61374,-117.39927"
+      },
+      "webcams": [
+        {
+          "id": "south-hill-wx-cam",
+          "title": "South Hill Bluff Rim & Latah Valley Recon",
+          "provider": "Spokane Regional / County Cams Portal",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "Aerial staging recon + link to Spokane County Trailhead Web Cams List",
+          "elevation_ft": 2385,
+          "coordinates": [
+            -117.39955,
+            47.61445
+          ]
+        }
+      ],
+      "area_id": "south_hill_core"
+    },
+    {
+      "id": "high-drive-polly-judd",
+      "name": "High Drive Bluff — Polly Judd Park & North Overlook",
+      "zone": "South Hill / High Drive Bluff",
+      "hero": false,
+      "coordinates": [
+        -117.43922,
+        47.64339
+      ],
+      "camera": {
+        "center": [
+          -117.4355,
+          47.638
+        ],
+        "zoom": 14.5,
+        "pitch": 60,
+        "bearing": -120
+      },
+      "pass_required": "Free ($0 — City Park / Friends of the Bluff)",
+      "pass_type": "free",
+      "pass_details": "Free pullout parking along W High Drive from 29th Ave & Cedar, 37th Ave, and Bernard St north to Polly Judd Park (1800/1802 W 14th Ave w/ drinking water & playground), or bottomland access via Meadowlane Rd Bridge near Latah Creek (10.95-ac Latah Creek Park + 47-ac CF parcel 17-16).",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Traditional MTB OK (E-Bikes Disallowed on Trailforks)",
+        "bikes_allowed": true,
+        "horses": "No",
+        "warning_badge": null
+      },
+      "post_hike_poi": "5 minutes from Manito Park, Cannon Hill Pond & Polly Judd 1930s hillside lilac remnants.",
+      "summary": "Six Park Board-adopted trails (Polly Judd, Ponderosa, Balsamroot, Murungu’s, Creekside, Rocket Gulch) spanning 591.1 ac and 20–23+ mi along the South Hill rim up to 2,340 ft.",
+      "surface": "Sandy ice-age flood loam, pine needles & basalt talus",
+      "shade_pct": 58,
+      "corridor_tier": "west_rim_latah_fishlake",
+      "school_district": "Spokane SD #81",
+      "address": "1800/1802 W 14th Ave (Polly Judd Park), Spokane, WA 99224",
+      "acreage_label": "591.1 ac Master Plan (20–23+ mi bluff network)",
+      "land_manager": "City of Spokane Parks & Friends of the Bluff",
+      "seasonal_status_2026": "Open year-round dawn–dusk; adjacent Qualchan & City golf courses closed to winter ski/snowshoe/sledding",
+      "ebike_rule": "Trailforks lists e-bikes disallowed on High Drive Bluff trails; no horses or motorized vehicles",
+      "google_place_id": "ChIJwZ7_v3koY1MR2p4k9X6v7mI",
+      "links": {
+        "friends_of_bluff": "https://www.friendsofthebluff.org/",
+        "wta": "https://www.wta.org/go-hiking/hikes/high-drive-bluff",
+        "trailforks": "https://www.trailforks.com/region/south-hill-bluff-26942/",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/high-drive-bluff-trail",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6285,-117.4312",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6285,-117.4312"
+      },
+      "webcams": [],
+      "area_id": "south_hill_core"
+    },
+    {
+      "id": "moran-south-hill-greenways",
+      "name": "Moran Prairie & South Hill Greenways (Hazel's Cr / Ben Burr)",
+      "zone": "Moran Prairie & South Hill Greenways",
+      "hero": false,
+      "coordinates": [
+        -117.36327,
+        47.61684
+      ],
+      "camera": {
+        "center": [
+          -117.365,
+          47.6165
+        ],
+        "zoom": 13.4,
+        "pitch": 46,
+        "bearing": 25
+      },
+      "pass_required": "Free Year-Round (City & County Parks)",
+      "pass_type": "free",
+      "pass_details": "Free access dawn–dusk: Hazel's Creek (~10 ac at 42nd & S Ray, street parking only), NEW South Hill Dog Park (1.80 ac fenced off-leash park at E 63rd Ave & S Regal St, opened Oct 2024 — 0.5 mi south of 57th & Regal), Prairie View Park (17.6 ac at 3724 E 61st, restrooms closed Sep 27–spring), Ben Burr Park (4401 S Havana), Hamblen Park (37th & Crestline), Upper Lincoln Park, plus Ben Burr Rd 3.0-mi steep cycling climb (11–15% past KHQ tower).",
+      "rules": {
+        "dogs": "Leashed on Trails • Off-Leash at 1.80-Ac South Hill Dog Park (63rd & Regal)",
+        "dogs_allowed": true,
+        "bikes": "Ben Burr & Lincoln Paved + Ben Burr Rd 11–15% Climb OK; Hazel's Creek Pedestrians Only",
+        "bikes_allowed": false,
+        "horses": "No",
+        "warning_badge": "No Bikes at Hazel's Creek • Ben Burr Segments Disconnected Across Private Lots • 63rd & Regal Dog Park Open"
+      },
+      "post_hike_poi": "Landmark red barn at Hazel’s Creek, 1.80-ac South Hill Dog Park (63rd & Regal) & 57th & Regal hub.",
+      "summary": "South Hill Hub (57th & Regal) gateway greenways: Ice Age paleochannel paths at Hazel's Creek (1.3 mi), South Hill Dog Park (1.80 ac, Oct 2024), Prairie View (0.4 mi), Hamblen (1.0 mi), Upper Lincoln (1.6 mi) & Ben Burr Rd (3.0-mi / 11–15% pitch cycling ascent past KHQ).",
+      "surface": "Paved urban paths, elevated permeable boardwalks & pine needle dirt",
+      "shade_pct": 42,
+      "corridor_tier": "old_palouse_gateway",
+      "school_district": "Spokane SD #81",
+      "address": "42nd & S Ray / E 63rd & S Regal (Dog Park) / 3724 E 61st / 4401 S Havana",
+      "acreage_label": "64+ ac combined City & County greenways + 1.80-ac Dog Park",
+      "land_manager": "City of Spokane Parks / Stormwater & Spokane County Parks",
+      "seasonal_status_2026": "Open year-round dawn–dusk; County seasonal restrooms closed Sep 27–spring",
+      "ebike_rule": "Pedestrian-only at Hazel's Creek; bikes & strollers on Ben Burr & Upper Lincoln paved",
+      "links": {
+        "wta": "https://my.spokanecity.org/publicworks/stormwater/hazels-creek/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.61684,-117.36327",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.61684,-117.36327"
+      },
+      "webcams": [],
+      "area_id": "south_hill_core"
+    },
+    {
+      "id": "manito-cannon-woldson-parks",
+      "name": "Manito Park (85 ac), Cannon Hill & Edwidge Woldson Tiger Trail",
+      "zone": "Lower South Hill — Manito, Cliff & Woldson Parks",
+      "hero": true,
+      "coordinates": [
+        -117.4118,
+        47.6358
+      ],
+      "camera": {
+        "center": [
+          -117.4125,
+          47.6382
+        ],
+        "zoom": 14.4,
+        "pitch": 56,
+        "bearing": 18
+      },
+      "pass_required": "Free ($0 — City of Spokane Parks, 6am–11pm)",
+      "pass_type": "free",
+      "pass_details": "Free street and park lot access dawn to dusk (City parks open 6:00 a.m.–11:00 p.m.; Conservation/Natural areas 7:00 a.m.–10:00 p.m.). Gaiser Conservatory open 8:00 a.m.–4:00 p.m.; Nishinomiya Tsutakawa Japanese Garden seasonal Apr–Oct (opens 8:00 a.m.). Official Spokane Parks Master Plan Appendix A acreages: Manito Park (85.00 ac), Cannon Hill Park (10.88 official ac vs. 29-ac blog myth), Comstock Park (26.05 ac), Edwidge Woldson Park (12.60 ac — 2025 S Bernard St, historic 0.5-mi basalt Tiger Trail + funded Cliff Dr–to–7th Ave paved multi-use path), Cliff Park (5.64 ac, 2,331-ft overlook).",
+      "rules": {
+        "dogs": "Allowed (6-ft Max Physical Leash)",
+        "dogs_allowed": true,
+        "bikes": "Park Streets & Funded Cliff-to-7th Path OK (Walk in Botanical Beds / Japanese Garden)",
+        "bikes_allowed": true,
+        "horses": "Prohibited",
+        "warning_badge": "Official Master Plan: Manito 85.00 ac • Cannon Hill 10.88 ac (not 29) • Woldson 12.60 ac (Tiger Trail) • Cliff 5.64 ac"
+      },
+      "post_hike_poi": "Park Bench Cafe, Duncan Renaissance Garden, Nishinomiya Tsutakawa Japanese Garden & Cliff Park basalt pinnacle.",
+      "summary": "Flagship Lower South Hill municipal park cluster anchored on 85.00-ac Manito Park (Mirror Pond, Duncan Garden, Japanese Garden & Conservatory), Cannon Hill (10.88 ac), Comstock (26.05 ac), Edwidge Woldson (12.60-ac Tiger Trail) & Cliff Park (5.64 ac, 2,331 ft).",
+      "surface": "Botanical paved paths, historic basalt Tiger Trail ledges & shaded lawns",
+      "shade_pct": 68,
+      "corridor_tier": "south_hill_valley_corridor",
+      "school_district": "Spokane SD #81",
+      "address": "4 W 21st Ave / 1702 S Grand Blvd (Manito) • 2025 S Bernard St (Woldson Tiger Trail)",
+      "acreage_label": "Manito 85.00 ac + Comstock 26.05 ac + Woldson 12.60 ac + Cannon Hill 10.88 ac + Cliff 5.64 ac",
+      "land_manager": "City of Spokane Parks & Recreation",
+      "seasonal_status_2026": "Parks open 6am–11pm year-round; Conservatory 8am–4pm; Japanese Garden Apr–Oct; Cliff-to-7th path funded",
+      "ebike_rule": "Class 1/2 allowed on City shared paths at courteous walking pace (no wheels inside fenced Japanese/Duncan gardens)",
+      "links": {
+        "wta": "https://my.spokanecity.org/recreation/parks/manito/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6358,-117.4118",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6358,-117.4118"
+      },
+      "webcams": [],
+      "area_id": "south_hill_core"
+    },
+    {
+      "id": "ben-burr-underhill-liberty",
+      "name": "Ben Burr Bluff Rail-Trail, Liberty Park ($8M Land Bridge) & Lincoln Park",
+      "zone": "Lower South Hill — Ben Burr, Liberty & Lincoln Parks",
+      "hero": true,
+      "coordinates": [
+        -117.3887,
+        47.652
+      ],
+      "camera": {
+        "center": [
+          -117.3835,
+          47.6515
+        ],
+        "zoom": 14.3,
+        "pitch": 58,
+        "bearing": -38
+      },
+      "pass_required": "Free Year-Round ($0 — City Paved Rail-Trail & Parks)",
+      "pass_type": "free",
+      "pass_details": "Free parking at Underhill Park (2910 E Hartson Ave, 19.29 ac), Liberty Park (1300 E 5th Ave, 32.40 ac — site of the $8.0M 2026–2030 I-90 Land Bridge), and Lincoln Park (2221 E Southeast Blvd, 57.92 official ac — Upper Ponderosa overlooks closed to through traffic since 2005). CRITICAL GAP NOTE: Lower Ben Burr (1.0-mi bluff rail-trail on former Spokane & Inland Empire electric interurban grade -> 3.0-mi U-District Gateway Bridge / Iron Bridge network) does NOT continuously connect on-trail to upper Moran Prairie Ben Burr Park (4401 S Havana St).",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Paved Rail-Trail, Altamont Bridge & U-District Gateway Crossing",
+        "bikes_allowed": true,
+        "horses": "No",
+        "warning_badge": "2026–2030 Capital Corridor: $8.0M Liberty Park I-90 Land Bridge + $8.2M Pacific Greenway • No Continuous Trail to Moran Prairie"
+      },
+      "post_hike_poi": "Altamont Blvd historic rail bridge, University District Gateway Bridge & $8M Liberty Park I-90 Land Bridge corridor.",
+      "summary": "3.0-mi Ben Burr Trail & South Hill-to-I-90 urban greenway climbing the former 1907 Spokane & Inland Empire electric interurban railbed from Liberty Park (32.40 ac) across Altamont Bridge to Underhill Park (19.29 ac), near 57.92-ac Lincoln Park.",
+      "surface": "Paved rail-trail asphalt, concrete bridges & Lincoln Park Ponderosa dirt paths",
+      "shade_pct": 48,
+      "corridor_tier": "south_hill_valley_corridor",
+      "school_district": "Spokane SD #81",
+      "address": "2910 E Hartson Ave (Underhill) / 1300 E 5th Ave (Liberty) / 2221 E Southeast Blvd (Lincoln)",
+      "acreage_label": "Lincoln 57.92 ac + Liberty 32.40 ac + Underhill 19.29 ac ($8.0M I-90 Land Bridge)",
+      "land_manager": "City of Spokane Parks & Public Works",
+      "seasonal_status_2026": "Trails open year-round; 2026–2030 capital docket funds $8.0M I-90 Land Bridge & $8.198M Pacific Ave Greenway Ph 1–2",
+      "ebike_rule": "Class 1 & Class 2 commuter e-bikes permitted on paved Ben Burr greenway & U-District Gateway Bridge (yield on steep bluff grade)",
+      "links": {
+        "wta": "https://www.traillink.com/trail/ben-burr-trail/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6520,-117.3887",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6520,-117.3887"
+      },
+      "webcams": [],
+      "area_id": "south_hill_core"
+    }
+  ],
+  "curatedTrails": [
+    {
+      "id": "rocket-gulch",
+      "name": "Rocket Gulch Trail (Rocket Market & 85-Step Staircase to Creek)",
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "rocket-gulch-market",
+      "hero": true,
+      "surface": "85 WTA box-steps, basalt ravine singletrack & pine duff",
+      "insider_tip": "Start at the 30-ft public right-of-way just south of Rocket Market (43rd & Hatch) — grab an espresso before descending the 85 WTA timber box-steps!",
+      "description": "The signature southern gateway to High Drive Bluff: enters just south of Rocket Market down the 85-box-step WTA & Friends of the Bluff staircase, skirts the wooded rim of Manito Golf & Country Club, and plunges 530+ vertical feet via punchy basalt switchbacks to Hangman Creek.",
+      "rawWaypoints": [
+        {
+          "id": "rg-start",
+          "label": "Rocket Market / Hatch Rd Right-of-Way",
+          "shortLabel": "Rocket Mkt TH",
+          "kind": "start",
+          "coordinates": [
+            -117.39927,
+            47.61374
+          ],
+          "ratio": 0,
+          "detail": "Free street parking at 43rd & S Hatch Rd 30-ft public right-of-way"
+        },
+        {
+          "id": "rg-stairs",
+          "label": "85-Step WTA & Friends of the Bluff Staircase",
+          "shortLabel": "85 Box-Steps",
+          "kind": "stairs",
+          "coordinates": [
+            -117.40041,
+            47.6138
+          ],
+          "ratio": 0.04,
+          "detail": "Engineered 85 timber box-steps (2,327' to 2,272') starting right between the rim houses"
+        },
+        {
+          "id": "rg-balsamroot",
+          "label": "Balsamroot Trail & Upper Gulch Junction",
+          "shortLabel": "Balsamroot Jct",
+          "kind": "junction",
+          "coordinates": [
+            -117.40171,
+            47.61262
+          ],
+          "ratio": 0.14,
+          "detail": "Four-way singletrack junction with the mid-bluff Balsamroot traverse"
+        },
+        {
+          "id": "rg-ponderosa",
+          "label": "Ponderosa Trail Bottom-of-Gulch Junction",
+          "shortLabel": "Ponderosa Jct",
+          "kind": "junction",
+          "coordinates": [
+            -117.40576,
+            47.61186
+          ],
+          "ratio": 0.34,
+          "detail": "Bottom of the steep Rocket Gulch chute meeting Ponderosa singletrack above Qualchan"
+        },
+        {
+          "id": "rg-creek",
+          "label": "Murungu’s / Lower Bluff Bench",
+          "shortLabel": "Creek Bench",
+          "kind": "water",
+          "coordinates": [
+            -117.42045,
+            47.61723
+          ],
+          "ratio": 1,
+          "detail": "Connects north along Murungu’s & Polly Judd trails above Latah Creek"
+        }
+      ],
+      "osmWayIds": [
+        655766343,
+        448434013,
+        507892423,
+        1333852158,
+        448434016,
+        448434018,
+        803215698,
+        1333895547,
+        448434021,
+        155752596,
+        155752589
+      ],
+      "coordinates": [
+        [
+          -117.39927,
+          47.61374
+        ],
+        [
+          -117.40063,
+          47.61339
+        ],
+        [
+          -117.40171,
+          47.61262
+        ],
+        [
+          -117.40281,
+          47.61212
+        ],
+        [
+          -117.40425,
+          47.61196
+        ],
+        [
+          -117.40576,
+          47.61186
+        ],
+        [
+          -117.40749,
+          47.61232
+        ],
+        [
+          -117.41319,
+          47.61565
+        ],
+        [
+          -117.41612,
+          47.61615
+        ],
+        [
+          -117.42045,
+          47.61723
+        ]
+      ],
+      "order": 0
+    },
+    {
+      "id": "rocket-gulch-manito-rim-loop",
+      "name": "Rocket Gulch — Balsamroot & Ponderosa Rim Loop",
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "rocket-gulch-market",
+      "hero": true,
+      "surface": "Pine needle singletrack & sandy bluff bench",
+      "insider_tip": "Ride or run counter-clockwise at golden hour for unbroken west-facing views across Latah Creek Canyon.",
+      "description": "GPS-surveyed loop from the S Hatch Rd Rocket Gulch staircase north along Balsamroot Trail, dropping onto Ponderosa Trail and climbing Rocket Gulch back to 43rd & Hatch.",
+      "rawWaypoints": [
+        {
+          "id": "rml-start",
+          "label": "Rocket Market / Hatch Rd Gateway",
+          "shortLabel": "Start / Finish",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "726 E 43rd Ave & S Hatch Rd public right-of-way"
+        },
+        {
+          "id": "rml-west-rim",
+          "label": "Balsamroot & Ponderosa Junction",
+          "shortLabel": "Sunset Rim",
+          "kind": "overlook",
+          "ratio": 0.45,
+          "detail": "High ponderosa bench above Latah Creek valley"
+        },
+        {
+          "id": "rml-gulch-join",
+          "label": "Rocket Gulch Return Climb",
+          "shortLabel": "Gulch Jct",
+          "kind": "junction",
+          "ratio": 0.78,
+          "detail": "Rejoins Rocket Gulch 85-step corridor back to Hatch Rd"
+        }
+      ],
+      "osmWayIds": [
+        655766343,
+        448434013,
+        138523196,
+        138524434,
+        138523188,
+        138523194,
+        803215698,
+        448434018,
+        448434016,
+        1333852158,
+        507892423,
+        448434013,
+        655766343
+      ],
+      "coordinates": [
+        [
+          -117.39927,
+          47.61374
+        ],
+        [
+          -117.40063,
+          47.61339
+        ],
+        [
+          -117.40155,
+          47.61328
+        ],
+        [
+          -117.41075,
+          47.6159
+        ],
+        [
+          -117.4117,
+          47.6126
+        ],
+        [
+          -117.40749,
+          47.61232
+        ],
+        [
+          -117.40576,
+          47.61186
+        ],
+        [
+          -117.40171,
+          47.61262
+        ],
+        [
+          -117.39927,
+          47.61374
+        ]
+      ],
+      "order": 1
+    },
+    {
+      "id": "high-drive-bluff-main-spine",
+      "name": "High Drive Bluff Spine (Rocket Market TH to Polly Judd)",
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "rocket-gulch-market",
+      "hero": true,
+      "surface": "Packed dirt, arrowleaf balsamroot slopes & basalt singletrack",
+      "insider_tip": "South of Manito Blvd, private gated S St. Andrews Ln blocks the rim so enter via Rocket Gulch’s 85 Box-Steps (43rd & Hatch) — or park flat with ZERO stairs at any W High Drive roadside pullout north of Bernard St!",
+      "description": "Full South Hill Bluff Balsamroot traverse from public street-to-street access: enters off S Hatch Rd down the 85 WTA Box-Steps to Balsamroot Jct, passes the flat W High Drive roadside pullouts at Bernard St & 29th Ave (no stairs), and finishes at Polly Judd Park.",
+      "rawWaypoints": [
+        {
+          "id": "hds-start",
+          "label": "Rocket Market / Hatch Rd Right-of-Way",
+          "shortLabel": "Rocket Mkt TH",
+          "kind": "start",
+          "coordinates": [
+            -117.39927,
+            47.61374
+          ],
+          "ratio": 0,
+          "detail": "Only public south-end Bluff gateway (gated private S St. Andrews Ln blocks rim south of here)"
+        },
+        {
+          "id": "hds-stairs",
+          "label": "85-Step WTA Timber Box-Step Staircase",
+          "shortLabel": "85 Box-Steps",
+          "kind": "stairs",
+          "coordinates": [
+            -117.40041,
+            47.6138
+          ],
+          "ratio": 0.03,
+          "detail": "Descends 85 timber steps off S Hatch Rd to Balsamroot Trail"
+        },
+        {
+          "id": "hds-bernard",
+          "label": "W High Drive & Bernard Rim Pullout (Flat Street Entry)",
+          "shortLabel": "High Dr Pullout",
+          "kind": "overlook",
+          "coordinates": [
+            -117.41397,
+            47.61783
+          ],
+          "ratio": 0.3,
+          "detail": "Flat gravel roadside pullout along W High Drive — zero stairs required from here north!"
+        },
+        {
+          "id": "hds-29th",
+          "label": "29th Ave & High Drive Balsamroot Overlook",
+          "shortLabel": "29th Overlook",
+          "kind": "overlook",
+          "coordinates": [
+            -117.42983,
+            47.62456
+          ],
+          "ratio": 0.62,
+          "detail": "Sweeping Latah Creek & sunset views right below S High Drive Parkway pullouts"
+        },
+        {
+          "id": "hds-polly",
+          "label": "Polly Judd Park North Trailhead (14th & High Dr)",
+          "shortLabel": "Polly Judd TH",
+          "kind": "summit",
+          "coordinates": [
+            -117.43917,
+            47.64158
+          ],
+          "ratio": 1,
+          "detail": "Flat city park trailhead parking at north end of the Bluff"
+        }
+      ],
+      "osmWayIds": [
+        655766343,
+        448434013,
+        138523196,
+        138524434,
+        138523201,
+        138523192,
+        138523193,
+        138523189,
+        138523191,
+        138523195,
+        155752592,
+        558593910,
+        138638805,
+        138523186
+      ],
+      "coordinates": [
+        [
+          -117.39927,
+          47.61374
+        ],
+        [
+          -117.40063,
+          47.61339
+        ],
+        [
+          -117.40155,
+          47.61328
+        ],
+        [
+          -117.41075,
+          47.6159
+        ],
+        [
+          -117.41397,
+          47.61783
+        ],
+        [
+          -117.42091,
+          47.61852
+        ],
+        [
+          -117.42813,
+          47.62197
+        ],
+        [
+          -117.43046,
+          47.63046
+        ],
+        [
+          -117.43255,
+          47.63414
+        ],
+        [
+          -117.43917,
+          47.64158
+        ]
+      ],
+      "order": 2
+    },
+    {
+      "id": "martha-b-bullock-lower-bluff",
+      "name": "Polly Judd & Lower Hangman Creek Bench Trail",
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "high-drive-polly-judd",
+      "hero": false,
+      "surface": "Sandy river terrace & pine singletrack",
+      "insider_tip": "Starts flat right from Polly Judd Park (14th & High Dr — zero stairs) overlooking the Latah Creek confluence.",
+      "description": "Enters flat from Polly Judd Park and follows the GPS-surveyed north Bluff terrace directly above Hangman (Latah) Creek with flowing cruiser grades.",
+      "rawWaypoints": [],
+      "osmWayIds": [
+        138523186,
+        138638805
+      ],
+      "coordinates": [
+        [
+          -117.43917,
+          47.64158
+        ],
+        [
+          -117.43375,
+          47.63596
+        ],
+        [
+          -117.43255,
+          47.63414
+        ]
+      ],
+      "order": 3
+    },
+    {
+      "id": "south-bluff-57th-hatch-loop",
+      "name": "South Bluff Loop (Balsamroot & Murungu’s toward 57th & Hatch)",
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "rocket-gulch-market",
+      "hero": true,
+      "surface": "Open pine bench singletrack & south Balsamroot dirt traverse",
+      "insider_tip": "Important 57th & Hatch local note: the 25-car dirt pullout at 5600 S Hatch Rd (57th & Hatch) is City property, but the 25-acre Tuscan Ridge parcel directly west of that lot is now private property — access these South Bluff trails cleanly from Rocket Gulch (43rd & Hatch) or Campion Park!",
+      "description": "Explores the entire southern half of High Drive Bluff west of S Hatch Rd & Quail Ridge: follows South Balsamroot Trail to the Tuscan Ridge / 57th & Hatch boundary before looping north along Murungu’s Trail overlooking Creek at Qualchan.",
+      "rawWaypoints": [
+        {
+          "id": "sb-start",
+          "label": "Rocket Market / Hatch Rd Right-of-Way",
+          "shortLabel": "Rocket Mkt TH",
+          "kind": "start",
+          "coordinates": [
+            -117.39927,
+            47.61374
+          ],
+          "ratio": 0,
+          "detail": "Public street-to-trailhead entry via 85 WTA Box-Steps"
+        },
+        {
+          "id": "sb-quail",
+          "label": "South Balsamroot Rim (West of Quail Ridge / Hatch)",
+          "shortLabel": "South Balsamroot",
+          "kind": "overlook",
+          "coordinates": [
+            -117.39966,
+            47.60913
+          ],
+          "ratio": 0.18,
+          "detail": "High sunny contour singletrack across the southern Bluff face"
+        },
+        {
+          "id": "sb-tuscan",
+          "label": "57th & Hatch / Tuscan Ridge Boundary Turnaround",
+          "shortLabel": "Tuscan Boundary",
+          "kind": "junction",
+          "coordinates": [
+            -117.40015,
+            47.60237
+          ],
+          "ratio": 0.42,
+          "detail": "Public trail boundary 0.25 mi west of the 57th & Hatch dirt lot (Tuscan Ridge parcel east of here is private)"
+        },
+        {
+          "id": "sb-qualchan",
+          "label": "Qualchan Valley & Murungu’s Pine Bench",
+          "shortLabel": "Qualchan View",
+          "kind": "overlook",
+          "coordinates": [
+            -117.40327,
+            47.60631
+          ],
+          "ratio": 0.64,
+          "detail": "Sweeping west-facing views over Creek at Qualchan & Hangman Creek"
+        }
+      ],
+      "osmWayIds": [
+        655766343,
+        448434013,
+        138523196,
+        1333868058,
+        1333868057,
+        138523198,
+        448506540,
+        1333892487,
+        1333894956,
+        1333894957,
+        448434982,
+        1333894959,
+        1333892483,
+        448690937,
+        448434017,
+        448434023,
+        448434016,
+        1333852158,
+        507892423,
+        448434013,
+        655766343
+      ],
+      "coordinates": [
+        [
+          -117.39927,
+          47.61374
+        ],
+        [
+          -117.4008,
+          47.61052
+        ],
+        [
+          -117.40015,
+          47.60237
+        ],
+        [
+          -117.40327,
+          47.60631
+        ],
+        [
+          -117.40579,
+          47.61119
+        ],
+        [
+          -117.39927,
+          47.61374
+        ]
+      ],
+      "order": 4
+    },
+    {
+      "id": "creekside-campion-south-loop",
+      "name": "Creekside Loop & South Murungu’s (via Campion Park / Highland Park Dr)",
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "rocket-gulch-market",
+      "hero": false,
+      "surface": "Riparian meadow track & ponderosa hillside singletrack",
+      "insider_tip": "Public southern Latah Valley entry off S Highland Park Dr near Campion Park (just down the hill on S Hatch Rd from 57th Ave), bypassing the private Tuscan Ridge parcel.",
+      "description": "Starts at the public S Highland Park Dr / Campion Park entrance off lower Hatch Rd and loops along Creekside Loop and South Murungu’s Trail below 57th & Hatch.",
+      "rawWaypoints": [
+        {
+          "id": "cc-start",
+          "label": "S Highland Park Dr / Campion Park Access",
+          "shortLabel": "Campion Access",
+          "kind": "start",
+          "coordinates": [
+            -117.40043,
+            47.59457
+          ],
+          "ratio": 0,
+          "detail": "Public southern Bluff access off lower S Hatch Rd & Highland Park Dr"
+        },
+        {
+          "id": "cc-murungu",
+          "label": "South Murungu’s Upper Bench",
+          "shortLabel": "South Murungu’s",
+          "kind": "overlook",
+          "coordinates": [
+            -117.40015,
+            47.60237
+          ],
+          "ratio": 0.48,
+          "detail": "Connects north into Balsamroot & Murungu’s main Bluff network"
+        }
+      ],
+      "osmWayIds": [
+        448433996,
+        448433997,
+        1333920756,
+        448433999,
+        1333920758,
+        448434001,
+        1333892487,
+        1333892488,
+        448434004,
+        1333892485,
+        448434000,
+        448434989,
+        448434988,
+        448433997,
+        448433996
+      ],
+      "coordinates": [
+        [
+          -117.40043,
+          47.59457
+        ],
+        [
+          -117.39808,
+          47.59885
+        ],
+        [
+          -117.40168,
+          47.60451
+        ],
+        [
+          -117.39676,
+          47.59949
+        ],
+        [
+          -117.40043,
+          47.59457
+        ]
+      ],
+      "order": 5
+    },
+    {
+      "id": "hazels-creek-paleochannel-walk",
+      "name": "Hazel's Creek Ice Age Paleochannel & Red Barn Loop (1.3-Mi Flat)",
+      "zone": "Moran Prairie & South Hill Greenways",
+      "trailhead_id": "moran-south-hill-greenways",
+      "hero": true,
+      "surface": "Flat natural dirt, elevated permeable boardwalks & wetland bridges",
+      "insider_tip": "Pedestrians & birders only (no bikes; partially stroller-friendly). Use respectful neighborhood street parking at 42nd Ave & S Ray St—supports ~10 ac Spokane Public Works Stormwater & Spokane Urban Nature preserve.",
+      "description": "Flat ~1.0–1.5 mile (~1.3-mi midpoint, 0 ft elevation gain) nature walk weaving through ~10 acres of spring-fed wetlands, a landmark red barn, and a sculpted Ice Age Missoula Flood paleochannel.",
+      "rawWaypoints": [
+        {
+          "id": "hz-ray",
+          "label": "42nd Ave & S Ray St Street Entry (No Bikes)",
+          "shortLabel": "42nd & Ray",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Respectful residential street parking; ~10 ac Spokane Public Works Stormwater sanctuary"
+        },
+        {
+          "id": "hz-barn",
+          "label": "Landmark Red Barn & Paleochannel Pond",
+          "shortLabel": "Red Barn",
+          "kind": "landmark",
+          "ratio": 0.5,
+          "detail": "Elevated permeable paths over seasonal stormwater meadows"
+        }
+      ],
+      "osmWayIds": [
+        1005717575,
+        1005717576,
+        762780459,
+        762780460
+      ],
+      "coordinates": [
+        [
+          -117.36327,
+          47.61684
+        ],
+        [
+          -117.3612,
+          47.6175
+        ],
+        [
+          -117.3594,
+          47.6168
+        ],
+        [
+          -117.3602,
+          47.6152
+        ],
+        [
+          -117.3626,
+          47.6156
+        ],
+        [
+          -117.36327,
+          47.61684
+        ]
+      ],
+      "order": 25
+    },
+    {
+      "id": "ben-burr-interurban-corridor",
+      "name": "Ben Burr Park, Interurban Rail-Trail & Prairie View Connector",
+      "zone": "Moran Prairie & South Hill Greenways",
+      "trailhead_id": "moran-south-hill-greenways",
+      "hero": false,
+      "surface": "Paved asphalt multi-use path & flat Moran grassland tread",
+      "insider_tip": "Follows detached remnants of the 1900s Spokane & Inland Empire electric interurban railway to Freeman (note segments remain disconnected across private residential lots; passes 0.4-mi Prairie View Park path off E 61st Ave).",
+      "description": "Links Moran Prairie’s 0.5-mi E 57th Park-and-Ride wetland path, Ben Burr Park (4401 S Havana St, 8.5 ac w/ 0.5-mi loop & Jr. Disc Golf), and paved Ben Burr corridor segments (historic lower rock tunnel north to Liberty Park).",
+      "rawWaypoints": [
+        {
+          "id": "bb-prairie",
+          "label": "Prairie View Park / E 57th Moran Seg (0.4–0.5 mi Flat)",
+          "shortLabel": "Prairie View",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "3724 E 61st Ave (17.6 ac, Southside Aquatic, pickleball) & County E 57th flat path"
+        },
+        {
+          "id": "bb-park",
+          "label": "Ben Burr Park Loop (4401 S Havana St • 5K/10K Volkssport)",
+          "shortLabel": "Ben Burr Park",
+          "kind": "landmark",
+          "ratio": 0.48,
+          "detail": "8.5-ac City park w/ 3-hole Jr. Disc Golf & 0.5-mi shaded paved loop"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.35552,
+          47.59732
+        ],
+        [
+          -117.3542,
+          47.6038
+        ],
+        [
+          -117.3498,
+          47.6095
+        ],
+        [
+          -117.34641,
+          47.61407
+        ],
+        [
+          -117.3492,
+          47.6205
+        ],
+        [
+          -117.3545,
+          47.6285
+        ]
+      ],
+      "order": 26
+    },
+    {
+      "id": "hamblen-upper-lincoln-ponderosa",
+      "name": "Hamblen Park Wooded Loop & Upper Lincoln Native Flora Corridor",
+      "zone": "Moran Prairie & South Hill Greenways",
+      "trailhead_id": "moran-south-hill-greenways",
+      "hero": false,
+      "surface": "Wooded Ponderosa pine paths & stroller-friendly paved park loop",
+      "insider_tip": "Hamblen Park (37th & S Crestline St) preserves a native Ponderosa forest pocket (1.0 mi, ~443 ft cumulative); nearby Upper Lincoln Park (SE Blvd / 17th) protects rare rock-growing bitterroot, camas & glacier lilies along a 1.6-mi loop.",
+      "description": "Two scenic South Hill conservation pockets east of Perry: Hamblen Park’s 1.0-mi Ponderosa loop paired with Southside Sports Complex (17.0 ac) and Upper Lincoln Park’s 1.6-mi spring wildflower corridor.",
+      "rawWaypoints": [
+        {
+          "id": "hl-hamblen",
+          "label": "Hamblen Park & Conservation Land (37th & Crestline)",
+          "shortLabel": "Hamblen Park",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Native South Hill Ponderosa forest pocket (11.01 / 6.71 ac categories)"
+        },
+        {
+          "id": "hl-lincoln",
+          "label": "Upper Lincoln Park (SE Blvd / 17th • Bitterroot & Camas)",
+          "shortLabel": "Upper Lincoln",
+          "kind": "viewpoint",
+          "ratio": 0.85,
+          "detail": "1.6-mi paved loop (173–400 ft gain) w/ spring bitterroot & glacier lilies"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.38075,
+          47.62045
+        ],
+        [
+          -117.3788,
+          47.6238
+        ],
+        [
+          -117.3765,
+          47.6288
+        ],
+        [
+          -117.3742,
+          47.6336
+        ],
+        [
+          -117.3735,
+          47.63725
+        ]
+      ],
+      "order": 27
+    },
+    {
+      "id": "high-drive-bluff-long-loop",
+      "name": "High Drive Bluff Long Loop & Meadowlane Creekside Traverse",
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "high-drive-polly-judd",
+      "hero": true,
+      "surface": "Basalt bluff singletrack, Ponderosa duff & Latah Creek sand terrace",
+      "insider_tip": "Links the 2020 six Park Board official bluff names (High Drive, Polly Judd, Balsamroot, Ponderosa, Murungu’s, Creekside Loop) toward 301 E Meadowlane Rd Bridge. Note Jan 2026: Qualchan Golf (187.07 ac) & all City golf courses are closed to winter XC ski/snowshoe/sledding.",
+      "description": "Premier 9.71-mi (1,299-ft gain) full-bluff traverse spanning 591.1-ac High Drive Bluff Master Plan lands past mile 2.8 burn scar and mile 6–7 moose creek toward Meadowlane Rd Bridge (301 E Meadowlane Rd).",
+      "rawWaypoints": [
+        {
+          "id": "hd-polly-th",
+          "label": "Polly Judd Park Trailhead (14th Ave & S Grand Blvd / High Dr)",
+          "shortLabel": "Polly Judd TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Northern gateway to 591.1-ac High Drive Bluff Master Plan singletrack"
+        },
+        {
+          "id": "hd-balsamroot-scar",
+          "label": "Balsamroot Bench & Burn Scar Overlook (Mile 2.8)",
+          "shortLabel": "Balsamroot Rim",
+          "kind": "view",
+          "ratio": 0.55,
+          "detail": "Open spring wildflower slopes and Latah Creek valley overlooks"
+        },
+        {
+          "id": "hd-meadowlane-end",
+          "label": "South Bluff Convergence toward Meadowlane Rd Bridge (301 E Meadowlane)",
+          "shortLabel": "Meadowlane Link",
+          "kind": "junction",
+          "ratio": 1,
+          "detail": "Watch Qualchan Golf gate hours; avoid Hatch Rd shoulderless climb"
+        }
+      ],
+      "osmWayIds": [
+        138523200,
+        138523186,
+        138638805,
+        155752592,
+        138523195,
+        138523191,
+        138523189,
+        138523193
+      ],
+      "coordinates": [
+        [
+          -117.439,
+          47.6426
+        ],
+        [
+          -117.43375,
+          47.63596
+        ],
+        [
+          -117.43046,
+          47.63046
+        ],
+        [
+          -117.42813,
+          47.62197
+        ],
+        [
+          -117.41517,
+          47.61798
+        ]
+      ],
+      "order": 45
+    },
+    {
+      "id": "manito-mirror-pond-gardens-loop",
+      "name": "Manito Park Botanical, Mirror Pond & Japanese Garden Loop (85.00 Ac)",
+      "zone": "Lower South Hill — Manito, Cliff & Woldson Parks",
+      "trailhead_id": "manito-cannon-woldson-parks",
+      "hero": true,
+      "surface": "Botanical park paths, pond boardwalk & shaded lilac terrace",
+      "insider_tip": "Official Spokane Master Plan lists Manito at 85.00 ac (and Cannon Hill nearby at 10.88 official ac vs. 29-ac blog myth). 12 min NW of 57th & Regal; free dawn–dusk (Conservatory 8–4, Japanese Garden Apr–Oct). Nearby Edwidge Woldson Park (12.60 ac) adds the 0.5-mi basalt Tiger Trail.",
+      "description": "Circumnavigates Spokane’s 85.00-acre flagship botanical park connecting Mirror Pond, Rose Hill, Gaiser Conservatory, Duncan Formal Garden, and Nishinomiya Tsutakawa Japanese Garden.",
+      "rawWaypoints": [
+        {
+          "id": "mp-pond",
+          "label": "Mirror Pond South Bench & Park Bench Cafe",
+          "shortLabel": "Mirror Pond",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free lot off E Manito Blvd; leashed dogs 6-ft max (excluded inside fenced gardens)"
+        },
+        {
+          "id": "mp-duncan",
+          "label": "Duncan Renaissance Garden & Gaiser Conservatory (8am–4pm)",
+          "shortLabel": "Duncan Garden",
+          "kind": "view",
+          "ratio": 0.45,
+          "detail": "3-acre European formal bedding garden & glass conservatory"
+        },
+        {
+          "id": "mp-japanese",
+          "label": "Nishinomiya Tsutakawa Japanese Garden (Apr–Oct)",
+          "shortLabel": "Japanese Garden",
+          "kind": "junction",
+          "ratio": 0.78,
+          "detail": "Koi pond & waterfall garden on west terrace before returning along Manito Blvd"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.4106,
+          47.6388
+        ],
+        [
+          -117.4084,
+          47.6384
+        ],
+        [
+          -117.4079,
+          47.6371
+        ],
+        [
+          -117.4095,
+          47.6365
+        ],
+        [
+          -117.4114,
+          47.6352
+        ],
+        [
+          -117.4117,
+          47.6334
+        ],
+        [
+          -117.4126,
+          47.6336
+        ],
+        [
+          -117.4129,
+          47.6356
+        ],
+        [
+          -117.4143,
+          47.6369
+        ],
+        [
+          -117.4126,
+          47.6378
+        ],
+        [
+          -117.4121,
+          47.6389
+        ],
+        [
+          -117.4106,
+          47.6388
+        ]
+      ],
+      "order": 59
+    },
+    {
+      "id": "ben-burr-underhill-liberty-udistrict",
+      "name": "Ben Burr Bluff Rail-Trail (Underhill to Liberty Park & U-District)",
+      "zone": "Lower South Hill — Ben Burr, Liberty & Lincoln Parks",
+      "trailhead_id": "ben-burr-underhill-liberty",
+      "hero": true,
+      "surface": "Paved 1907 electric interurban railbed, Altamont bridge & U-District cycletrack",
+      "insider_tip": "Traces the 1907 Spokane & Inland Empire electric interurban rail-trail past the $8.0M 2026–2030 Liberty Park I-90 Land Bridge site. Disconnected from upper Moran Prairie Ben Burr Park (4401 S Havana St) across unbridged bluff slopes.",
+      "description": "2.6-mile lower South Hill-to-I-90 urban greenway descending gently from Underhill Park (19.29 ac, 2910 E Hartson Ave) over Altamont Bridge through Liberty Park (32.40 ac, 1300 E 5th Ave) to the University District Gateway Bridge.",
+      "rawWaypoints": [
+        {
+          "id": "bb-underhill",
+          "label": "Underhill Park SE Bluff TH (2910 E Hartson Ave • 19.29 ac)",
+          "shortLabel": "Underhill TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free lot above Altamont rail cut; discontinued south of Hartson toward Moran Prairie"
+        },
+        {
+          "id": "bb-liberty",
+          "label": "Liberty Park & $8.0M I-90 Land Bridge Site (1300 E 5th Ave)",
+          "shortLabel": "Liberty / I-90",
+          "kind": "bridge",
+          "ratio": 0.48,
+          "detail": "2026–2030 capital docket funds $8.0M I-90 Land Bridge & $8.2M Pacific Greenway"
+        },
+        {
+          "id": "bb-udistrict",
+          "label": "University District Gateway Bridge & Centennial Approach",
+          "shortLabel": "U-District Br",
+          "kind": "end",
+          "ratio": 1,
+          "detail": "Connects north across BNSF tracks directly to Spokane River Centennial & Iron Bridge"
+        }
+      ],
+      "osmWayIds": [
+        508499719,
+        43675097,
+        43675096,
+        448740920,
+        515137719,
+        591666414,
+        591666415,
+        762098689,
+        762098690,
+        762098694,
+        762098695,
+        591666416,
+        515137724,
+        595233210
+      ],
+      "coordinates": [
+        [
+          -117.36582,
+          47.64576
+        ],
+        [
+          -117.37542,
+          47.64763
+        ],
+        [
+          -117.38866,
+          47.65197
+        ],
+        [
+          -117.39405,
+          47.6567
+        ],
+        [
+          -117.3947,
+          47.65903
+        ]
+      ],
+      "order": 60
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Rocket Market (726 E 43rd)",
+        "subtitle": "43rd & Hatch Gateway • 2,345 ft",
+        "kind": "market"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.39978,
+          47.61457
+        ]
+      },
+      "order": 0
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Manito Golf & Country Club",
+        "subtitle": "East of S Hatch Rd • 2,335 ft",
+        "kind": "golf"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.39462,
+          47.60981
+        ]
+      },
+      "order": 1
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "57th & Hatch Dirt Lot (25 Cars)",
+        "subtitle": "City Lot • Tuscan Ridge West = Private",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.39468,
+          47.6027
+        ]
+      },
+      "order": 2
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "W High Drive Rim Pullout",
+        "subtitle": "Bernard–29th Flat Entry (No Stairs) • 2,265 ft",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.41442,
+          47.61818
+        ]
+      },
+      "order": 3
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Polly Judd Park",
+        "subtitle": "North Bluff Trailhead • 1,985 ft",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.43922,
+          47.64339
+        ]
+      },
+      "order": 4
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Meadowlane Rd Bridge (301 E Meadowlane)",
+        "subtitle": "Hangman Creek Bluff Link - No Winter Golf Ski (Jan 2026)",
+        "kind": "trailhead"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.4059,
+          47.6033
+        ]
+      },
+      "order": 13
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "South Hill Hub - 57th & Regal",
+        "subtitle": "Central Command Reference - 6301 S Regal Dog Park 0.4 mi S",
+        "kind": "market"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3695,
+          47.6025
+        ]
+      },
+      "order": 19
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "South Hill Dog Park (63rd & Regal)",
+        "subtitle": "1.80 ac Fenced Off-Leash - Opened Oct 2024",
+        "kind": "trailhead"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3695,
+          47.5964
+        ]
+      },
+      "order": 20
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Liberty Park $8M I-90 Land Bridge",
+        "subtitle": "32.40 ac Park - Ben Burr & Underhill (19.29 ac) Connector",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.3887,
+          47.652
+        ]
+      },
+      "order": 21
+    }
+  ],
+  "zoneClassification": {
+    "rules": [
+      {
+        "priority": 120,
+        "zone": "Lower South Hill — Ben Burr, Liberty & Lincoln Parks",
+        "trailhead_id": "ben-burr-underhill-liberty",
+        "allOf": [
+          {
+            "nameIncludes": [
+              "ben burr"
+            ]
+          },
+          {
+            "minLat": 47.642
+          }
+        ]
+      },
+      {
+        "priority": 130,
+        "zone": "Moran Prairie & South Hill Greenways",
+        "trailhead_id": "moran-south-hill-greenways",
+        "nameIncludes": [
+          "ben burr"
+        ]
+      },
+      {
+        "priority": 140,
+        "zone": "Lower South Hill — Ben Burr, Liberty & Lincoln Parks",
+        "trailhead_id": "ben-burr-underhill-liberty",
+        "anyOf": [
+          {
+            "nameIncludes": [
+              "liberty park",
+              "underhill",
+              "lincoln park"
+            ]
+          },
+          {
+            "minLat": 47.634,
+            "maxLat": 47.666,
+            "minLng": -117.402,
+            "maxLng": -117.362
+          }
+        ]
+      },
+      {
+        "priority": 150,
+        "zone": "Lower South Hill — Manito, Cliff & Woldson Parks",
+        "trailhead_id": "manito-cannon-woldson-parks",
+        "anyOf": [
+          {
+            "nameIncludes": [
+              "manito",
+              "tiger trail",
+              "woldson",
+              "cannon hill",
+              "comstock",
+              "cliff park"
+            ]
+          },
+          {
+            "minLat": 47.628,
+            "maxLat": 47.648,
+            "minLng": -117.428,
+            "maxLng": -117.4
+          }
+        ]
+      },
+      {
+        "priority": 240,
+        "zone": "South Hill / High Drive Bluff",
+        "trailhead_id": "high-drive-polly-judd",
+        "nameIncludes": [
+          "centennial"
+        ]
+      },
+      {
+        "priority": 350,
+        "zone": "Moran Prairie & South Hill Greenways",
+        "trailhead_id": "moran-south-hill-greenways",
+        "minLat": 47.59,
+        "maxLat": 47.645,
+        "minLng": -117.382,
+        "maxLngExclusive": -117.325
+      },
+      {
+        "priority": 370,
+        "zone": "South Hill / High Drive Bluff",
+        "trailhead_id": "rocket-gulch-market",
+        "minLat": 47.57,
+        "maxLat": 47.645,
+        "minLng": -117.46,
+        "maxLng": -117.382,
+        "maxDistMetersFrom": {
+          "center": [
+            -117.3995,
+            47.6115
+          ],
+          "metersExclusive": 1800
+        }
+      },
+      {
+        "priority": 380,
+        "zone": "South Hill / High Drive Bluff",
+        "trailhead_id": "high-drive-polly-judd",
+        "minLat": 47.57,
+        "maxLat": 47.645,
+        "minLng": -117.46,
+        "maxLng": -117.382
+      }
+    ],
+    "osmZoneFallback": {
+      "zone": "South Hill / High Drive Bluff",
+      "trailhead_id": "rocket-gulch-market"
+    }
+  }
+}

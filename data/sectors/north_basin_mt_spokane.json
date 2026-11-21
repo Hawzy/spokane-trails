@@ -1,0 +1,848 @@
+{
+  "sector": {
+    "id": "north_basin_mt_spokane",
+    "shortLabel": "Beacon, Riverside & Mt. Spokane",
+    "label": "Beacon Hill, Riverside SP, Little Spokane & Mt. Spokane",
+    "compassHint": "18–48m • N/NE",
+    "summary": "Beacon Hill MTB, Bowl & Pitcher, Little Spokane Knothead, Antoine Peak & Mount Spokane (5,883 ft)",
+    "quickJumps": [
+      {
+        "id": "beacon",
+        "label": "Beacon Hill",
+        "shortLabel": "Beacon Hill",
+        "trailId": "beacon-hill-esmeralda-spine",
+        "trailheadId": "beacon-hill-camp-sekani",
+        "camera": {
+          "center": [
+            -117.3425,
+            47.6922
+          ],
+          "zoom": 14.2,
+          "pitch": 61,
+          "bearing": 35
+        },
+        "order": 2
+      },
+      {
+        "id": "riverside",
+        "label": "Riverside / Bowl & Pitcher",
+        "shortLabel": "Bowl & Pitcher",
+        "trailId": "riverside-bowl-pitcher-loop",
+        "trailheadId": "riverside-bowl-and-pitcher",
+        "camera": {
+          "center": [
+            -117.5009,
+            47.7002
+          ],
+          "zoom": 14.5,
+          "pitch": 60,
+          "bearing": -35
+        },
+        "order": 3
+      },
+      {
+        "id": "little-spokane",
+        "label": "Little Spokane / Knothead",
+        "shortLabel": "Little Spokane",
+        "trailId": "little-spokane-knothead-loop",
+        "trailheadId": "little-spokane-knothead",
+        "camera": {
+          "center": [
+            -117.512,
+            47.7855
+          ],
+          "zoom": 13.8,
+          "pitch": 58,
+          "bearing": -65
+        },
+        "order": 4
+      },
+      {
+        "id": "mt-spokane",
+        "label": "Mt. Spokane",
+        "shortLabel": "Mt. Spokane",
+        "trailId": "mt-spokane-trail-140-summit",
+        "trailheadId": "mt-spokane-selkirk",
+        "camera": {
+          "center": [
+            -117.1235,
+            47.9218
+          ],
+          "zoom": 13.6,
+          "pitch": 64,
+          "bearing": 70
+        },
+        "order": 5
+      }
+    ]
+  },
+  "trailheads": [
+    {
+      "id": "beacon-hill-camp-sekani",
+      "name": "Beacon Hill & Camp Sekani MTB / Trail Park",
+      "zone": "Beacon Hill / Camp Sekani",
+      "hero": true,
+      "coordinates": [
+        -117.3497,
+        47.6894
+      ],
+      "camera": {
+        "center": [
+          -117.3425,
+          47.6922
+        ],
+        "zoom": 14.2,
+        "pitch": 61,
+        "bearing": 35
+      },
+      "pass_required": "Free ($0 — City Park / Evergreen East)",
+      "pass_type": "free",
+      "pass_details": "Free parking at Camp Sekani Park (E Upriver Dr), Minnehaha Park & Esmeralda.",
+      "rules": {
+        "dogs": "Allowed (Heads-Up for Downhill MTB)",
+        "dogs_allowed": true,
+        "bikes": "World-Class MTB (Esmeralda, Stalingrab, Pop Rocks)",
+        "bikes_allowed": true,
+        "horses": "No",
+        "warning_badge": "Directional MTB Jump/DH Lines Nearby: Stay Alert at Trail Crossings"
+      },
+      "post_hike_poi": "Right across Upriver Dr from Boulder Beach & the Spokane River Centennial Trail.",
+      "summary": "The Inland Northwest’s flagship granite dome MTB and trail-running playground featuring grippy rock slabs, sculpted berms, and 360-degree views from the Beacon Towers.",
+      "surface": "Granite rock slabs, decomposed granite & sculpted dirt berms",
+      "shade_pct": 52,
+      "google_place_id": "ChIJa2k9d9opY1MR8v1l2X3y4zC",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/beacon-hill",
+        "trailforks": "https://www.trailforks.com/region/beacon-hill-13337/",
+        "alltrails": "https://www.alltrails.com/parks/us/washington/camp-sekani-park",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6845,-117.3348",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6845,-117.3348"
+      },
+      "webcams": [],
+      "area_id": "north_basin_mt_spokane"
+    },
+    {
+      "id": "riverside-bowl-and-pitcher",
+      "name": "Riverside State Park — Bowl & Pitcher / Trail 25",
+      "zone": "Riverside State Park",
+      "hero": true,
+      "coordinates": [
+        -117.4959,
+        47.69666
+      ],
+      "camera": {
+        "center": [
+          -117.5009,
+          47.7002
+        ],
+        "zoom": 14.5,
+        "pitch": 60,
+        "bearing": -35
+      },
+      "pass_required": "WA Discover Pass Required ($45/yr or $10/day)",
+      "pass_type": "discover_pass",
+      "pass_details": "Washington State Discover Pass ($45 annual or $10 day pass) required at Bowl & Pitcher, Nine Mile, and Carlson Rd trailheads.",
+      "rules": {
+        "dogs": "Allowed (6-ft Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed on Trail 25 & Centennial Trail",
+        "bikes_allowed": true,
+        "horses": "Allowed on Equestrian Loops",
+        "warning_badge": "WA Discover Pass Required ($45/yr or $10/day)"
+      },
+      "post_hike_poi": "Crosses the iconic 1930s CCC swinging bridge above roaring Spokane River rapids.",
+      "summary": "Towering Columbia River basalt sea-stacks rising out of the Spokane River gorge, spanned by the historic CCC suspension bridge with miles of riverside pine singletrack.",
+      "surface": "Basalt canyon singletrack & paved Centennial greenway",
+      "shade_pct": 64,
+      "google_place_id": "ChIJc4m8e0spY1MR1x2y3Z4a5bD",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/riverside-state-park",
+        "trailforks": "https://www.trailforks.com/region/riverside-state-park-21899/",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/bowl-and-pitcher-loop-trail",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7018,-117.4995",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7018,-117.4995"
+      },
+      "webcams": [],
+      "area_id": "north_basin_mt_spokane"
+    },
+    {
+      "id": "little-spokane-knothead",
+      "name": "Little Spokane River Natural Area (Knothead & Painted Rocks)",
+      "zone": "Little Spokane River",
+      "hero": true,
+      "coordinates": [
+        -117.51407,
+        47.79081
+      ],
+      "camera": {
+        "center": [
+          -117.512,
+          47.7855
+        ],
+        "zoom": 13.8,
+        "pitch": 58,
+        "bearing": -65
+      },
+      "pass_required": "WA Discover Pass Required ($45/yr or $10/day)",
+      "pass_type": "discover_pass_strict",
+      "pass_details": "WA Discover Pass required at Painted Rocks, Knothead / St. George’s, and Indian Painted Rocks lots.",
+      "rules": {
+        "dogs": "PROHIBITED (Strict Wildlife Sanctuary)",
+        "dogs_allowed": false,
+        "bikes": "PROHIBITED (Foot Traffic Only)",
+        "bikes_allowed": false,
+        "horses": "PROHIBITED",
+        "warning_badge": "Wildlife Protection Area: NO Dogs, NO Bikes, NO Horses"
+      },
+      "post_hike_poi": "Ancient Spokane Tribe pictographs at Painted Rocks & moose/heron wetland viewing.",
+      "summary": "Protected riparian wildlife sanctuary and dramatic canyon rim loop (Knothead Valley) gazing across the meandering Little Spokane River oxbows to Mount Spokane.",
+      "surface": "Sandy river bench & open pine ridge footpath",
+      "shade_pct": 60,
+      "google_place_id": "ChIJd5n9f1wpY1MR9z0a1B2c3dE",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/little-spokane-river",
+        "trailforks": "https://www.trailforks.com/region/spokane/",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/knothead-valley-loop",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7852,-117.4840",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7852,-117.4840"
+      },
+      "webcams": [],
+      "area_id": "north_basin_mt_spokane"
+    },
+    {
+      "id": "antoine-peak-west",
+      "name": "Antoine Peak Conservation Area (West & Canfield Gulch)",
+      "zone": "Antoine Peak & Saltese",
+      "hero": false,
+      "coordinates": [
+        -117.2355,
+        47.7485
+      ],
+      "camera": {
+        "center": [
+          -117.216,
+          47.752
+        ],
+        "zoom": 13.7,
+        "pitch": 60,
+        "bearing": 80
+      },
+      "pass_required": "Free Year-Round ($0 Spokane County Conservation Futures)",
+      "pass_type": "free",
+      "pass_details": "Free parking year-round at Antoine Peak West (Breier Rd), Canfield Gulch, and East/Trentwood trailheads.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed (Emerald Necklace & Summit Loops)",
+        "bikes_allowed": true,
+        "horses": "Allowed",
+        "warning_badge": null
+      },
+      "post_hike_poi": "Panoramic 360° summit views of Mount Spokane, Spokane Valley & Idaho Selkirks.",
+      "summary": "Over 1,300 acres of high-ridge conservation forest climbing to the 3,366-ft summit of Antoine Peak via the Emerald Necklace and Canfield Gulch.",
+      "surface": "Gravel doubletrack & rocky forest singletrack",
+      "shade_pct": 62,
+      "google_place_id": "ChIJe6o0g20pY1MR5a6b7C8d9eF",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/antoine-peak-conservation-area",
+        "trailforks": "https://www.trailforks.com/region/antoine-peak-conservation-area/",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/antoine-peak-loop",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7485,-117.2355",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7485,-117.2355"
+      },
+      "webcams": [
+        {
+          "id": "antoine-west-cam",
+          "title": "Antoine Peak West Trailhead Cam (Breier Rd)",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "Live parking lot & snow/ice line check at West Trailhead",
+          "elevation_ft": 2490,
+          "coordinates": [
+            -117.2355,
+            47.7485
+          ]
+        },
+        {
+          "id": "antoine-canfield-cam",
+          "title": "Antoine Peak — Canfield Gulch Trailhead Cam",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "South access parking & trailhead conditions",
+          "elevation_ft": 2380,
+          "coordinates": [
+            -117.2215,
+            47.7345
+          ]
+        },
+        {
+          "id": "antoine-trentwood-cam",
+          "title": "Antoine Peak — Trentwood / East Trailhead Cam",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "East side parking lot & snow conditions",
+          "elevation_ft": 2420,
+          "coordinates": [
+            -117.1945,
+            47.7445
+          ]
+        }
+      ],
+      "area_id": "north_basin_mt_spokane"
+    },
+    {
+      "id": "mt-spokane-selkirk",
+      "name": "Mount Spokane State Park (Summit, Trail 140 & Kit Carson)",
+      "zone": "Mount Spokane State Park",
+      "hero": true,
+      "coordinates": [
+        -117.11313,
+        47.92262
+      ],
+      "camera": {
+        "center": [
+          -117.1235,
+          47.9218
+        ],
+        "zoom": 13.6,
+        "pitch": 64,
+        "bearing": 70
+      },
+      "pass_required": "Seasonal: Apr 1–Nov 30 Discover Pass ($45/yr or $10/day) | Dec 1–Mar 31 WA Sno-Park Permit ($25/day)",
+      "pass_type": "seasonal_snopark",
+      "pass_details": "Apr 1–Nov 30: WA Discover Pass ($45/yr or $10/day). Dec 1–Mar 31: WA Sno-Park Permit ($25/day or $50 seasonal + $70 Groomed Sticker required at Selkirk Lodge Nordic Center). IEP Selkirk Lodge boundary gate is closed to public vehicles; winter IEP Nordic ski trails are exempt from IEP permits.",
+      "rules": {
+        "dogs": "Allowed Summer; Prohibited on Groomed Nordic Trails Dec–Mar",
+        "dogs_allowed": true,
+        "bikes": "Allowed (World-Class Subalpine Singletrack)",
+        "bikes_allowed": true,
+        "horses": "Allowed on Kit Carson Loop",
+        "warning_badge": "Largest WA State Park (13,919 ac) • Discover Pass (Apr–Nov) / Sno-Park (Dec–Mar) • Winter IEP Nordic Trails Exempt"
+      },
+      "post_hike_poi": "Historic 1933 stone CCC Vista House at 5,883 ft summit, Kit Carson overlook (5,282 ft) & Selkirk Lodge.",
+      "summary": "13,919-ac Mount Spokane State Park (largest in WA): 200+ mi summer / 100+ mi winter trails rising to 5,883 ft Vista House and 5,282 ft Mount Kit Carson across spruce-fir ridges.",
+      "surface": "Subalpine granite singletrack & spruce-fir forest loam",
+      "shade_pct": 72,
+      "corridor_tier": "south_hill_valley_corridor",
+      "acreage_label": "13,919 ac (Largest WA State Park • 200+ mi Summer / 100+ mi Winter)",
+      "land_manager": "Washington State Parks",
+      "seasonal_status_2026": "Discover Pass Apr 1–Nov 30; Sno-Park Dec 1–Mar 31; winter IEP Nordic trails permit-exempt; Selkirk IEP gate closed to vehicles",
+      "google_place_id": "ChIJg8q2i48pY1MR1c2d3E4f5gH",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/mount-spokane-upper-loop",
+        "trailforks": "https://www.trailforks.com/region/mount-spokane-state-park/",
+        "alltrails": "https://www.alltrails.com/parks/us/washington/mount-spokane-state-park",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.9218,-117.1125",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.9218,-117.1125"
+      },
+      "webcams": [
+        {
+          "id": "mt-spokane-nordic-cam",
+          "title": "Mount Spokane Selkirk Lodge & Summit Snow/Trail Webcams",
+          "provider": "Spokane Nordic / Mt. Spokane 2000",
+          "page_url": "https://www.spokanenordic.org/weather",
+          "status_note": "Live 5,220 ft Selkirk Lodge & 5,883 ft Summit snowpack / visibility telemetry",
+          "elevation_ft": 5220,
+          "coordinates": [
+            -117.1125,
+            47.9218
+          ]
+        }
+      ],
+      "area_id": "north_basin_mt_spokane"
+    }
+  ],
+  "curatedTrails": [
+    {
+      "id": "beacon-hill-esmeralda-spine",
+      "name": "Beacon Hill Summit, Esmeralda & Stalingrab Loop",
+      "zone": "Beacon Hill / Camp Sekani",
+      "trailhead_id": "beacon-hill-camp-sekani",
+      "hero": true,
+      "surface": "Granite rock slabs, berms & decomposed granite singletrack",
+      "insider_tip": "Climb the shady Upriver switchbacks to the Beacon Towers, then choose either flowy berms or technical granite rolls down.",
+      "description": "Climbs from Camp Sekani Park through pine benches and grippy granite ledges to the Beacon Hill towers before descending classic Evergreen East singletrack.",
+      "rawWaypoints": [
+        {
+          "id": "bh-start",
+          "label": "Camp Sekani Park Trailhead",
+          "shortLabel": "Sekani TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Main MTB & trailhead staging off Upriver Drive"
+        },
+        {
+          "id": "bh-slabs",
+          "label": "Esmeralda Granite Rock Rolls",
+          "shortLabel": "Granite Slabs",
+          "kind": "overlook",
+          "ratio": 0.32,
+          "detail": "Signature grippy Spokane granite outcrops"
+        },
+        {
+          "id": "bh-summit",
+          "label": "Beacon Hill Towers Summit",
+          "shortLabel": "Beacon Summit",
+          "kind": "summit",
+          "ratio": 0.52,
+          "detail": "360° views across Downtown Spokane & Spokane River"
+        }
+      ],
+      "osmWayIds": [
+        670316309
+      ],
+      "coordinates": [
+        [
+          -117.3348,
+          47.6845
+        ],
+        [
+          -117.3322,
+          47.6868
+        ],
+        [
+          -117.3294,
+          47.6892
+        ],
+        [
+          -117.3265,
+          47.6918
+        ],
+        [
+          -117.3238,
+          47.6942
+        ],
+        [
+          -117.3208,
+          47.6931
+        ],
+        [
+          -117.3225,
+          47.6902
+        ],
+        [
+          -117.3258,
+          47.6878
+        ],
+        [
+          -117.3302,
+          47.6859
+        ],
+        [
+          -117.3348,
+          47.6845
+        ]
+      ],
+      "order": 8
+    },
+    {
+      "id": "riverside-bowl-pitcher-loop",
+      "name": "Bowl & Pitcher Basalt Canyon & Trail 25 Loop",
+      "zone": "Riverside State Park",
+      "trailhead_id": "riverside-bowl-and-pitcher",
+      "hero": true,
+      "surface": "Basalt canyon singletrack & historic CCC suspension bridge",
+      "insider_tip": "Pause mid-span on the 1930s CCC swinging bridge during spring runoff when the Spokane River thunders through the basalt boulders.",
+      "description": "Crosses the iconic CCC swinging suspension bridge over the Spokane River and loops along dramatic Trail 25 basalt cliffs and rapids.",
+      "rawWaypoints": [
+        {
+          "id": "bp-start",
+          "label": "Bowl & Pitcher Trailhead",
+          "shortLabel": "Park TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "WA Discover Pass required"
+        },
+        {
+          "id": "bp-bridge",
+          "label": "1930s CCC Swinging Suspension Bridge",
+          "shortLabel": "CCC Bridge",
+          "kind": "bridge",
+          "coordinates": [
+            -117.49766,
+            47.69675
+          ],
+          "ratio": 0.14,
+          "detail": "Historic Civilian Conservation Corps bridge over basalt rapids"
+        },
+        {
+          "id": "bp-overlook",
+          "label": "Trail 25 High Basalt Rim",
+          "shortLabel": "Basalt Rim",
+          "kind": "overlook",
+          "ratio": 0.55,
+          "detail": "Towering Columbia River basalt columns above river bends"
+        }
+      ],
+      "osmWayIds": [
+        318648035,
+        1317475011,
+        139454557,
+        224758945,
+        395003643,
+        399145552
+      ],
+      "coordinates": [
+        [
+          -117.4995,
+          47.7018
+        ],
+        [
+          -117.5012,
+          47.7024
+        ],
+        [
+          -117.5034,
+          47.7048
+        ],
+        [
+          -117.5058,
+          47.7076
+        ],
+        [
+          -117.5082,
+          47.7105
+        ],
+        [
+          -117.5061,
+          47.7124
+        ],
+        [
+          -117.5032,
+          47.7098
+        ],
+        [
+          -117.5008,
+          47.7065
+        ],
+        [
+          -117.4995,
+          47.7018
+        ]
+      ],
+      "order": 9
+    },
+    {
+      "id": "little-spokane-knothead-loop",
+      "name": "Knothead Valley & Painted Rocks Canyon Rim Loop",
+      "zone": "Little Spokane River",
+      "trailhead_id": "little-spokane-knothead",
+      "hero": true,
+      "surface": "Protected wildlife reserve footpath (Foot Only)",
+      "insider_tip": "Leave pups and bikes at home (strictly enforced wildlife sanctuary) and bring binoculars for bald eagles, great blue herons, and moose.",
+      "description": "Ascends the dramatic bluff overlooking the Little Spokane River Natural Area with sweeping views of Mount Spokane and the meandering river oxbows below.",
+      "rawWaypoints": [
+        {
+          "id": "ls-start",
+          "label": "Painted Rocks / Knothead Trailhead",
+          "shortLabel": "Painted Rocks",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "WA Discover Pass required • Foot traffic only (No Dogs/Bikes)"
+        },
+        {
+          "id": "ls-crest",
+          "label": "Knothead Valley Rim Overlook",
+          "shortLabel": "Knothead Rim",
+          "kind": "summit",
+          "ratio": 0.48,
+          "detail": "Panoramic cliffside view over Little Spokane oxbows to Mt. Spokane"
+        },
+        {
+          "id": "ls-river",
+          "label": "Riparian Wetland Sanctuary",
+          "shortLabel": "River Oxbow",
+          "kind": "water",
+          "ratio": 0.82,
+          "detail": "Quiet riverside wildlife corridor along Little Spokane River"
+        }
+      ],
+      "osmWayIds": [
+        227893982,
+        227894120,
+        956462815,
+        956462814,
+        956462812,
+        400538135
+      ],
+      "coordinates": [
+        [
+          -117.484,
+          47.7852
+        ],
+        [
+          -117.4882,
+          47.7875
+        ],
+        [
+          -117.4928,
+          47.7902
+        ],
+        [
+          -117.4976,
+          47.7928
+        ],
+        [
+          -117.5024,
+          47.7945
+        ],
+        [
+          -117.5062,
+          47.7922
+        ],
+        [
+          -117.5035,
+          47.7891
+        ],
+        [
+          -117.4982,
+          47.7868
+        ],
+        [
+          -117.4915,
+          47.7858
+        ],
+        [
+          -117.484,
+          47.7852
+        ]
+      ],
+      "order": 10
+    },
+    {
+      "id": "antoine-peak-emerald-necklace",
+      "name": "Antoine Peak Summit & Emerald Necklace Loop",
+      "zone": "Antoine Peak & Saltese",
+      "trailhead_id": "antoine-peak-west",
+      "hero": false,
+      "surface": "Forested singletrack & summit ridge road",
+      "insider_tip": "Check the live Spokane County Breier Rd webcam in winter/spring to see if microspikes are needed.",
+      "description": "Climbs steadily from the West Trailhead to the 3,366-ft summit of Antoine Peak and circles the scenic Emerald Necklace perimeter trail.",
+      "rawWaypoints": [],
+      "coordinates": [
+        [
+          -117.2355,
+          47.7485
+        ],
+        [
+          -117.2308,
+          47.7502
+        ],
+        [
+          -117.2254,
+          47.7524
+        ],
+        [
+          -117.2198,
+          47.7546
+        ],
+        [
+          -117.2145,
+          47.7558
+        ],
+        [
+          -117.2118,
+          47.7528
+        ],
+        [
+          -117.2165,
+          47.7495
+        ],
+        [
+          -117.2238,
+          47.7478
+        ],
+        [
+          -117.2302,
+          47.7479
+        ],
+        [
+          -117.2355,
+          47.7485
+        ]
+      ],
+      "order": 11
+    },
+    {
+      "id": "mt-spokane-trail-140-summit",
+      "name": "Mount Spokane Trail 140 — Bald Knob to Vista House Summit",
+      "zone": "Mount Spokane State Park",
+      "trailhead_id": "mt-spokane-selkirk",
+      "hero": true,
+      "surface": "Subalpine singletrack & granite talus",
+      "insider_tip": "Late July brings wild mountain huckleberries along Trail 140; bring a wind shell for the 5,883-ft stone Vista House.",
+      "description": "Ascends through huckleberry glades and subalpine fir from Selkirk Lodge / Bald Knob to the historic stone CCC Vista House atop Mount Spokane (5,883 ft).",
+      "rawWaypoints": [
+        {
+          "id": "ms-start",
+          "label": "Selkirk Lodge / Bald Knob Staging",
+          "shortLabel": "Bald Knob",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Discover Pass (Apr–Nov) / Sno-Park Permit (Dec–Mar)"
+        },
+        {
+          "id": "ms-vista",
+          "label": "1933 CCC Stone Vista House (5,883 ft)",
+          "shortLabel": "Vista House",
+          "kind": "summit",
+          "ratio": 0.96,
+          "detail": "Highest point in Spokane County with views into Idaho & Canada"
+        }
+      ],
+      "osmWayIds": [
+        311989482
+      ],
+      "coordinates": [
+        [
+          -117.1125,
+          47.9218
+        ],
+        [
+          -117.1152,
+          47.9232
+        ],
+        [
+          -117.1184,
+          47.9248
+        ],
+        [
+          -117.1212,
+          47.9265
+        ],
+        [
+          -117.1178,
+          47.9282
+        ],
+        [
+          -117.1142,
+          47.9268
+        ],
+        [
+          -117.1112,
+          47.9245
+        ],
+        [
+          -117.1125,
+          47.9218
+        ]
+      ],
+      "order": 13
+    },
+    {
+      "id": "mt-spokane-kit-carson-trail-110",
+      "name": "Mount Spokane Trail 110 & Mount Kit Carson Loop (5,282-Ft Ridge)",
+      "zone": "Mount Spokane State Park",
+      "trailhead_id": "mt-spokane-selkirk",
+      "hero": true,
+      "surface": "Subalpine MTB/hike singletrack & forest service ridge track",
+      "insider_tip": "Inside 13,919-ac Mount Spokane SP (largest WA State Park, 200+ mi summer / 100+ mi winter). Discover Pass Apr–Nov / Sno-Park Dec–Mar; winter IEP Nordic ski trails exempt from IEP fee. Classic 5,282-ft Kit Carson loop.",
+      "description": "Circuits Mount Kit Carson (5,282 ft) and Trail 110 through subalpine hemlock, beargrass meadows, and Selkirk granite ridges with sweeping panoramas across the Spokane Valley toward Coeur d’Alene.",
+      "rawWaypoints": [
+        {
+          "id": "kc-start",
+          "label": "Trail 110 Junction off Selkirk / Smith Gap Corridor",
+          "shortLabel": "Trail 110 Jct",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Requires Discover Pass Apr–Nov; Sno-Park permit Dec–Mar"
+        },
+        {
+          "id": "kc-overlook",
+          "label": "Mount Kit Carson West Ridge Loop (5,282 ft Shoulder)",
+          "shortLabel": "Kit Carson 5,282′",
+          "kind": "summit",
+          "ratio": 0.55,
+          "detail": "Grand Selkirk overlook across Spokane Basin toward Mica Peak"
+        }
+      ],
+      "osmWayIds": [
+        312003092,
+        6157040,
+        437111433
+      ],
+      "coordinates": [
+        [
+          -117.12768,
+          47.90548
+        ],
+        [
+          -117.13398,
+          47.91867
+        ],
+        [
+          -117.12278,
+          47.9176
+        ],
+        [
+          -117.1444,
+          47.90397
+        ],
+        [
+          -117.12476,
+          47.90449
+        ]
+      ],
+      "order": 65
+    }
+  ],
+  "landmarks": [],
+  "zoneClassification": {
+    "rules": [
+      {
+        "priority": 220,
+        "zone": "Riverside State Park",
+        "trailhead_id": "riverside-bowl-and-pitcher",
+        "allOf": [
+          {
+            "nameIncludes": [
+              "centennial"
+            ]
+          },
+          {
+            "minLat": 47.66
+          }
+        ]
+      },
+      {
+        "priority": 400,
+        "zone": "Beacon Hill / Camp Sekani",
+        "trailhead_id": "beacon-hill-camp-sekani",
+        "minLat": 47.67,
+        "maxLat": 47.71,
+        "minLng": -117.36,
+        "maxLng": -117.29
+      },
+      {
+        "priority": 410,
+        "zone": "Little Spokane River",
+        "trailhead_id": "little-spokane-knothead",
+        "minLat": 47.77,
+        "maxLng": -117.44
+      },
+      {
+        "priority": 420,
+        "zone": "Riverside State Park",
+        "trailhead_id": "riverside-bowl-and-pitcher",
+        "minLat": 47.68,
+        "maxLatExclusive": 47.77,
+        "maxLng": -117.44
+      },
+      {
+        "priority": 430,
+        "zone": "Antoine Peak & Saltese",
+        "trailhead_id": "antoine-peak-west",
+        "minLat": 47.72,
+        "maxLat": 47.78,
+        "minLng": -117.26,
+        "maxLng": -117.16
+      },
+      {
+        "priority": 450,
+        "zone": "Mount Spokane State Park",
+        "trailhead_id": "mt-spokane-selkirk",
+        "minLat": 47.88
+      }
+    ]
+  }
+}

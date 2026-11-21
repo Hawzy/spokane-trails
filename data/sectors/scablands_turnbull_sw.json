@@ -1,0 +1,745 @@
+{
+  "sector": {
+    "id": "scablands_turnbull_sw",
+    "shortLabel": "Turnbull, Cheney & Scablands",
+    "label": "Columbia Plateau, Cheney Wetlands, Turnbull & Fishtrap",
+    "compassHint": "22–44m • SW",
+    "summary": "Columbia Plateau MP 365–342, Cheney Wetlands, Turnbull NWR (3,300-ac public zone) & BLM Fishtrap / Hog Canyon",
+    "quickJumps": [
+      {
+        "id": "turnbull-scablands",
+        "label": "Turnbull NWR, Cheney & Scablands",
+        "shortLabel": "Turnbull / Scablands",
+        "trailId": "turnbull-stubblefield-pine-blackhorse",
+        "trailheadId": "turnbull-nwr-cheney",
+        "camera": {
+          "center": [
+            -117.5325,
+            47.4156
+          ],
+          "zoom": 13.4,
+          "pitch": 56,
+          "bearing": 25
+        },
+        "order": 10
+      }
+    ]
+  },
+  "trailheads": [
+    {
+      "id": "fish-lake-columbia-plateau",
+      "name": "Fish Lake Regional Park (County Free) & Columbia Plateau SP Trail",
+      "zone": "Columbia Plateau Rail-Trail (MP 365–342)",
+      "hero": true,
+      "coordinates": [
+        -117.5157,
+        47.5228
+      ],
+      "camera": {
+        "center": [
+          -117.565,
+          47.46
+        ],
+        "zoom": 11.4,
+        "pitch": 50,
+        "bearing": 218
+      },
+      "pass_required": "Free at County Fish Lake Lot • $45/yr Discover Pass at State CPT Lots",
+      "pass_type": "discover_pass",
+      "pass_details": "Dual-agency hub at 14314 S Myers Park Rd (MP 365): Spokane County’s 67.5-ac (77.58 GIS) Fish Lake Park offers 43 FREE parking stalls, vault toilet, BBQ, unguarded swim beach (shower to guard against swimmer’s itch) & non-motorized boat launch (electric motors only). IMMEDIATELY ADJACENT WA State Parks Columbia Plateau Trail THs (Fish Lake State TH, Cheney 19087 S Cheney-Spangle Rd, Amber Lake 47.3503/-117.7142, Martin Rd 47.2841/-117.8288) require the WA Discover Pass ($45/yr + $5 online/retail fee or $10/day + $1.50 fee as of Oct 1, 2025; no pass required to walk or bike in).",
+      "rules": {
+        "dogs": "Leashed (Barred on Fish Lake Swim Beach)",
+        "dogs_allowed": true,
+        "bikes": "Class 1 & 3 E-Bikes Permitted on All 129.8 Mi CPT • NO Class 2 Throttle",
+        "bikes_allowed": true,
+        "horses": "Horses Permitted on 19.25-Mi Crushed-Rock CPT South of Cheney",
+        "warning_badge": "Discover Pass $45/yr ($10/day) at State CPT Lots (County Lot Free) • WDFW Fish Lake Rehab Oct 19–23, 2026"
+      },
+      "post_hike_poi": "3.75 mi paved MP 365–361.25 (ONLY drinking fountain at MP 361.5!) + 19.25 mi gravel to Amber Lake & Martin Rd (MP 342).",
+      "summary": "23.0 continuous developed miles of the 130-mi (3,876-ac) Columbia Plateau SP Trail (6:30am–dusk): 3.75 mi ADA asphalt to Cheney + 19.25 mi loose 3/8\" gravel/ballast (>=2.0\" tires recommended) past Amber Lake to Martin Rd.",
+      "surface": "3.75 mi smooth asphalt (MP 365–361.25) & 19.25 mi loose 3/8\" crushed rock (MP 361.25–342.0)",
+      "shade_pct": 24,
+      "corridor_tier": "west_plains_scablands",
+      "school_district": "Cheney SD #360 / Lincoln County Line",
+      "address": "14314 S Myers Park Rd (MP 365) -> 47.3503,-117.7142 (Amber Lk) -> 47.2841,-117.8288 (Martin Rd)",
+      "acreage_label": "67.5 ac Fish Lake County Park + 3,876-ac / 130-mi Columbia Plateau State Park Trail",
+      "land_manager": "Spokane County Parks (Fish Lake) & WA State Parks (CPT)",
+      "seasonal_status_2026": "County restrooms closed Sep 27, 2026; WDFW Fish Lake treatment Oct 19–23, 2026; MP 342 south gated/unimproved",
+      "ebike_rule": "WA State Parks CPT allows Class 1 & Class 3 pedal-assist only; Class 2 throttle e-bikes prohibited",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/columbia-plateau-amber-lake",
+        "trailforks": "https://parks.wa.gov/find-parks/state-parks/columbia-plateau-state-park-trail",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5228,-117.5157",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5228,-117.5157"
+      },
+      "webcams": [
+        {
+          "id": "columbia-plateau-fish-lake-cam",
+          "title": "SR 904 / Four Lakes & Fish Lake Corridor Weather Cam",
+          "provider": "WSDOT SR 904 / Cheney",
+          "page_url": "https://wsdot.com/travel/real-time/cameras",
+          "status_note": "Cheney-Spokane Rd / SR 904 & Scablands corridor surface weather",
+          "elevation_ft": 2220,
+          "coordinates": [
+            -117.5157,
+            47.5228
+          ]
+        }
+      ],
+      "area_id": "scablands_turnbull_sw"
+    },
+    {
+      "id": "cheney-wetlands-ewu",
+      "name": "Cheney Tertiary Wetlands & Cheney / EWU Prairie Corridor",
+      "zone": "Cheney Tertiary Wetlands & City Parks",
+      "hero": true,
+      "coordinates": [
+        -117.5608,
+        47.4797
+      ],
+      "camera": {
+        "center": [
+          -117.554,
+          47.482
+        ],
+        "zoom": 14.1,
+        "pitch": 52,
+        "bearing": 30
+      },
+      "pass_required": "WA Discover Pass ($45/yr or $10/day) at Shared State CPT Cheney TH",
+      "pass_type": "discover_pass",
+      "pass_details": "Shares parking, covered picnic tables, equestrian highline, and CXT toilets with the State Parks Cheney Trailhead (19087 S Cheney-Spangle Rd; WA Discover Pass required). Hike 0.25 mi NE on CPT to signed spur & kiosk. Note: ~120-ac EWU Palouse Prairie Restoration Project trails remain in Phase 3 design/fundraising ($1.4M campaign), NOT a completed public trail network in 2026; undeveloped 50.00-ac Betz Park planned for future links.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Foot & Wheelchair Primary (Specific Wetland Bike Rules Unstated)",
+        "bikes_allowed": false,
+        "horses": "Equestrian Parking & Highline on Shared State CPT Lot",
+        "warning_badge": "Discover Pass Required at Shared State CPT Lot • EWU 120-Ac Prairie Trails Unbuilt (Phase 3 Design)"
+      },
+      "post_hike_poi": "Wheelchair-friendly Cheney paths at Salnave Park (35 S Presley Dr), Centennial (8.50 ac), Hagelin (3.95 ac) & Sutton Park (815 Washington St).",
+      "summary": "~100-ac constructed polishing marshes within ~400-ac City tract (completed 1995): 5.0 mi hardpacked gravel & basalt spurs (3.1-mi main loop, 124–200 ft gain) w/ waterfowl blinds, river otters, moose & goldeneyes.",
+      "surface": "Wheelchair-accessible hardpacked gravel dike loops & rocky spur paths",
+      "shade_pct": 18,
+      "corridor_tier": "west_plains_scablands",
+      "school_district": "Cheney SD #360",
+      "address": "19087 S Cheney-Spangle Rd, Cheney, WA 99004 (Shared State CPT TH)",
+      "acreage_label": "~100 ac wetlands (~400-ac City tract) + 79.22-ac Cheney Park Inventory",
+      "land_manager": "City of Cheney & WA State Parks (Shared TH)",
+      "seasonal_status_2026": "Open year-round; optimal mid-Mar–mid-May & Sep–Nov bird migration; EWU Phase 3 unbuilt",
+      "ebike_rule": "Wheelchair/foot primary inside wetlands; Class 1 & 3 e-bikes permitted on adjoining CPT",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/cheney-tertiary-wetlands",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.4797,-117.5608",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4797,-117.5608"
+      },
+      "webcams": [
+        {
+          "id": "cheney-wetlands-cam",
+          "title": "Cheney / SR 904 & Tertiary Wetlands Weather Cam",
+          "provider": "WSDOT Cheney / EWU",
+          "page_url": "https://wsdot.com/travel/real-time/cameras",
+          "status_note": "Cheney SR 904 & S Cheney-Spangle Rd seasonal conditions",
+          "elevation_ft": 2345,
+          "coordinates": [
+            -117.5608,
+            47.4797
+          ]
+        }
+      ],
+      "area_id": "scablands_turnbull_sw"
+    },
+    {
+      "id": "turnbull-nwr-cheney",
+      "name": "Turnbull National Wildlife Refuge (Public Use Area)",
+      "zone": "Turnbull National Wildlife Refuge (Channeled Scablands)",
+      "hero": true,
+      "coordinates": [
+        -117.5325,
+        47.4156
+      ],
+      "camera": {
+        "center": [
+          -117.5345,
+          47.417
+        ],
+        "zoom": 13.3,
+        "pitch": 54,
+        "bearing": 25
+      },
+      "pass_required": "100% Free Year-Round ($0 — NO WA Discover Pass; Legacy $3 Fee Eliminated)",
+      "pass_type": "free",
+      "pass_details": "Completely FREE year-round at 26010 S Smith Rd (2.5 mi east of Cheney-Plaza Rd) — NO Discover Pass required and legacy $3 spring–fall fee is eliminated! Open 6:00 a.m.–8:00 p.m. (Apr–Sep) / 6:00 a.m.–6:00 p.m. (Oct–Mar). Note: >23,000-ac Refuge keeps ~20,000 ac (incl. Philleo Lake) as closed sanctuary; public access covers the 3,300-ac Public Use Area (11.29 mi across 10 foot trails + 5.27-mi one-way Auto Tour Route + 1.83 mi entrance roads). Joint FY26 USFWS/State Parks Action B.3.vi targets CPT signage & potential paving through refuge.",
+      "rules": {
+        "dogs": "Dogs <=6-ft Leash Strictly Required (Barred in Visitor HQ)",
+        "dogs_allowed": true,
+        "bikes": "Bikes & E-Bikes STRICTLY Roads & 5.27-Mi Auto Tour ONLY (Barred on All 11.29 Mi Foot Trails)",
+        "bikes_allowed": false,
+        "horses": "No Horses, No Fishing, No Drones, No Camping/Fires",
+        "warning_badge": "Bikes & E-Bikes Roads/Auto-Tour ONLY (NO Trails) • Stay on Trails Mar 1–Aug 15 • Abundant Ticks Spring–Summer"
+      },
+      "post_hike_poi": "4.95-mi Stubblefield loop, newly connected 1.13-mi Blackhorse double-lollipop + ADA boardwalk, & 1.13-mi paved Pine Lake Loop.",
+      "summary": ">23,000-ac USFWS refuge (3,300-ac Public Use Area; 180–200 bird spp.): 11.29 mi across 10 foot trails + 5.27-mi Auto Tour Route; off-trail Nordic ski/snowshoe allowed Sep–Mar (~1 in 3 winters).",
+      "surface": "Paved ADA Pine Lake loop & Blackhorse boardwalk, hardpacked gravel & dirt pothole trails",
+      "shade_pct": 40,
+      "corridor_tier": "west_plains_scablands",
+      "school_district": "Cheney SD #360",
+      "address": "26010 S Smith Rd, Cheney, WA 99004",
+      "acreage_label": ">23,000 ac Refuge (3,300-ac Public Use Area; ~20,000-ac Closed Sanctuary)",
+      "land_manager": "U.S. Fish & Wildlife Service (USFWS)",
+      "seasonal_status_2026": "6am–8pm Apr–Sep / 6am–6pm Oct–Mar; Mar 1–Aug 15 on-trail nesting rule; seasonal hunts",
+      "ebike_rule": "Bicycles & e-bikes allowed strictly on S Smith Rd & 5.27-mi Auto Tour Route — barred on all 11.29 mi of foot trails",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/turnbull-national-wildlife-refuge",
+        "alltrails": "https://www.fws.gov/refuge/turnbull/visit-us/rules-policies",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.4156,-117.5325",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4156,-117.5325"
+      },
+      "webcams": [
+        {
+          "id": "turnbull-nwr-cam",
+          "title": "Turnbull NWR Headquarters & Pine Lake Marsh Cam",
+          "provider": "USFWS Turnbull NWR / SR 904",
+          "page_url": "https://www.fws.gov/refuge/turnbull",
+          "status_note": "Cheney-Plaza Rd & S Smith Rd Scablands wetland gate conditions",
+          "elevation_ft": 2295,
+          "coordinates": [
+            -117.5325,
+            47.4156
+          ]
+        }
+      ],
+      "area_id": "scablands_turnbull_sw"
+    },
+    {
+      "id": "fishtrap-medical-lake-blm",
+      "name": "BLM Fishtrap Recreation Area (Hog Canyon) & Medical Lake",
+      "zone": "Channeled Scablands — BLM Fishtrap & Medical Lake",
+      "hero": true,
+      "coordinates": [
+        -117.8303,
+        47.3674
+      ],
+      "camera": {
+        "center": [
+          -117.8185,
+          47.3485
+        ],
+        "zoom": 12.6,
+        "pitch": 56,
+        "bearing": 135
+      },
+      "pass_required": "Free at All BLM Trailheads & Medical Lake • Pass ONLY at WDFW Boat Launches",
+      "pass_type": "free",
+      "pass_details": "I-90 Exit 254 (30 mi SW of Spokane): ZERO fee or Discover Pass at BLM Fishtrap THs — Folsom Farm TH (47.3674, -117.8303 w/ vault toilet & 0.25-mi Smick Meadows blind path), Fishtrap Rd TH (47.3608, -117.8310), Miller Ranch Rd TH (47.3206, -117.8423 w/ ADA toilet), Scroggie TH (47.3335, -117.7777). Discover Pass / WDFW Vehicle Access Pass required ONLY at WDFW concrete boat launches (Badger Lake 217 ac at 33821 S Aztec Ln, Williams Lake 319 ac; note 146-ac Chapman Lake has no trails/ramp & rattlesnake scrub scramble). In Medical Lake (I-90 Exit 272): early-2026 $2.6M+ acquisitions secured Waterfront Park (45–57.4 ac) & free 2.9–3.0-mi paved Loop + 0.9–1.0-mi Fox Hollow Trail.",
+      "rules": {
+        "dogs": "Allowed on Leash (Check Medical Lake Park Signs)",
+        "dogs_allowed": true,
+        "bikes": "Traditional MTB Permitted (ALL E-Bikes STRICTLY PROHIBITED on BLM Fishtrap)",
+        "bikes_allowed": true,
+        "horses": "Allowed on BLM Fishtrap",
+        "warning_badge": "ALL E-Bikes Prohibited at BLM Fishtrap • Hog Canyon Falls Is Private (Rim View Only) • Blaze Orange Sep–Jan"
+      },
+      "post_hike_poi": "5.3-mi Hog Canyon Loop (gated 2017 washout road), 8.0-mi Fishtrap kolk crater loops, 3.0-mi Scroggie Loop & Medical Lake 2026 paved path.",
+      "summary": "~9,000-ac BLM Channeled Scablands straddling Spokane/Lincoln lines (16.3 mi marked loops + ~50 mi ranch two-tracks; 14-day dispersed camping outside lots) + Medical Lake $2.6M+ permanent 2.9–3.0-mi paved lake trail.",
+      "surface": "Basalt scabland singletrack, historic ranch two-tracks & Medical Lake asphalt path",
+      "shade_pct": 15,
+      "corridor_tier": "west_plains_scablands",
+      "school_district": "Sprague / Reardan / Medical Lake SD #326",
+      "address": "Folsom Farm TH (47.3674,-117.8303) / Miller Ranch TH (47.3206,-117.8423) / Medical Lake Waterfront Park",
+      "acreage_label": "~9,000 ac BLM Fishtrap + 45–57.4 ac Medical Lake Waterfront + 10 ac trail",
+      "land_manager": "Bureau of Land Management (BLM) & City of Medical Lake",
+      "seasonal_status_2026": "Optimal Apr–May wildflowers & late-Oct aspens; blaze orange Sep–Jan; latch range gates; check spring ticks",
+      "ebike_rule": "ALL e-bikes strictly prohibited on BLM Fishtrap trails (Non-motorized/MTB/Horse only); Medical Lake rules unstated",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/fishtrap-lake-north",
+        "trailforks": "https://www.blm.gov/visit/fishtrap-recreation-area",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.3674,-117.8303",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.3674,-117.8303"
+      },
+      "webcams": [
+        {
+          "id": "fishtrap-hog-canyon-cam",
+          "title": "I-90 Exit 254 / Sprague & Fishtrap Scablands Cam",
+          "provider": "WSDOT I-90 West Plains / Sprague",
+          "page_url": "https://wsdot.com/travel/real-time/cameras",
+          "status_note": "I-90 Exit 254 (Fishtrap / Hog Canyon) & Medical Lake SR 902 conditions",
+          "elevation_ft": 2180,
+          "coordinates": [
+            -117.8303,
+            47.3674
+          ]
+        }
+      ],
+      "area_id": "scablands_turnbull_sw"
+    }
+  ],
+  "curatedTrails": [
+    {
+      "id": "columbia-plateau-fish-lake-amber",
+      "name": "Columbia Plateau Trail North (Fish Lake MP 365 to Turnbull & Amber Lake)",
+      "zone": "Columbia Plateau Rail-Trail (MP 365–342)",
+      "trailhead_id": "fish-lake-columbia-plateau",
+      "hero": true,
+      "surface": "Asphalt MP 365–361.25 (3.75 mi) then coarse 3/8\" ballast gravel MP 361.25–342",
+      "insider_tip": "23.0-mi northern spine: MP 365–361.25 paved (seasonal water at MP 361.5), then 19.25 mi deep loose 3/8\" gravel (>=2.0\" MTB tires essential) past Turnbull MP 358 summit & 91–117-ac Amber Lake. Discover Pass ($45/yr or $10/day) at State CPT lots; County Fish Lake free (Oct 19–23, 2026 WDFW lake treatment). Class 1 & 3 e-bikes OK, NO Class 2.",
+      "description": "Northern 23.0-mi developed core of the 3,876-ac / 130-mi Columbia Plateau State Park Trail cutting across Channeled Scablands basalt channels and pothole lakes.",
+      "rawWaypoints": [
+        {
+          "id": "cpt-fishlake",
+          "label": "Fish Lake Regional Park (County Free) / State CPT Milepost 365",
+          "shortLabel": "MP 365 Fish Lake",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "3.75 mi smooth asphalt south to Cheney TH (MP 361.25); water at MP 361.5"
+        },
+        {
+          "id": "cpt-turnbull",
+          "label": "Turnbull Corridor Summit (MP 358) — Transition to Loose 3/8\" Gravel",
+          "shortLabel": "MP 358 Summit",
+          "kind": "junction",
+          "ratio": 0.45,
+          "detail": "11.75-mi Zone 2 coarse ballast requires >=2.0\" MTB tires & self-sufficiency"
+        },
+        {
+          "id": "cpt-amber",
+          "label": "Amber Lake (91–117 ac Fly-Fishing) & Martin Rd Gate (MP 342)",
+          "shortLabel": "Amber Lake MP 349–342",
+          "kind": "end",
+          "ratio": 1,
+          "detail": "South of Martin Rd: 85.8 mi unimproved w/ six unlit 200-ft-high viaducts (MTB only)"
+        }
+      ],
+      "osmWayIds": [
+        67730834,
+        6160906,
+        6155971,
+        140588687,
+        6155949,
+        781669786,
+        781669787,
+        781669795
+      ],
+      "coordinates": [
+        [
+          -117.51596,
+          47.52194
+        ],
+        [
+          -117.56128,
+          47.47956
+        ],
+        [
+          -117.63958,
+          47.40692
+        ],
+        [
+          -117.6865,
+          47.3567
+        ],
+        [
+          -117.73648,
+          47.34352
+        ]
+      ],
+      "order": 53
+    },
+    {
+      "id": "cheney-tertiary-wetlands-loop",
+      "name": "Cheney Tertiary Treatment Wetlands & Waterfowl Dike Loop",
+      "zone": "Cheney Tertiary Wetlands & City Parks",
+      "trailhead_id": "cheney-wetlands-ewu",
+      "hero": true,
+      "surface": "Flat compacted gravel dikes & wetland boardwalk overlook",
+      "insider_tip": "5.0 mi total (3.1-mi loop, 124–200 ft gain) across ~100 ac wetlands in ~400-ac City tract (>200 bird spp.). Stages from State CPT Cheney lot (19087 S Cheney-Spangle Rd — Discover Pass $45/yr). Nearby ~120-ac EWU Prairie has $1.4M Phase 3 unbuilt.",
+      "description": "Top Cheney birding sanctuary looping raised dikes between cattail cells and basalt rimrock immediately adjacent to Columbia Plateau Trail MP 361.25.",
+      "rawWaypoints": [
+        {
+          "id": "cw-start",
+          "label": "Cheney CPT Trailhead (19087 S Cheney-Spangle Rd — Discover Pass)",
+          "shortLabel": "Cheney CPT TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "$45/yr or $10/day Discover Pass required at State CPT lot"
+        },
+        {
+          "id": "cw-dike",
+          "label": "Central Waterfowl Dike & Avian Observatory (>200 Species)",
+          "shortLabel": "Wetland Dikes",
+          "kind": "view",
+          "ratio": 0.55,
+          "detail": "Class 1 & 3 pedal-assist OK on State CPT; bicycles yield to birders on dikes"
+        }
+      ],
+      "osmWayIds": [
+        927282600
+      ],
+      "coordinates": [
+        [
+          -117.55599,
+          47.48369
+        ],
+        [
+          -117.5545,
+          47.4802
+        ],
+        [
+          -117.55311,
+          47.47684
+        ]
+      ],
+      "order": 54
+    },
+    {
+      "id": "turnbull-stubblefield-pine-blackhorse",
+      "name": "Turnbull NWR — Stubblefield, Pine Lake & Headquarters Scablands Loop",
+      "zone": "Turnbull National Wildlife Refuge (Channeled Scablands)",
+      "trailhead_id": "turnbull-nwr-cheney",
+      "hero": true,
+      "surface": "Crushed gravel levee paths, basalt rimrock & boardwalk",
+      "insider_tip": "FREE ($3 legacy fee eliminated)! >23,000-ac refuge (3,300-ac Public Use / ~20,000-ac closed sanctuary). Bikes/e-bikes STRICTLY Auto Tour & Roads ONLY (ZERO bikes on foot trails!). Mar 1–Aug 15: mandatory stay on trails; <=6-ft leash (no dogs in HQ).",
+      "description": "Signature Turnbull NWR loop uniting Stubblefield (4.95 mi), Pine Lake (1.13 mi), and Headquarters (0.36 mi) trails across glacier-carved basalt potholes and Ponderosa savanna (11.29 mi across 10 foot trails).",
+      "rawWaypoints": [
+        {
+          "id": "tn-hq",
+          "label": "Turnbull NWR Headquarters & Visitor Center (26010 S Smith Rd)",
+          "shortLabel": "Turnbull HQ (Free)",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "$0 Free Entry; no bikes on trails, no dogs inside HQ buildings, <=6-ft leash outside"
+        },
+        {
+          "id": "tn-stubblefield",
+          "label": "Stubblefield Lake Rim & Basalt Pothole Marsh (4.95-mi Loop)",
+          "shortLabel": "Stubblefield Marsh",
+          "kind": "view",
+          "ratio": 0.55,
+          "detail": "Peak sandhill crane, moose & elk habitat; Mar 1–Aug 15 nesting stay-on-trail rule"
+        },
+        {
+          "id": "tn-pinelake",
+          "label": "Pine Lake Connector & Rim Overlook",
+          "shortLabel": "Pine Lake",
+          "kind": "view",
+          "ratio": 1,
+          "detail": "5.27-mi Auto Tour welcomes bikes/e-bikes on gravel loop road"
+        }
+      ],
+      "osmWayIds": [
+        1412520252,
+        1232300480
+      ],
+      "coordinates": [
+        [
+          -117.5318,
+          47.4145
+        ],
+        [
+          -117.53638,
+          47.40738
+        ],
+        [
+          -117.5364,
+          47.4025
+        ]
+      ],
+      "order": 55
+    },
+    {
+      "id": "turnbull-bluebird-kepple-loop",
+      "name": "Turnbull NWR — Bluebird, 30-Acre Lake & Kepple Overlook Traverse",
+      "zone": "Turnbull National Wildlife Refuge (Channeled Scablands)",
+      "trailhead_id": "turnbull-nwr-cheney",
+      "hero": true,
+      "surface": "Dirt & basalt rim singletrack, aspen glades & wetland dikes",
+      "insider_tip": "HIKE ONLY (no bikes, no horses, no drones, no fishing). Connects Bluebird (1.79 mi) with 30-Acre Lake (0.75 mi), Blackhorse (1.13 mi + 0.11-mi boardwalk), Kepple Peninsula (0.50 mi / 0.44-mi interpretive) & Kepple Lookout (0.32 mi).",
+      "description": "Scabland wildlife corridor linking Turnbull HQ through western bluebird aspen groves and wetland overlooks toward Kepple Peninsula.",
+      "rawWaypoints": [
+        {
+          "id": "tbk-start",
+          "label": "Bluebird Trail South Junction near Turnbull Auto Tour",
+          "shortLabel": "Bluebird TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Foot traffic only; stay on marked tread Mar 1–Aug 15"
+        },
+        {
+          "id": "tbk-end",
+          "label": "North Bluebird / Kepple & 30-Acre Lake Corridor",
+          "shortLabel": "Kepple Overlook",
+          "kind": "view",
+          "ratio": 1,
+          "detail": "Links to 0.44-mi Kepple Interpretive Walk & 0.32-mi Lookout spur"
+        }
+      ],
+      "osmWayIds": [
+        1339991713,
+        1339991714,
+        6146397
+      ],
+      "coordinates": [
+        [
+          -117.53458,
+          47.41745
+        ],
+        [
+          -117.52607,
+          47.42241
+        ],
+        [
+          -117.52578,
+          47.42841
+        ],
+        [
+          -117.5257,
+          47.43771
+        ]
+      ],
+      "order": 56
+    },
+    {
+      "id": "medical-lake-waterfront-loop",
+      "name": "Medical Lake Waterfront Park & Fox Hollow Shoreline Trail",
+      "zone": "Channeled Scablands — BLM Fishtrap & Medical Lake",
+      "trailhead_id": "fishtrap-medical-lake-blm",
+      "hero": true,
+      "surface": "Paved waterfront greenway & packed basalt shore path",
+      "insider_tip": "FREE City parking! 2.9–3.0-mi shoreline trail + 0.9–1.0-mi Fox Hollow connector (10 ac). Early-2026 $2.6M+ grants secured permanently public 45–57.4-ac Waterfront Park.",
+      "description": "Family-friendly paved and basalt shoreline loop tracing historic mineral-lake cliffs and early-2026 grant-protected Medical Lake Waterfront Park.",
+      "rawWaypoints": [
+        {
+          "id": "ml-start",
+          "label": "Medical Lake Waterfront Park (45–57.4 ac Free Municipal TH)",
+          "shortLabel": "Waterfront Park",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Secured in early 2026 via $2.6M+ state/local acquisition grants"
+        },
+        {
+          "id": "ml-north",
+          "label": "North Shoreline & Fox Hollow Trail Connector (0.9–1.0 mi)",
+          "shortLabel": "Fox Hollow Link",
+          "kind": "view",
+          "ratio": 1,
+          "detail": "Restored mineral-lake overlook path; leashed dogs permitted"
+        }
+      ],
+      "osmWayIds": [
+        6148504
+      ],
+      "coordinates": [
+        [
+          -117.68382,
+          47.56625
+        ],
+        [
+          -117.6875,
+          47.572
+        ],
+        [
+          -117.69176,
+          47.5784
+        ]
+      ],
+      "order": 57
+    },
+    {
+      "id": "fishtrap-hog-canyon-scablands-loop",
+      "name": "BLM Fishtrap Recreation Area — Miller Ranch & Hog Canyon Scablands Loop",
+      "zone": "Channeled Scablands — BLM Fishtrap & Medical Lake",
+      "trailhead_id": "fishtrap-medical-lake-blm",
+      "hero": true,
+      "surface": "BLM singletrack, ancient basalt coulee floor & primitive two-tracks",
+      "insider_tip": "~9,000 ac free BLM access at Folsom Farm & Miller Ranch THs (Discover/WDFW Pass ONLY at WDFW boat launches like Badger 217 ac / Williams 319 ac). ALL e-bikes prohibited on BLM singletrack! Hog Canyon Falls is PRIVATE — view from rim at mi 2.2. Blaze orange Sep–Jan.",
+      "description": "Traverse through Missoula-Flood-carved coulees across ~9,000 ac of BLM Channeled Scablands featuring 16.3 mi of marked loops (8.0-mi Fishtrap N/S Loops ~4.0–4.5 mi each / 126 ft, 5.3-mi Hog Canyon Loop / 300 ft, 3.0-mi Scroggie Loop / 200 ft) & ~50 mi two-tracks.",
+      "rawWaypoints": [
+        {
+          "id": "ft-miller",
+          "label": "Miller Ranch / BLM Folsom Farm Staging Area (Free — I-90 Exit 254)",
+          "shortLabel": "BLM Miller Ranch",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "No fee at BLM THs; ALL e-bikes barred on BLM non-motorized trails"
+        },
+        {
+          "id": "ft-north",
+          "label": "Fishtrap North Loop & Ponderosa Coulee Bench",
+          "shortLabel": "North Loop",
+          "kind": "view",
+          "ratio": 0.55,
+          "detail": "Separate Hog Canyon Loop (5.3 mi) views PRIVATE Hog Canyon Falls at mi 2.2 rim"
+        },
+        {
+          "id": "ft-south",
+          "label": "Fishtrap South Loop Scablands Overlook",
+          "shortLabel": "South Loop",
+          "kind": "end",
+          "ratio": 1,
+          "detail": "Watch ticks/rattlesnakes May–Sep; wear blaze orange Sep–Jan hunting seasons"
+        }
+      ],
+      "osmWayIds": [
+        411161124,
+        411161113,
+        411161112
+      ],
+      "coordinates": [
+        [
+          -117.83067,
+          47.36061
+        ],
+        [
+          -117.82949,
+          47.35794
+        ],
+        [
+          -117.84826,
+          47.34347
+        ],
+        [
+          -117.86279,
+          47.3342
+        ]
+      ],
+      "order": 58
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Turnbull NWR HQ (Free - No Trail Bikes)",
+        "subtitle": "26010 S Smith Rd - Bikes Auto Tour Only - Nesting Stay On Trail",
+        "kind": "trailhead"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.5325,
+          47.4156
+        ]
+      },
+      "order": 18
+    }
+  ],
+  "zoneClassification": {
+    "rules": [
+      {
+        "priority": 160,
+        "zone": "Channeled Scablands — BLM Fishtrap & Medical Lake",
+        "trailhead_id": "fishtrap-medical-lake-blm",
+        "anyOf": [
+          {
+            "maxLng": -117.65
+          },
+          {
+            "nameIncludes": [
+              "fishtrap",
+              "hog canyon",
+              "hog lake",
+              "medical lake",
+              "fox hollow"
+            ]
+          }
+        ]
+      },
+      {
+        "priority": 170,
+        "zone": "Columbia Plateau Rail-Trail (MP 365–342)",
+        "trailhead_id": "fish-lake-columbia-plateau",
+        "anyOf": [
+          {
+            "nameIncludes": [
+              "columbia plateau"
+            ]
+          },
+          {
+            "allOf": [
+              {
+                "maxLat": 47.53,
+                "maxLng": -117.51
+              },
+              {
+                "anyOf": [
+                  {
+                    "nameIncludes": [
+                      "plateau"
+                    ]
+                  },
+                  {
+                    "maxLng": -117.59
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "priority": 180,
+        "zone": "Turnbull National Wildlife Refuge (Channeled Scablands)",
+        "trailhead_id": "turnbull-nwr-cheney",
+        "anyOf": [
+          {
+            "minLat": 47.375,
+            "maxLat": 47.456,
+            "minLng": -117.6,
+            "maxLng": -117.475
+          },
+          {
+            "nameIncludes": [
+              "turnbull",
+              "stubblefield",
+              "kepple",
+              "blackhorse",
+              "30-acre"
+            ]
+          }
+        ]
+      },
+      {
+        "priority": 190,
+        "zone": "Cheney Tertiary Wetlands & City Parks",
+        "trailhead_id": "cheney-wetlands-ewu",
+        "anyOf": [
+          {
+            "minLat": 47.456,
+            "maxLat": 47.512,
+            "minLng": -117.61,
+            "maxLng": -117.53
+          },
+          {
+            "nameIncludes": [
+              "cheney wetland"
+            ]
+          }
+        ]
+      },
+      {
+        "priority": 200,
+        "zone": "Columbia Plateau Rail-Trail (MP 365–342)",
+        "trailhead_id": "fish-lake-columbia-plateau",
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "nameIncludes": [
+                  "fish lake"
+                ]
+              },
+              {
+                "minLat": 47.512,
+                "maxLat": 47.536,
+                "minLng": -117.535,
+                "maxLng": -117.5
+              }
+            ]
+          },
+          {
+            "maxLatExclusive": 47.53
+          }
+        ]
+      }
+    ]
+  }
+}

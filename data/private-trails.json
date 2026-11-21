@@ -1,0 +1,445 @@
+[
+  {
+    "type": "Feature",
+    "id": "private-507892424",
+    "properties": {
+      "id": "private-507892424",
+      "osm_id": 507892424,
+      "name": "S St. Andrews Ln Private Yard Steps",
+      "zone": "South Hill / High Drive Bluff",
+      "access_tag": "private",
+      "restriction_note": "Gated Private HOA Rim Parcel (S St. Andrews Ln) — Use Rocket Gulch 85 Box-Steps off S Hatch Rd"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.40073,
+          47.61329
+        ],
+        [
+          -117.40051,
+          47.61305
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-tower-mtn-summit",
+    "properties": {
+      "id": "private-tower-mtn-summit",
+      "osm_id": 405960212,
+      "name": "Krell Hill / Tower Mountain Communication Crest (Closed Private)",
+      "zone": "Dishman Hills / Freeman SD #358",
+      "access_tag": "private",
+      "restriction_note": "Private Property — Communication-tower summit crest (3,658 ft) is closed; stop below Stevens Creek / Iller Creek ridge trails"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.2952,
+          47.5848
+        ],
+        [
+          -117.298,
+          47.5858
+        ],
+        [
+          -117.3012,
+          47.5865
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-mica-faa-dome",
+    "properties": {
+      "id": "private-mica-faa-dome",
+      "osm_id": 960849976,
+      "name": "Mica Peak WA FAA Radar Dome Summit Compound (5,209 ft Closed)",
+      "zone": "Mica Peak / Freeman SD #358",
+      "access_tag": "no",
+      "restriction_note": "Fenced Federal FAA Radar Dome Site (5,209 ft) — Public conservation trails stop near Windy Point (4,800–5,100 ft)"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.089,
+          47.5718
+        ],
+        [
+          -117.0846,
+          47.5715
+        ],
+        [
+          -117.0812,
+          47.5713
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-iep-starr-gate",
+    "properties": {
+      "id": "private-iep-starr-gate",
+      "osm_id": 960849979,
+      "name": "IEP Starr Rd / Radar Site Rd Locked Vehicle Gate",
+      "zone": "Mica Peak / Freeman SD #358",
+      "access_tag": "no",
+      "restriction_note": "Locked Gate to Public Vehicles — Mica Peak is IEP permit-exempt ONLY for non-motorized walk-in/bike/horse from Belmont Rd TH"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.0928,
+          47.5522
+        ],
+        [
+          -117.0912,
+          47.5568
+        ],
+        [
+          -117.0898,
+          47.5612
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-painted-hills-prd",
+    "properties": {
+      "id": "private-painted-hills-prd",
+      "osm_id": 960849980,
+      "name": "Former Painted Hills Golf Course — Private 584-Unit PRD (No Public Trails)",
+      "zone": "Spokane WA Temple & SR 27 Gateway (CVSD #356)",
+      "access_tag": "private",
+      "restriction_note": "Private Property (~99–100 ac, 4403 S Dishman-Mica Rd) — Approved March 2024 for 584-unit Planned Residential Development; NOT a public park"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.2145,
+          47.6152
+        ],
+        [
+          -117.2098,
+          47.6148
+        ],
+        [
+          -117.2065,
+          47.6118
+        ],
+        [
+          -117.2102,
+          47.6105
+        ],
+        [
+          -117.2145,
+          47.6152
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-ponderosa-bates-undeveloped",
+    "properties": {
+      "id": "private-ponderosa-bates-undeveloped",
+      "osm_id": 960849981,
+      "name": "Spokane Valley Ponderosa Parcel (E 44th & S Bates — Undeveloped / No Trails)",
+      "zone": "Spokane WA Temple & SR 27 Gateway (CVSD #356)",
+      "access_tag": "no",
+      "restriction_note": "Undeveloped 17.7-ac City Parcel ($8.505M May 2026 Master Plan unfunded) — Zero trails or parking in 2026"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.2162,
+          47.6148
+        ],
+        [
+          -117.2128,
+          47.6148
+        ],
+        [
+          -117.2128,
+          47.6132
+        ],
+        [
+          -117.2162,
+          47.6148
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-iep-weller-rd-idaho",
+    "properties": {
+      "id": "private-iep-weller-rd-idaho",
+      "osm_id": 960849982,
+      "name": "IEP Bozard Creek — Weller Rd Closed Gate (Paid IEP Permit Required)",
+      "zone": "Westward Selkirk Crest — Mica Peak ID & Blossom Mtn",
+      "access_tag": "no",
+      "restriction_note": "Closed Gate & Paid IEP Permit Required ($4/day foot/bike, $18/day vehicle, $55–$86/yr) — Unlike WA Mica Peak, Idaho IEP land is NOT permit-exempt"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.0285,
+          47.6185
+        ],
+        [
+          -117.022,
+          47.615
+        ],
+        [
+          -117.0155,
+          47.6115
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-cougar-bay-south",
+    "properties": {
+      "id": "private-cougar-bay-south",
+      "osm_id": 960849983,
+      "name": "South of Cougar Bay Preserve — Private West Shore Parcels (No Overland Trail)",
+      "zone": "West Lake CdA — Cougar Bay & West Shore (ID)",
+      "access_tag": "private",
+      "restriction_note": "Private Land Beyond BLM Boundary — No public overland trail along the 16-mile west shore between Mica Bay and Sun Up Bay"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -116.8355,
+          47.6495
+        ],
+        [
+          -116.8335,
+          47.647
+        ],
+        [
+          -116.8315,
+          47.6445
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-fish-lake-rail-gap",
+    "properties": {
+      "id": "private-fish-lake-rail-gap",
+      "osm_id": 960849984,
+      "name": "Fish Lake–CPT Unbridged Rail Gap (1.5–2.5 mi Active BNSF/UP Closure)",
+      "zone": "Fish Lake & Marshall Rail-Trail Corridor",
+      "access_tag": "no",
+      "restriction_note": "Active BNSF/UP tracks ($6M bridges unfunded) — stop at Scribner/Queen Lucas RR fence and detour ~2.0 mi via Cheney-Spokane Rd shoulder to Fish Lake Regional Park"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.5078,
+          47.5346
+        ],
+        [
+          -117.5118,
+          47.5285
+        ],
+        [
+          -117.5159,
+          47.522
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-qualchan-indian-canyon-winter-golf",
+    "properties": {
+      "id": "private-qualchan-indian-canyon-winter-golf",
+      "osm_id": 960849985,
+      "name": "The Creek at Qualchan (187.07 ac) & Indian Canyon Golf — Jan 2026 Winter Closure",
+      "zone": "South Hill / High Drive Bluff",
+      "access_tag": "no",
+      "restriction_note": "Jan 2026 Policy Shift: ALL City golf courses (incl. Qualchan & Indian Canyon) closed to winter XC ski, snowshoe, fat-bike & sledding; County 194-ac Latah Creek Golf closed until March"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.419,
+          47.5945
+        ],
+        [
+          -117.4235,
+          47.592
+        ],
+        [
+          -117.4275,
+          47.5905
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-latah-creek-barbed-wire",
+    "properties": {
+      "id": "private-latah-creek-barbed-wire",
+      "osm_id": 960849986,
+      "name": "Latah (Hangman) Creek Corridor — Private Parcel & Barbed-Wire Paddle Hazard",
+      "zone": "West US-195 — Thorpe Natural Area & Trolley Trail",
+      "access_tag": "private",
+      "restriction_note": "Streambank parcels above Keevey Rd/Meadowlane are mostly private farmland; paddlers face lowhead fences/barbed-wire hazards (3,000–4,000 CFS upper rapid / 500–1,500 CFS lower)"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.436,
+          47.575
+        ],
+        [
+          -117.431,
+          47.581
+        ],
+        [
+          -117.4265,
+          47.5875
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-turnbull-20k-sanctuary",
+    "properties": {
+      "id": "private-turnbull-20k-sanctuary",
+      "osm_id": 960849987,
+      "name": "Turnbull NWR Closed Sanctuary (~20,000 ac — Entry Strictly Prohibited)",
+      "zone": "Turnbull National Wildlife Refuge (Channeled Scablands)",
+      "access_tag": "no",
+      "restriction_note": "Out of >23,000 ac at Turnbull NWR, ~20,000 ac are closed wildlife sanctuary year-round; stay inside the 3,300-ac Public Use Area (no bikes on foot trails; Mar 1–Aug 15 on-trail rule)"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.521,
+          47.394
+        ],
+        [
+          -117.508,
+          47.391
+        ],
+        [
+          -117.495,
+          47.3905
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-cpt-unimproved-trestles-mp342",
+    "properties": {
+      "id": "private-cpt-unimproved-trestles-mp342",
+      "osm_id": 960849988,
+      "name": "Columbia Plateau South of MP 342 — 85.8 mi Unimproved & Six 200-ft Viaducts",
+      "zone": "Columbia Plateau Rail-Trail (MP 365–342)",
+      "access_tag": "restricted",
+      "restriction_note": "South of Martin Rd (MP 342), 85.8 mi are unimproved coarse basalt ballast with six unlit ~200-ft-high Snake/Palouse-approach trestles (MTB only, no E-bike Class 2)"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.7365,
+          47.3435
+        ],
+        [
+          -117.765,
+          47.326
+        ],
+        [
+          -117.795,
+          47.305
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-hog-canyon-falls-private-parcel",
+    "properties": {
+      "id": "private-hog-canyon-falls-private-parcel",
+      "osm_id": 960849989,
+      "name": "Hog Canyon Falls Lower Parcel — Private Ranch (View from BLM Rim at Mile 2.2)",
+      "zone": "Channeled Scablands — BLM Fishtrap & Medical Lake",
+      "access_tag": "private",
+      "restriction_note": "Hog Canyon Falls itself sits on private ranch land — do NOT trespass down to base; view legally from the BLM rim overlook at mile 2.2 on the 5.3-mi Hog Canyon Loop"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.8124,
+          47.3767
+        ],
+        [
+          -117.812,
+          47.3748
+        ],
+        [
+          -117.8124,
+          47.3733
+        ]
+      ]
+    }
+  },
+  {
+    "type": "Feature",
+    "id": "private-ben-burr-moran-gap",
+    "properties": {
+      "id": "private-ben-burr-moran-gap",
+      "osm_id": 960849990,
+      "name": "Ben Burr Trail Unbuilt Bluff Gap (No Direct Trail Between Liberty/Underhill & Upper Moran Ben Burr Park)",
+      "zone": "Lower South Hill — Ben Burr, Liberty & Lincoln Parks",
+      "access_tag": "no",
+      "restriction_note": "Discontinuous corridor: Lower Ben Burr ends at Underhill Park (2910 E Hartson Ave) and does NOT connect on trail to upper Moran Prairie Ben Burr Park (4401 S Havana St); $8.0M Liberty Park I-90 Land Bridge planned 2026–2030"
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          -117.3658,
+          47.6458
+        ],
+        [
+          -117.3585,
+          47.6345
+        ],
+        [
+          -117.349,
+          47.6195
+        ]
+      ]
+    }
+  }
+]

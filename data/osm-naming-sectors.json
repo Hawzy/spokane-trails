@@ -1,0 +1,134 @@
+[
+  {
+    "center": [
+      -117.4312,
+      47.6285
+    ],
+    "names": [
+      "Polly Judd Rim Connector",
+      "Polly Judd West Overlook Spur",
+      "18th Ave Bluff Pine Traverse",
+      "North Bluff Confluence Path"
+    ]
+  },
+  {
+    "center": [
+      -117.4235,
+      47.6238
+    ],
+    "names": [
+      "Cannon Hill Bluff Rim Spur",
+      "25th Ave Ponderosa Switchback",
+      "High Drive Sunset Bench",
+      "West Rim Basalt Cutoff"
+    ]
+  },
+  {
+    "center": [
+      -117.4175,
+      47.6182
+    ],
+    "names": [
+      "29th Ave Overlook Descent",
+      "Comstock Bluff Pine Connector",
+      "Balsamroot Slope Traverse",
+      "Mid-Bluff Ponderosa Spur"
+    ]
+  },
+  {
+    "center": [
+      -117.4125,
+      47.6132
+    ],
+    "names": [
+      "Bernard Gulch Singletrack",
+      "37th Ave Bluff Connector",
+      "High Drive Ponderosa Bench",
+      "Latah Overlook Ridge Path"
+    ]
+  },
+  {
+    "center": [
+      -117.4025,
+      47.6115
+    ],
+    "names": [
+      "Manito Fairway Rim Connector",
+      "Rocket Gulch North Bench Spur",
+      "Hatch Rd Ponderosa Cutoff",
+      "43rd Ave Bluff Rim Path"
+    ]
+  },
+  {
+    "center": [
+      -117.4185,
+      47.6095
+    ],
+    "names": [
+      "Hangman Creek Sand Terrace",
+      "Latah Riparian Bench Trail",
+      "Lower Bluff River Spur",
+      "Hangman Valley Floor Singletrack"
+    ]
+  },
+  {
+    "center": [
+      -117.4005,
+      47.6025
+    ],
+    "names": [
+      "57th Ave South Rim Connector",
+      "Qualchan Bluff Overlook Spur",
+      "South Bluff Pine Traverse",
+      "Palouse View Rim Singletrack"
+    ]
+  },
+  {
+    "center": [
+      -117.482,
+      47.662
+    ],
+    "names": [
+      "Palisades Basalt Rim Path",
+      "Rimrock Waterfall Gulch Spur",
+      "Indian Canyon Rim Connector",
+      "West Rim Pine Bench Trail"
+    ]
+  },
+  {
+    "center": [
+      -117.452,
+      47.642
+    ],
+    "names": [
+      "Latah Creek Confluence Path",
+      "Finch Woodland Botanical Spur",
+      "Sunset Gorge Terrace Link",
+      "Vinegar Flats Bluff Bench"
+    ]
+  },
+  {
+    "center": [
+      -117.535,
+      47.425
+    ],
+    "names": [
+      "Turnbull Pothole Marsh Track",
+      "Cheney Basalt Coulee Trail",
+      "Ponderosa Savanna Meadow Spur",
+      "Kepple Wetland Overlook Walk"
+    ]
+  },
+  {
+    "center": [
+      -117.83,
+      47.36
+    ],
+    "names": [
+      "Fishtrap Scablands Two-Track",
+      "Hog Canyon Coulee Rim Path",
+      "Miller Ranch Bunchgrass Loop",
+      "Channeled Basalt Bench Trail"
+    ]
+  }
+]

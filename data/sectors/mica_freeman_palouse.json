@@ -1,0 +1,780 @@
+{
+  "sector": {
+    "id": "mica_freeman_palouse",
+    "shortLabel": "Mica Peak, Freeman & Slavin",
+    "label": "Mica Peak, Slavin CA & Freeman Palouse",
+    "compassHint": "16–32m • SE/S",
+    "summary": "Mica Peak Belmont Rd (3,295 ac), Slavin CA (628 ac) & Valleyford / Rockford Palouse backroads",
+    "quickJumps": [
+      {
+        "id": "mica-peak",
+        "label": "Mica Peak / Freeman SD #358",
+        "shortLabel": "Mica / Freeman",
+        "trailId": "mica-peak-california-saltese-loop",
+        "trailheadId": "mica-peak-belmont",
+        "camera": {
+          "center": [
+            -117.118,
+            47.578
+          ],
+          "zoom": 13.3,
+          "pitch": 62,
+          "bearing": 52
+        },
+        "order": 6
+      }
+    ]
+  },
+  "trailheads": [
+    {
+      "id": "mica-peak-belmont",
+      "name": "Mica Peak Conservation Area (Belmont Rd TH)",
+      "zone": "Mica Peak / Freeman SD #358",
+      "hero": true,
+      "coordinates": [
+        -117.1355,
+        47.5744
+      ],
+      "camera": {
+        "center": [
+          -117.118,
+          47.578
+        ],
+        "zoom": 13.4,
+        "pitch": 62,
+        "bearing": 52
+      },
+      "pass_required": "Free Year-Round ($0 — IEP Permit-Exempt)",
+      "pass_type": "free",
+      "pass_details": "Free gravel lot for passenger cars, school buses & horse trailers + portable restroom (no webcam; Belmont Rd plowed & sanded in winter). Non-motorized walk-in/bike/horse access is explicitly IEP permit-exempt; Starr Rd / Radar Site Rd gate is locked to public vehicles.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed (Silicate Slide is Bike-Only DH; Class 1/3 e-bike OK)",
+        "bikes_allowed": true,
+        "horses": "Allowed (Avoid Silicate Slide & Spring Thaw Mud)",
+        "warning_badge": "Alert: Lower California Cr. DNR Logging — Use Saltese Ridge • Reservation Hunt Oct 15–Dec 15 • FAA Summit 5,209 ft Closed"
+      },
+      "post_hike_poi": "4.1–4.5 mi east of SR 27 / Pines Rd in Mica; pairs with Saltese Flats & Liberty Lake.",
+      "summary": "1,794 County ac inside Freeman SD #358 anchoring a 5,000+ ac block with Liberty Lake & WA DNR/IEP flanks: 10.0 mi core hiking trails (26 mi w/ roads & MTB lines) climbing 2,800 to 5,100 ft near Windy Point.",
+      "surface": "Logging road approach, Ponderosa & larch singletrack, granite ridge",
+      "shade_pct": 68,
+      "corridor_tier": "freeman_sd_358",
+      "school_district": "Freeman SD #358 (Ridge → CVSD #356)",
+      "address": "20002 E Belmont Rd, Mica, WA 99023",
+      "acreage_label": "1,794 ac County (5,000+ ac block w/ DNR & IEP)",
+      "land_manager": "Spokane County Parks, WA DNR & Inland Empire Paper (IEP)",
+      "seasonal_status_2026": "Saltese Ridge open all yr; Lower CA Cr DNR closed Jan 23 2026–Jul+ (verify signage); Hunt Oct 15–Dec 15",
+      "ebike_rule": "Class 1/3 pedal-assist allowed on non-motorized trails; Class 2 throttle prohibited",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/mica-peak",
+        "trailforks": "https://www.trailforks.com/region/mica-peak-conservation-area-27246/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5744,-117.1355",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5744,-117.1355"
+      },
+      "webcams": [],
+      "area_id": "mica_freeman_palouse"
+    },
+    {
+      "id": "valleyford-freeman-palouse",
+      "name": "Valleyford Park, Rockford Parks & Palouse Cycling Corridor",
+      "zone": "Freeman SD #358 — Valleyford & Palouse",
+      "hero": false,
+      "coordinates": [
+        -117.25199,
+        47.53042
+      ],
+      "camera": {
+        "center": [
+          -117.21,
+          47.5
+        ],
+        "zoom": 12.1,
+        "pitch": 48,
+        "bearing": 118
+      },
+      "pass_required": "Free (Valleyford Open May 1–Sep 30 Only)",
+      "pass_type": "free",
+      "pass_details": "Valleyford Community Park (11418 E Palouse Hwy, 509-291-3695) offers 15 free stalls May 1–Sep 30 (closed Oct 1–Apr 30). Rockford parks open year-round. Note: Freeman K–12 Campus (14626–15001 S Jackson Rd) enforces a Closed Campus (7am–5pm) w/ no public trail.",
+      "rules": {
+        "dogs": "Allowed on Leash (Parks & County ROW)",
+        "dogs_allowed": true,
+        "bikes": "Gravel/Road Loops on County ROW (No Bikes on Freeman Elem.)",
+        "bikes_allowed": true,
+        "horses": "Private Cropland — Stay Strictly on County ROW",
+        "warning_badge": "Seasonal Gate: Open May 1–Sep 30 Only (Locked Oct–Apr) • FSD #358 Operated"
+      },
+      "post_hike_poi": "Old Palouse Hwy valley drive linking Valleyford, Freeman K–12 & Rockford Town Park.",
+      "summary": "Agricultural heart of Freeman SD #358: 22-ac Valleyford Park along California Creek (May 1–Sep 30), flat town parks in Rockford (Shelley Altmeyer & Town Park), and 29.7–70+ mi gravel/road cycling loops across private Palouse farms.",
+      "surface": "Accessible paved paths, creekside dirt & County gravel/chipseal roads",
+      "shade_pct": 25,
+      "corridor_tier": "freeman_sd_358",
+      "school_district": "Freeman SD #358",
+      "address": "11418 E Palouse Hwy, Valleyford / 300 W Emma St, Rockford",
+      "acreage_label": "22 ac Valleyford + Town of Rockford Parks + County ROW",
+      "land_manager": "Freeman SD #358, Town of Rockford & Spokane County Public Works",
+      "seasonal_status_2026": "Valleyford closed Oct 1–Apr 30; Rockford & County roads open year-round",
+      "ebike_rule": "Standard bicycle rules on parks/roads; no bikes/wheels on Freeman Elem. grounds",
+      "links": {
+        "wta": "https://www.freemansd.org/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53042,-117.25199",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53042,-117.25199"
+      },
+      "webcams": [],
+      "area_id": "mica_freeman_palouse"
+    },
+    {
+      "id": "slavin-conservation-area",
+      "name": "James T. Slavin Conservation Area (Keeney Rd TH)",
+      "zone": "Slavin Conservation Area (Liberty SD #362)",
+      "hero": true,
+      "coordinates": [
+        -117.41285,
+        47.53714
+      ],
+      "camera": {
+        "center": [
+          -117.4105,
+          47.5305
+        ],
+        "zoom": 14.2,
+        "pitch": 56,
+        "bearing": 180
+      },
+      "pass_required": "Free Year-Round ($0 Conservation Futures)",
+      "pass_type": "free",
+      "pass_details": "Free County parking lot at 12806 / 12900 S Keeney Rd (Spokane, WA 99224) with live trailhead webcam. Note: parcel assignments place Keeney Rd immediately west of FSD #358 inside Liberty SD #362; County 194-ac Latah Creek Golf Course (2210 E Hangman Valley Rd) is closed over winter to protect turf until March; Spangle (US-195 & Paradise Rd / Liberty HS 6404 E Spangle-Waverly Rd) has road/gravel cycling loops but no public town hiking trails.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Verify TH Signage (INLC Map: Bikes OK; County Page Omits MTB)",
+        "bikes_allowed": true,
+        "horses": "Allowed (Spring Thaw Equestrian Ban Mar–May)",
+        "warning_badge": "Spring Thaw Horse Ban (Mar–May) • INLC \"Bikes OK\" vs County No-MTB (Verify TH Signage)"
+      },
+      "post_hike_poi": "121 documented bird species (Spokane Audubon Palouse to Pines Loop) & moose/elk marsh overlooks.",
+      "summary": "628-ac Spokane County Conservation Futures preserve in Liberty SD #362: 3.54 mi County GIS total (3.1-mi loop, 548 ft gain; 2,320–2,500 ft) across 6 named trails (Goldeneye, Quail, Vireo E/W, Meadowlark, Redwing, Flicker Glade) & a 5-ac Rosa Butte lake.",
+      "surface": "Rolled meadow grass, wetland dikes & Ponderosa duff doubletrack",
+      "shade_pct": 38,
+      "corridor_tier": "freeman_perimeter",
+      "school_district": "Liberty SD #362 (West of FSD #358 Line)",
+      "address": "12806 / 12900 S Keeney Rd, Spokane, WA 99224",
+      "acreage_label": "628 ac (Spokane County Conservation Futures)",
+      "land_manager": "Spokane County Parks",
+      "seasonal_status_2026": "Open dawn–dusk • Spring thaw horse ban Mar–May • County restrooms closed Sep 27–spring",
+      "ebike_rule": "Check trailhead signage (jurisdictional note between INLC & County MTB rules)",
+      "links": {
+        "wta": "https://www.spokanecounty.gov/facilities/facility/details/James-T-Slavin-Conservation-Area-65",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53714,-117.41285",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53714,-117.41285"
+      },
+      "webcams": [
+        {
+          "id": "slavin-cam",
+          "title": "James T. Slavin Conservation Area Trailhead Cam (Keeney Rd)",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "Live parking & wetland trailhead conditions at 12806 S Keeney Rd (Liberty SD #362)",
+          "elevation_ft": 2350,
+          "coordinates": [
+            -117.41285,
+            47.53714
+          ]
+        }
+      ],
+      "area_id": "mica_freeman_palouse"
+    }
+  ],
+  "curatedTrails": [
+    {
+      "id": "mica-peak-california-saltese-loop",
+      "name": "Mica Peak Core Summit/View Loop (Saltese Ridge & Upper California Cr.)",
+      "zone": "Mica Peak / Freeman SD #358",
+      "trailhead_id": "mica-peak-belmont",
+      "hero": true,
+      "surface": "Logging road approach, Ponderosa singletrack & granite ridge",
+      "insider_tip": "Jan 23, 2026 DNR alert closed lower California Creek Trail for active logging; climb Saltese Ridge (~0.5 mi road + 1.0 mi singletrack) to join Moonshine & upper trails. Stop below the fenced 5,209-ft FAA radar dome.",
+      "description": "Freeman SD #358’s flagship mountain loop climbing 1,794-ac Mica Peak Conservation Area from 20002 E Belmont Rd past Saltese Ridge, Moonshine & upper California Creek toward Windy Point (~4,800–5,100 ft).",
+      "rawWaypoints": [
+        {
+          "id": "mp-belmont",
+          "label": "Belmont Rd Trailhead (20002 E Belmont Rd • Free, IEP Exempt)",
+          "shortLabel": "Belmont TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Plowed in winter; NO webcam on site; 1st ~1.0 mi climbs DNR/private timber roads"
+        },
+        {
+          "id": "mp-saltese-jct",
+          "label": "Saltese Ridge → Moonshine Junction (Mile 1.5 • County Line 3,135 ft)",
+          "shortLabel": "Saltese Jct",
+          "kind": "junction",
+          "ratio": 0.25,
+          "detail": "Erosion-resistant open Ponderosa bypass during 2026 lower California Cr DNR logging closure"
+        },
+        {
+          "id": "mp-windy",
+          "label": "Upper Mica Ridge Crest (Saltese / California Saddle • FAA Dome Closed Above)",
+          "shortLabel": "Mica Ridge",
+          "kind": "summit",
+          "ratio": 0.52,
+          "detail": "Public trail ends below 5,209-ft fenced FAA radar dome compound (WTA misprint says 5,717 ft)"
+        }
+      ],
+      "osmWayIds": [
+        960819683,
+        996535631,
+        996535630,
+        702341782,
+        702341779,
+        702341781,
+        996535636,
+        407437909,
+        1300997851,
+        407437907,
+        420436798,
+        420436803,
+        996535641,
+        960817636,
+        996535642,
+        996535638,
+        996535643,
+        996535640,
+        591308278
+      ],
+      "coordinates": [
+        [
+          -117.1355,
+          47.5744
+        ],
+        [
+          -117.1292,
+          47.5762
+        ],
+        [
+          -117.1228,
+          47.5795
+        ],
+        [
+          -117.1156,
+          47.5818
+        ],
+        [
+          -117.1084,
+          47.5802
+        ],
+        [
+          -117.1018,
+          47.5768
+        ],
+        [
+          -117.0972,
+          47.5735
+        ],
+        [
+          -117.1025,
+          47.5702
+        ],
+        [
+          -117.1112,
+          47.5688
+        ],
+        [
+          -117.1215,
+          47.5698
+        ],
+        [
+          -117.1298,
+          47.5721
+        ],
+        [
+          -117.1355,
+          47.5744
+        ]
+      ],
+      "order": 14
+    },
+    {
+      "id": "mica-peak-liberty-lake-traverse",
+      "name": "Mica Peak to Liberty Lake Traverse (11.5-Mi Ridge Crossing)",
+      "zone": "Mica Peak / Freeman SD #358",
+      "trailhead_id": "mica-peak-belmont",
+      "hero": true,
+      "surface": "Multi-use singletrack, Henry Rd doubletrack & cedar forest tread",
+      "insider_tip": "Crosses from Freeman SD #358 into Central Valley SD #356 over Mica’s ~5,100-ft conservation crest; free online permit required for Hughes Cabin camping and $10/day May–Sept at Liberty Lake Zephyr lot.",
+      "description": "11.5-mile one-way (+3,200 ft E-bound loss / 2,600 ft gain) point-to-point traverse linking Belmont Rd TH, California Cr., Moonshine, Henry Rd doubletrack & Edith Hansen Trail to 3707 S Zephyr Rd.",
+      "rawWaypoints": [
+        {
+          "id": "mpt-belmont",
+          "label": "Belmont Rd Trailhead (2,800 ft • Freeman SD #358)",
+          "shortLabel": "Belmont TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Shuttle start: free parking & IEP permit-exempt non-motorized corridor"
+        },
+        {
+          "id": "mpt-crest",
+          "label": "Mica Crest & Boundary Line (Mile 6.0 • ~5,100 ft • FSD → CVSD #356)",
+          "shortLabel": "Park Crest",
+          "kind": "summit",
+          "ratio": 0.52,
+          "detail": "Crosses between Mica Peak Conservation Area and Liberty Lake Regional Park"
+        },
+        {
+          "id": "mpt-hughes",
+          "label": "Hughes Cabin & Edith Hansen Descent",
+          "shortLabel": "Hughes Cabin",
+          "kind": "junction",
+          "ratio": 0.72,
+          "detail": "Free online Spokane County permit required for overnight camping at Hughes Cabin"
+        },
+        {
+          "id": "mpt-zephyr",
+          "label": "Liberty Lake Main Zephyr Lot (3707 S Zephyr Rd • $10/day Mid-May–Sep)",
+          "shortLabel": "Zephyr TH",
+          "kind": "finish",
+          "ratio": 1,
+          "detail": "Shuttle finish in Central Valley SD #356"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.1355,
+          47.5744
+        ],
+        [
+          -117.1245,
+          47.5782
+        ],
+        [
+          -117.1105,
+          47.5805
+        ],
+        [
+          -117.0975,
+          47.5835
+        ],
+        [
+          -117.0885,
+          47.593
+        ],
+        [
+          -117.0842,
+          47.6038
+        ],
+        [
+          -117.0795,
+          47.6145
+        ],
+        [
+          -117.0715,
+          47.6248
+        ],
+        [
+          -117.0645,
+          47.6325
+        ],
+        [
+          -117.0609,
+          47.637
+        ]
+      ],
+      "order": 15
+    },
+    {
+      "id": "mica-peak-silicate-slide-dh",
+      "name": "Mica Peak — Silicate Slide MTB Flow Line (Bike-Only Downhill)",
+      "zone": "Mica Peak / Freeman SD #358",
+      "trailhead_id": "mica-peak-belmont",
+      "hero": false,
+      "surface": "Machine-built MTB berms, table jumps & granite flow tread",
+      "insider_tip": "Built by Evergreen East MTB Alliance: STRICTLY bike-only, downhill-only (~3.2 mi total: Upper 1 mi, Phase 1 1,913 ft, Lower 1 mi; 1,500–1,800 ft drop). NO hikers or horses permitted.",
+      "description": "Evergreen East’s signature ~3.2-mile progressive downhill mountain-bike flow line dropping 1,500–1,800 ft down Mica Peak’s western timber flank (part of the 9.0-mi / 1,697-ft Silicate Direct loop).",
+      "rawWaypoints": [
+        {
+          "id": "sil-top",
+          "label": "Upper Silicate Drop-In (MTB Downhill Only)",
+          "shortLabel": "Silicate Top",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "No pedestrians or equestrians allowed on downhill flow segments"
+        },
+        {
+          "id": "sil-base",
+          "label": "Lower Silicate Runout near Belmont Rd",
+          "shortLabel": "Lower Exit",
+          "kind": "finish",
+          "ratio": 0.96,
+          "detail": "Watch for Oct 15–Dec 15 hunting seasons; wear visible colors"
+        }
+      ],
+      "osmWayIds": [
+        960849974,
+        960849977
+      ],
+      "coordinates": [
+        [
+          -117.1055,
+          47.5752
+        ],
+        [
+          -117.1132,
+          47.5748
+        ],
+        [
+          -117.1205,
+          47.5738
+        ],
+        [
+          -117.1278,
+          47.5728
+        ],
+        [
+          -117.1332,
+          47.5738
+        ]
+      ],
+      "order": 16
+    },
+    {
+      "id": "valleyford-california-creek-path",
+      "name": "Valleyford Community Park — California Creek Path (May–Sep Only)",
+      "zone": "Freeman SD #358 — Valleyford & Palouse",
+      "trailhead_id": "valleyford-freeman-palouse",
+      "hero": true,
+      "surface": "Accessible paved park walkway & flat creekside nature paths",
+      "insider_tip": "Owned & operated by Freeman SD #358 (509-291-3695): gate opens strictly May 1 – September 30 (dawn–dusk) and stays locked October 1 – April 30.",
+      "description": "22-acre creekside park at 11418 E Palouse Hwy (north of Connor Rd) along California Creek offering an accessible walk path, 15 stalls, playground, picnic shelters & short nature trails during May 1–Sep 30.",
+      "rawWaypoints": [
+        {
+          "id": "val-lot",
+          "label": "Valleyford Park Lot (11418 E Palouse Hwy • Open May 1–Sep 30)",
+          "shortLabel": "Valleyford",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "15 free parking stalls; locked Oct 1–Apr 30 under FSD #358 seasonal agreement"
+        },
+        {
+          "id": "val-creek",
+          "label": "California Creek Cottonwood Bend",
+          "shortLabel": "CA Creek",
+          "kind": "viewpoint",
+          "ratio": 0.55,
+          "detail": "Flat creekside bench feeding from Mica Peak down to Latah Creek"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.25199,
+          47.53042
+        ],
+        [
+          -117.2504,
+          47.5311
+        ],
+        [
+          -117.2488,
+          47.5315
+        ],
+        [
+          -117.2485,
+          47.5299
+        ],
+        [
+          -117.2505,
+          47.5297
+        ],
+        [
+          -117.25199,
+          47.53042
+        ]
+      ],
+      "order": 19
+    },
+    {
+      "id": "rockford-shelley-altmeyer-walk",
+      "name": "Rockford Municipal Parks Walk (Shelley Altmeyer & Town Park)",
+      "zone": "Freeman SD #358 — Valleyford & Palouse",
+      "trailhead_id": "valleyford-freeman-palouse",
+      "hero": false,
+      "surface": "Flat municipal turf paths, paved town lanes & Rock Creek grounds",
+      "insider_tip": "Open year-round free day walking outside September Southeast Spokane County Fair events; note ZERO public backcountry trails exist within 5 miles of Rockford (surrounded by private farms).",
+      "description": "Connects Shelley Altmeyer Park (300 W Emma St) and Rockford Town Park / SE Spokane County Fairgrounds (100 S First St / 102 S Willow St) near Rock Creek for flat year-round community walking in southern FSD #358.",
+      "rawWaypoints": [
+        {
+          "id": "rk-alt",
+          "label": "Shelley Altmeyer Park (300 W Emma St • Open Year-Round)",
+          "shortLabel": "Altmeyer",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Flat municipal walking, running & cycling paths in Rockford, WA 99030"
+        },
+        {
+          "id": "rk-fair",
+          "label": "Rockford Town Park & SE Fairgrounds (100 S First St)",
+          "shortLabel": "Fairgrounds",
+          "kind": "finish",
+          "ratio": 0.92,
+          "detail": "Free day walking outside September Fair + seasonal Lion’s Club Farm Museum"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.1371,
+          47.4514
+        ],
+        [
+          -117.1342,
+          47.4516
+        ],
+        [
+          -117.1315,
+          47.4521
+        ],
+        [
+          -117.1292,
+          47.4518
+        ],
+        [
+          -117.1318,
+          47.4508
+        ],
+        [
+          -117.1354,
+          47.451
+        ],
+        [
+          -117.1371,
+          47.4514
+        ]
+      ],
+      "order": 20
+    },
+    {
+      "id": "hangman-silver-hill-palouse-gravel",
+      "name": "Hangman Valley – Silver Hill & Mt. Hope Gravel Corridor (29.7-Mi ROW Loop)",
+      "zone": "Freeman SD #358 — Valleyford & Palouse",
+      "trailhead_id": "valleyford-freeman-palouse",
+      "hero": false,
+      "surface": "Public Spokane County gravel roads & chipseal Palouse lanes",
+      "insider_tip": "Private wheat/lentil farms border every mile—stay strictly on County right-of-way. Cyclists returning to South Hill MUST avoid narrow Hatch Rd (1.3 mi @ 5–8% zero shoulder) and prepare for 11–15% upper Ben Burr Rd hairpins.",
+      "description": "Signature 29.7-mile (2,318 ft gain) Palouse loess gravel & road cycling circuit documented across Hangman Valley, Valleyford, Mt. Hope & Rockford—the main long-distance corridor across Freeman SD #358’s private farmland.",
+      "rawWaypoints": [
+        {
+          "id": "sh-val",
+          "label": "Valleyford Old Palouse Hwy Junction",
+          "shortLabel": "Valleyford",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Heads south across rolling Palouse loess toward Freeman & Mt. Hope"
+        },
+        {
+          "id": "sh-fhs",
+          "label": "Pass Freeman K–12 Campus Gate (14626 S Jackson Rd • Closed Campus 7am–5pm)",
+          "shortLabel": "Freeman SR27",
+          "kind": "landmark",
+          "ratio": 0.35,
+          "detail": "Wait on County ROW only; school campus enforces Closed Campus & maintains zero public trail"
+        },
+        {
+          "id": "sh-silver",
+          "label": "Silver Hill Gravel Rim & Hangman Ridge",
+          "shortLabel": "Silver Hill",
+          "kind": "summit",
+          "ratio": 0.68,
+          "detail": "Washboard in wet winter/spring months; sweeping views toward Steptoe Butte"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.25199,
+          47.53042
+        ],
+        [
+          -117.224,
+          47.5235
+        ],
+        [
+          -117.1971,
+          47.5187
+        ],
+        [
+          -117.168,
+          47.495
+        ],
+        [
+          -117.1371,
+          47.4514
+        ],
+        [
+          -117.185,
+          47.448
+        ],
+        [
+          -117.245,
+          47.462
+        ],
+        [
+          -117.288,
+          47.492
+        ],
+        [
+          -117.269,
+          47.518
+        ],
+        [
+          -117.25199,
+          47.53042
+        ]
+      ],
+      "order": 21
+    },
+    {
+      "id": "slavin-conservation-figure-eight",
+      "name": "James T. Slavin Conservation Area — 3.1-Mi Lake Figure-Eight",
+      "zone": "Slavin Conservation Area (Liberty SD #362)",
+      "trailhead_id": "slavin-conservation-area",
+      "hero": true,
+      "surface": "Wide prairie grass & Ponderosa doubletrack around a 5-ac wetland lake",
+      "insider_tip": "Just west of US 195 inside Liberty SD #362. Check live webcam at 12806 S Keeney Rd; spring thaw horse ban Mar–May; verify trailhead signage regarding MTB (INLC map notes \"Bikes OK\", County omits MTB).",
+      "description": "628-acre Spokane County preserve figure-eight (3.1 mi, 548 ft gain; 2,320–2,500 ft) connecting Quail, Goldeneye, Flicker Glade, Vireo E/W, Meadowlark & Redwing trails around a 121-bird-species lake.",
+      "rawWaypoints": [
+        {
+          "id": "slv-th",
+          "label": "Keeney Rd Trailhead (12806/12900 S Keeney Rd • Live Webcam)",
+          "shortLabel": "Keeney TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free County Conservation Futures lot in Liberty SD #362"
+        },
+        {
+          "id": "slv-lake",
+          "label": "Slavin 5-Acre Wetland Lake & Birding Overlook",
+          "shortLabel": "Slavin Lake",
+          "kind": "viewpoint",
+          "ratio": 0.5,
+          "detail": "121 documented bird species plus resident moose & elk across open Ponderosa meadows"
+        }
+      ],
+      "osmWayIds": [
+        1121533808,
+        1121533809,
+        1121533811,
+        1121533812,
+        1121533813,
+        1121533807,
+        1121533814,
+        1121533815
+      ],
+      "coordinates": [
+        [
+          -117.41285,
+          47.53714
+        ],
+        [
+          -117.4102,
+          47.5345
+        ],
+        [
+          -117.4068,
+          47.5312
+        ],
+        [
+          -117.4095,
+          47.5268
+        ],
+        [
+          -117.4142,
+          47.5285
+        ],
+        [
+          -117.4158,
+          47.5328
+        ],
+        [
+          -117.41285,
+          47.53714
+        ]
+      ],
+      "order": 28
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Mica Peak FAA Dome (5,209 ft)",
+        "subtitle": "Fenced Federal Summit - Closed / Stop at Windy Pt",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.0846,
+          47.5715
+        ]
+      },
+      "order": 5
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Valleyford Park (FSD #358)",
+        "subtitle": "11418 E Palouse Hwy - Open May 1-Sep 30 Only",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.25199,
+          47.53042
+        ]
+      },
+      "order": 6
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Freeman K-12 Campus (SR 27)",
+        "subtitle": "14626 S Jackson Rd - Closed Campus / No Public Trail",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.19713,
+          47.51866
+        ]
+      },
+      "order": 7
+    }
+  ],
+  "zoneClassification": {
+    "rules": [
+      {
+        "priority": 290,
+        "zone": "Mica Peak / Freeman SD #358",
+        "trailhead_id": "mica-peak-belmont",
+        "minLat": 47.55,
+        "maxLat": 47.6,
+        "minLng": -117.16,
+        "maxLng": -117.07
+      },
+      {
+        "priority": 300,
+        "zone": "Slavin Conservation Area (Liberty SD #362)",
+        "trailhead_id": "slavin-conservation-area",
+        "minLat": 47.515,
+        "maxLat": 47.555,
+        "minLng": -117.435,
+        "maxLng": -117.385
+      },
+      {
+        "priority": 360,
+        "zone": "Freeman SD #358 — Valleyford & Palouse",
+        "trailhead_id": "valleyford-freeman-palouse",
+        "maxLat": 47.55
+      }
+    ]
+  }
+}

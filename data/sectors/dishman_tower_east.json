@@ -1,0 +1,1173 @@
+{
+  "sector": {
+    "id": "dishman_tower_east",
+    "shortLabel": "Dishman, Glenrose & Caro",
+    "label": "Dishman Hills, Glenrose, Iller Cr & Camp Caro",
+    "compassHint": "8–16m • E/SE",
+    "summary": "Glenrose Cliffs, Phillips Creek, Iller Creek / Rocks of Sharon, Stevens Creek, Wilson CA & 530-ac Camp Caro",
+    "quickJumps": [
+      {
+        "id": "dishman",
+        "label": "Dishman / Iller Creek",
+        "shortLabel": "Dishman Hills",
+        "trailId": "iller-creek-rocks-of-sharon",
+        "trailheadId": "dishman-hills-iller-creek",
+        "camera": {
+          "center": [
+            -117.2842,
+            47.5905
+          ],
+          "zoom": 14,
+          "pitch": 62,
+          "bearing": 165
+        },
+        "order": 1
+      }
+    ]
+  },
+  "trailheads": [
+    {
+      "id": "dishman-hills-iller-creek",
+      "name": "Dishman Hills — Iller Creek & Tower Mtn Flank",
+      "zone": "Dishman Hills",
+      "hero": true,
+      "coordinates": [
+        -117.2808,
+        47.6053
+      ],
+      "camera": {
+        "center": [
+          -117.2842,
+          47.5905
+        ],
+        "zoom": 14,
+        "pitch": 62,
+        "bearing": 165
+      },
+      "pass_required": "Free Year-Round ($0 Conservation Futures)",
+      "pass_type": "free",
+      "pass_details": "Spokane County Conservation Futures trailhead. $0 free parking year-round at 9001 E Holman Rd cul-de-sac (before Holman becomes Rockcrest). Top Tower Mtn communication-tower crest is closed private land.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed (MTB & Class 1/3 e-bike)",
+        "bikes_allowed": true,
+        "horses": "Not Listed on County Rules",
+        "warning_badge": "Trails Open All Year • County Restrooms Closed Sep 27–Spring • Tower Crest Private"
+      },
+      "post_hike_poi": "Minutes from Moran Prairie taprooms, South Hill bakeries & Dishman Mica.",
+      "summary": "966.62 County ac + DHC holdings (1,159+ ac unit): climbs beside seasonal Iller Creek past wildflowers to Rocks of Sharon (3,400–3,586 ft) and Tower Mtn flank (5.0 mi loop / 7.8 mi figure-eight).",
+      "surface": "Granite bedrock, cedar draw duff & rocky singletrack",
+      "shade_pct": 78,
+      "corridor_tier": "old_palouse_gateway",
+      "school_district": "Spokane SD #81 / East Valley",
+      "address": "9001 E Holman Rd, Spokane Valley, WA 99223",
+      "acreage_label": "1,159+ ac unit (966.62 County + DHC)",
+      "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+      "seasonal_status_2026": "Trails open year-round • Summer restrooms closed Sept 27, 2026–Spring 2027",
+      "ebike_rule": "Class 1/3 pedal-assist allowed; Class 2 throttle prohibited outside lots",
+      "google_place_id": "ChIJp3r6b8gpY1MR4w7k9Z0x1aB",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-iller-creek",
+        "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/iller-creek-to-rocks-of-sharon-loop",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6053,-117.2808",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6053,-117.2808"
+      },
+      "webcams": [
+        {
+          "id": "iller-creek-cam",
+          "title": "Iller Creek Trailhead Parking & Conditions Cam",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "Spokane County live parking lot capacity & snow/mud camera (9001 E Holman Rd)",
+          "elevation_ft": 2460,
+          "coordinates": [
+            -117.2808,
+            47.6053
+          ]
+        }
+      ],
+      "area_id": "dishman_tower_east"
+    },
+    {
+      "id": "dishman-stevens-creek",
+      "name": "Dishman Hills — Rocks of Sharon (Stevens Creek TH)",
+      "zone": "Dishman Hills / Freeman SD #358",
+      "hero": true,
+      "coordinates": [
+        -117.2897,
+        47.572
+      ],
+      "camera": {
+        "center": [
+          -117.287,
+          47.5795
+        ],
+        "zoom": 14.3,
+        "pitch": 62,
+        "bearing": 14
+      },
+      "pass_required": "Free Year-Round ($0 Conservation Futures)",
+      "pass_type": "free",
+      "pass_details": "Opened Aug 2012 (9102 S Stevens Creek Rd, 5.9 mi SE of E 57th on Palouse Hwy, left 1.8 mi on gravel Stevens Creek Rd). Free parking w/ seasonal portable toilet & live County webcam.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed (MTB & Class 1/3 e-bike)",
+        "bikes_allowed": true,
+        "horses": "Not Listed on County Rules",
+        "warning_badge": "Open Year-Round Dawn–Dusk • County Restrooms Closed Sep 27–Spring 2027 • Tower Crest Private"
+      },
+      "post_hike_poi": "10 minutes from Valleyford & Moran Prairie cafes along Old Palouse Highway.",
+      "summary": "Southern gateway into Dishman Hills inside Freeman SD #358: 3.3 mi RT (800–900 ft gain) via WTA switchbacks past 250-ft granite Big Rock & Rocks of Sharon with panoramic views to Steptoe Butte.",
+      "surface": "Old roadbed, WTA decomposed granite switchbacks & bedrock slabs",
+      "shade_pct": 64,
+      "corridor_tier": "freeman_sd_358",
+      "school_district": "Freeman SD #358",
+      "address": "9102 S Stevens Creek Rd, Spokane, WA 99223",
+      "acreage_label": "966.62 ac County + DHC (1,159+ ac unit)",
+      "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+      "seasonal_status_2026": "Open year-round dawn–dusk; seasonal restrooms closed Sep 27, 2026–Spring 2027",
+      "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-rocks-of-sharon",
+        "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5720,-117.2897",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5720,-117.2897"
+      },
+      "webcams": [
+        {
+          "id": "stevens-creek-cam",
+          "title": "Stevens Creek / Rocks of Sharon South Trailhead Cam",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "Live parking capacity & Tower Mtn south ridge conditions (9102 S Stevens Creek Rd)",
+          "elevation_ft": 2680,
+          "coordinates": [
+            -117.2897,
+            47.572
+          ]
+        }
+      ],
+      "area_id": "dishman_tower_east"
+    },
+    {
+      "id": "wilson-conservation-dhc",
+      "name": "Wilson Conservation Area (Dishman Hills Conservancy)",
+      "zone": "Dishman Hills / Wilson (Freeman SD #358)",
+      "hero": true,
+      "coordinates": [
+        -117.31414,
+        47.56981
+      ],
+      "camera": {
+        "center": [
+          -117.3095,
+          47.5745
+        ],
+        "zoom": 14.5,
+        "pitch": 58,
+        "bearing": 32
+      },
+      "pass_required": "Free (Seasonal Gate — Mon–Thu 9am–3pm)",
+      "pass_type": "free",
+      "pass_details": "Owned & managed by Dishman Hills Conservancy (DHC). Gate opens seasonally Mon–Thu 9:00 a.m.–3:00 p.m. + Tuesday guided hikes; call 509-598-0003 (ed@dishmanhills.org) to verify gate access before driving.",
+      "rules": {
+        "dogs": "Check DHC Rules (Sensitive Wildlife Preserve)",
+        "dogs_allowed": false,
+        "bikes": "No (Hike, Birding & Nature Study Only)",
+        "bikes_allowed": false,
+        "horses": "No",
+        "warning_badge": "Seasonal Gate: Open Mon–Thu 9am–3pm (+ Tue Guided Hikes) • Call 509-598-0003"
+      },
+      "post_hike_poi": "Quiet Douglas fir & aspen songbird sanctuary above Willow Springs Rd.",
+      "summary": "137-ac DHC preserve inside Freeman SD #358: 2.5–3.0 mi RT trail completed July 2023 by Spokane Mountaineers gaining ~300 ft to the Overview at Wilson looking south across the Palouse.",
+      "surface": "Dirt & duff forest trail through Douglas fir, aspen & Ponderosa",
+      "shade_pct": 74,
+      "corridor_tier": "freeman_sd_358",
+      "school_district": "Freeman SD #358",
+      "address": "6712 E Willow Springs Rd, Spokane, WA 99223",
+      "acreage_label": "137 ac (Dishman Hills Conservancy)",
+      "land_manager": "Dishman Hills Conservancy (DHC)",
+      "seasonal_status_2026": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m.; call 509-598-0003",
+      "ebike_rule": "Bicycles & e-bikes not permitted (foot nature preserve)",
+      "links": {
+        "wta": "https://www.wta.org/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.56981,-117.31414",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.56981,-117.31414"
+      },
+      "webcams": [],
+      "area_id": "dishman_tower_east"
+    },
+    {
+      "id": "dishman-glenrose-phillips",
+      "name": "Dishman Hills — Glenrose & Phillips Creek Unit",
+      "zone": "Dishman Hills / Glenrose",
+      "hero": true,
+      "coordinates": [
+        -117.3149,
+        47.621
+      ],
+      "camera": {
+        "center": [
+          -117.294,
+          47.62
+        ],
+        "zoom": 14,
+        "pitch": 62,
+        "bearing": 95
+      },
+      "pass_required": "Free Year-Round ($0 County + DHC)",
+      "pass_type": "free",
+      "pass_details": "West lot: 3701/3707 S Thierman Rd (webcam). East lot behind Ponderosa Elementary: 4102 S Sunderland Dr (Phillips Creek Verizon intermittent cellular webcam). Note: Glenrose does not yet connect on the ground to Iller Creek.",
+      "rules": {
+        "dogs": "Allowed (Leash Required)",
+        "dogs_allowed": true,
+        "bikes": "Allowed (Cliffs, Inside Passage, Flying L & Blue Bunch; Class 1/3 OK)",
+        "bikes_allowed": true,
+        "horses": "Discouraged (Fragile Soils & Compact Trailheads)",
+        "warning_badge": "May 6, 2025 Fuels Work Complete • All Trails Open • No Ground Link to Iller Cr. Yet"
+      },
+      "post_hike_poi": "Views toward Browne’s Mountain & easy drop back to E 57th Ave / Moran Prairie.",
+      "summary": "607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): May 6, 2025 wildfire fuel-reduction complete (all trails reopened); 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain). Spokane County GIS updated the official Glenrose Trail Map in April 2026.",
+      "surface": "Granite slabs, Ponderosa singletrack & steep cliff switchbacks",
+      "shade_pct": 60,
+      "corridor_tier": "old_palouse_gateway",
+      "school_district": "Spokane SD #81 / East Valley",
+      "address": "West: 3701/3707 S Thierman Rd | East: 4102 S Sunderland Dr",
+      "acreage_label": "607 ac County + 74 ac DHC + 114 ac additions",
+      "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+      "seasonal_status_2026": "May 6, 2025 fuels thinning complete & April 2026 GIS trail map published — all trails open year-round • Restrooms close Sep 27",
+      "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-glenrose",
+        "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6210,-117.3149",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6210,-117.3149"
+      },
+      "webcams": [
+        {
+          "id": "glenrose-cam",
+          "title": "Glenrose Unit West Trailhead Cam (Thierman Rd)",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "West Glenrose MTB & hiker parking lot status (3701 S Thierman Rd)",
+          "elevation_ft": 2410,
+          "coordinates": [
+            -117.3149,
+            47.621
+          ]
+        },
+        {
+          "id": "phillips-creek-cam",
+          "title": "Phillips Creek East Trailhead Cam (Sunderland Dr)",
+          "provider": "Spokane County Parks",
+          "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+          "status_note": "Intermittent cellular camera at Flying L east TH (4102 S Sunderland Dr)",
+          "elevation_ft": 2290,
+          "coordinates": [
+            -117.2736,
+            47.6194
+          ]
+        }
+      ],
+      "area_id": "dishman_tower_east"
+    },
+    {
+      "id": "dishman-camp-caro-sargent",
+      "name": "Dishman Hills Natural Area & Camp Caro (Sargent Rd TH)",
+      "zone": "Dishman Hills Natural Area (Camp Caro)",
+      "hero": true,
+      "coordinates": [
+        -117.2895,
+        47.6547
+      ],
+      "camera": {
+        "center": [
+          -117.2855,
+          47.6485
+        ],
+        "zoom": 14.5,
+        "pitch": 63,
+        "bearing": 162
+      },
+      "pass_required": "Free Year-Round ($0 — No Discover Pass Required)",
+      "pass_type": "free",
+      "pass_details": "Paved ~30–40 space lot at Historic 1925 Camp Caro Lodge (625 S Sargent Rd, 50–75 seated capacity) plus Appleway & Sargent overflow lot. NOTE: Upper Camp Caro parking gate closes early fall through late spring — use the Appleway/Sargent lot off-season! Zero Discover Pass required. County seasonal flush restrooms closed Sept 27, 2026 until Spring 2027.",
+      "rules": {
+        "dogs": "Allowed (Physical Leash Required at All Times)",
+        "dogs_allowed": true,
+        "bikes": "Strictly Prohibited (Hikers Only — No Mountain Bikes or E-Bikes)",
+        "bikes_allowed": false,
+        "horses": "Prohibited",
+        "warning_badge": "Hikers Only (No Bikes/Horses) • Upper Camp Caro Lot Gate Closed Early Fall–Late Spring (Use Sargent/Appleway Overflow)"
+      },
+      "post_hike_poi": "1925 stone Camp Caro Lodge (50–75 cap) & Pond/Nimbus/Eagle Peak/Goldback/Deep Ravine loops.",
+      "summary": "530-ac Dishman Hills NRCA (WA DNR / County / DHC) + 20-ac Camp Caro: 9 documented routes strictly for hikers only (Enchanted Ravine 1.0 mi; Camp Caro Pond 1.25 mi; Eagle Peak & Pond 1.86–4.5 mi / 800 ft; Full Outer/Inner Combo 7.10 mi / 928 ft).",
+      "surface": "Glacial basalt & granite ledges, deep needle ravines & stair steps",
+      "shade_pct": 76,
+      "corridor_tier": "temple_sr27_gateway",
+      "school_district": "West Valley SD #363 / Central Valley SD #356 Border (Near Temple)",
+      "address": "625 S Sargent Rd, Spokane Valley, WA 99212",
+      "acreage_label": "530–534 ac Natural Area (NRCA + County) + 20 ac Historic Camp Caro",
+      "land_manager": "Spokane County Parks, WA DNR & Dishman Hills Conservancy",
+      "seasonal_status_2026": "Trails open year-round; Camp Caro seasonal restrooms closed Sep 27, 2026–Spring 2027",
+      "ebike_rule": "All bicycles and e-bikes prohibited inside Dishman Hills Natural Area",
+      "links": {
+        "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-natural-area",
+        "alltrails": "https://www.alltrails.com/trail/us/washington/dishman-hills-natural-area",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6547,-117.2895",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6547,-117.2895"
+      },
+      "webcams": [
+        {
+          "id": "camp-caro-appleway-cam",
+          "title": "Dishman / Appleway & Sprague Basin Recon Cam",
+          "provider": "SRTC / WSDOT Spokane Valley",
+          "page_url": "https://wsdot.com/travel/real-time/cameras",
+          "status_note": "Corridor visibility at Appleway Blvd & Dishman Hills north trailhead",
+          "elevation_ft": 2060,
+          "coordinates": [
+            -117.2895,
+            47.6547
+          ]
+        }
+      ],
+      "area_id": "dishman_tower_east"
+    },
+    {
+      "id": "spokane-temple-browns-pines",
+      "name": "Spokane WA Temple Gateway — Browns Park & Morningside (SR 27)",
+      "zone": "Spokane WA Temple & SR 27 Gateway (CVSD #356)",
+      "hero": true,
+      "coordinates": [
+        -117.2248,
+        47.6265
+      ],
+      "camera": {
+        "center": [
+          -117.2225,
+          47.6215
+        ],
+        "zoom": 14.3,
+        "pitch": 58,
+        "bearing": 145
+      },
+      "pass_required": "Free Year-Round ($0 — 81 Paved Parking Spaces at Browns Park)",
+      "pass_type": "free",
+      "pass_details": "Browns Park (3101 S Pines Rd, 0.9 mi NNW of Spokane WA Temple at 13710 E 40th Ave) provides 81 spaces, a lighted paved walking loop, and restrooms Apr 15–Oct 15 (Horizon MS track at 3915 S Pines & Morningside Park 0.2 mi nearby). NON-PUBLIC / UNDEVELOPED WARNINGS: (1) Spokane Valley’s 17.7-ac Ponderosa Property at E 44th & S Bates Rd ($8.505M May 2026 Master Plan, unfunded) has zero trails in 2026; (2) the ~99–100-ac former Painted Hills Golf Course (4403 S Dishman-Mica Rd) is private land approved March 2024 for a 584-unit PRD.",
+      "rules": {
+        "dogs": "Allowed on Leash at Browns & Morningside Parks (Temple Gardens: Worship Paths Only)",
+        "dogs_allowed": true,
+        "bikes": "Paved Park Loops + SR 27 / Dishman-Mica Road Cycling South to Freeman",
+        "bikes_allowed": true,
+        "horses": "Not Permitted",
+        "warning_badge": "Non-Trail Alert: Former Painted Hills Golf (584-Unit Private PRD) & E 44th/Bates (Undeveloped) Have NO Public Trails"
+      },
+      "post_hike_poi": "Closest public lighted loop to Spokane Washington Temple (13710 E 40th Ave) & SR 27 gateway south toward Mica Peak.",
+      "summary": "8.2-ac Browns Park (81 spaces, lighted paved loop, restrooms Apr 15–Oct 15) + Morningside Park (0.2 mi) anchoring Corridor 2 from 13710 E 40th Ave south to Freeman SD #358.",
+      "surface": "Lighted asphalt park perimeter loop & suburban greenway",
+      "shade_pct": 36,
+      "corridor_tier": "temple_sr27_gateway",
+      "school_district": "Central Valley SD #356 (North of Freeman SD #358)",
+      "address": "3101 S Pines Rd (Browns Park) • Anchor: 13710 E 40th Ave (Spokane WA Temple)",
+      "acreage_label": "8.2-ac Browns Park (81 spaces) + Morningside Park",
+      "land_manager": "City of Spokane Valley Parks & Recreation",
+      "seasonal_status_2026": "Browns Park lighted loop open year-round; restrooms Apr 15–Oct 15 (closed for winter Oct 15, 2026)",
+      "ebike_rule": "Paved park walking loops (yield to foot traffic); SR 27 / Dishman-Mica shoulders south to Belmont & Valleyford",
+      "links": {
+        "wta": "https://www.spokanevalleywa.gov/",
+        "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6265,-117.2248",
+        "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6265,-117.2248"
+      },
+      "webcams": [
+        {
+          "id": "spokane-valley-pines-sr27-cam",
+          "title": "SR 27 / S Pines Rd Corridor Traffic & Weather Cam",
+          "provider": "WSDOT / Spokane Valley",
+          "page_url": "https://wsdot.com/travel/real-time/cameras",
+          "status_note": "Spokane Valley Pines Rd / E 40th Ave & SR 27 south gateway corridor",
+          "elevation_ft": 2045,
+          "coordinates": [
+            -117.2248,
+            47.6265
+          ]
+        }
+      ],
+      "area_id": "dishman_tower_east"
+    }
+  ],
+  "curatedTrails": [
+    {
+      "id": "iller-creek-rocks-of-sharon",
+      "name": "Iller Creek to Rocks of Sharon Loop",
+      "zone": "Dishman Hills",
+      "trailhead_id": "dishman-hills-iller-creek",
+      "hero": true,
+      "surface": "Granite singletrack & shaded cedar draw footpath",
+      "insider_tip": "Hike clockwise up the cool shaded Iller Creek canyon first, then catch sunset from Big Rock before descending the open ridge.",
+      "description": "Spokane’s classic South Hill / Moran Prairie conditioner: ascends the mossy Iller Creek draw before climbing steeply to the 250-foot granite monoliths at the Rocks of Sharon overlooking the Palouse.",
+      "rawWaypoints": [
+        {
+          "id": "ic-start",
+          "label": "Iller Creek Trailhead (Holman Rd)",
+          "shortLabel": "Holman TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free Spokane County Conservation Futures lot with live webcam"
+        },
+        {
+          "id": "ic-creek",
+          "label": "Cedar Draw Creek Bridges",
+          "shortLabel": "Cedar Draw",
+          "kind": "water",
+          "ratio": 0.25,
+          "detail": "Lush shaded riparian canyon along seasonal Iller Creek"
+        },
+        {
+          "id": "ic-sharon",
+          "label": "Rocks of Sharon — Big Rock Monolith",
+          "shortLabel": "Big Rock 3,520'",
+          "kind": "summit",
+          "ratio": 0.52,
+          "detail": "Iconic granite climbing spire & sweeping Palouse panorama"
+        },
+        {
+          "id": "ic-ridge",
+          "label": "West Granite Ridge Overlook",
+          "shortLabel": "West Ridge",
+          "kind": "overlook",
+          "ratio": 0.76,
+          "detail": "Open ponderosa ridge descending back toward Spokane Basin"
+        }
+      ],
+      "osmWayIds": [
+        312541883
+      ],
+      "coordinates": [
+        [
+          -117.2721,
+          47.6004
+        ],
+        [
+          -117.2738,
+          47.5978
+        ],
+        [
+          -117.2752,
+          47.5948
+        ],
+        [
+          -117.2768,
+          47.5916
+        ],
+        [
+          -117.2784,
+          47.5885
+        ],
+        [
+          -117.2801,
+          47.5854
+        ],
+        [
+          -117.2825,
+          47.5829
+        ],
+        [
+          -117.2848,
+          47.5846
+        ],
+        [
+          -117.2832,
+          47.5879
+        ],
+        [
+          -117.2806,
+          47.5914
+        ],
+        [
+          -117.2778,
+          47.5949
+        ],
+        [
+          -117.2749,
+          47.5979
+        ],
+        [
+          -117.2721,
+          47.6004
+        ]
+      ],
+      "order": 6
+    },
+    {
+      "id": "dishman-hills-enchanted-ravine",
+      "name": "Camp Caro & Enchanted Ravine Loop",
+      "zone": "Dishman Hills",
+      "trailhead_id": "dishman-hills-iller-creek",
+      "hero": false,
+      "surface": "Granite outcrops & ponderosa forest trail",
+      "insider_tip": "Great family-friendly loop with Ice Age flood potholes and shaded picnic lawns at Camp Caro.",
+      "description": "Winds from historic Camp Caro Lodge through glaciated granite ravines, vernal ponds, and Goldback Ridge.",
+      "rawWaypoints": [],
+      "osmWayIds": [
+        409426887,
+        409426870
+      ],
+      "coordinates": [
+        [
+          -117.2818,
+          47.6442
+        ],
+        [
+          -117.2852,
+          47.6428
+        ],
+        [
+          -117.2889,
+          47.6411
+        ],
+        [
+          -117.2924,
+          47.6395
+        ],
+        [
+          -117.2951,
+          47.6418
+        ],
+        [
+          -117.2928,
+          47.6446
+        ],
+        [
+          -117.2885,
+          47.6458
+        ],
+        [
+          -117.2848,
+          47.6452
+        ],
+        [
+          -117.2818,
+          47.6442
+        ]
+      ],
+      "order": 7
+    },
+    {
+      "id": "stevens-creek-rocks-of-sharon",
+      "name": "Rocks of Sharon via Stevens Creek TH (3.3-Mi Freeman Climb)",
+      "zone": "Dishman Hills / Freeman SD #358",
+      "trailhead_id": "dishman-stevens-creek",
+      "hero": true,
+      "surface": "Old roadbed, WTA switchbacks & massive granite monoliths",
+      "insider_tip": "Inside Freeman SD #358 (distinct from Spokane #81 properties on Jamieson Rd). Free lot + live County webcam at 9102 S Stevens Creek Rd; ~500 vertical ft per uphill mile even after WTA switchbacks.",
+      "description": "Most direct southern ascent into Dishman Hills’ Iller Creek Unit (966.62 County ac / 1,159+ ac total): 3.3 miles roundtrip (800–900 ft gain) to 250-ft Big Rock & Rocks of Sharon (3,400–3,586 ft) gazing south toward Steptoe Butte.",
+      "rawWaypoints": [
+        {
+          "id": "sc-th",
+          "label": "Stevens Creek TH (9102 S Stevens Creek Rd • Live Webcam)",
+          "shortLabel": "Stevens TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Opened Aug 2012 inside Freeman SD #358; seasonal portable toilet closed Sep 27–Spring"
+        },
+        {
+          "id": "sc-bigrock",
+          "label": "Big Rock & Rocks of Sharon Ridge (3,400–3,586 ft)",
+          "shortLabel": "Big Rock",
+          "kind": "summit",
+          "ratio": 0.5,
+          "detail": "70-million-year-old Cretaceous granite spires overlooking Palouse loess & Steptoe Butte"
+        }
+      ],
+      "osmWayIds": [
+        405960205,
+        312541884,
+        347811185,
+        347811184,
+        312541883
+      ],
+      "coordinates": [
+        [
+          -117.2897,
+          47.572
+        ],
+        [
+          -117.2882,
+          47.5762
+        ],
+        [
+          -117.2868,
+          47.5808
+        ],
+        [
+          -117.2856,
+          47.5858
+        ],
+        [
+          -117.2852,
+          47.5902
+        ],
+        [
+          -117.2865,
+          47.5845
+        ],
+        [
+          -117.2884,
+          47.5778
+        ],
+        [
+          -117.2897,
+          47.572
+        ]
+      ],
+      "order": 17
+    },
+    {
+      "id": "wilson-conservation-overview-loop",
+      "name": "Wilson Conservation Area — Overview Trail (2.8-Mi DHC Preserve)",
+      "zone": "Dishman Hills / Wilson (Freeman SD #358)",
+      "trailhead_id": "wilson-conservation-dhc",
+      "hero": true,
+      "surface": "Soft forest duff singletrack beneath Douglas fir, aspen & Ponderosa",
+      "insider_tip": "DHC seasonal gate open strictly Mon–Thu 9:00 a.m.–3:00 p.m. (+ Tue guided hikes); call 509-598-0003 (ed@dishmanhills.org) to verify before driving 6712 E Willow Springs Rd.",
+      "description": "Completed July 2023 by Spokane Mountaineers inside Freeman SD #358’s 137-ac Wilson Conservation Area: gentle ~300-ft climb across 2.5–3.0 miles RT to the Overview at Wilson over rich warbler, vireo & thrush habitat.",
+      "rawWaypoints": [
+        {
+          "id": "wil-gate",
+          "label": "Willow Springs Rd Gate (6712 E Willow Springs Rd • Mon–Thu 9am–3pm)",
+          "shortLabel": "Wilson Gate",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Call 509-598-0003 before visiting; inside Freeman SD #358"
+        },
+        {
+          "id": "wil-overview",
+          "label": "Overview at Wilson (Palouse Panorama)",
+          "shortLabel": "Overview",
+          "kind": "summit",
+          "ratio": 0.52,
+          "detail": "Moist Douglas fir & aspen hollow lookout south across Palouse wheat hills"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.31414,
+          47.56981
+        ],
+        [
+          -117.3125,
+          47.5721
+        ],
+        [
+          -117.3106,
+          47.5746
+        ],
+        [
+          -117.3082,
+          47.5768
+        ],
+        [
+          -117.3055,
+          47.5778
+        ],
+        [
+          -117.3046,
+          47.5754
+        ],
+        [
+          -117.3074,
+          47.5732
+        ],
+        [
+          -117.3108,
+          47.5712
+        ],
+        [
+          -117.31414,
+          47.56981
+        ]
+      ],
+      "order": 18
+    },
+    {
+      "id": "iller-creek-tower-mtn-flank",
+      "name": "Iller Creek + Tower Mtn Flank Figure-Eight (7.8-Mi / 2,033-Ft Climb)",
+      "zone": "Dishman Hills",
+      "trailhead_id": "dishman-hills-iller-creek",
+      "hero": false,
+      "surface": "Granite bedrock, steep cedar gulches & unmaintained flank singletrack",
+      "insider_tip": "7.8-mi NaughtyHiker figure-eight gaining 2,033 ft via Upper Valley & Tower Mtn flank; obey CLOSED private property boundaries barring access to the 3,658-ft communication-tower summit.",
+      "description": "Extended figure-eight from 9001 E Holman Rd combining West Ridge, Rocks of Sharon, Upper Valley & Tower Mountain flank trails—watch for moose, black bear & late-spring biting flies.",
+      "rawWaypoints": [
+        {
+          "id": "it-holman",
+          "label": "Iller Creek Cul-de-Sac TH (9001 E Holman Rd • Live Webcam)",
+          "shortLabel": "Holman TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free Conservation Futures parking year-round"
+        },
+        {
+          "id": "it-flank",
+          "label": "Tower Mtn Flank Cutoff (Top 3,658-ft Summit Ridge Private / Closed)",
+          "shortLabel": "Tower Flank",
+          "kind": "summit",
+          "ratio": 0.56,
+          "detail": "Stop below gated communication-tower properties at true summit"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.2808,
+          47.6053
+        ],
+        [
+          -117.2875,
+          47.6012
+        ],
+        [
+          -117.2912,
+          47.5955
+        ],
+        [
+          -117.2862,
+          47.5898
+        ],
+        [
+          -117.2805,
+          47.5868
+        ],
+        [
+          -117.2748,
+          47.592
+        ],
+        [
+          -117.2762,
+          47.5985
+        ],
+        [
+          -117.2808,
+          47.6053
+        ]
+      ],
+      "order": 22
+    },
+    {
+      "id": "glenrose-cliffs-ponderosa-loop",
+      "name": "Glenrose Cliffs, Keystone & Ponderosa Springs Loop (5.5-Mi)",
+      "zone": "Dishman Hills / Glenrose",
+      "trailhead_id": "dishman-glenrose-phillips",
+      "hero": true,
+      "surface": "Steep granite ledges, Ponderosa forest singletrack & Keystone flow",
+      "insider_tip": "Includes 102-ac County & 12-ac DHC Keystone additions + spring 2025 fuels thinning (all trails open). Not yet connected on the ground to Iller Creek despite ongoing DHC/INLC corridor work.",
+      "description": "Westside 5.48–5.5-mile loop (1,575 ft gain to 2,940-ft high point) from 3701/3707 S Thierman Rd connecting Blue Bunch, Ponderosa Springs, Keystone & The Cliffs trails above Browne’s Mountain.",
+      "rawWaypoints": [
+        {
+          "id": "gl-th",
+          "label": "Glenrose West TH (3701/3707 S Thierman Rd • Live Webcam)",
+          "shortLabel": "Thierman TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free County + DHC lot; horses discouraged on fragile steep soils"
+        },
+        {
+          "id": "gl-cliffs",
+          "label": "The Cliffs Overlook (2,940 ft High Point • Browne’s Mtn View)",
+          "shortLabel": "The Cliffs",
+          "kind": "summit",
+          "ratio": 0.54,
+          "detail": "Granite ledge panoramas west over Spokane & Moran Prairie"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.3149,
+          47.621
+        ],
+        [
+          -117.3082,
+          47.6224
+        ],
+        [
+          -117.3005,
+          47.6208
+        ],
+        [
+          -117.2942,
+          47.6184
+        ],
+        [
+          -117.2968,
+          47.6148
+        ],
+        [
+          -117.3056,
+          47.6162
+        ],
+        [
+          -117.3122,
+          47.6185
+        ],
+        [
+          -117.3149,
+          47.621
+        ]
+      ],
+      "order": 23
+    },
+    {
+      "id": "phillips-creek-flying-l-trail",
+      "name": "Phillips Creek — Flying L Trail (4.5-Mi RT / 660-Ft Climb)",
+      "zone": "Dishman Hills / Glenrose",
+      "trailhead_id": "dishman-glenrose-phillips",
+      "hero": false,
+      "surface": "Smooth decomposed-granite singletrack & Ponderosa bench",
+      "insider_tip": "Opened 2020 behind Ponderosa Elementary (4102 S Sunderland Dr); note Spokane County’s Phillips Creek lot runs an intermittent cellular trailhead webcam.",
+      "description": "East-side Glenrose gateway climbing the 2.2–2.25-mile one-way (4.5-mi roundtrip) Flying L Trail (660 ft gain to 2,788 ft) directly into the Glenrose ridge system.",
+      "rawWaypoints": [
+        {
+          "id": "pc-th",
+          "label": "Phillips Creek TH (4102 S Sunderland Dr • Cell Webcam)",
+          "shortLabel": "Sunderland TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Free lot behind Ponderosa Elementary opened 2020"
+        },
+        {
+          "id": "pc-ridge",
+          "label": "Flying L Saddle Junction (2,788 ft)",
+          "shortLabel": "Flying L Jct",
+          "kind": "summit",
+          "ratio": 0.5,
+          "detail": "Connects eastbound Flying L singletrack into Cliffs & Inside Passage"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.2736,
+          47.6194
+        ],
+        [
+          -117.2798,
+          47.6192
+        ],
+        [
+          -117.2856,
+          47.6186
+        ],
+        [
+          -117.2918,
+          47.6176
+        ],
+        [
+          -117.2862,
+          47.6168
+        ],
+        [
+          -117.2795,
+          47.6178
+        ],
+        [
+          -117.2736,
+          47.6194
+        ]
+      ],
+      "order": 24
+    },
+    {
+      "id": "dishman-camp-caro-eagle-peak",
+      "name": "Dishman Hills Natural Area — Camp Caro, Enchanted Ravine & Eagle Peak",
+      "zone": "Dishman Hills Natural Area (Camp Caro)",
+      "trailhead_id": "dishman-camp-caro-sargent",
+      "hero": true,
+      "surface": "Glacial basalt steps, shaded cedar ravine & Ponderosa dome slabs",
+      "insider_tip": "HIKERS ONLY — bikes & e-bikes strictly prohibited (use Glenrose, Iller Cr or Stevens Cr for MTB). Free year-round paved lot at 625 S Sargent Rd (~30–40 cars; restrooms closed Sep 27–Spring). Pairs 1.0-mi Enchanted Ravine, 4.5-mi/800-ft Eagle Peak & Pond Loop, or 7.1-mi/928-ft Full Combo.",
+      "description": "Classic 4.5-mile (+800 ft) foot-only loop from historic 1925 Camp Caro Lodge (625 S Sargent Rd) climbing through Enchanted Ravine’s mossy basalt corridor to Eagle Peak and glacial pothole ponds inside the 530–534-ac Natural Area.",
+      "rawWaypoints": [
+        {
+          "id": "dcc-lodge",
+          "label": "Camp Caro Lodge TH (625 S Sargent Rd • Free • No Bikes)",
+          "shortLabel": "Camp Caro TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "No WA Discover Pass; leashed dogs OK; all bikes/e-bikes banned"
+        },
+        {
+          "id": "dcc-ravine",
+          "label": "Enchanted Ravine Basalt Corridor (1.0-mi Loop)",
+          "shortLabel": "Enchanted Ravine",
+          "kind": "overlook",
+          "ratio": 0.3,
+          "detail": "Cool fern canyon & glacial flood-scoured granite outcrops"
+        },
+        {
+          "id": "dcc-eagle",
+          "label": "Eagle Peak Granite Dome & Pond Overlook (4.5-mi / 800-ft)",
+          "shortLabel": "Eagle Peak",
+          "kind": "summit",
+          "ratio": 0.62,
+          "detail": "Can extend east to 7.1-mi / 928-ft Full Combo across Sargent Rd units"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.2895,
+          47.6547
+        ],
+        [
+          -117.2872,
+          47.6512
+        ],
+        [
+          -117.2845,
+          47.6478
+        ],
+        [
+          -117.2812,
+          47.6442
+        ],
+        [
+          -117.2858,
+          47.6435
+        ],
+        [
+          -117.2898,
+          47.6488
+        ],
+        [
+          -117.2895,
+          47.6547
+        ]
+      ],
+      "order": 42
+    },
+    {
+      "id": "spokane-temple-browns-park-loop",
+      "name": "Browns Park Lighted Loop & Morningside Walk (Temple Gateway)",
+      "zone": "Spokane WA Temple & SR 27 Gateway (CVSD #356)",
+      "trailhead_id": "spokane-temple-browns-pines",
+      "hero": false,
+      "surface": "Accessible lighted asphalt perimeter loop & neighborhood park path",
+      "insider_tip": "Closest public park loop to the Spokane Washington Temple (13710 E 40th Ave): 8.2 ac, 81 paved stalls, restrooms Apr 15–Oct 15. Reminder: nearby E 44th/Bates Ponderosa lot (17.7 ac) & Painted Hills (4403 S Dishman-Mica, 584-unit PRD) have NO public trails!",
+      "description": "Year-round lighted paved perimeter walking path inside 8.2-acre Browns Park (3101 S Pines Rd) linking the Spokane WA Temple / Horizon MS (3915 S Pines Rd) / Morningside Park (0.2 mi) corridor down SR 27 to Freeman.",
+      "rawWaypoints": [
+        {
+          "id": "stb-browns",
+          "label": "Browns Park Lot (3101 S Pines Rd • 81 Stalls • Restrooms Apr 15–Oct 15)",
+          "shortLabel": "Browns Park",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Lighted accessible paved loop open dawn–dusk year-round"
+        },
+        {
+          "id": "stb-temple",
+          "label": "E 40th & S Pines Corridor near Spokane WA Temple (Non-Trail Warnings S)",
+          "shortLabel": "Temple Corridor",
+          "kind": "junction",
+          "ratio": 0.65,
+          "detail": "Head south on SR 27 / Dishman-Mica to Mica Peak or west to Camp Caro/Glenrose"
+        }
+      ],
+      "coordinates": [
+        [
+          -117.2248,
+          47.6265
+        ],
+        [
+          -117.2232,
+          47.6266
+        ],
+        [
+          -117.223,
+          47.6251
+        ],
+        [
+          -117.2249,
+          47.6251
+        ],
+        [
+          -117.2248,
+          47.6265
+        ]
+      ],
+      "order": 44
+    },
+    {
+      "id": "camp-caro-outer-inner-combo",
+      "name": "Camp Caro Full Outer/Inner Combo (Pond, Nimbus, Eagle Peak & Ravine)",
+      "zone": "Dishman Hills Natural Area (Camp Caro)",
+      "trailhead_id": "dishman-camp-caro-sargent",
+      "hero": true,
+      "surface": "Granite slabs, deep conifer ravines & historic 1925 lodge steps",
+      "insider_tip": "530-ac Dishman Hills NRCA is STRICTLY HIKER-ONLY (no bikes or horses). Upper Camp Caro lot gate locks early fall through late spring — use the Sargent Rd / Appleway overflow lot. Combines routes from the 9-loop Camp Caro table.",
+      "description": "Signature full-reserve loop linking Camp Caro Loop (0.29 mi), Pond Loop (1.25 mi), Nimbus Knob (1.03 mi), Eagle Peak (1.86 mi), Goldback (0.44 mi), and Deep Ravine (1.35 mi) inside hiker-only Dishman Hills NRCA.",
+      "rawWaypoints": [
+        {
+          "id": "cc-lodge",
+          "label": "Camp Caro Lodge & Sargent Overflow Lot (625 S Sargent Rd)",
+          "shortLabel": "Camp Caro TH",
+          "kind": "start",
+          "ratio": 0,
+          "detail": "Upper gate closed fall–spring; flush restrooms closed Sep 27–Spring 2027"
+        },
+        {
+          "id": "cc-nimbus",
+          "label": "Nimbus Knob & Eagle Peak Granite Crest (~2,510 ft)",
+          "shortLabel": "Eagle Peak",
+          "kind": "summit",
+          "ratio": 0.48,
+          "detail": "Glacial scabland granite dome views above Dishman Ravine; foot-only"
+        },
+        {
+          "id": "cc-ravine",
+          "label": "Deep Ravine & Camp Caro Glacial Pothole Pond Return",
+          "shortLabel": "Deep Ravine",
+          "kind": "water",
+          "ratio": 0.85,
+          "detail": "Cool shaded cedar draw returning past Frog Pond to Camp Caro Lodge"
+        }
+      ],
+      "osmWayIds": [
+        206172377,
+        409426880,
+        629788694,
+        629788693,
+        227884271,
+        227883689,
+        227888113,
+        227887963,
+        1219425633,
+        227887959,
+        457632126,
+        409426870,
+        1219425631
+      ],
+      "coordinates": [
+        [
+          -117.28953,
+          47.65324
+        ],
+        [
+          -117.29266,
+          47.65139
+        ],
+        [
+          -117.29654,
+          47.64823
+        ],
+        [
+          -117.28902,
+          47.64123
+        ],
+        [
+          -117.28047,
+          47.64281
+        ],
+        [
+          -117.28679,
+          47.65256
+        ],
+        [
+          -117.28932,
+          47.65226
+        ]
+      ],
+      "order": 61
+    }
+  ],
+  "landmarks": [
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Spokane WA Temple (13710 E 40th)",
+        "subtitle": "Browns Park Loop Nearby - E 44th/Bates Unbuilt",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2243,
+          47.6216
+        ]
+      },
+      "order": 8
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "title": "Former Painted Hills Golf (Private PRD)",
+        "subtitle": "4403 S Dishman-Mica - 584-Unit Private Site / No Trail",
+        "kind": "overlook"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -117.2145,
+          47.6152
+        ]
+      },
+      "order": 9
+    }
+  ],
+  "zoneClassification": {
+    "rules": [
+      {
+        "priority": 70,
+        "zone": "Dishman Hills Natural Area (Camp Caro)",
+        "trailhead_id": "dishman-camp-caro-sargent",
+        "minLat": 47.64,
+        "maxLat": 47.66,
+        "minLng": -117.306,
+        "maxLng": -117.272
+      },
+      {
+        "priority": 90,
+        "zone": "Spokane WA Temple & SR 27 Gateway (CVSD #356)",
+        "trailhead_id": "spokane-temple-browns-pines",
+        "minLat": 47.612,
+        "maxLat": 47.634,
+        "minLng": -117.235,
+        "maxLng": -117.195
+      },
+      {
+        "priority": 310,
+        "zone": "Dishman Hills / Freeman SD #358",
+        "trailhead_id": "dishman-stevens-creek",
+        "minLat": 47.56,
+        "maxLatExclusive": 47.588,
+        "minLng": -117.302,
+        "maxLng": -117.265
+      },
+      {
+        "priority": 320,
+        "zone": "Dishman Hills / Wilson (Freeman SD #358)",
+        "trailhead_id": "wilson-conservation-dhc",
+        "minLat": 47.56,
+        "maxLat": 47.585,
+        "minLng": -117.328,
+        "maxLngExclusive": -117.302
+      },
+      {
+        "priority": 330,
+        "zone": "Dishman Hills / Glenrose",
+        "trailhead_id": "dishman-glenrose-phillips",
+        "minLat": 47.609,
+        "maxLat": 47.638,
+        "minLng": -117.325,
+        "maxLng": -117.258
+      },
+      {
+        "priority": 390,
+        "zone": "Dishman Hills",
+        "trailhead_id": "dishman-hills-iller-creek",
+        "minLat": 47.575,
+        "maxLat": 47.66,
+        "minLng": -117.32,
+        "maxLng": -117.24
+      }
+    ]
+  }
+}
