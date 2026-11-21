@@ -1,4 +1,9 @@
-import * as turf from '@turf/turf';
+import {
+  METERS_PER_MILE,
+  createCirclePolygonFeature,
+  haversineDistanceMiles,
+  initialBearingDegrees,
+} from './geodesic';
 import type {
   ActivityMode,
   CameraView,
@@ -647,15 +652,14 @@ export function getTrailMidpointLngLat(feature: TrailFeature): [number, number] 
 }
 
 export function computeProximityStats(origin: OriginLocation, targetLngLat: [number, number]) {
-  const from = turf.point([origin.lng, origin.lat]);
-  const to = turf.point(targetLngLat);
-  const straightMiles = turf.distance(from, to, { units: 'miles' });
+  const from: [number, number] = [origin.lng, origin.lat];
+  const straightMiles = haversineDistanceMiles(from, targetLngLat);
   const roadMiles = straightMiles * 1.28;
   const driveMins = Math.max(1, Math.round((roadMiles / 26) * 60 + 1));
   const bikeMins = Math.max(2, Math.round((roadMiles / 12) * 60));
   const walkMins = Math.max(3, Math.round(((straightMiles * 1.15) / 3.1) * 60));
 
-  const bearingDeg = (Math.round(turf.bearing(from, to)) + 360) % 360;
+  const bearingDeg = Math.round(initialBearingDegrees(from, targetLngLat)) % 360;
   let compassDir: CompassDirection = 'HERE';
   let compassArrow = '•';
   if (straightMiles >= 0.2) {
@@ -773,9 +777,7 @@ export function buildElevationProfile(feature: TrailFeature): ElevationProfilePo
     if (i > 0) {
       const [pLng, pLat] = coords[i - 1];
       const pElevM = smoothedM[i - 1];
-      const segDistM = turf.distance(turf.point([pLng, pLat]), turf.point([lng, lat]), {
-        units: 'meters',
-      });
+      const segDistM = haversineDistanceMiles([pLng, pLat], [lng, lat]) * METERS_PER_MILE;
       cumMeters += segDistM;
       if (segDistM > 3) {
         gradePct = Number(
@@ -839,9 +841,7 @@ export function buildSelectedTrailMarkersGeoJSON(feature: TrailFeature | null) {
   const first = coords[0];
   const last = coords[coords.length - 1];
   const isLoop =
-    turf.distance(turf.point([first[0], first[1]]), turf.point([last[0], last[1]]), {
-      units: 'meters',
-    }) < 95;
+    haversineDistanceMiles([first[0], first[1]], [last[0], last[1]]) * METERS_PER_MILE < 95;
   const isConnector = Boolean(feature.properties.is_connector);
 
   const markers: GeoJSON.Feature[] = [
@@ -908,10 +908,7 @@ export function createRadiusGeoJSON(origin: OriginLocation, radiusMiles: number 
       features: [],
     };
   }
-  const circlePoly = turf.circle([origin.lng, origin.lat], radiusMiles, {
-    steps: 72,
-    units: 'miles',
-  });
+  const circlePoly = createCirclePolygonFeature([origin.lng, origin.lat], radiusMiles, 72);
   return {
     type: 'FeatureCollection' as const,
     features: [circlePoly],

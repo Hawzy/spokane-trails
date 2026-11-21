@@ -13,7 +13,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           maplibre: ['maplibre-gl'],
-          turf: ['@turf/turf'],
         },
       },
     },

@@ -13,7 +13,6 @@
     "verify": "npm run build:data && npm run build && npx playwright test"
   },
   "dependencies": {
-    "@turf/turf": "^7.1.0",
     "lucide-react": "^0.460.0",
     "maplibre-contour": "^0.1.1",
     "maplibre-gl": "^4.7.1",
