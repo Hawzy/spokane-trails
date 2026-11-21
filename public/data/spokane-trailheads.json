@@ -61,7 +61,8 @@
           47.61445
         ]
       }
-    ]
+    ],
+    "area_id": "south_hill_core"
   },
   {
     "id": "high-drive-polly-judd",
@@ -112,7 +113,152 @@
       "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6285,-117.4312",
       "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6285,-117.4312"
     },
-    "webcams": []
+    "webcams": [],
+    "area_id": "south_hill_core"
+  },
+  {
+    "id": "moran-south-hill-greenways",
+    "name": "Moran Prairie & South Hill Greenways (Hazel's Cr / Ben Burr)",
+    "zone": "Moran Prairie & South Hill Greenways",
+    "hero": false,
+    "coordinates": [
+      -117.36327,
+      47.61684
+    ],
+    "camera": {
+      "center": [
+        -117.365,
+        47.6165
+      ],
+      "zoom": 13.4,
+      "pitch": 46,
+      "bearing": 25
+    },
+    "pass_required": "Free Year-Round (City & County Parks)",
+    "pass_type": "free",
+    "pass_details": "Free access dawn–dusk: Hazel's Creek (~10 ac at 42nd & S Ray, street parking only), NEW South Hill Dog Park (1.80 ac fenced off-leash park at E 63rd Ave & S Regal St, opened Oct 2024 — 0.5 mi south of 57th & Regal), Prairie View Park (17.6 ac at 3724 E 61st, restrooms closed Sep 27–spring), Ben Burr Park (4401 S Havana), Hamblen Park (37th & Crestline), Upper Lincoln Park, plus Ben Burr Rd 3.0-mi steep cycling climb (11–15% past KHQ tower).",
+    "rules": {
+      "dogs": "Leashed on Trails • Off-Leash at 1.80-Ac South Hill Dog Park (63rd & Regal)",
+      "dogs_allowed": true,
+      "bikes": "Ben Burr & Lincoln Paved + Ben Burr Rd 11–15% Climb OK; Hazel's Creek Pedestrians Only",
+      "bikes_allowed": false,
+      "horses": "No",
+      "warning_badge": "No Bikes at Hazel's Creek • Ben Burr Segments Disconnected Across Private Lots • 63rd & Regal Dog Park Open"
+    },
+    "post_hike_poi": "Landmark red barn at Hazel’s Creek, 1.80-ac South Hill Dog Park (63rd & Regal) & 57th & Regal hub.",
+    "summary": "South Hill Hub (57th & Regal) gateway greenways: Ice Age paleochannel paths at Hazel's Creek (1.3 mi), South Hill Dog Park (1.80 ac, Oct 2024), Prairie View (0.4 mi), Hamblen (1.0 mi), Upper Lincoln (1.6 mi) & Ben Burr Rd (3.0-mi / 11–15% pitch cycling ascent past KHQ).",
+    "surface": "Paved urban paths, elevated permeable boardwalks & pine needle dirt",
+    "shade_pct": 42,
+    "corridor_tier": "old_palouse_gateway",
+    "school_district": "Spokane SD #81",
+    "address": "42nd & S Ray / E 63rd & S Regal (Dog Park) / 3724 E 61st / 4401 S Havana",
+    "acreage_label": "64+ ac combined City & County greenways + 1.80-ac Dog Park",
+    "land_manager": "City of Spokane Parks / Stormwater & Spokane County Parks",
+    "seasonal_status_2026": "Open year-round dawn–dusk; County seasonal restrooms closed Sep 27–spring",
+    "ebike_rule": "Pedestrian-only at Hazel's Creek; bikes & strollers on Ben Burr & Upper Lincoln paved",
+    "links": {
+      "wta": "https://my.spokanecity.org/publicworks/stormwater/hazels-creek/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.61684,-117.36327",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.61684,-117.36327"
+    },
+    "webcams": [],
+    "area_id": "south_hill_core"
+  },
+  {
+    "id": "manito-cannon-woldson-parks",
+    "name": "Manito Park (85 ac), Cannon Hill & Edwidge Woldson Tiger Trail",
+    "zone": "Lower South Hill — Manito, Cliff & Woldson Parks",
+    "hero": true,
+    "coordinates": [
+      -117.4118,
+      47.6358
+    ],
+    "camera": {
+      "center": [
+        -117.4125,
+        47.6382
+      ],
+      "zoom": 14.4,
+      "pitch": 56,
+      "bearing": 18
+    },
+    "pass_required": "Free ($0 — City of Spokane Parks, 6am–11pm)",
+    "pass_type": "free",
+    "pass_details": "Free street and park lot access dawn to dusk (City parks open 6:00 a.m.–11:00 p.m.; Conservation/Natural areas 7:00 a.m.–10:00 p.m.). Gaiser Conservatory open 8:00 a.m.–4:00 p.m.; Nishinomiya Tsutakawa Japanese Garden seasonal Apr–Oct (opens 8:00 a.m.). Official Spokane Parks Master Plan Appendix A acreages: Manito Park (85.00 ac), Cannon Hill Park (10.88 official ac vs. 29-ac blog myth), Comstock Park (26.05 ac), Edwidge Woldson Park (12.60 ac — 2025 S Bernard St, historic 0.5-mi basalt Tiger Trail + funded Cliff Dr–to–7th Ave paved multi-use path), Cliff Park (5.64 ac, 2,331-ft overlook).",
+    "rules": {
+      "dogs": "Allowed (6-ft Max Physical Leash)",
+      "dogs_allowed": true,
+      "bikes": "Park Streets & Funded Cliff-to-7th Path OK (Walk in Botanical Beds / Japanese Garden)",
+      "bikes_allowed": true,
+      "horses": "Prohibited",
+      "warning_badge": "Official Master Plan: Manito 85.00 ac • Cannon Hill 10.88 ac (not 29) • Woldson 12.60 ac (Tiger Trail) • Cliff 5.64 ac"
+    },
+    "post_hike_poi": "Park Bench Cafe, Duncan Renaissance Garden, Nishinomiya Tsutakawa Japanese Garden & Cliff Park basalt pinnacle.",
+    "summary": "Flagship Lower South Hill municipal park cluster anchored on 85.00-ac Manito Park (Mirror Pond, Duncan Garden, Japanese Garden & Conservatory), Cannon Hill (10.88 ac), Comstock (26.05 ac), Edwidge Woldson (12.60-ac Tiger Trail) & Cliff Park (5.64 ac, 2,331 ft).",
+    "surface": "Botanical paved paths, historic basalt Tiger Trail ledges & shaded lawns",
+    "shade_pct": 68,
+    "corridor_tier": "south_hill_valley_corridor",
+    "school_district": "Spokane SD #81",
+    "address": "4 W 21st Ave / 1702 S Grand Blvd (Manito) • 2025 S Bernard St (Woldson Tiger Trail)",
+    "acreage_label": "Manito 85.00 ac + Comstock 26.05 ac + Woldson 12.60 ac + Cannon Hill 10.88 ac + Cliff 5.64 ac",
+    "land_manager": "City of Spokane Parks & Recreation",
+    "seasonal_status_2026": "Parks open 6am–11pm year-round; Conservatory 8am–4pm; Japanese Garden Apr–Oct; Cliff-to-7th path funded",
+    "ebike_rule": "Class 1/2 allowed on City shared paths at courteous walking pace (no wheels inside fenced Japanese/Duncan gardens)",
+    "links": {
+      "wta": "https://my.spokanecity.org/recreation/parks/manito/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6358,-117.4118",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6358,-117.4118"
+    },
+    "webcams": [],
+    "area_id": "south_hill_core"
+  },
+  {
+    "id": "ben-burr-underhill-liberty",
+    "name": "Ben Burr Bluff Rail-Trail, Liberty Park ($8M Land Bridge) & Lincoln Park",
+    "zone": "Lower South Hill — Ben Burr, Liberty & Lincoln Parks",
+    "hero": true,
+    "coordinates": [
+      -117.3887,
+      47.652
+    ],
+    "camera": {
+      "center": [
+        -117.3835,
+        47.6515
+      ],
+      "zoom": 14.3,
+      "pitch": 58,
+      "bearing": -38
+    },
+    "pass_required": "Free Year-Round ($0 — City Paved Rail-Trail & Parks)",
+    "pass_type": "free",
+    "pass_details": "Free parking at Underhill Park (2910 E Hartson Ave, 19.29 ac), Liberty Park (1300 E 5th Ave, 32.40 ac — site of the $8.0M 2026–2030 I-90 Land Bridge), and Lincoln Park (2221 E Southeast Blvd, 57.92 official ac — Upper Ponderosa overlooks closed to through traffic since 2005). CRITICAL GAP NOTE: Lower Ben Burr (1.0-mi bluff rail-trail on former Spokane & Inland Empire electric interurban grade -> 3.0-mi U-District Gateway Bridge / Iron Bridge network) does NOT continuously connect on-trail to upper Moran Prairie Ben Burr Park (4401 S Havana St).",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Paved Rail-Trail, Altamont Bridge & U-District Gateway Crossing",
+      "bikes_allowed": true,
+      "horses": "No",
+      "warning_badge": "2026–2030 Capital Corridor: $8.0M Liberty Park I-90 Land Bridge + $8.2M Pacific Greenway • No Continuous Trail to Moran Prairie"
+    },
+    "post_hike_poi": "Altamont Blvd historic rail bridge, University District Gateway Bridge & $8M Liberty Park I-90 Land Bridge corridor.",
+    "summary": "3.0-mi Ben Burr Trail & South Hill-to-I-90 urban greenway climbing the former 1907 Spokane & Inland Empire electric interurban railbed from Liberty Park (32.40 ac) across Altamont Bridge to Underhill Park (19.29 ac), near 57.92-ac Lincoln Park.",
+    "surface": "Paved rail-trail asphalt, concrete bridges & Lincoln Park Ponderosa dirt paths",
+    "shade_pct": 48,
+    "corridor_tier": "south_hill_valley_corridor",
+    "school_district": "Spokane SD #81",
+    "address": "2910 E Hartson Ave (Underhill) / 1300 E 5th Ave (Liberty) / 2221 E Southeast Blvd (Lincoln)",
+    "acreage_label": "Lincoln 57.92 ac + Liberty 32.40 ac + Underhill 19.29 ac ($8.0M I-90 Land Bridge)",
+    "land_manager": "City of Spokane Parks & Public Works",
+    "seasonal_status_2026": "Trails open year-round; 2026–2030 capital docket funds $8.0M I-90 Land Bridge & $8.198M Pacific Ave Greenway Ph 1–2",
+    "ebike_rule": "Class 1 & Class 2 commuter e-bikes permitted on paved Ben Burr greenway & U-District Gateway Bridge (yield on steep bluff grade)",
+    "links": {
+      "wta": "https://www.traillink.com/trail/ben-burr-trail/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6520,-117.3887",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6520,-117.3887"
+    },
+    "webcams": [],
+    "area_id": "south_hill_core"
   },
   {
     "id": "dishman-hills-iller-creek",
@@ -175,7 +321,1264 @@
           47.6053
         ]
       }
-    ]
+    ],
+    "area_id": "dishman_tower_east"
+  },
+  {
+    "id": "dishman-stevens-creek",
+    "name": "Dishman Hills — Rocks of Sharon (Stevens Creek TH)",
+    "zone": "Dishman Hills / Freeman SD #358",
+    "hero": true,
+    "coordinates": [
+      -117.2897,
+      47.572
+    ],
+    "camera": {
+      "center": [
+        -117.287,
+        47.5795
+      ],
+      "zoom": 14.3,
+      "pitch": 62,
+      "bearing": 14
+    },
+    "pass_required": "Free Year-Round ($0 Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Opened Aug 2012 (9102 S Stevens Creek Rd, 5.9 mi SE of E 57th on Palouse Hwy, left 1.8 mi on gravel Stevens Creek Rd). Free parking w/ seasonal portable toilet & live County webcam.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (MTB & Class 1/3 e-bike)",
+      "bikes_allowed": true,
+      "horses": "Not Listed on County Rules",
+      "warning_badge": "Open Year-Round Dawn–Dusk • County Restrooms Closed Sep 27–Spring 2027 • Tower Crest Private"
+    },
+    "post_hike_poi": "10 minutes from Valleyford & Moran Prairie cafes along Old Palouse Highway.",
+    "summary": "Southern gateway into Dishman Hills inside Freeman SD #358: 3.3 mi RT (800–900 ft gain) via WTA switchbacks past 250-ft granite Big Rock & Rocks of Sharon with panoramic views to Steptoe Butte.",
+    "surface": "Old roadbed, WTA decomposed granite switchbacks & bedrock slabs",
+    "shade_pct": 64,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358",
+    "address": "9102 S Stevens Creek Rd, Spokane, WA 99223",
+    "acreage_label": "966.62 ac County + DHC (1,159+ ac unit)",
+    "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+    "seasonal_status_2026": "Open year-round dawn–dusk; seasonal restrooms closed Sep 27, 2026–Spring 2027",
+    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-rocks-of-sharon",
+      "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5720,-117.2897",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5720,-117.2897"
+    },
+    "webcams": [
+      {
+        "id": "stevens-creek-cam",
+        "title": "Stevens Creek / Rocks of Sharon South Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Live parking capacity & Tower Mtn south ridge conditions (9102 S Stevens Creek Rd)",
+        "elevation_ft": 2680,
+        "coordinates": [
+          -117.2897,
+          47.572
+        ]
+      }
+    ],
+    "area_id": "dishman_tower_east"
+  },
+  {
+    "id": "wilson-conservation-dhc",
+    "name": "Wilson Conservation Area (Dishman Hills Conservancy)",
+    "zone": "Dishman Hills / Wilson (Freeman SD #358)",
+    "hero": true,
+    "coordinates": [
+      -117.31414,
+      47.56981
+    ],
+    "camera": {
+      "center": [
+        -117.3095,
+        47.5745
+      ],
+      "zoom": 14.5,
+      "pitch": 58,
+      "bearing": 32
+    },
+    "pass_required": "Free (Seasonal Gate — Mon–Thu 9am–3pm)",
+    "pass_type": "free",
+    "pass_details": "Owned & managed by Dishman Hills Conservancy (DHC). Gate opens seasonally Mon–Thu 9:00 a.m.–3:00 p.m. + Tuesday guided hikes; call 509-598-0003 (ed@dishmanhills.org) to verify gate access before driving.",
+    "rules": {
+      "dogs": "Check DHC Rules (Sensitive Wildlife Preserve)",
+      "dogs_allowed": false,
+      "bikes": "No (Hike, Birding & Nature Study Only)",
+      "bikes_allowed": false,
+      "horses": "No",
+      "warning_badge": "Seasonal Gate: Open Mon–Thu 9am–3pm (+ Tue Guided Hikes) • Call 509-598-0003"
+    },
+    "post_hike_poi": "Quiet Douglas fir & aspen songbird sanctuary above Willow Springs Rd.",
+    "summary": "137-ac DHC preserve inside Freeman SD #358: 2.5–3.0 mi RT trail completed July 2023 by Spokane Mountaineers gaining ~300 ft to the Overview at Wilson looking south across the Palouse.",
+    "surface": "Dirt & duff forest trail through Douglas fir, aspen & Ponderosa",
+    "shade_pct": 74,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358",
+    "address": "6712 E Willow Springs Rd, Spokane, WA 99223",
+    "acreage_label": "137 ac (Dishman Hills Conservancy)",
+    "land_manager": "Dishman Hills Conservancy (DHC)",
+    "seasonal_status_2026": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m.; call 509-598-0003",
+    "ebike_rule": "Bicycles & e-bikes not permitted (foot nature preserve)",
+    "links": {
+      "wta": "https://www.wta.org/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.56981,-117.31414",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.56981,-117.31414"
+    },
+    "webcams": [],
+    "area_id": "dishman_tower_east"
+  },
+  {
+    "id": "dishman-glenrose-phillips",
+    "name": "Dishman Hills — Glenrose & Phillips Creek Unit",
+    "zone": "Dishman Hills / Glenrose",
+    "hero": true,
+    "coordinates": [
+      -117.3149,
+      47.621
+    ],
+    "camera": {
+      "center": [
+        -117.294,
+        47.62
+      ],
+      "zoom": 14,
+      "pitch": 62,
+      "bearing": 95
+    },
+    "pass_required": "Free Year-Round ($0 County + DHC)",
+    "pass_type": "free",
+    "pass_details": "West lot: 3701/3707 S Thierman Rd (webcam). East lot behind Ponderosa Elementary: 4102 S Sunderland Dr (Phillips Creek Verizon intermittent cellular webcam). Note: Glenrose does not yet connect on the ground to Iller Creek.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (Cliffs, Inside Passage, Flying L & Blue Bunch; Class 1/3 OK)",
+      "bikes_allowed": true,
+      "horses": "Discouraged (Fragile Soils & Compact Trailheads)",
+      "warning_badge": "May 6, 2025 Fuels Work Complete • All Trails Open • No Ground Link to Iller Cr. Yet"
+    },
+    "post_hike_poi": "Views toward Browne’s Mountain & easy drop back to E 57th Ave / Moran Prairie.",
+    "summary": "607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): May 6, 2025 wildfire fuel-reduction complete (all trails reopened); 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain). Spokane County GIS updated the official Glenrose Trail Map in April 2026.",
+    "surface": "Granite slabs, Ponderosa singletrack & steep cliff switchbacks",
+    "shade_pct": 60,
+    "corridor_tier": "old_palouse_gateway",
+    "school_district": "Spokane SD #81 / East Valley",
+    "address": "West: 3701/3707 S Thierman Rd | East: 4102 S Sunderland Dr",
+    "acreage_label": "607 ac County + 74 ac DHC + 114 ac additions",
+    "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
+    "seasonal_status_2026": "May 6, 2025 fuels thinning complete & April 2026 GIS trail map published — all trails open year-round • Restrooms close Sep 27",
+    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-glenrose",
+      "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6210,-117.3149",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6210,-117.3149"
+    },
+    "webcams": [
+      {
+        "id": "glenrose-cam",
+        "title": "Glenrose Unit West Trailhead Cam (Thierman Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "West Glenrose MTB & hiker parking lot status (3701 S Thierman Rd)",
+        "elevation_ft": 2410,
+        "coordinates": [
+          -117.3149,
+          47.621
+        ]
+      },
+      {
+        "id": "phillips-creek-cam",
+        "title": "Phillips Creek East Trailhead Cam (Sunderland Dr)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Intermittent cellular camera at Flying L east TH (4102 S Sunderland Dr)",
+        "elevation_ft": 2290,
+        "coordinates": [
+          -117.2736,
+          47.6194
+        ]
+      }
+    ],
+    "area_id": "dishman_tower_east"
+  },
+  {
+    "id": "dishman-camp-caro-sargent",
+    "name": "Dishman Hills Natural Area & Camp Caro (Sargent Rd TH)",
+    "zone": "Dishman Hills Natural Area (Camp Caro)",
+    "hero": true,
+    "coordinates": [
+      -117.2895,
+      47.6547
+    ],
+    "camera": {
+      "center": [
+        -117.2855,
+        47.6485
+      ],
+      "zoom": 14.5,
+      "pitch": 63,
+      "bearing": 162
+    },
+    "pass_required": "Free Year-Round ($0 — No Discover Pass Required)",
+    "pass_type": "free",
+    "pass_details": "Paved ~30–40 space lot at Historic 1925 Camp Caro Lodge (625 S Sargent Rd, 50–75 seated capacity) plus Appleway & Sargent overflow lot. NOTE: Upper Camp Caro parking gate closes early fall through late spring — use the Appleway/Sargent lot off-season! Zero Discover Pass required. County seasonal flush restrooms closed Sept 27, 2026 until Spring 2027.",
+    "rules": {
+      "dogs": "Allowed (Physical Leash Required at All Times)",
+      "dogs_allowed": true,
+      "bikes": "Strictly Prohibited (Hikers Only — No Mountain Bikes or E-Bikes)",
+      "bikes_allowed": false,
+      "horses": "Prohibited",
+      "warning_badge": "Hikers Only (No Bikes/Horses) • Upper Camp Caro Lot Gate Closed Early Fall–Late Spring (Use Sargent/Appleway Overflow)"
+    },
+    "post_hike_poi": "1925 stone Camp Caro Lodge (50–75 cap) & Pond/Nimbus/Eagle Peak/Goldback/Deep Ravine loops.",
+    "summary": "530-ac Dishman Hills NRCA (WA DNR / County / DHC) + 20-ac Camp Caro: 9 documented routes strictly for hikers only (Enchanted Ravine 1.0 mi; Camp Caro Pond 1.25 mi; Eagle Peak & Pond 1.86–4.5 mi / 800 ft; Full Outer/Inner Combo 7.10 mi / 928 ft).",
+    "surface": "Glacial basalt & granite ledges, deep needle ravines & stair steps",
+    "shade_pct": 76,
+    "corridor_tier": "temple_sr27_gateway",
+    "school_district": "West Valley SD #363 / Central Valley SD #356 Border (Near Temple)",
+    "address": "625 S Sargent Rd, Spokane Valley, WA 99212",
+    "acreage_label": "530–534 ac Natural Area (NRCA + County) + 20 ac Historic Camp Caro",
+    "land_manager": "Spokane County Parks, WA DNR & Dishman Hills Conservancy",
+    "seasonal_status_2026": "Trails open year-round; Camp Caro seasonal restrooms closed Sep 27, 2026–Spring 2027",
+    "ebike_rule": "All bicycles and e-bikes prohibited inside Dishman Hills Natural Area",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-natural-area",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/dishman-hills-natural-area",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6547,-117.2895",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6547,-117.2895"
+    },
+    "webcams": [
+      {
+        "id": "camp-caro-appleway-cam",
+        "title": "Dishman / Appleway & Sprague Basin Recon Cam",
+        "provider": "SRTC / WSDOT Spokane Valley",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "Corridor visibility at Appleway Blvd & Dishman Hills north trailhead",
+        "elevation_ft": 2060,
+        "coordinates": [
+          -117.2895,
+          47.6547
+        ]
+      }
+    ],
+    "area_id": "dishman_tower_east"
+  },
+  {
+    "id": "spokane-temple-browns-pines",
+    "name": "Spokane WA Temple Gateway — Browns Park & Morningside (SR 27)",
+    "zone": "Spokane WA Temple & SR 27 Gateway (CVSD #356)",
+    "hero": true,
+    "coordinates": [
+      -117.2248,
+      47.6265
+    ],
+    "camera": {
+      "center": [
+        -117.2225,
+        47.6215
+      ],
+      "zoom": 14.3,
+      "pitch": 58,
+      "bearing": 145
+    },
+    "pass_required": "Free Year-Round ($0 — 81 Paved Parking Spaces at Browns Park)",
+    "pass_type": "free",
+    "pass_details": "Browns Park (3101 S Pines Rd, 0.9 mi NNW of Spokane WA Temple at 13710 E 40th Ave) provides 81 spaces, a lighted paved walking loop, and restrooms Apr 15–Oct 15 (Horizon MS track at 3915 S Pines & Morningside Park 0.2 mi nearby). NON-PUBLIC / UNDEVELOPED WARNINGS: (1) Spokane Valley’s 17.7-ac Ponderosa Property at E 44th & S Bates Rd ($8.505M May 2026 Master Plan, unfunded) has zero trails in 2026; (2) the ~99–100-ac former Painted Hills Golf Course (4403 S Dishman-Mica Rd) is private land approved March 2024 for a 584-unit PRD.",
+    "rules": {
+      "dogs": "Allowed on Leash at Browns & Morningside Parks (Temple Gardens: Worship Paths Only)",
+      "dogs_allowed": true,
+      "bikes": "Paved Park Loops + SR 27 / Dishman-Mica Road Cycling South to Freeman",
+      "bikes_allowed": true,
+      "horses": "Not Permitted",
+      "warning_badge": "Non-Trail Alert: Former Painted Hills Golf (584-Unit Private PRD) & E 44th/Bates (Undeveloped) Have NO Public Trails"
+    },
+    "post_hike_poi": "Closest public lighted loop to Spokane Washington Temple (13710 E 40th Ave) & SR 27 gateway south toward Mica Peak.",
+    "summary": "8.2-ac Browns Park (81 spaces, lighted paved loop, restrooms Apr 15–Oct 15) + Morningside Park (0.2 mi) anchoring Corridor 2 from 13710 E 40th Ave south to Freeman SD #358.",
+    "surface": "Lighted asphalt park perimeter loop & suburban greenway",
+    "shade_pct": 36,
+    "corridor_tier": "temple_sr27_gateway",
+    "school_district": "Central Valley SD #356 (North of Freeman SD #358)",
+    "address": "3101 S Pines Rd (Browns Park) • Anchor: 13710 E 40th Ave (Spokane WA Temple)",
+    "acreage_label": "8.2-ac Browns Park (81 spaces) + Morningside Park",
+    "land_manager": "City of Spokane Valley Parks & Recreation",
+    "seasonal_status_2026": "Browns Park lighted loop open year-round; restrooms Apr 15–Oct 15 (closed for winter Oct 15, 2026)",
+    "ebike_rule": "Paved park walking loops (yield to foot traffic); SR 27 / Dishman-Mica shoulders south to Belmont & Valleyford",
+    "links": {
+      "wta": "https://www.spokanevalleywa.gov/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6265,-117.2248",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6265,-117.2248"
+    },
+    "webcams": [
+      {
+        "id": "spokane-valley-pines-sr27-cam",
+        "title": "SR 27 / S Pines Rd Corridor Traffic & Weather Cam",
+        "provider": "WSDOT / Spokane Valley",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "Spokane Valley Pines Rd / E 40th Ave & SR 27 south gateway corridor",
+        "elevation_ft": 2045,
+        "coordinates": [
+          -117.2248,
+          47.6265
+        ]
+      }
+    ],
+    "area_id": "dishman_tower_east"
+  },
+  {
+    "id": "liberty-lake-regional",
+    "name": "Liberty Lake Regional Park & Cedar Grove CA",
+    "zone": "Liberty Lake Regional Park",
+    "hero": false,
+    "coordinates": [
+      -117.0815,
+      47.6245
+    ],
+    "camera": {
+      "center": [
+        -117.078,
+        47.612
+      ],
+      "zoom": 13.6,
+      "pitch": 62,
+      "bearing": 155
+    },
+    "pass_required": "Zephyr Lot: $10/day ($70/yr) Mid-May–Sept (Discover Pass NOT Valid) • Idaho Rd & 110-Ac MacKenzie: Free ($0) All Year",
+    "pass_type": "seasonal_county",
+    "pass_details": "$10/day ($70 annual Spokane County Pass) mid-May–Sept at 3707 S Zephyr Rd main lot — Washington State Discover Pass is NOT valid at Liberty Lake Regional Park, and Zephyr gates close Sept 27, 2026–Spring 2027. FREE year-round bypass ($0): park at S Idaho Rd or 110-ac MacKenzie Natural Area. Free online permit required for Camp Hughes backcountry camping (campfires prohibited). Nearby Liberty Lake ORV Park (340 ac) reopened Oct 16, 2026.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (Edith Hansen & Split Creek Loop)",
+      "bikes_allowed": true,
+      "horses": "Allowed",
+      "warning_badge": "Mid-May–Sep: $10/day Zephyr (Discover Pass Invalid) • Free Year-Round at Idaho Rd / MacKenzie • ORV Reopened Oct 16, 2026"
+    },
+    "post_hike_poi": "Old-growth western red cedars (87-ac Cedar Grove), Split Creek waterfalls, Hughes Cabin & 340-ac ORV Park.",
+    "summary": "~2,722 GIS ac Park + 87-ac Cedar Grove CA + 110-ac MacKenzie Natural Area (3.6-mi / 508-ft Split Creek loop; 8.4-mi / 1,500-ft Liberty Lake Loop; Camp Hughes free permit camp) connecting across Mica Peak’s 6.0-mile park line.",
+    "surface": "Cedar boardwalks, rooty forest singletrack & mountain granite",
+    "shade_pct": 84,
+    "corridor_tier": "south_hill_valley_corridor",
+    "school_district": "Central Valley SD #356",
+    "address": "3707 S Zephyr Rd (Fee) / S Idaho Rd & MacKenzie Natural Area (Free Year-Round)",
+    "acreage_label": "~2,722 ac Park + 87 ac Cedar Grove + 110 ac MacKenzie + 340 ac ORV Park",
+    "land_manager": "Spokane County Parks",
+    "seasonal_status_2026": "Zephyr $10 May–Sep (gates close Sept 27, 2026–Spring 2027); Idaho Rd / MacKenzie free year-round; ORV Park reopened Oct 16, 2026",
+    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
+    "google_place_id": "ChIJf7p1h34pY1MR0b1c2D3e4fG",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/liberty-lake-loop-trail",
+      "trailforks": "https://www.trailforks.com/region/liberty-lake-regional-park/",
+      "alltrails": "https://www.alltrails.com/trail/us/washington/liberty-lake-loop-trail",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6370,-117.0609",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6370,-117.0609"
+    },
+    "webcams": [
+      {
+        "id": "liberty-idaho-rd-cam",
+        "title": "Liberty Lake / Idaho Rd Conservation Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Free year-round TH parking & weather conditions at Idaho Rd / McKenzie",
+        "elevation_ft": 2140,
+        "coordinates": [
+          -117.0685,
+          47.6485
+        ]
+      },
+      {
+        "id": "mckenzie-cam",
+        "title": "McKenzie Conservation Area Trailhead Cam",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "North Liberty Lake shore free conservation lot camera",
+        "elevation_ft": 2110,
+        "coordinates": [
+          -117.0785,
+          47.6565
+        ]
+      }
+    ],
+    "area_id": "valley_saltese_liberty"
+  },
+  {
+    "id": "saltese-uplands-morrow",
+    "name": "Saltese Uplands & Morrow Park (Perimeter CVSD #356)",
+    "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
+    "hero": true,
+    "coordinates": [
+      -117.11793,
+      47.63886
+    ],
+    "camera": {
+      "center": [
+        -117.121,
+        47.624
+      ],
+      "zoom": 13.7,
+      "pitch": 56,
+      "bearing": 190
+    },
+    "pass_required": "Free Year-Round ($0 Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Free year-round parking at 1305 S Henry Rd / 1330 S Henry Rd (Doris Morrison Learning Center — DMLC winter hours effective Nov 1, 2026: Sat–Sun 10:00 a.m.–4:00 p.m. only + First Wednesday Bird Walks 8am–Noon; Saltese Uplands webcam & 4.5-mi flat Graham Pond Saltese Flats dike loop) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Uplands MTB OK • NO Bicycles Listed at Saltese Flats Wetlands (Hike/Birding/Horse)",
+      "bikes_allowed": true,
+      "horses": "Allowed at Saltese Uplands & Flats",
+      "warning_badge": "DMLC Winter Hours Nov 1, 2026: Sat–Sun 10am–4pm Only • No Wetland Bikes at Saltese Flats • Check Uplands E-Bike Sign"
+    },
+    "post_hike_poi": "Doris Morrison Learning Center (Nov 2026 winter wknd 10–4) & 7,700-yr-old Mt Mazama ash beneath 1.9 m peat.",
+    "summary": "Central Valley SD #356 perimeter duo: 606.47-ac Saltese Uplands (552 ac + 2022 54.47-ac addition to 2,634-ft Carlson Hill; 7.0 mi total / 5.9-mi loop / 616 ft) + Saltese Flats 4.5-mi Graham Pond loop (7,700-yr Mazama ash; bikes barred on wetlands) + 40-ac Morrow Park.",
+    "surface": "Compacted steppe dirt, gravel roadbed & wetland dike paths",
+    "shade_pct": 28,
+    "corridor_tier": "south_hill_valley_corridor",
+    "school_district": "Central Valley SD #356",
+    "address": "1305 / 1330 S Henry Rd (Saltese Uplands & Flats) / 5799 S Morrow Park Rd (Morrow)",
+    "acreage_label": "606.47 ac Saltese Uplands (to 2,634 ft Carlson Hill) + Flats + 40.0 ac Morrow",
+    "land_manager": "Spokane County Parks",
+    "seasonal_status_2026": "DMLC winter hours Nov 1, 2026: Sat–Sun 10am–4pm only + 1st Wed Bird Walks (8am–Noon); Summer restrooms close Sep 27",
+    "ebike_rule": "Spokane County permits Class 1/3 pedal-assist on conservation bike trails unless posted, while Trailforks lists e-bikes prohibited at Saltese Uplands — verify Henry Rd TH signage",
+    "links": {
+      "wta": "https://www.spokanecounty.gov/facilities/facility/details/saltese-uplands-conservation-area-70",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.63886,-117.11793",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.63886,-117.11793"
+    },
+    "webcams": [
+      {
+        "id": "saltese-uplands-cam",
+        "title": "Saltese Uplands & Doris Morrison Learning Center Cam (Henry Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "1305 S Henry Rd parking lot & Saltese Flats wetland overlook conditions",
+        "elevation_ft": 2120,
+        "coordinates": [
+          -117.11793,
+          47.63886
+        ]
+      }
+    ],
+    "area_id": "valley_saltese_liberty"
+  },
+  {
+    "id": "appleway-trail-spokane-valley",
+    "name": "Appleway Trail (5.8-Mi Greenway), Balfour & Valley Mission Parks",
+    "zone": "Spokane Valley — Appleway Greenway & Municipal Parks",
+    "hero": true,
+    "coordinates": [
+      -117.2618,
+      47.6562
+    ],
+    "camera": {
+      "center": [
+        -117.218,
+        47.656
+      ],
+      "zoom": 12.8,
+      "pitch": 52,
+      "bearing": 84
+    },
+    "pass_required": "Free Year-Round ($0 — City of Spokane Valley Municipal Parks & Trail)",
+    "pass_type": "free",
+    "pass_details": "100% Free municipal greenway & park lots at University Rd TH (plaza, water & bike repair), Balfour Park (8.30 ac, $556K connector + Aug 2026 courts), Valley Mission Park (23.30 ac, 11123 E Mission Ave — Off-Leash Dog Park & Horse Arena), and Greenacres Park (8.30 ac, 1311 N Long Rd — Summer 2025 paved perimeter loop). Park hours: 6:00 a.m.–7:00 p.m. winter / 6:00 a.m.–9:00 p.m. summer; park restrooms closed Oct 16–Apr 14.",
+    "rules": {
+      "dogs": "Leashed (<=6 ft) on Appleway; NO Dogs Inside Playgrounds/Courts/Splashpads (SVMC 6.05.070); Dog Park at Valley Mission",
+      "dogs_allowed": true,
+      "bikes": "RCW 46.61.710: Class 1 & Class 2 E-Bikes Permitted on Appleway; Class 3 Barred on Non-Adjacent Shared Paths",
+      "bikes_allowed": true,
+      "horses": "Equestrian Arena at Valley Mission Park (No Horses on Paved Appleway)",
+      "warning_badge": "Spokane Valley Restrooms Closed Oct 16–Apr 14 • Winter Hours 6am–7pm • Class 1/2 E-Bikes OK (Class 3 Barred) • Aug 2026 Balfour Courts"
+    },
+    "post_hike_poi": "Balfour Park ($556K connector & Aug 2026 pickleball courts), Valley Mission Dog Park & 5.8-mi flat Milwaukee RR greenway.",
+    "summary": "Spokane Valley’s $9.0M continuous 5.8-mi ADA paved rail-trail (completed 2015–2024 on former Milwaukee Road corridor from N/S Farr Rd east to S Tschirley Rd) linking University/Balfour Park (8.30 ac), Valley Mission (23.30 ac) & Greenacres Park (8.30 ac).",
+    "surface": "Continuous flat 12-ft paved asphalt greenway w/ signalized arterial crossings",
+    "shade_pct": 22,
+    "corridor_tier": "south_hill_valley_corridor",
+    "school_district": "Central Valley SD #356 / East Valley / West Valley",
+    "address": "S University Rd & E Appleway Trail TH / 11123 E Mission Ave / 1311 N Long Rd",
+    "acreage_label": "5.8-mi Linear Greenway ($9.0M) + Valley Mission 23.30 ac + Balfour 8.30 ac + Greenacres 8.30 ac",
+    "land_manager": "City of Spokane Valley Parks & Recreation",
+    "seasonal_status_2026": "Open year-round (6am–7pm winter / 6am–9pm summer); park restrooms closed Oct 16–Apr 14; Balfour Park courts completing Aug 2026",
+    "ebike_rule": "Per Spokane Valley / RCW 46.61.710: Class 1 & Class 2 e-bikes permitted on shared trails; Class 3 barred except segments immediately adjacent to a roadway",
+    "links": {
+      "wta": "https://www.spokanevalleywa.gov/Facilities/Facility/Details/Appleway-Trail-1",
+      "trailforks": "https://www.traillink.com/trail/appleway-trail/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6562,-117.2618",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6562,-117.2618"
+    },
+    "webcams": [],
+    "area_id": "valley_saltese_liberty"
+  },
+  {
+    "id": "mirabeau-centennial-valley-east",
+    "name": "Mirabeau Point (55.51 ac) & Spokane River Centennial Trail East",
+    "zone": "Spokane Valley & Liberty Lake — Centennial River Corridor",
+    "hero": true,
+    "coordinates": [
+      -117.2228,
+      47.6819
+    ],
+    "camera": {
+      "center": [
+        -117.175,
+        47.6765
+      ],
+      "zoom": 12.6,
+      "pitch": 56,
+      "bearing": 75
+    },
+    "pass_required": "FREE Parking ($0) at Maringo, Islands, Mirabeau, Myrtle Pt, Barker & Harvard Rd (NO Discover Pass)",
+    "pass_type": "free",
+    "pass_details": "CRITICAL PASS RULE: Unlike Riverside State Park to the west, ALL Valley and Liberty Lake WA Spokane River Centennial State Park Trail trailheads — Maringo, Islands, Mirabeau Point (2426 N Discovery Pl), Myrtle Point, Barker Rd (2702 N Barker Rd) & Liberty Lake Harvard Rd (2663–2733 N Harvard Rd) — are FREE ($0, ZERO Discover Pass required)! Liberty Lake Municipal Parks (Pavillion 13 ac at 727 N Molter Rd, Orchard 15.6 ac at 20298 E Indiana Ave, Rocky Hill 13 ac, Town Square 2 ac) are also free w/ court gear lockboxes (5796 / 2350 / 3241).",
+    "rules": {
+      "dogs": "Centennial: <=8-ft Leash • NO DOGS Inside Fenced Mirabeau Discovery Playground (SVMC 6.05.070)",
+      "dogs_allowed": true,
+      "bikes": "WA Centennial State Park Trail: Class 1 & Class 3 Pedal-Assist Permitted; Class 2 Throttle Barred (15 mph Limit)",
+      "bikes_allowed": true,
+      "horses": "Prohibited on Paved Mirabeau Trails",
+      "warning_badge": "ZERO Discover Pass East of Downtown (Mirabeau/Barker/Harvard FREE) • Class 1/3 E-Bikes OK / Class 2 Barred • No Dogs in Discovery Playground"
+    },
+    "post_hike_poi": "Mirabeau Springs Waterfall, 8-ac Discovery Playground (no dogs inside fence) & Liberty Lake Pavillion/Orchard parks.",
+    "summary": "55.51-ac Mirabeau Point Park (Mirabeau Springs Waterfall, CenterPlace & 2+ mi Mirabeau Trails Natural Area) anchoring the 37–40-mi WA Spokane River Centennial State Park Trail east across Barker Rd to Harvard Rd / Liberty Lake.",
+    "surface": "Paved 12-ft Centennial greenway, basalt river ledges & 2+ mi natural area loops",
+    "shade_pct": 44,
+    "corridor_tier": "south_hill_valley_corridor",
+    "school_district": "Central Valley SD #356 / East Valley",
+    "address": "2426 N Discovery Pl (Mirabeau) • 2702 N Barker Rd • 2663–2733 N Harvard Rd (Free THs)",
+    "acreage_label": "55.51 ac Mirabeau Point + 37–40 mi WA Centennial Trail + 43.6 ac Liberty Lake City Parks",
+    "land_manager": "WA State Parks (Centennial), City of Spokane Valley & City of Liberty Lake",
+    "seasonal_status_2026": "Trailheads free & open dawn–dusk year-round; Spokane Valley park restrooms closed Oct 16–Apr 14",
+    "ebike_rule": "WA State Centennial State Park Trail: Class 1 & Class 3 pedal-assist permitted, Class 2 throttle barred; OPDMDs <=15 mph (5 mph within 30 ft of pedestrians); 15 mph trail speed limit",
+    "links": {
+      "wta": "https://www.spokanevalleywa.gov/Facilities/Facility/Details/Mirabeau-Point-Park-20",
+      "trailforks": "https://spokanecentennialtrail.org/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6819,-117.2228",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6819,-117.2228"
+    },
+    "webcams": [],
+    "area_id": "valley_saltese_liberty"
+  },
+  {
+    "id": "mica-peak-belmont",
+    "name": "Mica Peak Conservation Area (Belmont Rd TH)",
+    "zone": "Mica Peak / Freeman SD #358",
+    "hero": true,
+    "coordinates": [
+      -117.1355,
+      47.5744
+    ],
+    "camera": {
+      "center": [
+        -117.118,
+        47.578
+      ],
+      "zoom": 13.4,
+      "pitch": 62,
+      "bearing": 52
+    },
+    "pass_required": "Free Year-Round ($0 — IEP Permit-Exempt)",
+    "pass_type": "free",
+    "pass_details": "Free gravel lot for passenger cars, school buses & horse trailers + portable restroom (no webcam; Belmont Rd plowed & sanded in winter). Non-motorized walk-in/bike/horse access is explicitly IEP permit-exempt; Starr Rd / Radar Site Rd gate is locked to public vehicles.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Allowed (Silicate Slide is Bike-Only DH; Class 1/3 e-bike OK)",
+      "bikes_allowed": true,
+      "horses": "Allowed (Avoid Silicate Slide & Spring Thaw Mud)",
+      "warning_badge": "Alert: Lower California Cr. DNR Logging — Use Saltese Ridge • Reservation Hunt Oct 15–Dec 15 • FAA Summit 5,209 ft Closed"
+    },
+    "post_hike_poi": "4.1–4.5 mi east of SR 27 / Pines Rd in Mica; pairs with Saltese Flats & Liberty Lake.",
+    "summary": "1,794 County ac inside Freeman SD #358 anchoring a 5,000+ ac block with Liberty Lake & WA DNR/IEP flanks: 10.0 mi core hiking trails (26 mi w/ roads & MTB lines) climbing 2,800 to 5,100 ft near Windy Point.",
+    "surface": "Logging road approach, Ponderosa & larch singletrack, granite ridge",
+    "shade_pct": 68,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358 (Ridge → CVSD #356)",
+    "address": "20002 E Belmont Rd, Mica, WA 99023",
+    "acreage_label": "1,794 ac County (5,000+ ac block w/ DNR & IEP)",
+    "land_manager": "Spokane County Parks, WA DNR & Inland Empire Paper (IEP)",
+    "seasonal_status_2026": "Saltese Ridge open all yr; Lower CA Cr DNR closed Jan 23 2026–Jul+ (verify signage); Hunt Oct 15–Dec 15",
+    "ebike_rule": "Class 1/3 pedal-assist allowed on non-motorized trails; Class 2 throttle prohibited",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/mica-peak",
+      "trailforks": "https://www.trailforks.com/region/mica-peak-conservation-area-27246/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5744,-117.1355",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5744,-117.1355"
+    },
+    "webcams": [],
+    "area_id": "mica_freeman_palouse"
+  },
+  {
+    "id": "valleyford-freeman-palouse",
+    "name": "Valleyford Park, Rockford Parks & Palouse Cycling Corridor",
+    "zone": "Freeman SD #358 — Valleyford & Palouse",
+    "hero": false,
+    "coordinates": [
+      -117.25199,
+      47.53042
+    ],
+    "camera": {
+      "center": [
+        -117.21,
+        47.5
+      ],
+      "zoom": 12.1,
+      "pitch": 48,
+      "bearing": 118
+    },
+    "pass_required": "Free (Valleyford Open May 1–Sep 30 Only)",
+    "pass_type": "free",
+    "pass_details": "Valleyford Community Park (11418 E Palouse Hwy, 509-291-3695) offers 15 free stalls May 1–Sep 30 (closed Oct 1–Apr 30). Rockford parks open year-round. Note: Freeman K–12 Campus (14626–15001 S Jackson Rd) enforces a Closed Campus (7am–5pm) w/ no public trail.",
+    "rules": {
+      "dogs": "Allowed on Leash (Parks & County ROW)",
+      "dogs_allowed": true,
+      "bikes": "Gravel/Road Loops on County ROW (No Bikes on Freeman Elem.)",
+      "bikes_allowed": true,
+      "horses": "Private Cropland — Stay Strictly on County ROW",
+      "warning_badge": "Seasonal Gate: Open May 1–Sep 30 Only (Locked Oct–Apr) • FSD #358 Operated"
+    },
+    "post_hike_poi": "Old Palouse Hwy valley drive linking Valleyford, Freeman K–12 & Rockford Town Park.",
+    "summary": "Agricultural heart of Freeman SD #358: 22-ac Valleyford Park along California Creek (May 1–Sep 30), flat town parks in Rockford (Shelley Altmeyer & Town Park), and 29.7–70+ mi gravel/road cycling loops across private Palouse farms.",
+    "surface": "Accessible paved paths, creekside dirt & County gravel/chipseal roads",
+    "shade_pct": 25,
+    "corridor_tier": "freeman_sd_358",
+    "school_district": "Freeman SD #358",
+    "address": "11418 E Palouse Hwy, Valleyford / 300 W Emma St, Rockford",
+    "acreage_label": "22 ac Valleyford + Town of Rockford Parks + County ROW",
+    "land_manager": "Freeman SD #358, Town of Rockford & Spokane County Public Works",
+    "seasonal_status_2026": "Valleyford closed Oct 1–Apr 30; Rockford & County roads open year-round",
+    "ebike_rule": "Standard bicycle rules on parks/roads; no bikes/wheels on Freeman Elem. grounds",
+    "links": {
+      "wta": "https://www.freemansd.org/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53042,-117.25199",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53042,-117.25199"
+    },
+    "webcams": [],
+    "area_id": "mica_freeman_palouse"
+  },
+  {
+    "id": "slavin-conservation-area",
+    "name": "James T. Slavin Conservation Area (Keeney Rd TH)",
+    "zone": "Slavin Conservation Area (Liberty SD #362)",
+    "hero": true,
+    "coordinates": [
+      -117.41285,
+      47.53714
+    ],
+    "camera": {
+      "center": [
+        -117.4105,
+        47.5305
+      ],
+      "zoom": 14.2,
+      "pitch": 56,
+      "bearing": 180
+    },
+    "pass_required": "Free Year-Round ($0 Conservation Futures)",
+    "pass_type": "free",
+    "pass_details": "Free County parking lot at 12806 / 12900 S Keeney Rd (Spokane, WA 99224) with live trailhead webcam. Note: parcel assignments place Keeney Rd immediately west of FSD #358 inside Liberty SD #362; County 194-ac Latah Creek Golf Course (2210 E Hangman Valley Rd) is closed over winter to protect turf until March; Spangle (US-195 & Paradise Rd / Liberty HS 6404 E Spangle-Waverly Rd) has road/gravel cycling loops but no public town hiking trails.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Verify TH Signage (INLC Map: Bikes OK; County Page Omits MTB)",
+      "bikes_allowed": true,
+      "horses": "Allowed (Spring Thaw Equestrian Ban Mar–May)",
+      "warning_badge": "Spring Thaw Horse Ban (Mar–May) • INLC \"Bikes OK\" vs County No-MTB (Verify TH Signage)"
+    },
+    "post_hike_poi": "121 documented bird species (Spokane Audubon Palouse to Pines Loop) & moose/elk marsh overlooks.",
+    "summary": "628-ac Spokane County Conservation Futures preserve in Liberty SD #362: 3.54 mi County GIS total (3.1-mi loop, 548 ft gain; 2,320–2,500 ft) across 6 named trails (Goldeneye, Quail, Vireo E/W, Meadowlark, Redwing, Flicker Glade) & a 5-ac Rosa Butte lake.",
+    "surface": "Rolled meadow grass, wetland dikes & Ponderosa duff doubletrack",
+    "shade_pct": 38,
+    "corridor_tier": "freeman_perimeter",
+    "school_district": "Liberty SD #362 (West of FSD #358 Line)",
+    "address": "12806 / 12900 S Keeney Rd, Spokane, WA 99224",
+    "acreage_label": "628 ac (Spokane County Conservation Futures)",
+    "land_manager": "Spokane County Parks",
+    "seasonal_status_2026": "Open dawn–dusk • Spring thaw horse ban Mar–May • County restrooms closed Sep 27–spring",
+    "ebike_rule": "Check trailhead signage (jurisdictional note between INLC & County MTB rules)",
+    "links": {
+      "wta": "https://www.spokanecounty.gov/facilities/facility/details/James-T-Slavin-Conservation-Area-65",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53714,-117.41285",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53714,-117.41285"
+    },
+    "webcams": [
+      {
+        "id": "slavin-cam",
+        "title": "James T. Slavin Conservation Area Trailhead Cam (Keeney Rd)",
+        "provider": "Spokane County Parks",
+        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
+        "status_note": "Live parking & wetland trailhead conditions at 12806 S Keeney Rd (Liberty SD #362)",
+        "elevation_ft": 2350,
+        "coordinates": [
+          -117.41285,
+          47.53714
+        ]
+      }
+    ],
+    "area_id": "mica_freeman_palouse"
+  },
+  {
+    "id": "high-bridge-peoples-sandifur",
+    "name": "High Bridge Park, People's Park & Sandifur Confluence",
+    "zone": "High Bridge, People's Park & Vinegar Flats",
+    "hero": true,
+    "coordinates": [
+      -117.4425,
+      47.6562
+    ],
+    "camera": {
+      "center": [
+        -117.4418,
+        47.6552
+      ],
+      "zoom": 14.3,
+      "pitch": 58,
+      "bearing": -35
+    },
+    "pass_required": "Free Year-Round ($0 — City of Spokane Parks)",
+    "pass_type": "free",
+    "pass_details": "Free parking at High Bridge Park (136 S A St, open 5:00 a.m.–11:00 p.m.) and renovated 9.3-ac High Bridge Dog Park (330 S A St, expanded paved parking & separated large/small ADA enclosures). Connects across Sandifur Memorial Bridge to Centennial Trail Mi 24.5 and 1.44-mi South Gorge Trail (Peaceful Valley) east toward Glover Field. NOTE: $4.87M Fish Lake–Centennial Phase 1 construction along Government Way runs Sep 2026–Feb 2027, followed by Phase 2 (Proj #2023107) down High Bridge Park to Sandifur Apr–Jun 2027.",
+    "rules": {
+      "dogs": "Leashed in Park • 9.3-Ac Off-Leash Dog Park at 330 S A St",
+      "dogs_allowed": true,
+      "bikes": "Bikes Permitted (Watch Phase 1–2 Construction Detours)",
+      "bikes_allowed": true,
+      "horses": "No",
+      "warning_badge": "$4.87M Centennial Connection Construction: Phase 1 (Sep 2026–Feb 2027) & Phase 2 High Bridge–Sandifur (Apr–Jun 2027)"
+    },
+    "post_hike_poi": "Historic Vinegar Flats (1890 Keller-Lorenz Vinegar Works at W 11th & Spruce) & downtown Peaceful Valley.",
+    "summary": "200.0-ac confluence hub (167.9 ac High Bridge + 32.1 ac People’s Park; 136.58 ac forested) w/ ~2.3-mi 18/19-hole disc golf (Fall 2026 design), 9.3-ac dog park, & 1.44-mi South Gorge Trail.",
+    "surface": "Dirt creekside paths, disc golf loops, Riverside Ave & paved South Gorge greenway",
+    "shade_pct": 64,
+    "corridor_tier": "west_rim_latah_fishlake",
+    "school_district": "Spokane SD #81",
+    "address": "136 S A St (Park) / 330 S A St (High Bridge Dog Park), Spokane, WA 99224",
+    "acreage_label": "200.0 ac (167.9 ac High Bridge + 32.1 ac People's Park)",
+    "land_manager": "City of Spokane Parks & Recreation",
+    "seasonal_status_2026": "Phase 1 Gov Way Sep 2026–Feb 2027; Phase 2 High Bridge–Sandifur Apr–Jun 2027; 5am–11pm",
+    "ebike_rule": "Paved Centennial & South Gorge greenways (City e-bike class signage applies)",
+    "links": {
+      "wta": "https://my.spokanecity.org/projects/fish-lake-trail-to-centennial-trail-connection/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6562,-117.4425",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6562,-117.4425"
+    },
+    "webcams": [
+      {
+        "id": "high-bridge-confluence-cam",
+        "title": "Latah / Spokane River Confluence & Sunset Blvd Corridor Cam",
+        "provider": "City of Spokane / WSDOT",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "I-90 / Sunset Hill & High Bridge / Sandifur confluence approach",
+        "elevation_ft": 1840,
+        "coordinates": [
+          -117.4425,
+          47.6562
+        ]
+      }
+    ],
+    "area_id": "west_rim_fishlake"
+  },
+  {
+    "id": "thorpe-trolley-west-us195",
+    "name": "Thorpe (Westwood) Natural Area & Trolley Trail (West US-195)",
+    "zone": "West US-195 — Thorpe Natural Area & Trolley Trail",
+    "hero": true,
+    "coordinates": [
+      -117.4498,
+      47.6291
+    ],
+    "camera": {
+      "center": [
+        -117.4475,
+        47.6305
+      ],
+      "zoom": 14.3,
+      "pitch": 58,
+      "bearing": 40
+    },
+    "pass_required": "Free Year-Round ($0 — Thorpe Shoulder / Assembly Turnout)",
+    "pass_type": "free",
+    "pass_details": "Thorpe (Westwood) Natural Area (190 ac WA DNR transferring to City via 2026 BNR Trust Land Transfer ~$30M request after CPL Upthegrove canceled 2024 exchange in summer 2025): park free along W Thorpe Rd shoulder (47.6291, -117.4498) and enter LEFT of gate via legal public access easement (\"tread lightly\"). Trolley Trail CA (~15.8–16.1 ac; 1907–1922 WWP electric railbed): dirt turnout at S Assembly Rd & 35th Ave (+ Jan 2024 3.8-ac 08-21 addition via 18th St off S C St). Also nearby: 27.88-ac Qualchan Hills Park (May 2026 Together Spokane build — not North Spokane’s Meadowglen at 10890 N Indian Trail Rd which broke ground Jul 22, 2026) & Eagle Ridge (5 mi / 150 ac).",
+    "rules": {
+      "dogs": "Allowed on Leash (\"Tread Lightly\" at Thorpe Easement)",
+      "dogs_allowed": true,
+      "bikes": "MTB Permitted (Thorpe +258-ft Climb & Trolley Trail)",
+      "bikes_allowed": true,
+      "horses": "Allowed on Trolley Trail CA",
+      "warning_badge": "Thorpe Easement Entry Left of Gate Only • Verify Shoulder Parking on W Thorpe Rd"
+    },
+    "post_hike_poi": "Direct adjoining connector to Fish Lake Trail and planned SRTC Qualchan/Cheney-Spokane path.",
+    "summary": "190-ac Thorpe Natural Area (~3.0-mi RT 270-deg view ridge; 2026 DNR Trust Land Transfer approval) + ~15.8–16.1-ac Trolley Trail CA (~1.7-mi / 3.4-mi RT 1907–1922 railbed w/ Jan 2024 3.8-ac addition).",
+    "surface": "Dirt/gravel forest track & soft-surface historic interurban railbed",
+    "shade_pct": 66,
+    "corridor_tier": "west_rim_latah_fishlake",
+    "school_district": "Spokane SD #81",
+    "address": "W Thorpe Rd Shoulder (47.6291, -117.4498) & S Assembly Rd / 35th Ave, Spokane, WA 99224",
+    "acreage_label": "190 ac Thorpe Natural Area + 15.8–16.1 ac Trolley Trail CA",
+    "land_manager": "WA DNR (Transferring to City of Spokane) & City Conservation Futures",
+    "seasonal_status_2026": "2026 WA BNR priority Trust Land Transfer (~$30M FY27–29 request); Qualchan Hills active build",
+    "ebike_rule": "Traditional MTB permitted on Thorpe & Trolley Trail; verify posted City/CF easement signs",
+    "links": {
+      "wta": "https://www.friendsofwestwood.org/",
+      "trailforks": "https://www.trailforks.com/region/south-hill-area/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6291,-117.4498",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6291,-117.4498"
+    },
+    "webcams": [
+      {
+        "id": "thorpe-westwood-cam",
+        "title": "US-195 & Thorpe Rd / Latah Rim Recon",
+        "provider": "WSDOT / SRTC US-195 Corridor",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "US-195 / Thorpe Rd & Cheney-Spokane Rd junction conditions",
+        "elevation_ft": 2140,
+        "coordinates": [
+          -117.4498,
+          47.6291
+        ]
+      }
+    ],
+    "area_id": "west_rim_fishlake"
+  },
+  {
+    "id": "finch-arboretum-sunset",
+    "name": "John A. Finch Arboretum (Sunset Hill Botanical Reserve)",
+    "zone": "Sunset Hill — Finch Arboretum",
+    "hero": true,
+    "coordinates": [
+      -117.4608,
+      47.6352
+    ],
+    "camera": {
+      "center": [
+        -117.4615,
+        47.6358
+      ],
+      "zoom": 15,
+      "pitch": 56,
+      "bearing": -65
+    },
+    "pass_required": "Free Year-Round ($0 — City Urban Forestry)",
+    "pass_type": "free",
+    "pass_details": "Free parking off F Street / 3404 W Woodland Blvd (I-90 Exit 277 or Sunset Blvd; STA Routes 60 & 61 0.8 mi at Sunset & Rustle). Grounds open daily 6:00 a.m.–10:00 p.m.; restrooms open May 1–Oct 31; closer Lilac Ln / Corey Glen gate open weekdays 8:00 a.m.–3:00 p.m., Apr 1–Oct 31.",
+    "rules": {
+      "dogs": "STRICTLY NO PETS / NO DOGS (Service Animals Only)",
+      "dogs_allowed": false,
+      "bikes": "Restricted to Designated Roads & Trails Only",
+      "bikes_allowed": true,
+      "horses": "No",
+      "warning_badge": "STRICTLY NO PETS ALLOWED AT ANY TIME (Service Animals Only — City Urban Forestry)"
+    },
+    "post_hike_poi": "1972 Touch and See Braille Nature Trail (850 ft), Corey Glen rhododendrons, Street Tree Exhibit & Lindeke overpass to Fish Lake Trail.",
+    "summary": "63.55–65-ac City Urban Forestry preserve (est. 1907/1949) showcasing >2,000 trees across 600+ species/120 genera, 80+ lilacs, 70+ crabapples & Bamboo Springs along 1.25–2.0 mi of gentle creekside paths.",
+    "surface": "Lawn, gravel paths, paved walk & 850-ft rope/Braille Touch and See loop",
+    "shade_pct": 78,
+    "corridor_tier": "west_rim_latah_fishlake",
+    "school_district": "Spokane SD #81",
+    "address": "3404 W Woodland Blvd, Spokane, WA 99224",
+    "acreage_label": "63.55–65 ac City Urban Forestry Reserve",
+    "land_manager": "City of Spokane Urban Forestry",
+    "seasonal_status_2026": "6am–10pm daily; restrooms May 1–Oct 31; Lilac Ln gate Mon–Fri 8am–3pm Apr 1–Oct 31",
+    "ebike_rule": "Bicycles restricted to designated roads and paths; low pedestrian speed",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/finch-arboretum",
+      "alltrails": "https://my.spokanecity.org/urbanforestry/finch-arboretum/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6352,-117.4608",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6352,-117.4608"
+    },
+    "webcams": [
+      {
+        "id": "finch-arboretum-cam",
+        "title": "Sunset Hill / I-90 Exit 277 & Garden Springs Cam",
+        "provider": "WSDOT Sunset Hill",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "US-2 / I-90 Sunset Hill & Garden Springs Creek conditions",
+        "elevation_ft": 2040,
+        "coordinates": [
+          -117.4608,
+          47.6352
+        ]
+      }
+    ],
+    "area_id": "west_rim_fishlake"
+  },
+  {
+    "id": "palisades-indian-canyon",
+    "name": "Palisades Park (Rimrock CA) & Indian Canyon Mystic Falls",
+    "zone": "West Spokane Rim — Palisades & Indian Canyon",
+    "hero": true,
+    "coordinates": [
+      -117.4876,
+      47.6672
+    ],
+    "camera": {
+      "center": [
+        -117.4855,
+        47.6645
+      ],
+      "zoom": 13.9,
+      "pitch": 62,
+      "bearing": 75
+    },
+    "pass_required": "Free Year-Round ($0 — No Discover Pass)",
+    "pass_type": "free",
+    "pass_details": "Main Palisades kiosk at Greenwood Rd & Rimrock Dr (2–198 S Rimrock Dr; secondary R2R lot 1100 N Houston Rd); Indian Canyon Park TH across Greenwood Rd at 4812 W Canyon Dr. Open 5:00 a.m.–8:00 p.m. Free (no Discover Pass). Note: Jan 2026 City closed adjacent Indian Canyon Golf Course to winter XC ski grooming/snowshoeing/sledding.",
+    "rules": {
+      "dogs": "Allowed on Leash",
+      "dogs_allowed": true,
+      "bikes": "MTB OK on Palisades (24 Trails / 13.0 mi); Foot-Oriented at Mystic Falls",
+      "bikes_allowed": true,
+      "horses": "Allowed on Palisades",
+      "warning_badge": "Mar–Apr Spring Floods (Trail 122 Ankle–Foot Deep; Creeks 1.0–1.5 ft) • Indian Canyon Golf Winter Closed"
+    },
+    "post_hike_poi": "May 22, 2025 140-ac Rimrock-to-Riverside (R2R) expansion, Mima mounds & seasonal Mystic Falls basalt alcove.",
+    "summary": "515–700+ ac Palisades Rimrock CA (24 trails / 13.0 mi after 2022 114-ac & May 22, 2025 140-ac R2R acquisitions) + 155.7–183.5 ac Indian Canyon Park (~700–1,000 ac West Rim complex).",
+    "surface": "Wide gravel Rimrock Drive roadbed, basalt ledge singletrack & seasonal creek crossings",
+    "shade_pct": 52,
+    "corridor_tier": "west_rim_latah_fishlake",
+    "school_district": "Spokane SD #81",
+    "address": "2–198 S Rimrock Dr / 1100 N Houston Rd / 4812 W Canyon Dr, Spokane, WA 99224",
+    "acreage_label": "515–700+ ac Palisades + 155.7–183.5 ac Indian Canyon (~700–1,000 ac total)",
+    "land_manager": "City of Spokane Parks & Friends of Palisades",
+    "seasonal_status_2026": "5am–8pm daily; Trail 122 & creek crossings flood Mar–Apr; Mystic Falls freezes winter/dries summer",
+    "ebike_rule": "Multi-use MTB permitted in Palisades; Indian Canyon falls spurs are steep/foot-oriented",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/palisades-park",
+      "trailforks": "https://www.trailforks.com/region/palisades-park/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6672,-117.4876",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6672,-117.4876"
+    },
+    "webcams": [
+      {
+        "id": "palisades-rimrock-cam",
+        "title": "Sunset Blvd / Rimrock West Rim Corridor Cam",
+        "provider": "WSDOT US-2 / West Plains",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "US-2 & Greenwood Rd approach below Palisades basalt cliffs",
+        "elevation_ft": 2210,
+        "coordinates": [
+          -117.4876,
+          47.6672
+        ]
+      }
+    ],
+    "area_id": "west_rim_fishlake"
+  },
+  {
+    "id": "fish-lake-trail-milton",
+    "name": "Fish Lake Rail-Trail (S Milton Circle & Scribner Rd TH)",
+    "zone": "Fish Lake & Marshall Rail-Trail Corridor",
+    "hero": true,
+    "coordinates": [
+      -117.4534,
+      47.6475
+    ],
+    "camera": {
+      "center": [
+        -117.48,
+        47.596
+      ],
+      "zoom": 12.6,
+      "pitch": 54,
+      "bearing": 215
+    },
+    "pass_required": "Free Year-Round ($0 — No Pass Required)",
+    "pass_type": "free",
+    "pass_details": "Main paved trailhead at S Milton Circle (47.6475, -117.4534 off S Lindeke St / W 16th Ave, 0.8 mi from I-90 Exit 279): FREE parking + vault & portable toilets (ONLY restrooms on trail). Small gravel Scribner Rd TH at Mi 7.6 (no toilets).",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "All Bikes OK (City E-Bike Class Rules Unstated; >=35 mm Tires Advised)",
+      "bikes_allowed": true,
+      "horses": "Not Recommended (Asphalt Rail Grade)",
+      "warning_badge": "Phase 1 Construction Sep 2026–Feb 2027 (North) • 1.5–2.5 mi Unbuilt BNSF/UP Rail Gap at Queen Lucas (2-mi Road Detour)"
+    },
+    "post_hike_poi": "Paved Union Pacific grade past Marshall & Queen Lucas Lake; ~$4.87M north connection reaches Sandifur Bridge by June 2027.",
+    "summary": "7.6 mi official (~9.5–9.7 mi paved to Queen Lucas RR fence; +382 ft to 2,151 ft). South ~2.0-mi Cheney-Spokane Rd shoulder detour bridges the unbuilt $6M rail gap to Fish Lake Park & CPT.",
+    "surface": "Paved asphalt (sealed cracks/tree-root bumps mi 5–8; >=35 mm tires recommended)",
+    "shade_pct": 48,
+    "corridor_tier": "west_rim_latah_fishlake",
+    "school_district": "Spokane SD #81 / Cheney SD #360",
+    "address": "S Milton Circle (off W 16th & S Lindeke) -> Scribner Rd TH (Cheney-Spokane Rd)",
+    "acreage_label": "Union Pacific Rail ROW (7.6 mi official / ~9.6 mi paved + Phase 1–2)",
+    "land_manager": "City of Spokane Parks & Streets",
+    "seasonal_status_2026": "Phase 1 Gov Way–Thorpe Tunnel Sep 2026–Feb 2027; Phase 2 Apr–Jun 2027; RR fence past Mi 9.5",
+    "ebike_rule": "Bikes permitted; City of Spokane municipal e-bike class policy unstated (verify Phase 1 signs)",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/fish-lake-trail",
+      "trailforks": "https://www.traillink.com/trail/fish-lake-trail/",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6475,-117.4534",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6475,-117.4534"
+    },
+    "webcams": [
+      {
+        "id": "fish-lake-milton-cam",
+        "title": "I-90 Exit 279 / Lindeke & Marshall Rail-Trail Gate Cam",
+        "provider": "WSDOT / City of Spokane Projects",
+        "page_url": "https://my.spokanecity.org/projects/fish-lake-trail-to-centennial-trail-connection/",
+        "status_note": "Phase 1 Centennial Connection work zone & Milton Circle TH status",
+        "elevation_ft": 1920,
+        "coordinates": [
+          -117.4534,
+          47.6475
+        ]
+      }
+    ],
+    "area_id": "west_rim_fishlake"
+  },
+  {
+    "id": "fish-lake-columbia-plateau",
+    "name": "Fish Lake Regional Park (County Free) & Columbia Plateau SP Trail",
+    "zone": "Columbia Plateau Rail-Trail (MP 365–342)",
+    "hero": true,
+    "coordinates": [
+      -117.5157,
+      47.5228
+    ],
+    "camera": {
+      "center": [
+        -117.565,
+        47.46
+      ],
+      "zoom": 11.4,
+      "pitch": 50,
+      "bearing": 218
+    },
+    "pass_required": "Free at County Fish Lake Lot • $45/yr Discover Pass at State CPT Lots",
+    "pass_type": "discover_pass",
+    "pass_details": "Dual-agency hub at 14314 S Myers Park Rd (MP 365): Spokane County’s 67.5-ac (77.58 GIS) Fish Lake Park offers 43 FREE parking stalls, vault toilet, BBQ, unguarded swim beach (shower to guard against swimmer’s itch) & non-motorized boat launch (electric motors only). IMMEDIATELY ADJACENT WA State Parks Columbia Plateau Trail THs (Fish Lake State TH, Cheney 19087 S Cheney-Spangle Rd, Amber Lake 47.3503/-117.7142, Martin Rd 47.2841/-117.8288) require the WA Discover Pass ($45/yr + $5 online/retail fee or $10/day + $1.50 fee as of Oct 1, 2025; no pass required to walk or bike in).",
+    "rules": {
+      "dogs": "Leashed (Barred on Fish Lake Swim Beach)",
+      "dogs_allowed": true,
+      "bikes": "Class 1 & 3 E-Bikes Permitted on All 129.8 Mi CPT • NO Class 2 Throttle",
+      "bikes_allowed": true,
+      "horses": "Horses Permitted on 19.25-Mi Crushed-Rock CPT South of Cheney",
+      "warning_badge": "Discover Pass $45/yr ($10/day) at State CPT Lots (County Lot Free) • WDFW Fish Lake Rehab Oct 19–23, 2026"
+    },
+    "post_hike_poi": "3.75 mi paved MP 365–361.25 (ONLY drinking fountain at MP 361.5!) + 19.25 mi gravel to Amber Lake & Martin Rd (MP 342).",
+    "summary": "23.0 continuous developed miles of the 130-mi (3,876-ac) Columbia Plateau SP Trail (6:30am–dusk): 3.75 mi ADA asphalt to Cheney + 19.25 mi loose 3/8\" gravel/ballast (>=2.0\" tires recommended) past Amber Lake to Martin Rd.",
+    "surface": "3.75 mi smooth asphalt (MP 365–361.25) & 19.25 mi loose 3/8\" crushed rock (MP 361.25–342.0)",
+    "shade_pct": 24,
+    "corridor_tier": "west_plains_scablands",
+    "school_district": "Cheney SD #360 / Lincoln County Line",
+    "address": "14314 S Myers Park Rd (MP 365) -> 47.3503,-117.7142 (Amber Lk) -> 47.2841,-117.8288 (Martin Rd)",
+    "acreage_label": "67.5 ac Fish Lake County Park + 3,876-ac / 130-mi Columbia Plateau State Park Trail",
+    "land_manager": "Spokane County Parks (Fish Lake) & WA State Parks (CPT)",
+    "seasonal_status_2026": "County restrooms closed Sep 27, 2026; WDFW Fish Lake treatment Oct 19–23, 2026; MP 342 south gated/unimproved",
+    "ebike_rule": "WA State Parks CPT allows Class 1 & Class 3 pedal-assist only; Class 2 throttle e-bikes prohibited",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/columbia-plateau-amber-lake",
+      "trailforks": "https://parks.wa.gov/find-parks/state-parks/columbia-plateau-state-park-trail",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5228,-117.5157",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5228,-117.5157"
+    },
+    "webcams": [
+      {
+        "id": "columbia-plateau-fish-lake-cam",
+        "title": "SR 904 / Four Lakes & Fish Lake Corridor Weather Cam",
+        "provider": "WSDOT SR 904 / Cheney",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "Cheney-Spokane Rd / SR 904 & Scablands corridor surface weather",
+        "elevation_ft": 2220,
+        "coordinates": [
+          -117.5157,
+          47.5228
+        ]
+      }
+    ],
+    "area_id": "scablands_turnbull_sw"
+  },
+  {
+    "id": "cheney-wetlands-ewu",
+    "name": "Cheney Tertiary Wetlands & Cheney / EWU Prairie Corridor",
+    "zone": "Cheney Tertiary Wetlands & City Parks",
+    "hero": true,
+    "coordinates": [
+      -117.5608,
+      47.4797
+    ],
+    "camera": {
+      "center": [
+        -117.554,
+        47.482
+      ],
+      "zoom": 14.1,
+      "pitch": 52,
+      "bearing": 30
+    },
+    "pass_required": "WA Discover Pass ($45/yr or $10/day) at Shared State CPT Cheney TH",
+    "pass_type": "discover_pass",
+    "pass_details": "Shares parking, covered picnic tables, equestrian highline, and CXT toilets with the State Parks Cheney Trailhead (19087 S Cheney-Spangle Rd; WA Discover Pass required). Hike 0.25 mi NE on CPT to signed spur & kiosk. Note: ~120-ac EWU Palouse Prairie Restoration Project trails remain in Phase 3 design/fundraising ($1.4M campaign), NOT a completed public trail network in 2026; undeveloped 50.00-ac Betz Park planned for future links.",
+    "rules": {
+      "dogs": "Allowed (Leash Required)",
+      "dogs_allowed": true,
+      "bikes": "Foot & Wheelchair Primary (Specific Wetland Bike Rules Unstated)",
+      "bikes_allowed": false,
+      "horses": "Equestrian Parking & Highline on Shared State CPT Lot",
+      "warning_badge": "Discover Pass Required at Shared State CPT Lot • EWU 120-Ac Prairie Trails Unbuilt (Phase 3 Design)"
+    },
+    "post_hike_poi": "Wheelchair-friendly Cheney paths at Salnave Park (35 S Presley Dr), Centennial (8.50 ac), Hagelin (3.95 ac) & Sutton Park (815 Washington St).",
+    "summary": "~100-ac constructed polishing marshes within ~400-ac City tract (completed 1995): 5.0 mi hardpacked gravel & basalt spurs (3.1-mi main loop, 124–200 ft gain) w/ waterfowl blinds, river otters, moose & goldeneyes.",
+    "surface": "Wheelchair-accessible hardpacked gravel dike loops & rocky spur paths",
+    "shade_pct": 18,
+    "corridor_tier": "west_plains_scablands",
+    "school_district": "Cheney SD #360",
+    "address": "19087 S Cheney-Spangle Rd, Cheney, WA 99004 (Shared State CPT TH)",
+    "acreage_label": "~100 ac wetlands (~400-ac City tract) + 79.22-ac Cheney Park Inventory",
+    "land_manager": "City of Cheney & WA State Parks (Shared TH)",
+    "seasonal_status_2026": "Open year-round; optimal mid-Mar–mid-May & Sep–Nov bird migration; EWU Phase 3 unbuilt",
+    "ebike_rule": "Wheelchair/foot primary inside wetlands; Class 1 & 3 e-bikes permitted on adjoining CPT",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/cheney-tertiary-wetlands",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.4797,-117.5608",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4797,-117.5608"
+    },
+    "webcams": [
+      {
+        "id": "cheney-wetlands-cam",
+        "title": "Cheney / SR 904 & Tertiary Wetlands Weather Cam",
+        "provider": "WSDOT Cheney / EWU",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "Cheney SR 904 & S Cheney-Spangle Rd seasonal conditions",
+        "elevation_ft": 2345,
+        "coordinates": [
+          -117.5608,
+          47.4797
+        ]
+      }
+    ],
+    "area_id": "scablands_turnbull_sw"
+  },
+  {
+    "id": "turnbull-nwr-cheney",
+    "name": "Turnbull National Wildlife Refuge (Public Use Area)",
+    "zone": "Turnbull National Wildlife Refuge (Channeled Scablands)",
+    "hero": true,
+    "coordinates": [
+      -117.5325,
+      47.4156
+    ],
+    "camera": {
+      "center": [
+        -117.5345,
+        47.417
+      ],
+      "zoom": 13.3,
+      "pitch": 54,
+      "bearing": 25
+    },
+    "pass_required": "100% Free Year-Round ($0 — NO WA Discover Pass; Legacy $3 Fee Eliminated)",
+    "pass_type": "free",
+    "pass_details": "Completely FREE year-round at 26010 S Smith Rd (2.5 mi east of Cheney-Plaza Rd) — NO Discover Pass required and legacy $3 spring–fall fee is eliminated! Open 6:00 a.m.–8:00 p.m. (Apr–Sep) / 6:00 a.m.–6:00 p.m. (Oct–Mar). Note: >23,000-ac Refuge keeps ~20,000 ac (incl. Philleo Lake) as closed sanctuary; public access covers the 3,300-ac Public Use Area (11.29 mi across 10 foot trails + 5.27-mi one-way Auto Tour Route + 1.83 mi entrance roads). Joint FY26 USFWS/State Parks Action B.3.vi targets CPT signage & potential paving through refuge.",
+    "rules": {
+      "dogs": "Dogs <=6-ft Leash Strictly Required (Barred in Visitor HQ)",
+      "dogs_allowed": true,
+      "bikes": "Bikes & E-Bikes STRICTLY Roads & 5.27-Mi Auto Tour ONLY (Barred on All 11.29 Mi Foot Trails)",
+      "bikes_allowed": false,
+      "horses": "No Horses, No Fishing, No Drones, No Camping/Fires",
+      "warning_badge": "Bikes & E-Bikes Roads/Auto-Tour ONLY (NO Trails) • Stay on Trails Mar 1–Aug 15 • Abundant Ticks Spring–Summer"
+    },
+    "post_hike_poi": "4.95-mi Stubblefield loop, newly connected 1.13-mi Blackhorse double-lollipop + ADA boardwalk, & 1.13-mi paved Pine Lake Loop.",
+    "summary": ">23,000-ac USFWS refuge (3,300-ac Public Use Area; 180–200 bird spp.): 11.29 mi across 10 foot trails + 5.27-mi Auto Tour Route; off-trail Nordic ski/snowshoe allowed Sep–Mar (~1 in 3 winters).",
+    "surface": "Paved ADA Pine Lake loop & Blackhorse boardwalk, hardpacked gravel & dirt pothole trails",
+    "shade_pct": 40,
+    "corridor_tier": "west_plains_scablands",
+    "school_district": "Cheney SD #360",
+    "address": "26010 S Smith Rd, Cheney, WA 99004",
+    "acreage_label": ">23,000 ac Refuge (3,300-ac Public Use Area; ~20,000-ac Closed Sanctuary)",
+    "land_manager": "U.S. Fish & Wildlife Service (USFWS)",
+    "seasonal_status_2026": "6am–8pm Apr–Sep / 6am–6pm Oct–Mar; Mar 1–Aug 15 on-trail nesting rule; seasonal hunts",
+    "ebike_rule": "Bicycles & e-bikes allowed strictly on S Smith Rd & 5.27-mi Auto Tour Route — barred on all 11.29 mi of foot trails",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/turnbull-national-wildlife-refuge",
+      "alltrails": "https://www.fws.gov/refuge/turnbull/visit-us/rules-policies",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.4156,-117.5325",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4156,-117.5325"
+    },
+    "webcams": [
+      {
+        "id": "turnbull-nwr-cam",
+        "title": "Turnbull NWR Headquarters & Pine Lake Marsh Cam",
+        "provider": "USFWS Turnbull NWR / SR 904",
+        "page_url": "https://www.fws.gov/refuge/turnbull",
+        "status_note": "Cheney-Plaza Rd & S Smith Rd Scablands wetland gate conditions",
+        "elevation_ft": 2295,
+        "coordinates": [
+          -117.5325,
+          47.4156
+        ]
+      }
+    ],
+    "area_id": "scablands_turnbull_sw"
+  },
+  {
+    "id": "fishtrap-medical-lake-blm",
+    "name": "BLM Fishtrap Recreation Area (Hog Canyon) & Medical Lake",
+    "zone": "Channeled Scablands — BLM Fishtrap & Medical Lake",
+    "hero": true,
+    "coordinates": [
+      -117.8303,
+      47.3674
+    ],
+    "camera": {
+      "center": [
+        -117.8185,
+        47.3485
+      ],
+      "zoom": 12.6,
+      "pitch": 56,
+      "bearing": 135
+    },
+    "pass_required": "Free at All BLM Trailheads & Medical Lake • Pass ONLY at WDFW Boat Launches",
+    "pass_type": "free",
+    "pass_details": "I-90 Exit 254 (30 mi SW of Spokane): ZERO fee or Discover Pass at BLM Fishtrap THs — Folsom Farm TH (47.3674, -117.8303 w/ vault toilet & 0.25-mi Smick Meadows blind path), Fishtrap Rd TH (47.3608, -117.8310), Miller Ranch Rd TH (47.3206, -117.8423 w/ ADA toilet), Scroggie TH (47.3335, -117.7777). Discover Pass / WDFW Vehicle Access Pass required ONLY at WDFW concrete boat launches (Badger Lake 217 ac at 33821 S Aztec Ln, Williams Lake 319 ac; note 146-ac Chapman Lake has no trails/ramp & rattlesnake scrub scramble). In Medical Lake (I-90 Exit 272): early-2026 $2.6M+ acquisitions secured Waterfront Park (45–57.4 ac) & free 2.9–3.0-mi paved Loop + 0.9–1.0-mi Fox Hollow Trail.",
+    "rules": {
+      "dogs": "Allowed on Leash (Check Medical Lake Park Signs)",
+      "dogs_allowed": true,
+      "bikes": "Traditional MTB Permitted (ALL E-Bikes STRICTLY PROHIBITED on BLM Fishtrap)",
+      "bikes_allowed": true,
+      "horses": "Allowed on BLM Fishtrap",
+      "warning_badge": "ALL E-Bikes Prohibited at BLM Fishtrap • Hog Canyon Falls Is Private (Rim View Only) • Blaze Orange Sep–Jan"
+    },
+    "post_hike_poi": "5.3-mi Hog Canyon Loop (gated 2017 washout road), 8.0-mi Fishtrap kolk crater loops, 3.0-mi Scroggie Loop & Medical Lake 2026 paved path.",
+    "summary": "~9,000-ac BLM Channeled Scablands straddling Spokane/Lincoln lines (16.3 mi marked loops + ~50 mi ranch two-tracks; 14-day dispersed camping outside lots) + Medical Lake $2.6M+ permanent 2.9–3.0-mi paved lake trail.",
+    "surface": "Basalt scabland singletrack, historic ranch two-tracks & Medical Lake asphalt path",
+    "shade_pct": 15,
+    "corridor_tier": "west_plains_scablands",
+    "school_district": "Sprague / Reardan / Medical Lake SD #326",
+    "address": "Folsom Farm TH (47.3674,-117.8303) / Miller Ranch TH (47.3206,-117.8423) / Medical Lake Waterfront Park",
+    "acreage_label": "~9,000 ac BLM Fishtrap + 45–57.4 ac Medical Lake Waterfront + 10 ac trail",
+    "land_manager": "Bureau of Land Management (BLM) & City of Medical Lake",
+    "seasonal_status_2026": "Optimal Apr–May wildflowers & late-Oct aspens; blaze orange Sep–Jan; latch range gates; check spring ticks",
+    "ebike_rule": "ALL e-bikes strictly prohibited on BLM Fishtrap trails (Non-motorized/MTB/Horse only); Medical Lake rules unstated",
+    "links": {
+      "wta": "https://www.wta.org/go-hiking/hikes/fishtrap-lake-north",
+      "trailforks": "https://www.blm.gov/visit/fishtrap-recreation-area",
+      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.3674,-117.8303",
+      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.3674,-117.8303"
+    },
+    "webcams": [
+      {
+        "id": "fishtrap-hog-canyon-cam",
+        "title": "I-90 Exit 254 / Sprague & Fishtrap Scablands Cam",
+        "provider": "WSDOT I-90 West Plains / Sprague",
+        "page_url": "https://wsdot.com/travel/real-time/cameras",
+        "status_note": "I-90 Exit 254 (Fishtrap / Hog Canyon) & Medical Lake SR 902 conditions",
+        "elevation_ft": 2180,
+        "coordinates": [
+          -117.8303,
+          47.3674
+        ]
+      }
+    ],
+    "area_id": "scablands_turnbull_sw"
   },
   {
     "id": "beacon-hill-camp-sekani",
@@ -218,7 +1621,8 @@
       "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6845,-117.3348",
       "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6845,-117.3348"
     },
-    "webcams": []
+    "webcams": [],
+    "area_id": "north_basin_mt_spokane"
   },
   {
     "id": "riverside-bowl-and-pitcher",
@@ -261,7 +1665,8 @@
       "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7018,-117.4995",
       "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7018,-117.4995"
     },
-    "webcams": []
+    "webcams": [],
+    "area_id": "north_basin_mt_spokane"
   },
   {
     "id": "little-spokane-knothead",
@@ -304,7 +1709,8 @@
       "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.7852,-117.4840",
       "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.7852,-117.4840"
     },
-    "webcams": []
+    "webcams": [],
+    "area_id": "north_basin_mt_spokane"
   },
   {
     "id": "antoine-peak-west",
@@ -384,82 +1790,8 @@
           47.7445
         ]
       }
-    ]
-  },
-  {
-    "id": "liberty-lake-regional",
-    "name": "Liberty Lake Regional Park & Cedar Grove CA",
-    "zone": "Liberty Lake Regional Park",
-    "hero": false,
-    "coordinates": [
-      -117.0815,
-      47.6245
     ],
-    "camera": {
-      "center": [
-        -117.078,
-        47.612
-      ],
-      "zoom": 13.6,
-      "pitch": 62,
-      "bearing": 155
-    },
-    "pass_required": "Zephyr Lot: $10/day ($70/yr) Mid-May–Sept (Discover Pass NOT Valid) • Idaho Rd & 110-Ac MacKenzie: Free ($0) All Year",
-    "pass_type": "seasonal_county",
-    "pass_details": "$10/day ($70 annual Spokane County Pass) mid-May–Sept at 3707 S Zephyr Rd main lot — Washington State Discover Pass is NOT valid at Liberty Lake Regional Park, and Zephyr gates close Sept 27, 2026–Spring 2027. FREE year-round bypass ($0): park at S Idaho Rd or 110-ac MacKenzie Natural Area. Free online permit required for Camp Hughes backcountry camping (campfires prohibited). Nearby Liberty Lake ORV Park (340 ac) reopened Oct 16, 2026.",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Allowed (Edith Hansen & Split Creek Loop)",
-      "bikes_allowed": true,
-      "horses": "Allowed",
-      "warning_badge": "Mid-May–Sep: $10/day Zephyr (Discover Pass Invalid) • Free Year-Round at Idaho Rd / MacKenzie • ORV Reopened Oct 16, 2026"
-    },
-    "post_hike_poi": "Old-growth western red cedars (87-ac Cedar Grove), Split Creek waterfalls, Hughes Cabin & 340-ac ORV Park.",
-    "summary": "~2,722 GIS ac Park + 87-ac Cedar Grove CA + 110-ac MacKenzie Natural Area (3.6-mi / 508-ft Split Creek loop; 8.4-mi / 1,500-ft Liberty Lake Loop; Camp Hughes free permit camp) connecting across Mica Peak’s 6.0-mile park line.",
-    "surface": "Cedar boardwalks, rooty forest singletrack & mountain granite",
-    "shade_pct": 84,
-    "corridor_tier": "south_hill_valley_corridor",
-    "school_district": "Central Valley SD #356",
-    "address": "3707 S Zephyr Rd (Fee) / S Idaho Rd & MacKenzie Natural Area (Free Year-Round)",
-    "acreage_label": "~2,722 ac Park + 87 ac Cedar Grove + 110 ac MacKenzie + 340 ac ORV Park",
-    "land_manager": "Spokane County Parks",
-    "seasonal_status_2026": "Zephyr $10 May–Sep (gates close Sept 27, 2026–Spring 2027); Idaho Rd / MacKenzie free year-round; ORV Park reopened Oct 16, 2026",
-    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
-    "google_place_id": "ChIJf7p1h34pY1MR0b1c2D3e4fG",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/liberty-lake-loop-trail",
-      "trailforks": "https://www.trailforks.com/region/liberty-lake-regional-park/",
-      "alltrails": "https://www.alltrails.com/trail/us/washington/liberty-lake-loop-trail",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6370,-117.0609",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6370,-117.0609"
-    },
-    "webcams": [
-      {
-        "id": "liberty-idaho-rd-cam",
-        "title": "Liberty Lake / Idaho Rd Conservation Trailhead Cam",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Free year-round TH parking & weather conditions at Idaho Rd / McKenzie",
-        "elevation_ft": 2140,
-        "coordinates": [
-          -117.0685,
-          47.6485
-        ]
-      },
-      {
-        "id": "mckenzie-cam",
-        "title": "McKenzie Conservation Area Trailhead Cam",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "North Liberty Lake shore free conservation lot camera",
-        "elevation_ft": 2110,
-        "coordinates": [
-          -117.0785,
-          47.6565
-        ]
-      }
-    ]
+    "area_id": "north_basin_mt_spokane"
   },
   {
     "id": "mt-spokane-selkirk",
@@ -519,450 +1851,8 @@
           47.9218
         ]
       }
-    ]
-  },
-  {
-    "id": "mica-peak-belmont",
-    "name": "Mica Peak Conservation Area (Belmont Rd TH)",
-    "zone": "Mica Peak / Freeman SD #358",
-    "hero": true,
-    "coordinates": [
-      -117.1355,
-      47.5744
     ],
-    "camera": {
-      "center": [
-        -117.118,
-        47.578
-      ],
-      "zoom": 13.4,
-      "pitch": 62,
-      "bearing": 52
-    },
-    "pass_required": "Free Year-Round ($0 — IEP Permit-Exempt)",
-    "pass_type": "free",
-    "pass_details": "Free gravel lot for passenger cars, school buses & horse trailers + portable restroom (no webcam; Belmont Rd plowed & sanded in winter). Non-motorized walk-in/bike/horse access is explicitly IEP permit-exempt; Starr Rd / Radar Site Rd gate is locked to public vehicles.",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Allowed (Silicate Slide is Bike-Only DH; Class 1/3 e-bike OK)",
-      "bikes_allowed": true,
-      "horses": "Allowed (Avoid Silicate Slide & Spring Thaw Mud)",
-      "warning_badge": "Alert: Lower California Cr. DNR Logging — Use Saltese Ridge • Reservation Hunt Oct 15–Dec 15 • FAA Summit 5,209 ft Closed"
-    },
-    "post_hike_poi": "4.1–4.5 mi east of SR 27 / Pines Rd in Mica; pairs with Saltese Flats & Liberty Lake.",
-    "summary": "1,794 County ac inside Freeman SD #358 anchoring a 5,000+ ac block with Liberty Lake & WA DNR/IEP flanks: 10.0 mi core hiking trails (26 mi w/ roads & MTB lines) climbing 2,800 to 5,100 ft near Windy Point.",
-    "surface": "Logging road approach, Ponderosa & larch singletrack, granite ridge",
-    "shade_pct": 68,
-    "corridor_tier": "freeman_sd_358",
-    "school_district": "Freeman SD #358 (Ridge → CVSD #356)",
-    "address": "20002 E Belmont Rd, Mica, WA 99023",
-    "acreage_label": "1,794 ac County (5,000+ ac block w/ DNR & IEP)",
-    "land_manager": "Spokane County Parks, WA DNR & Inland Empire Paper (IEP)",
-    "seasonal_status_2026": "Saltese Ridge open all yr; Lower CA Cr DNR closed Jan 23 2026–Jul+ (verify signage); Hunt Oct 15–Dec 15",
-    "ebike_rule": "Class 1/3 pedal-assist allowed on non-motorized trails; Class 2 throttle prohibited",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/mica-peak",
-      "trailforks": "https://www.trailforks.com/region/mica-peak-conservation-area-27246/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5744,-117.1355",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5744,-117.1355"
-    },
-    "webcams": []
-  },
-  {
-    "id": "dishman-stevens-creek",
-    "name": "Dishman Hills — Rocks of Sharon (Stevens Creek TH)",
-    "zone": "Dishman Hills / Freeman SD #358",
-    "hero": true,
-    "coordinates": [
-      -117.2897,
-      47.572
-    ],
-    "camera": {
-      "center": [
-        -117.287,
-        47.5795
-      ],
-      "zoom": 14.3,
-      "pitch": 62,
-      "bearing": 14
-    },
-    "pass_required": "Free Year-Round ($0 Conservation Futures)",
-    "pass_type": "free",
-    "pass_details": "Opened Aug 2012 (9102 S Stevens Creek Rd, 5.9 mi SE of E 57th on Palouse Hwy, left 1.8 mi on gravel Stevens Creek Rd). Free parking w/ seasonal portable toilet & live County webcam.",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Allowed (MTB & Class 1/3 e-bike)",
-      "bikes_allowed": true,
-      "horses": "Not Listed on County Rules",
-      "warning_badge": "Open Year-Round Dawn–Dusk • County Restrooms Closed Sep 27–Spring 2027 • Tower Crest Private"
-    },
-    "post_hike_poi": "10 minutes from Valleyford & Moran Prairie cafes along Old Palouse Highway.",
-    "summary": "Southern gateway into Dishman Hills inside Freeman SD #358: 3.3 mi RT (800–900 ft gain) via WTA switchbacks past 250-ft granite Big Rock & Rocks of Sharon with panoramic views to Steptoe Butte.",
-    "surface": "Old roadbed, WTA decomposed granite switchbacks & bedrock slabs",
-    "shade_pct": 64,
-    "corridor_tier": "freeman_sd_358",
-    "school_district": "Freeman SD #358",
-    "address": "9102 S Stevens Creek Rd, Spokane, WA 99223",
-    "acreage_label": "966.62 ac County + DHC (1,159+ ac unit)",
-    "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
-    "seasonal_status_2026": "Open year-round dawn–dusk; seasonal restrooms closed Sep 27, 2026–Spring 2027",
-    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-rocks-of-sharon",
-      "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5720,-117.2897",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5720,-117.2897"
-    },
-    "webcams": [
-      {
-        "id": "stevens-creek-cam",
-        "title": "Stevens Creek / Rocks of Sharon South Trailhead Cam",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Live parking capacity & Tower Mtn south ridge conditions (9102 S Stevens Creek Rd)",
-        "elevation_ft": 2680,
-        "coordinates": [
-          -117.2897,
-          47.572
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wilson-conservation-dhc",
-    "name": "Wilson Conservation Area (Dishman Hills Conservancy)",
-    "zone": "Dishman Hills / Wilson (Freeman SD #358)",
-    "hero": true,
-    "coordinates": [
-      -117.31414,
-      47.56981
-    ],
-    "camera": {
-      "center": [
-        -117.3095,
-        47.5745
-      ],
-      "zoom": 14.5,
-      "pitch": 58,
-      "bearing": 32
-    },
-    "pass_required": "Free (Seasonal Gate — Mon–Thu 9am–3pm)",
-    "pass_type": "free",
-    "pass_details": "Owned & managed by Dishman Hills Conservancy (DHC). Gate opens seasonally Mon–Thu 9:00 a.m.–3:00 p.m. + Tuesday guided hikes; call 509-598-0003 (ed@dishmanhills.org) to verify gate access before driving.",
-    "rules": {
-      "dogs": "Check DHC Rules (Sensitive Wildlife Preserve)",
-      "dogs_allowed": false,
-      "bikes": "No (Hike, Birding & Nature Study Only)",
-      "bikes_allowed": false,
-      "horses": "No",
-      "warning_badge": "Seasonal Gate: Open Mon–Thu 9am–3pm (+ Tue Guided Hikes) • Call 509-598-0003"
-    },
-    "post_hike_poi": "Quiet Douglas fir & aspen songbird sanctuary above Willow Springs Rd.",
-    "summary": "137-ac DHC preserve inside Freeman SD #358: 2.5–3.0 mi RT trail completed July 2023 by Spokane Mountaineers gaining ~300 ft to the Overview at Wilson looking south across the Palouse.",
-    "surface": "Dirt & duff forest trail through Douglas fir, aspen & Ponderosa",
-    "shade_pct": 74,
-    "corridor_tier": "freeman_sd_358",
-    "school_district": "Freeman SD #358",
-    "address": "6712 E Willow Springs Rd, Spokane, WA 99223",
-    "acreage_label": "137 ac (Dishman Hills Conservancy)",
-    "land_manager": "Dishman Hills Conservancy (DHC)",
-    "seasonal_status_2026": "Seasonal gate open Mon–Thu 9:00 a.m.–3:00 p.m.; call 509-598-0003",
-    "ebike_rule": "Bicycles & e-bikes not permitted (foot nature preserve)",
-    "links": {
-      "wta": "https://www.wta.org/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.56981,-117.31414",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.56981,-117.31414"
-    },
-    "webcams": []
-  },
-  {
-    "id": "dishman-glenrose-phillips",
-    "name": "Dishman Hills — Glenrose & Phillips Creek Unit",
-    "zone": "Dishman Hills / Glenrose",
-    "hero": true,
-    "coordinates": [
-      -117.3149,
-      47.621
-    ],
-    "camera": {
-      "center": [
-        -117.294,
-        47.62
-      ],
-      "zoom": 14,
-      "pitch": 62,
-      "bearing": 95
-    },
-    "pass_required": "Free Year-Round ($0 County + DHC)",
-    "pass_type": "free",
-    "pass_details": "West lot: 3701/3707 S Thierman Rd (webcam). East lot behind Ponderosa Elementary: 4102 S Sunderland Dr (Phillips Creek Verizon intermittent cellular webcam). Note: Glenrose does not yet connect on the ground to Iller Creek.",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Allowed (Cliffs, Inside Passage, Flying L & Blue Bunch; Class 1/3 OK)",
-      "bikes_allowed": true,
-      "horses": "Discouraged (Fragile Soils & Compact Trailheads)",
-      "warning_badge": "May 6, 2025 Fuels Work Complete • All Trails Open • No Ground Link to Iller Cr. Yet"
-    },
-    "post_hike_poi": "Views toward Browne’s Mountain & easy drop back to E 57th Ave / Moran Prairie.",
-    "summary": "607 County ac + 74 DHC ac (+ 102-ac County & 12-ac Keystone DHC parcels): May 6, 2025 wildfire fuel-reduction complete (all trails reopened); 1.0-mi Blue Bunch, 3.0-mi Ponderosa + Inside Passage, 4.5-mi RT Flying L, and 5.48–5.5-mi Glenrose Cliffs loop (1,575 ft gain). Spokane County GIS updated the official Glenrose Trail Map in April 2026.",
-    "surface": "Granite slabs, Ponderosa singletrack & steep cliff switchbacks",
-    "shade_pct": 60,
-    "corridor_tier": "old_palouse_gateway",
-    "school_district": "Spokane SD #81 / East Valley",
-    "address": "West: 3701/3707 S Thierman Rd | East: 4102 S Sunderland Dr",
-    "acreage_label": "607 ac County + 74 ac DHC + 114 ac additions",
-    "land_manager": "Spokane County Parks & Dishman Hills Conservancy (DHC)",
-    "seasonal_status_2026": "May 6, 2025 fuels thinning complete & April 2026 GIS trail map published — all trails open year-round • Restrooms close Sep 27",
-    "ebike_rule": "Class 1/3 pedal-assist permitted where bikes allowed; no Class 2 throttle",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-conservation-area-glenrose",
-      "trailforks": "https://www.trailforks.com/region/dishman-hills-natural-area/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6210,-117.3149",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6210,-117.3149"
-    },
-    "webcams": [
-      {
-        "id": "glenrose-cam",
-        "title": "Glenrose Unit West Trailhead Cam (Thierman Rd)",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "West Glenrose MTB & hiker parking lot status (3701 S Thierman Rd)",
-        "elevation_ft": 2410,
-        "coordinates": [
-          -117.3149,
-          47.621
-        ]
-      },
-      {
-        "id": "phillips-creek-cam",
-        "title": "Phillips Creek East Trailhead Cam (Sunderland Dr)",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Intermittent cellular camera at Flying L east TH (4102 S Sunderland Dr)",
-        "elevation_ft": 2290,
-        "coordinates": [
-          -117.2736,
-          47.6194
-        ]
-      }
-    ]
-  },
-  {
-    "id": "valleyford-freeman-palouse",
-    "name": "Valleyford Park, Rockford Parks & Palouse Cycling Corridor",
-    "zone": "Freeman SD #358 — Valleyford & Palouse",
-    "hero": false,
-    "coordinates": [
-      -117.25199,
-      47.53042
-    ],
-    "camera": {
-      "center": [
-        -117.21,
-        47.5
-      ],
-      "zoom": 12.1,
-      "pitch": 48,
-      "bearing": 118
-    },
-    "pass_required": "Free (Valleyford Open May 1–Sep 30 Only)",
-    "pass_type": "free",
-    "pass_details": "Valleyford Community Park (11418 E Palouse Hwy, 509-291-3695) offers 15 free stalls May 1–Sep 30 (closed Oct 1–Apr 30). Rockford parks open year-round. Note: Freeman K–12 Campus (14626–15001 S Jackson Rd) enforces a Closed Campus (7am–5pm) w/ no public trail.",
-    "rules": {
-      "dogs": "Allowed on Leash (Parks & County ROW)",
-      "dogs_allowed": true,
-      "bikes": "Gravel/Road Loops on County ROW (No Bikes on Freeman Elem.)",
-      "bikes_allowed": true,
-      "horses": "Private Cropland — Stay Strictly on County ROW",
-      "warning_badge": "Seasonal Gate: Open May 1–Sep 30 Only (Locked Oct–Apr) • FSD #358 Operated"
-    },
-    "post_hike_poi": "Old Palouse Hwy valley drive linking Valleyford, Freeman K–12 & Rockford Town Park.",
-    "summary": "Agricultural heart of Freeman SD #358: 22-ac Valleyford Park along California Creek (May 1–Sep 30), flat town parks in Rockford (Shelley Altmeyer & Town Park), and 29.7–70+ mi gravel/road cycling loops across private Palouse farms.",
-    "surface": "Accessible paved paths, creekside dirt & County gravel/chipseal roads",
-    "shade_pct": 25,
-    "corridor_tier": "freeman_sd_358",
-    "school_district": "Freeman SD #358",
-    "address": "11418 E Palouse Hwy, Valleyford / 300 W Emma St, Rockford",
-    "acreage_label": "22 ac Valleyford + Town of Rockford Parks + County ROW",
-    "land_manager": "Freeman SD #358, Town of Rockford & Spokane County Public Works",
-    "seasonal_status_2026": "Valleyford closed Oct 1–Apr 30; Rockford & County roads open year-round",
-    "ebike_rule": "Standard bicycle rules on parks/roads; no bikes/wheels on Freeman Elem. grounds",
-    "links": {
-      "wta": "https://www.freemansd.org/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53042,-117.25199",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53042,-117.25199"
-    },
-    "webcams": []
-  },
-  {
-    "id": "moran-south-hill-greenways",
-    "name": "Moran Prairie & South Hill Greenways (Hazel's Cr / Ben Burr)",
-    "zone": "Moran Prairie & South Hill Greenways",
-    "hero": false,
-    "coordinates": [
-      -117.36327,
-      47.61684
-    ],
-    "camera": {
-      "center": [
-        -117.365,
-        47.6165
-      ],
-      "zoom": 13.4,
-      "pitch": 46,
-      "bearing": 25
-    },
-    "pass_required": "Free Year-Round (City & County Parks)",
-    "pass_type": "free",
-    "pass_details": "Free access dawn–dusk: Hazel's Creek (~10 ac at 42nd & S Ray, street parking only), NEW South Hill Dog Park (1.80 ac fenced off-leash park at E 63rd Ave & S Regal St, opened Oct 2024 — 0.5 mi south of 57th & Regal), Prairie View Park (17.6 ac at 3724 E 61st, restrooms closed Sep 27–spring), Ben Burr Park (4401 S Havana), Hamblen Park (37th & Crestline), Upper Lincoln Park, plus Ben Burr Rd 3.0-mi steep cycling climb (11–15% past KHQ tower).",
-    "rules": {
-      "dogs": "Leashed on Trails • Off-Leash at 1.80-Ac South Hill Dog Park (63rd & Regal)",
-      "dogs_allowed": true,
-      "bikes": "Ben Burr & Lincoln Paved + Ben Burr Rd 11–15% Climb OK; Hazel's Creek Pedestrians Only",
-      "bikes_allowed": false,
-      "horses": "No",
-      "warning_badge": "No Bikes at Hazel's Creek • Ben Burr Segments Disconnected Across Private Lots • 63rd & Regal Dog Park Open"
-    },
-    "post_hike_poi": "Landmark red barn at Hazel’s Creek, 1.80-ac South Hill Dog Park (63rd & Regal) & 57th & Regal hub.",
-    "summary": "South Hill Hub (57th & Regal) gateway greenways: Ice Age paleochannel paths at Hazel's Creek (1.3 mi), South Hill Dog Park (1.80 ac, Oct 2024), Prairie View (0.4 mi), Hamblen (1.0 mi), Upper Lincoln (1.6 mi) & Ben Burr Rd (3.0-mi / 11–15% pitch cycling ascent past KHQ).",
-    "surface": "Paved urban paths, elevated permeable boardwalks & pine needle dirt",
-    "shade_pct": 42,
-    "corridor_tier": "old_palouse_gateway",
-    "school_district": "Spokane SD #81",
-    "address": "42nd & S Ray / E 63rd & S Regal (Dog Park) / 3724 E 61st / 4401 S Havana",
-    "acreage_label": "64+ ac combined City & County greenways + 1.80-ac Dog Park",
-    "land_manager": "City of Spokane Parks / Stormwater & Spokane County Parks",
-    "seasonal_status_2026": "Open year-round dawn–dusk; County seasonal restrooms closed Sep 27–spring",
-    "ebike_rule": "Pedestrian-only at Hazel's Creek; bikes & strollers on Ben Burr & Upper Lincoln paved",
-    "links": {
-      "wta": "https://my.spokanecity.org/publicworks/stormwater/hazels-creek/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.61684,-117.36327",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.61684,-117.36327"
-    },
-    "webcams": []
-  },
-  {
-    "id": "slavin-conservation-area",
-    "name": "James T. Slavin Conservation Area (Keeney Rd TH)",
-    "zone": "Slavin Conservation Area (Liberty SD #362)",
-    "hero": true,
-    "coordinates": [
-      -117.41285,
-      47.53714
-    ],
-    "camera": {
-      "center": [
-        -117.4105,
-        47.5305
-      ],
-      "zoom": 14.2,
-      "pitch": 56,
-      "bearing": 180
-    },
-    "pass_required": "Free Year-Round ($0 Conservation Futures)",
-    "pass_type": "free",
-    "pass_details": "Free County parking lot at 12806 / 12900 S Keeney Rd (Spokane, WA 99224) with live trailhead webcam. Note: parcel assignments place Keeney Rd immediately west of FSD #358 inside Liberty SD #362; County 194-ac Latah Creek Golf Course (2210 E Hangman Valley Rd) is closed over winter to protect turf until March; Spangle (US-195 & Paradise Rd / Liberty HS 6404 E Spangle-Waverly Rd) has road/gravel cycling loops but no public town hiking trails.",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Verify TH Signage (INLC Map: Bikes OK; County Page Omits MTB)",
-      "bikes_allowed": true,
-      "horses": "Allowed (Spring Thaw Equestrian Ban Mar–May)",
-      "warning_badge": "Spring Thaw Horse Ban (Mar–May) • INLC \"Bikes OK\" vs County No-MTB (Verify TH Signage)"
-    },
-    "post_hike_poi": "121 documented bird species (Spokane Audubon Palouse to Pines Loop) & moose/elk marsh overlooks.",
-    "summary": "628-ac Spokane County Conservation Futures preserve in Liberty SD #362: 3.54 mi County GIS total (3.1-mi loop, 548 ft gain; 2,320–2,500 ft) across 6 named trails (Goldeneye, Quail, Vireo E/W, Meadowlark, Redwing, Flicker Glade) & a 5-ac Rosa Butte lake.",
-    "surface": "Rolled meadow grass, wetland dikes & Ponderosa duff doubletrack",
-    "shade_pct": 38,
-    "corridor_tier": "freeman_perimeter",
-    "school_district": "Liberty SD #362 (West of FSD #358 Line)",
-    "address": "12806 / 12900 S Keeney Rd, Spokane, WA 99224",
-    "acreage_label": "628 ac (Spokane County Conservation Futures)",
-    "land_manager": "Spokane County Parks",
-    "seasonal_status_2026": "Open dawn–dusk • Spring thaw horse ban Mar–May • County restrooms closed Sep 27–spring",
-    "ebike_rule": "Check trailhead signage (jurisdictional note between INLC & County MTB rules)",
-    "links": {
-      "wta": "https://www.spokanecounty.gov/facilities/facility/details/James-T-Slavin-Conservation-Area-65",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.53714,-117.41285",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.53714,-117.41285"
-    },
-    "webcams": [
-      {
-        "id": "slavin-cam",
-        "title": "James T. Slavin Conservation Area Trailhead Cam (Keeney Rd)",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "Live parking & wetland trailhead conditions at 12806 S Keeney Rd (Liberty SD #362)",
-        "elevation_ft": 2350,
-        "coordinates": [
-          -117.41285,
-          47.53714
-        ]
-      }
-    ]
-  },
-  {
-    "id": "saltese-uplands-morrow",
-    "name": "Saltese Uplands & Morrow Park (Perimeter CVSD #356)",
-    "zone": "Saltese Uplands & Morrow Park (CVSD #356)",
-    "hero": true,
-    "coordinates": [
-      -117.11793,
-      47.63886
-    ],
-    "camera": {
-      "center": [
-        -117.121,
-        47.624
-      ],
-      "zoom": 13.7,
-      "pitch": 56,
-      "bearing": 190
-    },
-    "pass_required": "Free Year-Round ($0 Conservation Futures)",
-    "pass_type": "free",
-    "pass_details": "Free year-round parking at 1305 S Henry Rd / 1330 S Henry Rd (Doris Morrison Learning Center — DMLC winter hours effective Nov 1, 2026: Sat–Sun 10:00 a.m.–4:00 p.m. only + First Wednesday Bird Walks 8am–Noon; Saltese Uplands webcam & 4.5-mi flat Graham Pond Saltese Flats dike loop) and at 5799 S Morrow Park Rd gate just north of the Freeman SD line on SR 27.",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Uplands MTB OK • NO Bicycles Listed at Saltese Flats Wetlands (Hike/Birding/Horse)",
-      "bikes_allowed": true,
-      "horses": "Allowed at Saltese Uplands & Flats",
-      "warning_badge": "DMLC Winter Hours Nov 1, 2026: Sat–Sun 10am–4pm Only • No Wetland Bikes at Saltese Flats • Check Uplands E-Bike Sign"
-    },
-    "post_hike_poi": "Doris Morrison Learning Center (Nov 2026 winter wknd 10–4) & 7,700-yr-old Mt Mazama ash beneath 1.9 m peat.",
-    "summary": "Central Valley SD #356 perimeter duo: 606.47-ac Saltese Uplands (552 ac + 2022 54.47-ac addition to 2,634-ft Carlson Hill; 7.0 mi total / 5.9-mi loop / 616 ft) + Saltese Flats 4.5-mi Graham Pond loop (7,700-yr Mazama ash; bikes barred on wetlands) + 40-ac Morrow Park.",
-    "surface": "Compacted steppe dirt, gravel roadbed & wetland dike paths",
-    "shade_pct": 28,
-    "corridor_tier": "south_hill_valley_corridor",
-    "school_district": "Central Valley SD #356",
-    "address": "1305 / 1330 S Henry Rd (Saltese Uplands & Flats) / 5799 S Morrow Park Rd (Morrow)",
-    "acreage_label": "606.47 ac Saltese Uplands (to 2,634 ft Carlson Hill) + Flats + 40.0 ac Morrow",
-    "land_manager": "Spokane County Parks",
-    "seasonal_status_2026": "DMLC winter hours Nov 1, 2026: Sat–Sun 10am–4pm only + 1st Wed Bird Walks (8am–Noon); Summer restrooms close Sep 27",
-    "ebike_rule": "Spokane County permits Class 1/3 pedal-assist on conservation bike trails unless posted, while Trailforks lists e-bikes prohibited at Saltese Uplands — verify Henry Rd TH signage",
-    "links": {
-      "wta": "https://www.spokanecounty.gov/facilities/facility/details/saltese-uplands-conservation-area-70",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.63886,-117.11793",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.63886,-117.11793"
-    },
-    "webcams": [
-      {
-        "id": "saltese-uplands-cam",
-        "title": "Saltese Uplands & Doris Morrison Learning Center Cam (Henry Rd)",
-        "provider": "Spokane County Parks",
-        "page_url": "https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List",
-        "status_note": "1305 S Henry Rd parking lot & Saltese Flats wetland overlook conditions",
-        "elevation_ft": 2120,
-        "coordinates": [
-          -117.11793,
-          47.63886
-        ]
-      }
-    ]
+    "area_id": "north_basin_mt_spokane"
   },
   {
     "id": "heyburn-chatcolet-plummer",
@@ -1023,7 +1913,8 @@
           47.3352
         ]
       }
-    ]
+    ],
+    "area_id": "idaho_stateline_cda"
   },
   {
     "id": "cougar-bay-blackwell-cda",
@@ -1084,7 +1975,8 @@
           47.6743
         ]
       }
-    ]
+    ],
+    "area_id": "idaho_stateline_cda"
   },
   {
     "id": "tubbs-hill-cda",
@@ -1145,7 +2037,8 @@
           47.6715
         ]
       }
-    ]
+    ],
+    "area_id": "idaho_stateline_cda"
   },
   {
     "id": "mica-peak-idaho-blossom",
@@ -1206,7 +2099,8 @@
           47.698
         ]
       }
-    ]
+    ],
+    "area_id": "idaho_stateline_cda"
   },
   {
     "id": "post-falls-community-forest",
@@ -1267,7 +2161,8 @@
           47.7082
         ]
       }
-    ]
+    ],
+    "area_id": "idaho_stateline_cda"
   },
   {
     "id": "gateway-stateline-nict",
@@ -1328,864 +2223,7 @@
           47.6985
         ]
       }
-    ]
-  },
-  {
-    "id": "dishman-camp-caro-sargent",
-    "name": "Dishman Hills Natural Area & Camp Caro (Sargent Rd TH)",
-    "zone": "Dishman Hills Natural Area (Camp Caro)",
-    "hero": true,
-    "coordinates": [
-      -117.2895,
-      47.6547
     ],
-    "camera": {
-      "center": [
-        -117.2855,
-        47.6485
-      ],
-      "zoom": 14.5,
-      "pitch": 63,
-      "bearing": 162
-    },
-    "pass_required": "Free Year-Round ($0 — No Discover Pass Required)",
-    "pass_type": "free",
-    "pass_details": "Paved ~30–40 space lot at Historic 1925 Camp Caro Lodge (625 S Sargent Rd, 50–75 seated capacity) plus Appleway & Sargent overflow lot. NOTE: Upper Camp Caro parking gate closes early fall through late spring — use the Appleway/Sargent lot off-season! Zero Discover Pass required. County seasonal flush restrooms closed Sept 27, 2026 until Spring 2027.",
-    "rules": {
-      "dogs": "Allowed (Physical Leash Required at All Times)",
-      "dogs_allowed": true,
-      "bikes": "Strictly Prohibited (Hikers Only — No Mountain Bikes or E-Bikes)",
-      "bikes_allowed": false,
-      "horses": "Prohibited",
-      "warning_badge": "Hikers Only (No Bikes/Horses) • Upper Camp Caro Lot Gate Closed Early Fall–Late Spring (Use Sargent/Appleway Overflow)"
-    },
-    "post_hike_poi": "1925 stone Camp Caro Lodge (50–75 cap) & Pond/Nimbus/Eagle Peak/Goldback/Deep Ravine loops.",
-    "summary": "530-ac Dishman Hills NRCA (WA DNR / County / DHC) + 20-ac Camp Caro: 9 documented routes strictly for hikers only (Enchanted Ravine 1.0 mi; Camp Caro Pond 1.25 mi; Eagle Peak & Pond 1.86–4.5 mi / 800 ft; Full Outer/Inner Combo 7.10 mi / 928 ft).",
-    "surface": "Glacial basalt & granite ledges, deep needle ravines & stair steps",
-    "shade_pct": 76,
-    "corridor_tier": "temple_sr27_gateway",
-    "school_district": "West Valley SD #363 / Central Valley SD #356 Border (Near Temple)",
-    "address": "625 S Sargent Rd, Spokane Valley, WA 99212",
-    "acreage_label": "530–534 ac Natural Area (NRCA + County) + 20 ac Historic Camp Caro",
-    "land_manager": "Spokane County Parks, WA DNR & Dishman Hills Conservancy",
-    "seasonal_status_2026": "Trails open year-round; Camp Caro seasonal restrooms closed Sep 27, 2026–Spring 2027",
-    "ebike_rule": "All bicycles and e-bikes prohibited inside Dishman Hills Natural Area",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/dishman-hills-natural-area",
-      "alltrails": "https://www.alltrails.com/trail/us/washington/dishman-hills-natural-area",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6547,-117.2895",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6547,-117.2895"
-    },
-    "webcams": [
-      {
-        "id": "camp-caro-appleway-cam",
-        "title": "Dishman / Appleway & Sprague Basin Recon Cam",
-        "provider": "SRTC / WSDOT Spokane Valley",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "Corridor visibility at Appleway Blvd & Dishman Hills north trailhead",
-        "elevation_ft": 2060,
-        "coordinates": [
-          -117.2895,
-          47.6547
-        ]
-      }
-    ]
-  },
-  {
-    "id": "spokane-temple-browns-pines",
-    "name": "Spokane WA Temple Gateway — Browns Park & Morningside (SR 27)",
-    "zone": "Spokane WA Temple & SR 27 Gateway (CVSD #356)",
-    "hero": true,
-    "coordinates": [
-      -117.2248,
-      47.6265
-    ],
-    "camera": {
-      "center": [
-        -117.2225,
-        47.6215
-      ],
-      "zoom": 14.3,
-      "pitch": 58,
-      "bearing": 145
-    },
-    "pass_required": "Free Year-Round ($0 — 81 Paved Parking Spaces at Browns Park)",
-    "pass_type": "free",
-    "pass_details": "Browns Park (3101 S Pines Rd, 0.9 mi NNW of Spokane WA Temple at 13710 E 40th Ave) provides 81 spaces, a lighted paved walking loop, and restrooms Apr 15–Oct 15 (Horizon MS track at 3915 S Pines & Morningside Park 0.2 mi nearby). NON-PUBLIC / UNDEVELOPED WARNINGS: (1) Spokane Valley’s 17.7-ac Ponderosa Property at E 44th & S Bates Rd ($8.505M May 2026 Master Plan, unfunded) has zero trails in 2026; (2) the ~99–100-ac former Painted Hills Golf Course (4403 S Dishman-Mica Rd) is private land approved March 2024 for a 584-unit PRD.",
-    "rules": {
-      "dogs": "Allowed on Leash at Browns & Morningside Parks (Temple Gardens: Worship Paths Only)",
-      "dogs_allowed": true,
-      "bikes": "Paved Park Loops + SR 27 / Dishman-Mica Road Cycling South to Freeman",
-      "bikes_allowed": true,
-      "horses": "Not Permitted",
-      "warning_badge": "Non-Trail Alert: Former Painted Hills Golf (584-Unit Private PRD) & E 44th/Bates (Undeveloped) Have NO Public Trails"
-    },
-    "post_hike_poi": "Closest public lighted loop to Spokane Washington Temple (13710 E 40th Ave) & SR 27 gateway south toward Mica Peak.",
-    "summary": "8.2-ac Browns Park (81 spaces, lighted paved loop, restrooms Apr 15–Oct 15) + Morningside Park (0.2 mi) anchoring Corridor 2 from 13710 E 40th Ave south to Freeman SD #358.",
-    "surface": "Lighted asphalt park perimeter loop & suburban greenway",
-    "shade_pct": 36,
-    "corridor_tier": "temple_sr27_gateway",
-    "school_district": "Central Valley SD #356 (North of Freeman SD #358)",
-    "address": "3101 S Pines Rd (Browns Park) • Anchor: 13710 E 40th Ave (Spokane WA Temple)",
-    "acreage_label": "8.2-ac Browns Park (81 spaces) + Morningside Park",
-    "land_manager": "City of Spokane Valley Parks & Recreation",
-    "seasonal_status_2026": "Browns Park lighted loop open year-round; restrooms Apr 15–Oct 15 (closed for winter Oct 15, 2026)",
-    "ebike_rule": "Paved park walking loops (yield to foot traffic); SR 27 / Dishman-Mica shoulders south to Belmont & Valleyford",
-    "links": {
-      "wta": "https://www.spokanevalleywa.gov/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6265,-117.2248",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6265,-117.2248"
-    },
-    "webcams": [
-      {
-        "id": "spokane-valley-pines-sr27-cam",
-        "title": "SR 27 / S Pines Rd Corridor Traffic & Weather Cam",
-        "provider": "WSDOT / Spokane Valley",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "Spokane Valley Pines Rd / E 40th Ave & SR 27 south gateway corridor",
-        "elevation_ft": 2045,
-        "coordinates": [
-          -117.2248,
-          47.6265
-        ]
-      }
-    ]
-  },
-  {
-    "id": "high-bridge-peoples-sandifur",
-    "name": "High Bridge Park, People's Park & Sandifur Confluence",
-    "zone": "High Bridge, People's Park & Vinegar Flats",
-    "hero": true,
-    "coordinates": [
-      -117.4425,
-      47.6562
-    ],
-    "camera": {
-      "center": [
-        -117.4418,
-        47.6552
-      ],
-      "zoom": 14.3,
-      "pitch": 58,
-      "bearing": -35
-    },
-    "pass_required": "Free Year-Round ($0 — City of Spokane Parks)",
-    "pass_type": "free",
-    "pass_details": "Free parking at High Bridge Park (136 S A St, open 5:00 a.m.–11:00 p.m.) and renovated 9.3-ac High Bridge Dog Park (330 S A St, expanded paved parking & separated large/small ADA enclosures). Connects across Sandifur Memorial Bridge to Centennial Trail Mi 24.5 and 1.44-mi South Gorge Trail (Peaceful Valley) east toward Glover Field. NOTE: $4.87M Fish Lake–Centennial Phase 1 construction along Government Way runs Sep 2026–Feb 2027, followed by Phase 2 (Proj #2023107) down High Bridge Park to Sandifur Apr–Jun 2027.",
-    "rules": {
-      "dogs": "Leashed in Park • 9.3-Ac Off-Leash Dog Park at 330 S A St",
-      "dogs_allowed": true,
-      "bikes": "Bikes Permitted (Watch Phase 1–2 Construction Detours)",
-      "bikes_allowed": true,
-      "horses": "No",
-      "warning_badge": "$4.87M Centennial Connection Construction: Phase 1 (Sep 2026–Feb 2027) & Phase 2 High Bridge–Sandifur (Apr–Jun 2027)"
-    },
-    "post_hike_poi": "Historic Vinegar Flats (1890 Keller-Lorenz Vinegar Works at W 11th & Spruce) & downtown Peaceful Valley.",
-    "summary": "200.0-ac confluence hub (167.9 ac High Bridge + 32.1 ac People’s Park; 136.58 ac forested) w/ ~2.3-mi 18/19-hole disc golf (Fall 2026 design), 9.3-ac dog park, & 1.44-mi South Gorge Trail.",
-    "surface": "Dirt creekside paths, disc golf loops, Riverside Ave & paved South Gorge greenway",
-    "shade_pct": 64,
-    "corridor_tier": "west_rim_latah_fishlake",
-    "school_district": "Spokane SD #81",
-    "address": "136 S A St (Park) / 330 S A St (High Bridge Dog Park), Spokane, WA 99224",
-    "acreage_label": "200.0 ac (167.9 ac High Bridge + 32.1 ac People's Park)",
-    "land_manager": "City of Spokane Parks & Recreation",
-    "seasonal_status_2026": "Phase 1 Gov Way Sep 2026–Feb 2027; Phase 2 High Bridge–Sandifur Apr–Jun 2027; 5am–11pm",
-    "ebike_rule": "Paved Centennial & South Gorge greenways (City e-bike class signage applies)",
-    "links": {
-      "wta": "https://my.spokanecity.org/projects/fish-lake-trail-to-centennial-trail-connection/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6562,-117.4425",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6562,-117.4425"
-    },
-    "webcams": [
-      {
-        "id": "high-bridge-confluence-cam",
-        "title": "Latah / Spokane River Confluence & Sunset Blvd Corridor Cam",
-        "provider": "City of Spokane / WSDOT",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "I-90 / Sunset Hill & High Bridge / Sandifur confluence approach",
-        "elevation_ft": 1840,
-        "coordinates": [
-          -117.4425,
-          47.6562
-        ]
-      }
-    ]
-  },
-  {
-    "id": "thorpe-trolley-west-us195",
-    "name": "Thorpe (Westwood) Natural Area & Trolley Trail (West US-195)",
-    "zone": "West US-195 — Thorpe Natural Area & Trolley Trail",
-    "hero": true,
-    "coordinates": [
-      -117.4498,
-      47.6291
-    ],
-    "camera": {
-      "center": [
-        -117.4475,
-        47.6305
-      ],
-      "zoom": 14.3,
-      "pitch": 58,
-      "bearing": 40
-    },
-    "pass_required": "Free Year-Round ($0 — Thorpe Shoulder / Assembly Turnout)",
-    "pass_type": "free",
-    "pass_details": "Thorpe (Westwood) Natural Area (190 ac WA DNR transferring to City via 2026 BNR Trust Land Transfer ~$30M request after CPL Upthegrove canceled 2024 exchange in summer 2025): park free along W Thorpe Rd shoulder (47.6291, -117.4498) and enter LEFT of gate via legal public access easement (\"tread lightly\"). Trolley Trail CA (~15.8–16.1 ac; 1907–1922 WWP electric railbed): dirt turnout at S Assembly Rd & 35th Ave (+ Jan 2024 3.8-ac 08-21 addition via 18th St off S C St). Also nearby: 27.88-ac Qualchan Hills Park (May 2026 Together Spokane build — not North Spokane’s Meadowglen at 10890 N Indian Trail Rd which broke ground Jul 22, 2026) & Eagle Ridge (5 mi / 150 ac).",
-    "rules": {
-      "dogs": "Allowed on Leash (\"Tread Lightly\" at Thorpe Easement)",
-      "dogs_allowed": true,
-      "bikes": "MTB Permitted (Thorpe +258-ft Climb & Trolley Trail)",
-      "bikes_allowed": true,
-      "horses": "Allowed on Trolley Trail CA",
-      "warning_badge": "Thorpe Easement Entry Left of Gate Only • Verify Shoulder Parking on W Thorpe Rd"
-    },
-    "post_hike_poi": "Direct adjoining connector to Fish Lake Trail and planned SRTC Qualchan/Cheney-Spokane path.",
-    "summary": "190-ac Thorpe Natural Area (~3.0-mi RT 270-deg view ridge; 2026 DNR Trust Land Transfer approval) + ~15.8–16.1-ac Trolley Trail CA (~1.7-mi / 3.4-mi RT 1907–1922 railbed w/ Jan 2024 3.8-ac addition).",
-    "surface": "Dirt/gravel forest track & soft-surface historic interurban railbed",
-    "shade_pct": 66,
-    "corridor_tier": "west_rim_latah_fishlake",
-    "school_district": "Spokane SD #81",
-    "address": "W Thorpe Rd Shoulder (47.6291, -117.4498) & S Assembly Rd / 35th Ave, Spokane, WA 99224",
-    "acreage_label": "190 ac Thorpe Natural Area + 15.8–16.1 ac Trolley Trail CA",
-    "land_manager": "WA DNR (Transferring to City of Spokane) & City Conservation Futures",
-    "seasonal_status_2026": "2026 WA BNR priority Trust Land Transfer (~$30M FY27–29 request); Qualchan Hills active build",
-    "ebike_rule": "Traditional MTB permitted on Thorpe & Trolley Trail; verify posted City/CF easement signs",
-    "links": {
-      "wta": "https://www.friendsofwestwood.org/",
-      "trailforks": "https://www.trailforks.com/region/south-hill-area/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6291,-117.4498",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6291,-117.4498"
-    },
-    "webcams": [
-      {
-        "id": "thorpe-westwood-cam",
-        "title": "US-195 & Thorpe Rd / Latah Rim Recon",
-        "provider": "WSDOT / SRTC US-195 Corridor",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "US-195 / Thorpe Rd & Cheney-Spokane Rd junction conditions",
-        "elevation_ft": 2140,
-        "coordinates": [
-          -117.4498,
-          47.6291
-        ]
-      }
-    ]
-  },
-  {
-    "id": "finch-arboretum-sunset",
-    "name": "John A. Finch Arboretum (Sunset Hill Botanical Reserve)",
-    "zone": "Sunset Hill — Finch Arboretum",
-    "hero": true,
-    "coordinates": [
-      -117.4608,
-      47.6352
-    ],
-    "camera": {
-      "center": [
-        -117.4615,
-        47.6358
-      ],
-      "zoom": 15,
-      "pitch": 56,
-      "bearing": -65
-    },
-    "pass_required": "Free Year-Round ($0 — City Urban Forestry)",
-    "pass_type": "free",
-    "pass_details": "Free parking off F Street / 3404 W Woodland Blvd (I-90 Exit 277 or Sunset Blvd; STA Routes 60 & 61 0.8 mi at Sunset & Rustle). Grounds open daily 6:00 a.m.–10:00 p.m.; restrooms open May 1–Oct 31; closer Lilac Ln / Corey Glen gate open weekdays 8:00 a.m.–3:00 p.m., Apr 1–Oct 31.",
-    "rules": {
-      "dogs": "STRICTLY NO PETS / NO DOGS (Service Animals Only)",
-      "dogs_allowed": false,
-      "bikes": "Restricted to Designated Roads & Trails Only",
-      "bikes_allowed": true,
-      "horses": "No",
-      "warning_badge": "STRICTLY NO PETS ALLOWED AT ANY TIME (Service Animals Only — City Urban Forestry)"
-    },
-    "post_hike_poi": "1972 Touch and See Braille Nature Trail (850 ft), Corey Glen rhododendrons, Street Tree Exhibit & Lindeke overpass to Fish Lake Trail.",
-    "summary": "63.55–65-ac City Urban Forestry preserve (est. 1907/1949) showcasing >2,000 trees across 600+ species/120 genera, 80+ lilacs, 70+ crabapples & Bamboo Springs along 1.25–2.0 mi of gentle creekside paths.",
-    "surface": "Lawn, gravel paths, paved walk & 850-ft rope/Braille Touch and See loop",
-    "shade_pct": 78,
-    "corridor_tier": "west_rim_latah_fishlake",
-    "school_district": "Spokane SD #81",
-    "address": "3404 W Woodland Blvd, Spokane, WA 99224",
-    "acreage_label": "63.55–65 ac City Urban Forestry Reserve",
-    "land_manager": "City of Spokane Urban Forestry",
-    "seasonal_status_2026": "6am–10pm daily; restrooms May 1–Oct 31; Lilac Ln gate Mon–Fri 8am–3pm Apr 1–Oct 31",
-    "ebike_rule": "Bicycles restricted to designated roads and paths; low pedestrian speed",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/finch-arboretum",
-      "alltrails": "https://my.spokanecity.org/urbanforestry/finch-arboretum/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6352,-117.4608",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6352,-117.4608"
-    },
-    "webcams": [
-      {
-        "id": "finch-arboretum-cam",
-        "title": "Sunset Hill / I-90 Exit 277 & Garden Springs Cam",
-        "provider": "WSDOT Sunset Hill",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "US-2 / I-90 Sunset Hill & Garden Springs Creek conditions",
-        "elevation_ft": 2040,
-        "coordinates": [
-          -117.4608,
-          47.6352
-        ]
-      }
-    ]
-  },
-  {
-    "id": "palisades-indian-canyon",
-    "name": "Palisades Park (Rimrock CA) & Indian Canyon Mystic Falls",
-    "zone": "West Spokane Rim — Palisades & Indian Canyon",
-    "hero": true,
-    "coordinates": [
-      -117.4876,
-      47.6672
-    ],
-    "camera": {
-      "center": [
-        -117.4855,
-        47.6645
-      ],
-      "zoom": 13.9,
-      "pitch": 62,
-      "bearing": 75
-    },
-    "pass_required": "Free Year-Round ($0 — No Discover Pass)",
-    "pass_type": "free",
-    "pass_details": "Main Palisades kiosk at Greenwood Rd & Rimrock Dr (2–198 S Rimrock Dr; secondary R2R lot 1100 N Houston Rd); Indian Canyon Park TH across Greenwood Rd at 4812 W Canyon Dr. Open 5:00 a.m.–8:00 p.m. Free (no Discover Pass). Note: Jan 2026 City closed adjacent Indian Canyon Golf Course to winter XC ski grooming/snowshoeing/sledding.",
-    "rules": {
-      "dogs": "Allowed on Leash",
-      "dogs_allowed": true,
-      "bikes": "MTB OK on Palisades (24 Trails / 13.0 mi); Foot-Oriented at Mystic Falls",
-      "bikes_allowed": true,
-      "horses": "Allowed on Palisades",
-      "warning_badge": "Mar–Apr Spring Floods (Trail 122 Ankle–Foot Deep; Creeks 1.0–1.5 ft) • Indian Canyon Golf Winter Closed"
-    },
-    "post_hike_poi": "May 22, 2025 140-ac Rimrock-to-Riverside (R2R) expansion, Mima mounds & seasonal Mystic Falls basalt alcove.",
-    "summary": "515–700+ ac Palisades Rimrock CA (24 trails / 13.0 mi after 2022 114-ac & May 22, 2025 140-ac R2R acquisitions) + 155.7–183.5 ac Indian Canyon Park (~700–1,000 ac West Rim complex).",
-    "surface": "Wide gravel Rimrock Drive roadbed, basalt ledge singletrack & seasonal creek crossings",
-    "shade_pct": 52,
-    "corridor_tier": "west_rim_latah_fishlake",
-    "school_district": "Spokane SD #81",
-    "address": "2–198 S Rimrock Dr / 1100 N Houston Rd / 4812 W Canyon Dr, Spokane, WA 99224",
-    "acreage_label": "515–700+ ac Palisades + 155.7–183.5 ac Indian Canyon (~700–1,000 ac total)",
-    "land_manager": "City of Spokane Parks & Friends of Palisades",
-    "seasonal_status_2026": "5am–8pm daily; Trail 122 & creek crossings flood Mar–Apr; Mystic Falls freezes winter/dries summer",
-    "ebike_rule": "Multi-use MTB permitted in Palisades; Indian Canyon falls spurs are steep/foot-oriented",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/palisades-park",
-      "trailforks": "https://www.trailforks.com/region/palisades-park/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6672,-117.4876",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6672,-117.4876"
-    },
-    "webcams": [
-      {
-        "id": "palisades-rimrock-cam",
-        "title": "Sunset Blvd / Rimrock West Rim Corridor Cam",
-        "provider": "WSDOT US-2 / West Plains",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "US-2 & Greenwood Rd approach below Palisades basalt cliffs",
-        "elevation_ft": 2210,
-        "coordinates": [
-          -117.4876,
-          47.6672
-        ]
-      }
-    ]
-  },
-  {
-    "id": "fish-lake-trail-milton",
-    "name": "Fish Lake Rail-Trail (S Milton Circle & Scribner Rd TH)",
-    "zone": "Fish Lake & Marshall Rail-Trail Corridor",
-    "hero": true,
-    "coordinates": [
-      -117.4534,
-      47.6475
-    ],
-    "camera": {
-      "center": [
-        -117.48,
-        47.596
-      ],
-      "zoom": 12.6,
-      "pitch": 54,
-      "bearing": 215
-    },
-    "pass_required": "Free Year-Round ($0 — No Pass Required)",
-    "pass_type": "free",
-    "pass_details": "Main paved trailhead at S Milton Circle (47.6475, -117.4534 off S Lindeke St / W 16th Ave, 0.8 mi from I-90 Exit 279): FREE parking + vault & portable toilets (ONLY restrooms on trail). Small gravel Scribner Rd TH at Mi 7.6 (no toilets).",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "All Bikes OK (City E-Bike Class Rules Unstated; >=35 mm Tires Advised)",
-      "bikes_allowed": true,
-      "horses": "Not Recommended (Asphalt Rail Grade)",
-      "warning_badge": "Phase 1 Construction Sep 2026–Feb 2027 (North) • 1.5–2.5 mi Unbuilt BNSF/UP Rail Gap at Queen Lucas (2-mi Road Detour)"
-    },
-    "post_hike_poi": "Paved Union Pacific grade past Marshall & Queen Lucas Lake; ~$4.87M north connection reaches Sandifur Bridge by June 2027.",
-    "summary": "7.6 mi official (~9.5–9.7 mi paved to Queen Lucas RR fence; +382 ft to 2,151 ft). South ~2.0-mi Cheney-Spokane Rd shoulder detour bridges the unbuilt $6M rail gap to Fish Lake Park & CPT.",
-    "surface": "Paved asphalt (sealed cracks/tree-root bumps mi 5–8; >=35 mm tires recommended)",
-    "shade_pct": 48,
-    "corridor_tier": "west_rim_latah_fishlake",
-    "school_district": "Spokane SD #81 / Cheney SD #360",
-    "address": "S Milton Circle (off W 16th & S Lindeke) -> Scribner Rd TH (Cheney-Spokane Rd)",
-    "acreage_label": "Union Pacific Rail ROW (7.6 mi official / ~9.6 mi paved + Phase 1–2)",
-    "land_manager": "City of Spokane Parks & Streets",
-    "seasonal_status_2026": "Phase 1 Gov Way–Thorpe Tunnel Sep 2026–Feb 2027; Phase 2 Apr–Jun 2027; RR fence past Mi 9.5",
-    "ebike_rule": "Bikes permitted; City of Spokane municipal e-bike class policy unstated (verify Phase 1 signs)",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/fish-lake-trail",
-      "trailforks": "https://www.traillink.com/trail/fish-lake-trail/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6475,-117.4534",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6475,-117.4534"
-    },
-    "webcams": [
-      {
-        "id": "fish-lake-milton-cam",
-        "title": "I-90 Exit 279 / Lindeke & Marshall Rail-Trail Gate Cam",
-        "provider": "WSDOT / City of Spokane Projects",
-        "page_url": "https://my.spokanecity.org/projects/fish-lake-trail-to-centennial-trail-connection/",
-        "status_note": "Phase 1 Centennial Connection work zone & Milton Circle TH status",
-        "elevation_ft": 1920,
-        "coordinates": [
-          -117.4534,
-          47.6475
-        ]
-      }
-    ]
-  },
-  {
-    "id": "fish-lake-columbia-plateau",
-    "name": "Fish Lake Regional Park (County Free) & Columbia Plateau SP Trail",
-    "zone": "Columbia Plateau Rail-Trail (MP 365–342)",
-    "hero": true,
-    "coordinates": [
-      -117.5157,
-      47.5228
-    ],
-    "camera": {
-      "center": [
-        -117.565,
-        47.46
-      ],
-      "zoom": 11.4,
-      "pitch": 50,
-      "bearing": 218
-    },
-    "pass_required": "Free at County Fish Lake Lot • $45/yr Discover Pass at State CPT Lots",
-    "pass_type": "discover_pass",
-    "pass_details": "Dual-agency hub at 14314 S Myers Park Rd (MP 365): Spokane County’s 67.5-ac (77.58 GIS) Fish Lake Park offers 43 FREE parking stalls, vault toilet, BBQ, unguarded swim beach (shower to guard against swimmer’s itch) & non-motorized boat launch (electric motors only). IMMEDIATELY ADJACENT WA State Parks Columbia Plateau Trail THs (Fish Lake State TH, Cheney 19087 S Cheney-Spangle Rd, Amber Lake 47.3503/-117.7142, Martin Rd 47.2841/-117.8288) require the WA Discover Pass ($45/yr + $5 online/retail fee or $10/day + $1.50 fee as of Oct 1, 2025; no pass required to walk or bike in).",
-    "rules": {
-      "dogs": "Leashed (Barred on Fish Lake Swim Beach)",
-      "dogs_allowed": true,
-      "bikes": "Class 1 & 3 E-Bikes Permitted on All 129.8 Mi CPT • NO Class 2 Throttle",
-      "bikes_allowed": true,
-      "horses": "Horses Permitted on 19.25-Mi Crushed-Rock CPT South of Cheney",
-      "warning_badge": "Discover Pass $45/yr ($10/day) at State CPT Lots (County Lot Free) • WDFW Fish Lake Rehab Oct 19–23, 2026"
-    },
-    "post_hike_poi": "3.75 mi paved MP 365–361.25 (ONLY drinking fountain at MP 361.5!) + 19.25 mi gravel to Amber Lake & Martin Rd (MP 342).",
-    "summary": "23.0 continuous developed miles of the 130-mi (3,876-ac) Columbia Plateau SP Trail (6:30am–dusk): 3.75 mi ADA asphalt to Cheney + 19.25 mi loose 3/8\" gravel/ballast (>=2.0\" tires recommended) past Amber Lake to Martin Rd.",
-    "surface": "3.75 mi smooth asphalt (MP 365–361.25) & 19.25 mi loose 3/8\" crushed rock (MP 361.25–342.0)",
-    "shade_pct": 24,
-    "corridor_tier": "west_plains_scablands",
-    "school_district": "Cheney SD #360 / Lincoln County Line",
-    "address": "14314 S Myers Park Rd (MP 365) -> 47.3503,-117.7142 (Amber Lk) -> 47.2841,-117.8288 (Martin Rd)",
-    "acreage_label": "67.5 ac Fish Lake County Park + 3,876-ac / 130-mi Columbia Plateau State Park Trail",
-    "land_manager": "Spokane County Parks (Fish Lake) & WA State Parks (CPT)",
-    "seasonal_status_2026": "County restrooms closed Sep 27, 2026; WDFW Fish Lake treatment Oct 19–23, 2026; MP 342 south gated/unimproved",
-    "ebike_rule": "WA State Parks CPT allows Class 1 & Class 3 pedal-assist only; Class 2 throttle e-bikes prohibited",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/columbia-plateau-amber-lake",
-      "trailforks": "https://parks.wa.gov/find-parks/state-parks/columbia-plateau-state-park-trail",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.5228,-117.5157",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.5228,-117.5157"
-    },
-    "webcams": [
-      {
-        "id": "columbia-plateau-fish-lake-cam",
-        "title": "SR 904 / Four Lakes & Fish Lake Corridor Weather Cam",
-        "provider": "WSDOT SR 904 / Cheney",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "Cheney-Spokane Rd / SR 904 & Scablands corridor surface weather",
-        "elevation_ft": 2220,
-        "coordinates": [
-          -117.5157,
-          47.5228
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cheney-wetlands-ewu",
-    "name": "Cheney Tertiary Wetlands & Cheney / EWU Prairie Corridor",
-    "zone": "Cheney Tertiary Wetlands & City Parks",
-    "hero": true,
-    "coordinates": [
-      -117.5608,
-      47.4797
-    ],
-    "camera": {
-      "center": [
-        -117.554,
-        47.482
-      ],
-      "zoom": 14.1,
-      "pitch": 52,
-      "bearing": 30
-    },
-    "pass_required": "WA Discover Pass ($45/yr or $10/day) at Shared State CPT Cheney TH",
-    "pass_type": "discover_pass",
-    "pass_details": "Shares parking, covered picnic tables, equestrian highline, and CXT toilets with the State Parks Cheney Trailhead (19087 S Cheney-Spangle Rd; WA Discover Pass required). Hike 0.25 mi NE on CPT to signed spur & kiosk. Note: ~120-ac EWU Palouse Prairie Restoration Project trails remain in Phase 3 design/fundraising ($1.4M campaign), NOT a completed public trail network in 2026; undeveloped 50.00-ac Betz Park planned for future links.",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Foot & Wheelchair Primary (Specific Wetland Bike Rules Unstated)",
-      "bikes_allowed": false,
-      "horses": "Equestrian Parking & Highline on Shared State CPT Lot",
-      "warning_badge": "Discover Pass Required at Shared State CPT Lot • EWU 120-Ac Prairie Trails Unbuilt (Phase 3 Design)"
-    },
-    "post_hike_poi": "Wheelchair-friendly Cheney paths at Salnave Park (35 S Presley Dr), Centennial (8.50 ac), Hagelin (3.95 ac) & Sutton Park (815 Washington St).",
-    "summary": "~100-ac constructed polishing marshes within ~400-ac City tract (completed 1995): 5.0 mi hardpacked gravel & basalt spurs (3.1-mi main loop, 124–200 ft gain) w/ waterfowl blinds, river otters, moose & goldeneyes.",
-    "surface": "Wheelchair-accessible hardpacked gravel dike loops & rocky spur paths",
-    "shade_pct": 18,
-    "corridor_tier": "west_plains_scablands",
-    "school_district": "Cheney SD #360",
-    "address": "19087 S Cheney-Spangle Rd, Cheney, WA 99004 (Shared State CPT TH)",
-    "acreage_label": "~100 ac wetlands (~400-ac City tract) + 79.22-ac Cheney Park Inventory",
-    "land_manager": "City of Cheney & WA State Parks (Shared TH)",
-    "seasonal_status_2026": "Open year-round; optimal mid-Mar–mid-May & Sep–Nov bird migration; EWU Phase 3 unbuilt",
-    "ebike_rule": "Wheelchair/foot primary inside wetlands; Class 1 & 3 e-bikes permitted on adjoining CPT",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/cheney-tertiary-wetlands",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.4797,-117.5608",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4797,-117.5608"
-    },
-    "webcams": [
-      {
-        "id": "cheney-wetlands-cam",
-        "title": "Cheney / SR 904 & Tertiary Wetlands Weather Cam",
-        "provider": "WSDOT Cheney / EWU",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "Cheney SR 904 & S Cheney-Spangle Rd seasonal conditions",
-        "elevation_ft": 2345,
-        "coordinates": [
-          -117.5608,
-          47.4797
-        ]
-      }
-    ]
-  },
-  {
-    "id": "turnbull-nwr-cheney",
-    "name": "Turnbull National Wildlife Refuge (Public Use Area)",
-    "zone": "Turnbull National Wildlife Refuge (Channeled Scablands)",
-    "hero": true,
-    "coordinates": [
-      -117.5325,
-      47.4156
-    ],
-    "camera": {
-      "center": [
-        -117.5345,
-        47.417
-      ],
-      "zoom": 13.3,
-      "pitch": 54,
-      "bearing": 25
-    },
-    "pass_required": "100% Free Year-Round ($0 — NO WA Discover Pass; Legacy $3 Fee Eliminated)",
-    "pass_type": "free",
-    "pass_details": "Completely FREE year-round at 26010 S Smith Rd (2.5 mi east of Cheney-Plaza Rd) — NO Discover Pass required and legacy $3 spring–fall fee is eliminated! Open 6:00 a.m.–8:00 p.m. (Apr–Sep) / 6:00 a.m.–6:00 p.m. (Oct–Mar). Note: >23,000-ac Refuge keeps ~20,000 ac (incl. Philleo Lake) as closed sanctuary; public access covers the 3,300-ac Public Use Area (11.29 mi across 10 foot trails + 5.27-mi one-way Auto Tour Route + 1.83 mi entrance roads). Joint FY26 USFWS/State Parks Action B.3.vi targets CPT signage & potential paving through refuge.",
-    "rules": {
-      "dogs": "Dogs <=6-ft Leash Strictly Required (Barred in Visitor HQ)",
-      "dogs_allowed": true,
-      "bikes": "Bikes & E-Bikes STRICTLY Roads & 5.27-Mi Auto Tour ONLY (Barred on All 11.29 Mi Foot Trails)",
-      "bikes_allowed": false,
-      "horses": "No Horses, No Fishing, No Drones, No Camping/Fires",
-      "warning_badge": "Bikes & E-Bikes Roads/Auto-Tour ONLY (NO Trails) • Stay on Trails Mar 1–Aug 15 • Abundant Ticks Spring–Summer"
-    },
-    "post_hike_poi": "4.95-mi Stubblefield loop, newly connected 1.13-mi Blackhorse double-lollipop + ADA boardwalk, & 1.13-mi paved Pine Lake Loop.",
-    "summary": ">23,000-ac USFWS refuge (3,300-ac Public Use Area; 180–200 bird spp.): 11.29 mi across 10 foot trails + 5.27-mi Auto Tour Route; off-trail Nordic ski/snowshoe allowed Sep–Mar (~1 in 3 winters).",
-    "surface": "Paved ADA Pine Lake loop & Blackhorse boardwalk, hardpacked gravel & dirt pothole trails",
-    "shade_pct": 40,
-    "corridor_tier": "west_plains_scablands",
-    "school_district": "Cheney SD #360",
-    "address": "26010 S Smith Rd, Cheney, WA 99004",
-    "acreage_label": ">23,000 ac Refuge (3,300-ac Public Use Area; ~20,000-ac Closed Sanctuary)",
-    "land_manager": "U.S. Fish & Wildlife Service (USFWS)",
-    "seasonal_status_2026": "6am–8pm Apr–Sep / 6am–6pm Oct–Mar; Mar 1–Aug 15 on-trail nesting rule; seasonal hunts",
-    "ebike_rule": "Bicycles & e-bikes allowed strictly on S Smith Rd & 5.27-mi Auto Tour Route — barred on all 11.29 mi of foot trails",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/turnbull-national-wildlife-refuge",
-      "alltrails": "https://www.fws.gov/refuge/turnbull/visit-us/rules-policies",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.4156,-117.5325",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.4156,-117.5325"
-    },
-    "webcams": [
-      {
-        "id": "turnbull-nwr-cam",
-        "title": "Turnbull NWR Headquarters & Pine Lake Marsh Cam",
-        "provider": "USFWS Turnbull NWR / SR 904",
-        "page_url": "https://www.fws.gov/refuge/turnbull",
-        "status_note": "Cheney-Plaza Rd & S Smith Rd Scablands wetland gate conditions",
-        "elevation_ft": 2295,
-        "coordinates": [
-          -117.5325,
-          47.4156
-        ]
-      }
-    ]
-  },
-  {
-    "id": "fishtrap-medical-lake-blm",
-    "name": "BLM Fishtrap Recreation Area (Hog Canyon) & Medical Lake",
-    "zone": "Channeled Scablands — BLM Fishtrap & Medical Lake",
-    "hero": true,
-    "coordinates": [
-      -117.8303,
-      47.3674
-    ],
-    "camera": {
-      "center": [
-        -117.8185,
-        47.3485
-      ],
-      "zoom": 12.6,
-      "pitch": 56,
-      "bearing": 135
-    },
-    "pass_required": "Free at All BLM Trailheads & Medical Lake • Pass ONLY at WDFW Boat Launches",
-    "pass_type": "free",
-    "pass_details": "I-90 Exit 254 (30 mi SW of Spokane): ZERO fee or Discover Pass at BLM Fishtrap THs — Folsom Farm TH (47.3674, -117.8303 w/ vault toilet & 0.25-mi Smick Meadows blind path), Fishtrap Rd TH (47.3608, -117.8310), Miller Ranch Rd TH (47.3206, -117.8423 w/ ADA toilet), Scroggie TH (47.3335, -117.7777). Discover Pass / WDFW Vehicle Access Pass required ONLY at WDFW concrete boat launches (Badger Lake 217 ac at 33821 S Aztec Ln, Williams Lake 319 ac; note 146-ac Chapman Lake has no trails/ramp & rattlesnake scrub scramble). In Medical Lake (I-90 Exit 272): early-2026 $2.6M+ acquisitions secured Waterfront Park (45–57.4 ac) & free 2.9–3.0-mi paved Loop + 0.9–1.0-mi Fox Hollow Trail.",
-    "rules": {
-      "dogs": "Allowed on Leash (Check Medical Lake Park Signs)",
-      "dogs_allowed": true,
-      "bikes": "Traditional MTB Permitted (ALL E-Bikes STRICTLY PROHIBITED on BLM Fishtrap)",
-      "bikes_allowed": true,
-      "horses": "Allowed on BLM Fishtrap",
-      "warning_badge": "ALL E-Bikes Prohibited at BLM Fishtrap • Hog Canyon Falls Is Private (Rim View Only) • Blaze Orange Sep–Jan"
-    },
-    "post_hike_poi": "5.3-mi Hog Canyon Loop (gated 2017 washout road), 8.0-mi Fishtrap kolk crater loops, 3.0-mi Scroggie Loop & Medical Lake 2026 paved path.",
-    "summary": "~9,000-ac BLM Channeled Scablands straddling Spokane/Lincoln lines (16.3 mi marked loops + ~50 mi ranch two-tracks; 14-day dispersed camping outside lots) + Medical Lake $2.6M+ permanent 2.9–3.0-mi paved lake trail.",
-    "surface": "Basalt scabland singletrack, historic ranch two-tracks & Medical Lake asphalt path",
-    "shade_pct": 15,
-    "corridor_tier": "west_plains_scablands",
-    "school_district": "Sprague / Reardan / Medical Lake SD #326",
-    "address": "Folsom Farm TH (47.3674,-117.8303) / Miller Ranch TH (47.3206,-117.8423) / Medical Lake Waterfront Park",
-    "acreage_label": "~9,000 ac BLM Fishtrap + 45–57.4 ac Medical Lake Waterfront + 10 ac trail",
-    "land_manager": "Bureau of Land Management (BLM) & City of Medical Lake",
-    "seasonal_status_2026": "Optimal Apr–May wildflowers & late-Oct aspens; blaze orange Sep–Jan; latch range gates; check spring ticks",
-    "ebike_rule": "ALL e-bikes strictly prohibited on BLM Fishtrap trails (Non-motorized/MTB/Horse only); Medical Lake rules unstated",
-    "links": {
-      "wta": "https://www.wta.org/go-hiking/hikes/fishtrap-lake-north",
-      "trailforks": "https://www.blm.gov/visit/fishtrap-recreation-area",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.3674,-117.8303",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.3674,-117.8303"
-    },
-    "webcams": [
-      {
-        "id": "fishtrap-hog-canyon-cam",
-        "title": "I-90 Exit 254 / Sprague & Fishtrap Scablands Cam",
-        "provider": "WSDOT I-90 West Plains / Sprague",
-        "page_url": "https://wsdot.com/travel/real-time/cameras",
-        "status_note": "I-90 Exit 254 (Fishtrap / Hog Canyon) & Medical Lake SR 902 conditions",
-        "elevation_ft": 2180,
-        "coordinates": [
-          -117.8303,
-          47.3674
-        ]
-      }
-    ]
-  },
-  {
-    "id": "manito-cannon-woldson-parks",
-    "name": "Manito Park (85 ac), Cannon Hill & Edwidge Woldson Tiger Trail",
-    "zone": "Lower South Hill — Manito, Cliff & Woldson Parks",
-    "hero": true,
-    "coordinates": [
-      -117.4118,
-      47.6358
-    ],
-    "camera": {
-      "center": [
-        -117.4125,
-        47.6382
-      ],
-      "zoom": 14.4,
-      "pitch": 56,
-      "bearing": 18
-    },
-    "pass_required": "Free ($0 — City of Spokane Parks, 6am–11pm)",
-    "pass_type": "free",
-    "pass_details": "Free street and park lot access dawn to dusk (City parks open 6:00 a.m.–11:00 p.m.; Conservation/Natural areas 7:00 a.m.–10:00 p.m.). Gaiser Conservatory open 8:00 a.m.–4:00 p.m.; Nishinomiya Tsutakawa Japanese Garden seasonal Apr–Oct (opens 8:00 a.m.). Official Spokane Parks Master Plan Appendix A acreages: Manito Park (85.00 ac), Cannon Hill Park (10.88 official ac vs. 29-ac blog myth), Comstock Park (26.05 ac), Edwidge Woldson Park (12.60 ac — 2025 S Bernard St, historic 0.5-mi basalt Tiger Trail + funded Cliff Dr–to–7th Ave paved multi-use path), Cliff Park (5.64 ac, 2,331-ft overlook).",
-    "rules": {
-      "dogs": "Allowed (6-ft Max Physical Leash)",
-      "dogs_allowed": true,
-      "bikes": "Park Streets & Funded Cliff-to-7th Path OK (Walk in Botanical Beds / Japanese Garden)",
-      "bikes_allowed": true,
-      "horses": "Prohibited",
-      "warning_badge": "Official Master Plan: Manito 85.00 ac • Cannon Hill 10.88 ac (not 29) • Woldson 12.60 ac (Tiger Trail) • Cliff 5.64 ac"
-    },
-    "post_hike_poi": "Park Bench Cafe, Duncan Renaissance Garden, Nishinomiya Tsutakawa Japanese Garden & Cliff Park basalt pinnacle.",
-    "summary": "Flagship Lower South Hill municipal park cluster anchored on 85.00-ac Manito Park (Mirror Pond, Duncan Garden, Japanese Garden & Conservatory), Cannon Hill (10.88 ac), Comstock (26.05 ac), Edwidge Woldson (12.60-ac Tiger Trail) & Cliff Park (5.64 ac, 2,331 ft).",
-    "surface": "Botanical paved paths, historic basalt Tiger Trail ledges & shaded lawns",
-    "shade_pct": 68,
-    "corridor_tier": "south_hill_valley_corridor",
-    "school_district": "Spokane SD #81",
-    "address": "4 W 21st Ave / 1702 S Grand Blvd (Manito) • 2025 S Bernard St (Woldson Tiger Trail)",
-    "acreage_label": "Manito 85.00 ac + Comstock 26.05 ac + Woldson 12.60 ac + Cannon Hill 10.88 ac + Cliff 5.64 ac",
-    "land_manager": "City of Spokane Parks & Recreation",
-    "seasonal_status_2026": "Parks open 6am–11pm year-round; Conservatory 8am–4pm; Japanese Garden Apr–Oct; Cliff-to-7th path funded",
-    "ebike_rule": "Class 1/2 allowed on City shared paths at courteous walking pace (no wheels inside fenced Japanese/Duncan gardens)",
-    "links": {
-      "wta": "https://my.spokanecity.org/recreation/parks/manito/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6358,-117.4118",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6358,-117.4118"
-    },
-    "webcams": []
-  },
-  {
-    "id": "ben-burr-underhill-liberty",
-    "name": "Ben Burr Bluff Rail-Trail, Liberty Park ($8M Land Bridge) & Lincoln Park",
-    "zone": "Lower South Hill — Ben Burr, Liberty & Lincoln Parks",
-    "hero": true,
-    "coordinates": [
-      -117.3887,
-      47.652
-    ],
-    "camera": {
-      "center": [
-        -117.3835,
-        47.6515
-      ],
-      "zoom": 14.3,
-      "pitch": 58,
-      "bearing": -38
-    },
-    "pass_required": "Free Year-Round ($0 — City Paved Rail-Trail & Parks)",
-    "pass_type": "free",
-    "pass_details": "Free parking at Underhill Park (2910 E Hartson Ave, 19.29 ac), Liberty Park (1300 E 5th Ave, 32.40 ac — site of the $8.0M 2026–2030 I-90 Land Bridge), and Lincoln Park (2221 E Southeast Blvd, 57.92 official ac — Upper Ponderosa overlooks closed to through traffic since 2005). CRITICAL GAP NOTE: Lower Ben Burr (1.0-mi bluff rail-trail on former Spokane & Inland Empire electric interurban grade -> 3.0-mi U-District Gateway Bridge / Iron Bridge network) does NOT continuously connect on-trail to upper Moran Prairie Ben Burr Park (4401 S Havana St).",
-    "rules": {
-      "dogs": "Allowed (Leash Required)",
-      "dogs_allowed": true,
-      "bikes": "Paved Rail-Trail, Altamont Bridge & U-District Gateway Crossing",
-      "bikes_allowed": true,
-      "horses": "No",
-      "warning_badge": "2026–2030 Capital Corridor: $8.0M Liberty Park I-90 Land Bridge + $8.2M Pacific Greenway • No Continuous Trail to Moran Prairie"
-    },
-    "post_hike_poi": "Altamont Blvd historic rail bridge, University District Gateway Bridge & $8M Liberty Park I-90 Land Bridge corridor.",
-    "summary": "3.0-mi Ben Burr Trail & South Hill-to-I-90 urban greenway climbing the former 1907 Spokane & Inland Empire electric interurban railbed from Liberty Park (32.40 ac) across Altamont Bridge to Underhill Park (19.29 ac), near 57.92-ac Lincoln Park.",
-    "surface": "Paved rail-trail asphalt, concrete bridges & Lincoln Park Ponderosa dirt paths",
-    "shade_pct": 48,
-    "corridor_tier": "south_hill_valley_corridor",
-    "school_district": "Spokane SD #81",
-    "address": "2910 E Hartson Ave (Underhill) / 1300 E 5th Ave (Liberty) / 2221 E Southeast Blvd (Lincoln)",
-    "acreage_label": "Lincoln 57.92 ac + Liberty 32.40 ac + Underhill 19.29 ac ($8.0M I-90 Land Bridge)",
-    "land_manager": "City of Spokane Parks & Public Works",
-    "seasonal_status_2026": "Trails open year-round; 2026–2030 capital docket funds $8.0M I-90 Land Bridge & $8.198M Pacific Ave Greenway Ph 1–2",
-    "ebike_rule": "Class 1 & Class 2 commuter e-bikes permitted on paved Ben Burr greenway & U-District Gateway Bridge (yield on steep bluff grade)",
-    "links": {
-      "wta": "https://www.traillink.com/trail/ben-burr-trail/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6520,-117.3887",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6520,-117.3887"
-    },
-    "webcams": []
-  },
-  {
-    "id": "appleway-trail-spokane-valley",
-    "name": "Appleway Trail (5.8-Mi Greenway), Balfour & Valley Mission Parks",
-    "zone": "Spokane Valley — Appleway Greenway & Municipal Parks",
-    "hero": true,
-    "coordinates": [
-      -117.2618,
-      47.6562
-    ],
-    "camera": {
-      "center": [
-        -117.218,
-        47.656
-      ],
-      "zoom": 12.8,
-      "pitch": 52,
-      "bearing": 84
-    },
-    "pass_required": "Free Year-Round ($0 — City of Spokane Valley Municipal Parks & Trail)",
-    "pass_type": "free",
-    "pass_details": "100% Free municipal greenway & park lots at University Rd TH (plaza, water & bike repair), Balfour Park (8.30 ac, $556K connector + Aug 2026 courts), Valley Mission Park (23.30 ac, 11123 E Mission Ave — Off-Leash Dog Park & Horse Arena), and Greenacres Park (8.30 ac, 1311 N Long Rd — Summer 2025 paved perimeter loop). Park hours: 6:00 a.m.–7:00 p.m. winter / 6:00 a.m.–9:00 p.m. summer; park restrooms closed Oct 16–Apr 14.",
-    "rules": {
-      "dogs": "Leashed (<=6 ft) on Appleway; NO Dogs Inside Playgrounds/Courts/Splashpads (SVMC 6.05.070); Dog Park at Valley Mission",
-      "dogs_allowed": true,
-      "bikes": "RCW 46.61.710: Class 1 & Class 2 E-Bikes Permitted on Appleway; Class 3 Barred on Non-Adjacent Shared Paths",
-      "bikes_allowed": true,
-      "horses": "Equestrian Arena at Valley Mission Park (No Horses on Paved Appleway)",
-      "warning_badge": "Spokane Valley Restrooms Closed Oct 16–Apr 14 • Winter Hours 6am–7pm • Class 1/2 E-Bikes OK (Class 3 Barred) • Aug 2026 Balfour Courts"
-    },
-    "post_hike_poi": "Balfour Park ($556K connector & Aug 2026 pickleball courts), Valley Mission Dog Park & 5.8-mi flat Milwaukee RR greenway.",
-    "summary": "Spokane Valley’s $9.0M continuous 5.8-mi ADA paved rail-trail (completed 2015–2024 on former Milwaukee Road corridor from N/S Farr Rd east to S Tschirley Rd) linking University/Balfour Park (8.30 ac), Valley Mission (23.30 ac) & Greenacres Park (8.30 ac).",
-    "surface": "Continuous flat 12-ft paved asphalt greenway w/ signalized arterial crossings",
-    "shade_pct": 22,
-    "corridor_tier": "south_hill_valley_corridor",
-    "school_district": "Central Valley SD #356 / East Valley / West Valley",
-    "address": "S University Rd & E Appleway Trail TH / 11123 E Mission Ave / 1311 N Long Rd",
-    "acreage_label": "5.8-mi Linear Greenway ($9.0M) + Valley Mission 23.30 ac + Balfour 8.30 ac + Greenacres 8.30 ac",
-    "land_manager": "City of Spokane Valley Parks & Recreation",
-    "seasonal_status_2026": "Open year-round (6am–7pm winter / 6am–9pm summer); park restrooms closed Oct 16–Apr 14; Balfour Park courts completing Aug 2026",
-    "ebike_rule": "Per Spokane Valley / RCW 46.61.710: Class 1 & Class 2 e-bikes permitted on shared trails; Class 3 barred except segments immediately adjacent to a roadway",
-    "links": {
-      "wta": "https://www.spokanevalleywa.gov/Facilities/Facility/Details/Appleway-Trail-1",
-      "trailforks": "https://www.traillink.com/trail/appleway-trail/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6562,-117.2618",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6562,-117.2618"
-    },
-    "webcams": []
-  },
-  {
-    "id": "mirabeau-centennial-valley-east",
-    "name": "Mirabeau Point (55.51 ac) & Spokane River Centennial Trail East",
-    "zone": "Spokane Valley & Liberty Lake — Centennial River Corridor",
-    "hero": true,
-    "coordinates": [
-      -117.2228,
-      47.6819
-    ],
-    "camera": {
-      "center": [
-        -117.175,
-        47.6765
-      ],
-      "zoom": 12.6,
-      "pitch": 56,
-      "bearing": 75
-    },
-    "pass_required": "FREE Parking ($0) at Maringo, Islands, Mirabeau, Myrtle Pt, Barker & Harvard Rd (NO Discover Pass)",
-    "pass_type": "free",
-    "pass_details": "CRITICAL PASS RULE: Unlike Riverside State Park to the west, ALL Valley and Liberty Lake WA Spokane River Centennial State Park Trail trailheads — Maringo, Islands, Mirabeau Point (2426 N Discovery Pl), Myrtle Point, Barker Rd (2702 N Barker Rd) & Liberty Lake Harvard Rd (2663–2733 N Harvard Rd) — are FREE ($0, ZERO Discover Pass required)! Liberty Lake Municipal Parks (Pavillion 13 ac at 727 N Molter Rd, Orchard 15.6 ac at 20298 E Indiana Ave, Rocky Hill 13 ac, Town Square 2 ac) are also free w/ court gear lockboxes (5796 / 2350 / 3241).",
-    "rules": {
-      "dogs": "Centennial: <=8-ft Leash • NO DOGS Inside Fenced Mirabeau Discovery Playground (SVMC 6.05.070)",
-      "dogs_allowed": true,
-      "bikes": "WA Centennial State Park Trail: Class 1 & Class 3 Pedal-Assist Permitted; Class 2 Throttle Barred (15 mph Limit)",
-      "bikes_allowed": true,
-      "horses": "Prohibited on Paved Mirabeau Trails",
-      "warning_badge": "ZERO Discover Pass East of Downtown (Mirabeau/Barker/Harvard FREE) • Class 1/3 E-Bikes OK / Class 2 Barred • No Dogs in Discovery Playground"
-    },
-    "post_hike_poi": "Mirabeau Springs Waterfall, 8-ac Discovery Playground (no dogs inside fence) & Liberty Lake Pavillion/Orchard parks.",
-    "summary": "55.51-ac Mirabeau Point Park (Mirabeau Springs Waterfall, CenterPlace & 2+ mi Mirabeau Trails Natural Area) anchoring the 37–40-mi WA Spokane River Centennial State Park Trail east across Barker Rd to Harvard Rd / Liberty Lake.",
-    "surface": "Paved 12-ft Centennial greenway, basalt river ledges & 2+ mi natural area loops",
-    "shade_pct": 44,
-    "corridor_tier": "south_hill_valley_corridor",
-    "school_district": "Central Valley SD #356 / East Valley",
-    "address": "2426 N Discovery Pl (Mirabeau) • 2702 N Barker Rd • 2663–2733 N Harvard Rd (Free THs)",
-    "acreage_label": "55.51 ac Mirabeau Point + 37–40 mi WA Centennial Trail + 43.6 ac Liberty Lake City Parks",
-    "land_manager": "WA State Parks (Centennial), City of Spokane Valley & City of Liberty Lake",
-    "seasonal_status_2026": "Trailheads free & open dawn–dusk year-round; Spokane Valley park restrooms closed Oct 16–Apr 14",
-    "ebike_rule": "WA State Centennial State Park Trail: Class 1 & Class 3 pedal-assist permitted, Class 2 throttle barred; OPDMDs <=15 mph (5 mph within 30 ft of pedestrians); 15 mph trail speed limit",
-    "links": {
-      "wta": "https://www.spokanevalleywa.gov/Facilities/Facility/Details/Mirabeau-Point-Park-20",
-      "trailforks": "https://spokanecentennialtrail.org/",
-      "google_maps": "https://www.google.com/maps/dir/?api=1&destination=47.6819,-117.2228",
-      "street_view": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=47.6819,-117.2228"
-    },
-    "webcams": []
+    "area_id": "idaho_stateline_cda"
   }
 ]
