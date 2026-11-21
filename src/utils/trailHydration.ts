@@ -78,6 +78,71 @@ export function mergeTrailFeatureCollections<T extends { properties: { id: strin
   return merged;
 }
 
+/**
+ * Combines Stage 1 featured and Stage 2 network GeoJSON collections while updating `metadata.trail_count`.
+ */
+export function mergeTrailFeatureCollection<
+  TFeature extends { properties: { id: string } },
+  TCollection extends { metadata: { trail_count: number }; features: TFeature[] }
+>(featured: TCollection, network: TCollection): TCollection {
+  const mergedFeatures = mergeTrailFeatureCollections(
+    featured.features || [],
+    network.features || []
+  );
+  return {
+    ...featured,
+    metadata: {
+      ...featured.metadata,
+      trail_count: mergedFeatures.length,
+    },
+    features: mergedFeatures,
+  };
+}
+
+export interface ResolvePendingFlyResult<TCamera> {
+  nextPendingTrailId: string | null;
+  camera: TCamera | null;
+}
+
+/**
+ * Resolves whether a deferred non-hero Fly 3D or deep-link selection should center the map camera
+ * once Stage 2 features and trailheads are available.
+ */
+export function resolvePendingFlyCamera<
+  TFeature extends { properties: { id: string; trailhead_id: string } },
+  TTrailhead extends { id: string; camera?: unknown }
+>(opts: {
+  pendingTrailId: string | null;
+  selectedTrailId: string;
+  features: readonly TFeature[];
+  trailheads: readonly TTrailhead[];
+  networkStatus: NetworkLoadStatus;
+}): ResolvePendingFlyResult<NonNullable<TTrailhead['camera']>> {
+  const { pendingTrailId, selectedTrailId, features, trailheads, networkStatus } = opts;
+  if (!pendingTrailId) {
+    return { nextPendingTrailId: null, camera: null };
+  }
+  if (features.length === 0 || trailheads.length === 0) {
+    return { nextPendingTrailId: pendingTrailId, camera: null };
+  }
+  const targetTrail = features.find((f) => f.properties.id === pendingTrailId);
+  if (!targetTrail) {
+    return {
+      nextPendingTrailId: networkStatus === 'loaded' ? null : pendingTrailId,
+      camera: null,
+    };
+  }
+  if (selectedTrailId !== pendingTrailId) {
+    return { nextPendingTrailId: null, camera: null };
+  }
+  const th = trailheads.find((t) => t.id === targetTrail.properties.trailhead_id);
+  const camera = (th?.camera ?? null) as NonNullable<TTrailhead['camera']> | null;
+  return {
+    nextPendingTrailId: null,
+    camera,
+  };
+}
+
 export interface Stage2NetworkResult<TNetwork = unknown, TPrivate = unknown> {
   networkGeoJSON: TNetwork;
   privateGeoJSON: TPrivate | null;

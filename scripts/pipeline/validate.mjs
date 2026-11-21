@@ -15,6 +15,69 @@ export const REQUIRED_SECTOR_IDS = [
 ];
 
 const SYNTHETIC_NUMBER_TOKEN_RE = /#\d+/;
+const ZONE_RULE_NUMERIC_PREDICATE_KEYS = [
+  'minLat',
+  'minLatExclusive',
+  'maxLat',
+  'maxLatExclusive',
+  'minLng',
+  'minLngExclusive',
+  'maxLng',
+  'maxLngExclusive',
+];
+
+function hasValidZoneRulePredicate(pred) {
+  if (!pred || typeof pred !== 'object') return false;
+  let conditionCount = 0;
+
+  for (const key of ZONE_RULE_NUMERIC_PREDICATE_KEYS) {
+    if (pred[key] !== undefined) {
+      if (typeof pred[key] !== 'number' || !Number.isFinite(pred[key])) return false;
+      conditionCount++;
+    }
+  }
+
+  if (pred.nameIncludes !== undefined) {
+    if (
+      !Array.isArray(pred.nameIncludes) ||
+      pred.nameIncludes.length === 0 ||
+      !pred.nameIncludes.every(isNonEmptyString)
+    ) {
+      return false;
+    }
+    conditionCount++;
+  }
+
+  if (pred.maxDistMetersFrom !== undefined) {
+    const distPred = pred.maxDistMetersFrom;
+    if (
+      !distPred ||
+      typeof distPred !== 'object' ||
+      !isFiniteLngLat(distPred.center) ||
+      typeof distPred.metersExclusive !== 'number' ||
+      !Number.isFinite(distPred.metersExclusive) ||
+      distPred.metersExclusive <= 0
+    ) {
+      return false;
+    }
+    conditionCount++;
+  }
+
+  for (const compositeKey of ['allOf', 'anyOf']) {
+    if (pred[compositeKey] !== undefined) {
+      if (
+        !Array.isArray(pred[compositeKey]) ||
+        pred[compositeKey].length === 0 ||
+        !pred[compositeKey].every(hasValidZoneRulePredicate)
+      ) {
+        return false;
+      }
+      conditionCount++;
+    }
+  }
+
+  return conditionCount > 0;
+}
 
 function readJsonSafe(filePath, label, errors) {
   if (!fs.existsSync(filePath)) {
@@ -226,6 +289,7 @@ export function validateRegistry(rootDir) {
   const curatedTrailRefs = [];
   const zoneRuleTrailheadRefs = [];
   const zoneRulePriorities = new Set();
+  const osmZoneFallbackRefs = [];
 
   const sectorDocs = loadRegistrySectors(rootDir, errors);
 
@@ -335,25 +399,71 @@ export function validateRegistry(rootDir) {
       }
     }
 
-    if (doc.zoneClassification?.rules) {
-      if (!Array.isArray(doc.zoneClassification.rules)) {
-        errors.push(`${relPath}: zoneClassification.rules must be an array`);
+    if (doc.zoneClassification !== undefined) {
+      if (!doc.zoneClassification || typeof doc.zoneClassification !== 'object') {
+        errors.push(`${relPath}: zoneClassification must be an object`);
       } else {
-        for (let i = 0; i < doc.zoneClassification.rules.length; i++) {
-          const rule = doc.zoneClassification.rules[i];
-          if (typeof rule?.priority !== 'number' || !Number.isFinite(rule.priority)) {
-            errors.push(`${relPath} zoneClassification.rules[${i}]: missing numeric priority`);
-          } else if (zoneRulePriorities.has(rule.priority)) {
-            errors.push(`${relPath} zoneClassification.rules[${i}]: duplicate priority ${rule.priority}`);
+        if (doc.zoneClassification.rules !== undefined) {
+          if (!Array.isArray(doc.zoneClassification.rules)) {
+            errors.push(`${relPath}: zoneClassification.rules must be an array`);
           } else {
-            zoneRulePriorities.add(rule.priority);
+            for (let i = 0; i < doc.zoneClassification.rules.length; i++) {
+              const rule = doc.zoneClassification.rules[i];
+              const ruleLabel = `${relPath} zoneClassification.rules[${i}]`;
+              if (typeof rule?.priority !== 'number' || !Number.isFinite(rule.priority)) {
+                errors.push(`${ruleLabel}: missing numeric priority`);
+              } else if (zoneRulePriorities.has(rule.priority)) {
+                errors.push(`${ruleLabel}: duplicate priority ${rule.priority}`);
+              } else {
+                zoneRulePriorities.add(rule.priority);
+              }
+              if (!isNonEmptyString(rule?.zone)) {
+                errors.push(`${ruleLabel}: missing non-empty zone`);
+              }
+              if (!hasValidZoneRulePredicate(rule)) {
+                errors.push(
+                  `${ruleLabel}: must define at least one valid predicate condition`
+                );
+              }
+              zoneRuleTrailheadRefs.push({
+                label: ruleLabel,
+                trailheadId: rule?.trailhead_id,
+              });
+            }
           }
-          zoneRuleTrailheadRefs.push({
-            label: `${relPath} zoneClassification.rules[${i}]`,
-            trailheadId: rule?.trailhead_id,
-          });
+        }
+
+        if (doc.zoneClassification.osmZoneFallback !== undefined) {
+          const fb = doc.zoneClassification.osmZoneFallback;
+          const fbLabel = `${relPath} zoneClassification.osmZoneFallback`;
+          if (!fb || typeof fb !== 'object') {
+            errors.push(`${fbLabel}: must be an object`);
+          } else {
+            if (!isNonEmptyString(fb.zone)) {
+              errors.push(`${fbLabel}: missing non-empty zone`);
+            }
+            osmZoneFallbackRefs.push({
+              relPath,
+              label: fbLabel,
+              trailheadId: fb.trailhead_id,
+            });
+          }
         }
       }
+    }
+  }
+
+  if (osmZoneFallbackRefs.length > 1) {
+    errors.push(
+      `Multiple sectors define zoneClassification.osmZoneFallback (at most one allowed): ${osmZoneFallbackRefs
+        .map((r) => r.relPath)
+        .join(', ')}`
+    );
+  }
+
+  for (const fbRef of osmZoneFallbackRefs) {
+    if (!isNonEmptyString(fbRef.trailheadId) || !trailheadIds.has(fbRef.trailheadId)) {
+      errors.push(`${fbRef.label}: unknown trailhead_id "${fbRef.trailheadId}"`);
     }
   }
 
@@ -697,8 +807,16 @@ export function validateBuiltArtifacts(rootDir) {
       errors.push('public/data/spokane-landmarks.geojson: must be a GeoJSON FeatureCollection');
     } else {
       landmarksGeo.features.forEach((feat, idx) => {
+        const label = `spokane-landmarks.geojson[${idx}]`;
         if (feat?.type !== 'Feature' || feat?.geometry?.type !== 'Point' || !isFiniteLngLat(feat?.geometry?.coordinates)) {
-          errors.push(`spokane-landmarks.geojson[${idx}]: must be a Point Feature with finite [lng, lat]`);
+          errors.push(`${label}: must be a Point Feature with finite [lng, lat]`);
+        }
+        if (
+          !isNonEmptyString(feat?.properties?.title) ||
+          !isNonEmptyString(feat?.properties?.subtitle) ||
+          !isNonEmptyString(feat?.properties?.kind)
+        ) {
+          errors.push(`${label}: missing properties.title, subtitle, or kind`);
         }
       });
       landmarkCount = landmarksGeo.features.length;
@@ -742,7 +860,9 @@ export function validateBuiltArtifacts(rootDir) {
   const hubsDoc = readJsonSafe(path.join(rootDir, 'data', 'hubs.json'), 'data/hubs.json', sectorErrors);
   const metaExports = parseSectorsMetaTs(path.join(rootDir, 'src', 'data', 'sectorsMeta.ts'), errors);
 
-  if (sectorErrors.length === 0 && metaExports) {
+  if (sectorErrors.length > 0) {
+    errors.push(...sectorErrors);
+  } else if (metaExports) {
     const expectedQuickJumps = sectorDocs
       .flatMap(({ doc }) => doc.sector?.quickJumps || [])
       .slice()

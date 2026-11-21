@@ -524,4 +524,93 @@ describe('pipeline data & artifact validator', () => {
     assert.ok(res.errors.length > 0, 'Expected legacy spokane-trails.geojson error');
     assert.match(res.errors.join('\n'), /spokane-trails\.geojson/);
   });
+
+  it('validates zoneClassification rules (zone + predicates) and single-sector osmZoneFallback', () => {
+    const rootValid = createValidFixtureRoot();
+    const corePath = path.join(rootValid, 'data', 'sectors', 'south_hill_core.json');
+    const coreDoc = JSON.parse(fs.readFileSync(corePath, 'utf8'));
+    coreDoc.zoneClassification = {
+      rules: [
+        {
+          priority: 10,
+          zone: 'Zone One',
+          trailhead_id: 'th-1',
+          minLat: 47.6,
+          maxLat: 47.65,
+        },
+      ],
+      osmZoneFallback: {
+        zone: 'Zone One',
+        trailhead_id: 'th-1',
+      },
+    };
+    writeJson(corePath, coreDoc);
+    assert.deepEqual(validateRegistry(rootValid).errors, []);
+
+    // Missing rule.zone & missing predicate condition
+    const rootBadRule = createValidFixtureRoot();
+    const badCorePath = path.join(rootBadRule, 'data', 'sectors', 'south_hill_core.json');
+    const badCore = JSON.parse(fs.readFileSync(badCorePath, 'utf8'));
+    badCore.zoneClassification = {
+      rules: [
+        {
+          priority: 10,
+          zone: '   ',
+          trailhead_id: 'th-1',
+        },
+      ],
+    };
+    writeJson(badCorePath, badCore);
+    const badRuleRes = validateRegistry(rootBadRule);
+    assert.ok(badRuleRes.errors.some((e) => /missing non-empty zone/.test(e)));
+    assert.ok(badRuleRes.errors.some((e) => /predicate condition/.test(e)));
+
+    // Invalid osmZoneFallback trailhead_id + empty zone
+    const rootBadFallback = createValidFixtureRoot();
+    const badFbPath = path.join(rootBadFallback, 'data', 'sectors', 'south_hill_core.json');
+    const badFb = JSON.parse(fs.readFileSync(badFbPath, 'utf8'));
+    badFb.zoneClassification = {
+      osmZoneFallback: {
+        zone: '',
+        trailhead_id: 'missing-th',
+      },
+    };
+    writeJson(badFbPath, badFb);
+    const badFbRes = validateRegistry(rootBadFallback);
+    assert.ok(badFbRes.errors.some((e) => /osmZoneFallback: missing non-empty zone/.test(e)));
+    assert.ok(badFbRes.errors.some((e) => /osmZoneFallback: unknown trailhead_id/.test(e)));
+
+    // Multiple sectors defining osmZoneFallback
+    const rootDupFallback = createValidFixtureRoot();
+    for (const secId of ['south_hill_core', 'dishman_tower_east']) {
+      const p = path.join(rootDupFallback, 'data', 'sectors', `${secId}.json`);
+      const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+      d.zoneClassification = {
+        osmZoneFallback: { zone: 'Zone One', trailhead_id: 'th-1' },
+      };
+      writeJson(p, d);
+    }
+    const dupFbRes = validateRegistry(rootDupFallback);
+    assert.ok(dupFbRes.errors.some((e) => /Multiple sectors define zoneClassification\.osmZoneFallback/.test(e)));
+  });
+
+  it('rejects built landmarks missing properties.title, subtitle, or kind and surfaces sectorErrors in validateBuiltArtifacts', () => {
+    const rootBadLandmark = createValidFixtureRoot();
+    const lmPath = path.join(rootBadLandmark, 'public', 'data', 'spokane-landmarks.geojson');
+    const lmDoc = JSON.parse(fs.readFileSync(lmPath, 'utf8'));
+    lmDoc.features[0].properties = { title: 'Only Title', subtitle: '', kind: 'trailhead' };
+    writeJson(lmPath, lmDoc);
+    const lmRes = validateBuiltArtifacts(rootBadLandmark);
+    assert.ok(
+      lmRes.errors.some((e) => /spokane-landmarks\.geojson\[0\]: missing properties\.title, subtitle, or kind/.test(e))
+    );
+
+    const rootMissingHubs = createValidFixtureRoot();
+    fs.unlinkSync(path.join(rootMissingHubs, 'data', 'hubs.json'));
+    const builtRes = validateBuiltArtifacts(rootMissingHubs);
+    assert.ok(
+      builtRes.errors.some((e) => /data\/hubs\.json/.test(e)),
+      'Expected validateBuiltArtifacts to surface sectorErrors into errors'
+    );
+  });
 });

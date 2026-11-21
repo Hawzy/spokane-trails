@@ -118,7 +118,13 @@ async function fetchSpokaneOverpassWays(cacheDir) {
   return { elements: [] };
 }
 
-async function fetchOsmSupplementByBboxes(cacheDir, cacheFileName, label, bboxes) {
+export async function fetchOsmSupplementByBboxes(
+  cacheDir,
+  cacheFileName,
+  label,
+  bboxes,
+  { fetchFn = fetchWithRetry } = {}
+) {
   const cachePath = path.join(cacheDir, cacheFileName);
   if (fs.existsSync(cachePath)) {
     console.log(`✓ Using cached ${label} OSM supplement from .cache/${cacheFileName}`);
@@ -131,7 +137,7 @@ async function fetchOsmSupplementByBboxes(cacheDir, cacheFileName, label, bboxes
     try {
       const url = `https://www.openstreetmap.org/api/0.6/map?bbox=${item.box}`;
       console.log(`→ Fetching OSM supplement: ${item.label}...`);
-      const res = await fetchWithRetry(
+      const res = await fetchFn(
         url,
         { headers: { Accept: 'application/json', 'User-Agent': USER_AGENT } },
         2,
@@ -162,8 +168,13 @@ async function fetchOsmSupplementByBboxes(cacheDir, cacheFileName, label, bboxes
   }
 
   const ways = Array.from(waysById.values());
-  fs.writeFileSync(cachePath, JSON.stringify({ elements: ways }));
-  console.log(`✓ Cached ${ways.length} ${label} OSM supplement ways.`);
+  if (ways.length > 0) {
+    fs.mkdirSync(cacheDir, { recursive: true });
+    fs.writeFileSync(cachePath, JSON.stringify({ elements: ways }));
+    console.log(`✓ Cached ${ways.length} ${label} OSM supplement ways.`);
+  } else {
+    console.warn(`! No ${label} OSM supplement ways fetched; skipping .cache/${cacheFileName} write.`);
+  }
   return ways;
 }
 

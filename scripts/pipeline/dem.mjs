@@ -44,7 +44,6 @@ async function getTerrariumTile(zoom, tileX, tileY, cacheDir, tileCache) {
   const key = `${zoom}-${tileX}-${tileY}`;
   if (tileCache.has(key)) return tileCache.get(key);
 
-  fs.mkdirSync(cacheDir, { recursive: true });
   const cacheFile = path.join(cacheDir, `${key}.png`);
   let buffer;
   if (fs.existsSync(cacheFile)) {
@@ -56,6 +55,7 @@ async function getTerrariumTile(zoom, tileX, tileY, cacheDir, tileCache) {
       throw new Error(`Failed to fetch Terrarium tile ${url}: ${res.status}`);
     }
     buffer = Buffer.from(await res.arrayBuffer());
+    fs.mkdirSync(cacheDir, { recursive: true });
     fs.writeFileSync(cacheFile, buffer);
   }
 

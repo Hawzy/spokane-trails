@@ -1,6 +1,7 @@
 import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  isGuideFetchInFlightForTest,
   loadSpokaneGuide,
   prefetchSpokaneGuide,
   resetGuideCacheForTest,
@@ -54,9 +55,11 @@ test('concurrent and subsequent loadSpokaneGuide calls share one fetch and retur
   const p1 = loadSpokaneGuide(mockFetch);
   const p2 = loadSpokaneGuide(mockFetch);
   assert.equal(calls, 1, 'concurrent calls must share one in-flight fetch');
+  assert.equal(isGuideFetchInFlightForTest(), true, 'in-flight promise must be tracked while pending');
 
   releaseFetch();
   const [res1, res2] = await Promise.all([p1, p2]);
+  assert.equal(isGuideFetchInFlightForTest(), false, 'in-flight promise must clear after resolve');
   assert.equal(seenUrl, './data/spokane-guide.json');
   assert.equal(res1, payload);
   assert.equal(res2, payload);

@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   createStage2NetworkLoader,
+  mergeTrailFeatureCollection,
   mergeTrailFeatureCollections,
+  resolvePendingFlyCamera,
   resolveSelectedTrail,
   shouldAccelerateNetworkLoad,
 } from '../src/utils/trailHydration.ts';
@@ -171,4 +173,82 @@ test('createStage2NetworkLoader deduplicates concurrent requests and recovers cl
   const res3 = await loader.load();
   assert.equal(res3.networkGeoJSON, networkPayload);
   assert.equal(networkCalls, 2);
+});
+
+test('mergeTrailFeatureCollection updates metadata.trail_count and preserves featured precedence', () => {
+  const featured = {
+    type: 'FeatureCollection',
+    metadata: { generated_at: '2026-11-21T00:00:00Z', dem_source: 'terrarium', trail_count: 2, bbox: [0, 0, 1, 1] },
+    features: featuredTrails,
+  };
+  const network = {
+    type: 'FeatureCollection',
+    metadata: { generated_at: '2026-11-21T00:00:00Z', dem_source: 'terrarium', trail_count: 2, bbox: [0, 0, 1, 1] },
+    features: [
+      { properties: { id: 'rocket-gulch', name: 'Duplicate Rocket' } },
+      { properties: { id: 'iller-creek-loop', name: 'Iller Creek Loop' } },
+    ],
+  };
+  const merged = mergeTrailFeatureCollection(featured, network);
+  assert.equal(merged.metadata.trail_count, 3);
+  assert.deepEqual(
+    merged.features.map((f) => f.properties.name),
+    ['Rocket Gulch', 'Knothead Valley', 'Iller Creek Loop']
+  );
+});
+
+test('resolvePendingFlyCamera defers non-hero Fly 3D selection until Stage 2 arrives, then centers and clears', () => {
+  const thCam = { center: [-117.2842, 47.5905], zoom: 14, pitch: 62, bearing: 165 };
+  const trailheads = [{ id: 'dishman-hills-iller-creek', camera: thCam }];
+  const stage1Features = [
+    { properties: { id: 'rocket-gulch', trailhead_id: 'rocket-gulch-market' } },
+  ];
+  const stage2Features = [
+    ...stage1Features,
+    { properties: { id: 'iller-creek-tower-mtn-flank', trailhead_id: 'dishman-hills-iller-creek' } },
+  ];
+
+  // Before Stage 2 arrives, non-hero Fly 3D request stays pending
+  const waiting = resolvePendingFlyCamera({
+    pendingTrailId: 'iller-creek-tower-mtn-flank',
+    selectedTrailId: 'iller-creek-tower-mtn-flank',
+    features: stage1Features,
+    trailheads,
+    networkStatus: 'loading',
+  });
+  assert.equal(waiting.nextPendingTrailId, 'iller-creek-tower-mtn-flank');
+  assert.equal(waiting.camera, null);
+
+  // Once Stage 2 loads the non-hero feature, camera resolves and pending ref clears
+  const resolved = resolvePendingFlyCamera({
+    pendingTrailId: waiting.nextPendingTrailId,
+    selectedTrailId: 'iller-creek-tower-mtn-flank',
+    features: stage2Features,
+    trailheads,
+    networkStatus: 'loaded',
+  });
+  assert.equal(resolved.nextPendingTrailId, null);
+  assert.deepEqual(resolved.camera, thCam);
+
+  // If user switched to another trail before Stage 2 completed, stale pending fly does not move camera
+  const superseded = resolvePendingFlyCamera({
+    pendingTrailId: 'iller-creek-tower-mtn-flank',
+    selectedTrailId: 'rocket-gulch',
+    features: stage2Features,
+    trailheads,
+    networkStatus: 'loaded',
+  });
+  assert.equal(superseded.nextPendingTrailId, null);
+  assert.equal(superseded.camera, null);
+
+  // Unknown trail ID after Stage 2 loaded clears pending ref cleanly
+  const unknown = resolvePendingFlyCamera({
+    pendingTrailId: 'missing-trail',
+    selectedTrailId: 'missing-trail',
+    features: stage2Features,
+    trailheads,
+    networkStatus: 'loaded',
+  });
+  assert.equal(unknown.nextPendingTrailId, null);
+  assert.equal(unknown.camera, null);
 });

@@ -199,3 +199,22 @@ export function buildHumanTrailDescription(_name, zone, metrics, surface) {
       : 'smooth, approachable contour trail';
   return `Local ${terrainWord} in ${zone} (${metrics.length_mi} mi, +${metrics.elevation_gain_ft} ft vertical change, up to ${metrics.max_grade_pct}% grade) winding across ${surface} between ${metrics.min_elev_ft.toLocaleString()} ft and ${metrics.max_elev_ft.toLocaleString()} ft.`;
 }
+
+/**
+ * Generates a non-empty, collision-free trail slug ID and registers it in `usedIds`.
+ */
+export function allocateUniqueTrailSlug(name, fallbackIndex, usedIds) {
+  const rawSlug = String(name || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  const baseSlug = rawSlug || `trail-${fallbackIndex}`;
+  let id = baseSlug;
+  let suffix = fallbackIndex;
+  while (usedIds.has(id)) {
+    id = `${baseSlug}-${suffix}`;
+    suffix++;
+  }
+  usedIds.add(id);
+  return id;
+}

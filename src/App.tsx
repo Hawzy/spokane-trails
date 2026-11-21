@@ -40,13 +40,15 @@ import { prefetchSpokaneGuide } from './utils/guideLoader';
 import { computeSpokaneGoldenHour, fetchSpokaneTelemetry } from './utils/telemetry';
 import {
   createStage2NetworkLoader,
-  mergeTrailFeatureCollections,
+  mergeTrailFeatureCollection,
+  resolvePendingFlyCamera,
   resolveSelectedTrail,
   shouldAccelerateNetworkLoad,
   type NetworkLoadStatus,
   type Stage2NetworkResult,
 } from './utils/trailHydration';
 import { MapExplorer25D } from './components/MapExplorer25D';
+import { ModalErrorBoundary } from './components/ModalErrorBoundary';
 import { TrailDrawer } from './components/TrailDrawer';
 
 const loadAddressSearchModal = () =>
@@ -64,17 +66,17 @@ const LazyCorridorGuideModal = React.lazy(loadCorridorGuideModal);
 const LazyCommandCenterModal = React.lazy(loadCommandCenterModal);
 
 const prefetchAddressModal = () => {
-  void loadAddressSearchModal();
+  void loadAddressSearchModal().catch(() => {});
 };
 const prefetchWebcamModal = () => {
-  void loadWebcamModal();
+  void loadWebcamModal().catch(() => {});
 };
 const prefetchCorridorGuide = () => {
-  void loadCorridorGuideModal();
+  void loadCorridorGuideModal().catch(() => {});
   prefetchSpokaneGuide();
 };
 const prefetchCommandCenter = () => {
-  void loadCommandCenterModal();
+  void loadCommandCenterModal().catch(() => {});
 };
 
 const ModalLoadingPill: React.FC<{ label: string }> = ({ label }) => (
@@ -141,7 +143,9 @@ export const App: React.FC = () => {
   const featuredTrailsRef = useRef<TrailsGeoJSON | null>(null);
   const networkTrailsRef = useRef<TrailsGeoJSON | null>(null);
   const isMountedRef = useRef<boolean>(true);
-  const hasCenteredInitialDeepLinkRef = useRef<boolean>(false);
+  const pendingFlyTrailIdRef = useRef<string | null>(
+    initial.trailId !== 'rocket-gulch' ? initial.trailId : null
+  );
   const idleHandleRef = useRef<number | null>(null);
   const timerHandleRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -235,18 +239,7 @@ export const App: React.FC = () => {
       networkTrailsRef.current = result.networkGeoJSON;
       const featured = featuredTrailsRef.current;
       if (featured) {
-        const mergedFeatures = mergeTrailFeatureCollections(
-          featured.features,
-          result.networkGeoJSON.features || []
-        );
-        setTrailsGeoJSON({
-          ...featured,
-          metadata: {
-            ...featured.metadata,
-            trail_count: mergedFeatures.length,
-          },
-          features: mergedFeatures,
-        });
+        setTrailsGeoJSON(mergeTrailFeatureCollection(featured, result.networkGeoJSON));
       } else {
         setTrailsGeoJSON(result.networkGeoJSON);
       }
@@ -278,18 +271,10 @@ export const App: React.FC = () => {
     cancelScheduledStage2();
     const loader = stage2LoaderRef.current;
     if (!loader) return;
-    void loader
-      .load()
-      .then((result) => {
-        applyStage2Result(result);
-        if (isMountedRef.current && loader.getStatus() === 'loaded') {
-          setNetworkStatus('loaded');
-        }
-      })
-      .catch((err) => {
-        console.error('Failed to load Spokane regional trail network:', err);
-      });
-  }, [applyStage2Result, cancelScheduledStage2]);
+    void loader.load().catch((err) => {
+      console.error('Failed to load Spokane regional trail network:', err);
+    });
+  }, [cancelScheduledStage2]);
 
   useEffect(() => {
     fetchSpokaneTelemetry(origin.lat, origin.lng, 2350).then(setHeaderTelemetry);
@@ -331,18 +316,7 @@ export const App: React.FC = () => {
         featuredTrailsRef.current = featuredGeojson;
         const existingNetwork = networkTrailsRef.current;
         if (existingNetwork) {
-          const mergedFeatures = mergeTrailFeatureCollections(
-            featuredGeojson.features,
-            existingNetwork.features || []
-          );
-          setTrailsGeoJSON({
-            ...featuredGeojson,
-            metadata: {
-              ...featuredGeojson.metadata,
-              trail_count: mergedFeatures.length,
-            },
-            features: mergedFeatures,
-          });
+          setTrailsGeoJSON(mergeTrailFeatureCollection(featuredGeojson, existingNetwork));
         } else {
           setTrailsGeoJSON(featuredGeojson);
         }
@@ -453,23 +427,21 @@ export const App: React.FC = () => {
   ]);
 
   useEffect(() => {
-    if (
-      !hasCenteredInitialDeepLinkRef.current &&
-      initial.trailId !== 'rocket-gulch' &&
-      selectedTrailId === initial.trailId &&
-      selectedTrail?.properties.id === initial.trailId &&
-      trailheads.length > 0
-    ) {
-      hasCenteredInitialDeepLinkRef.current = true;
-      const th = trailheads.find((t) => t.id === selectedTrail.properties.trailhead_id);
-      if (th?.camera) {
-        setCameraTarget({
-          camera: th.camera,
-          timestamp: Date.now(),
-        });
-      }
+    const resolved = resolvePendingFlyCamera({
+      pendingTrailId: pendingFlyTrailIdRef.current,
+      selectedTrailId,
+      features: trailsGeoJSON?.features || [],
+      trailheads,
+      networkStatus,
+    });
+    pendingFlyTrailIdRef.current = resolved.nextPendingTrailId;
+    if (resolved.camera) {
+      setCameraTarget({
+        camera: resolved.camera,
+        timestamp: Date.now(),
+      });
     }
-  }, [initial.trailId, selectedTrailId, selectedTrail, trailheads]);
+  }, [trailsGeoJSON, trailheads, selectedTrailId, networkStatus]);
 
   const selectedTrailhead: TrailheadMetadata | null = useMemo(() => {
     if (!trailheads.length) return null;
@@ -481,6 +453,7 @@ export const App: React.FC = () => {
   }, [trailheads, selectedTrail]);
 
   const handleQuickJump = (preset: (typeof QUICK_JUMP_PRESETS)[number]) => {
+    pendingFlyTrailIdRef.current = null;
     setIsOrbiting(false);
     setIsFlyingTrail(false);
     setHoverProfilePoint(null);
@@ -498,19 +471,22 @@ export const App: React.FC = () => {
     setSelectedTrailId(trailId);
     const feat = trailsGeoJSON?.features.find((f) => f.properties.id === trailId);
     if (feat) {
+      pendingFlyTrailIdRef.current = null;
       const th = trailheads.find((t) => t.id === feat.properties.trailhead_id);
-      if (th) {
+      if (th?.camera) {
         setCameraTarget({
           camera: th.camera,
           timestamp: Date.now(),
         });
       }
     } else {
+      pendingFlyTrailIdRef.current = networkStatus === 'loaded' ? null : trailId;
       loadFullNetwork();
     }
   };
 
   const handleSelectOrigin = (newOrigin: OriginLocation) => {
+    pendingFlyTrailIdRef.current = null;
     setIsOrbiting(false);
     setIsFlyingTrail(false);
     setHoverProfilePoint(null);
@@ -1059,74 +1035,98 @@ export const App: React.FC = () => {
 
       {/* DOORDASH-STYLE ADDRESS SEARCH MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
       {openedAddress && (
-        <Suspense
-          fallback={
-            isAddressModalOpen ? <ModalLoadingPill label="Loading address search…" /> : null
-          }
+        <ModalErrorBoundary
+          isOpen={isAddressModalOpen}
+          onClose={() => setIsAddressModalOpen(false)}
+          modalTitle="Address Search"
         >
-          <LazyAddressSearchModal
-            isOpen={isAddressModalOpen}
-            onClose={() => setIsAddressModalOpen(false)}
-            currentOrigin={origin}
-            onSelectOrigin={handleSelectOrigin}
-            radiusMiles={radiusMiles}
-            onSelectRadius={setRadiusMiles}
-          />
-        </Suspense>
+          <Suspense
+            fallback={
+              isAddressModalOpen ? <ModalLoadingPill label="Loading address search…" /> : null
+            }
+          >
+            <LazyAddressSearchModal
+              isOpen={isAddressModalOpen}
+              onClose={() => setIsAddressModalOpen(false)}
+              currentOrigin={origin}
+              onSelectOrigin={handleSelectOrigin}
+              radiusMiles={radiusMiles}
+              onSelectRadius={setRadiusMiles}
+            />
+          </Suspense>
+        </ModalErrorBoundary>
       )}
 
       {/* SPOKANE COUNTY & MT. SPOKANE TRAILHEAD WEBCAM MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
       {openedWebcam && (
-        <Suspense
-          fallback={
-            isWebcamModalOpen ? <ModalLoadingPill label="Loading trailhead cams…" /> : null
-          }
+        <ModalErrorBoundary
+          isOpen={isWebcamModalOpen}
+          onClose={() => setIsWebcamModalOpen(false)}
+          modalTitle="Trailhead Webcams"
         >
-          <LazyWebcamModal
-            isOpen={isWebcamModalOpen}
-            onClose={() => setIsWebcamModalOpen(false)}
-            trailheads={trailheads}
-            initialTrailheadId={webcamModalTrailheadId || selectedTrailhead?.id}
-          />
-        </Suspense>
+          <Suspense
+            fallback={
+              isWebcamModalOpen ? <ModalLoadingPill label="Loading trailhead cams…" /> : null
+            }
+          >
+            <LazyWebcamModal
+              isOpen={isWebcamModalOpen}
+              onClose={() => setIsWebcamModalOpen(false)}
+              trailheads={trailheads}
+              initialTrailheadId={webcamModalTrailheadId || selectedTrailhead?.id}
+            />
+          </Suspense>
+        </ModalErrorBoundary>
       )}
 
       {/* FREEMAN SD #358 & OLD PALOUSE CORRIDOR 2026 FIELD GUIDE MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
       {openedCorridorGuide && (
-        <Suspense
-          fallback={
-            isCorridorGuideOpen ? <ModalLoadingPill label="Loading WA/ID Field Guide…" /> : null
-          }
+        <ModalErrorBoundary
+          isOpen={isCorridorGuideOpen}
+          onClose={() => setIsCorridorGuideOpen(false)}
+          modalTitle="WA/ID Corridor Guide"
         >
-          <LazyCorridorGuideModal
-            isOpen={isCorridorGuideOpen}
-            onClose={() => setIsCorridorGuideOpen(false)}
-            onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
-          />
-        </Suspense>
+          <Suspense
+            fallback={
+              isCorridorGuideOpen ? <ModalLoadingPill label="Loading WA/ID Field Guide…" /> : null
+            }
+          >
+            <LazyCorridorGuideModal
+              isOpen={isCorridorGuideOpen}
+              onClose={() => setIsCorridorGuideOpen(false)}
+              onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
+            />
+          </Suspense>
+        </ModalErrorBoundary>
       )}
 
       {/* SOUTH HILL COMMAND CENTER RADIAL DISPATCHER MODAL (LAZY + HOVER/FOCUS/CTRL+K PREFETCH) */}
       {openedCommandCenter && (
-        <Suspense
-          fallback={
-            isCommandCenterOpen ? <ModalLoadingPill label="Loading Command Center…" /> : null
-          }
+        <ModalErrorBoundary
+          isOpen={isCommandCenterOpen}
+          onClose={() => setIsCommandCenterOpen(false)}
+          modalTitle="South Hill Command Center"
         >
-          <LazyCommandCenterModal
-            isOpen={isCommandCenterOpen}
-            onClose={() => setIsCommandCenterOpen(false)}
-            trailsWithDistance={trailsWithDistance}
-            trailheads={trailheads}
-            origin={origin}
-            onSelectOrigin={handleSelectOrigin}
-            onOpenAddressModal={openAddressModal}
-            onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
-            networkStatus={networkStatus}
-            onRequireFullNetwork={loadFullNetwork}
-            onPrefetchAddressModal={prefetchAddressModal}
-          />
-        </Suspense>
+          <Suspense
+            fallback={
+              isCommandCenterOpen ? <ModalLoadingPill label="Loading Command Center…" /> : null
+            }
+          >
+            <LazyCommandCenterModal
+              isOpen={isCommandCenterOpen}
+              onClose={() => setIsCommandCenterOpen(false)}
+              trailsWithDistance={trailsWithDistance}
+              trailheads={trailheads}
+              origin={origin}
+              onSelectOrigin={handleSelectOrigin}
+              onOpenAddressModal={openAddressModal}
+              onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
+              networkStatus={networkStatus}
+              onRequireFullNetwork={loadFullNetwork}
+              onPrefetchAddressModal={prefetchAddressModal}
+            />
+          </Suspense>
+        </ModalErrorBoundary>
       )}
     </div>
   );

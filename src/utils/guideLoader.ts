@@ -31,6 +31,7 @@ export function loadSpokaneGuide(fetcher: typeof fetch = fetch): Promise<Corrido
       .then((payload) => {
         if (inFlightGuidePromise === requestPromise) {
           cachedGuide = payload;
+          inFlightGuidePromise = null;
         }
         return payload;
       })
@@ -58,6 +59,13 @@ export function prefetchSpokaneGuide(fetcher: typeof fetch = fetch): void {
   loadSpokaneGuide(fetcher).catch(() => {
     // Rejection clears the cached promise inside loadSpokaneGuide; modal open/retry handles UI feedback.
   });
+}
+
+/**
+ * Returns whether a guide fetch is currently in flight (for isolated unit tests).
+ */
+export function isGuideFetchInFlightForTest(): boolean {
+  return inFlightGuidePromise !== null;
 }
 
 /**

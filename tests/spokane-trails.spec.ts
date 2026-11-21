@@ -9,7 +9,7 @@ test.beforeAll(() => {
 });
 
 test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functional Suite', () => {
-  test('Full E2E visual verification across all 5 Spokane V2 trail explorer milestones', async ({
+  test('Full E2E visual verification across all 9 Spokane V2 trail explorer milestones', async ({
     page,
   }) => {
     const pageErrors: string[] = [];
@@ -492,7 +492,64 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await page.getByTestId('close-command-center').click();
     await expect(ccDialog).toBeHidden();
 
+    // 4) Pre-Stage-2 programmatic Fly 3D selection of non-hero trail centers map camera once Stage 2 loads
+    let releasePreStage2FlyGate: (() => void) | null = null;
+    const preStage2FlyGate = new Promise<void>((resolve) => {
+      releasePreStage2FlyGate = resolve;
+    });
+    await page.route('**/data/spokane-network.geojson', async (route) => {
+      await preStage2FlyGate;
+      await route.continue();
+    });
+
+    await page.goto('/?trail=rocket-gulch');
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+    await page.getByTestId('open-corridor-guide-btn').click();
+    const guideModal = page.getByTestId('corridor-guide-modal');
+    await expect(guideModal).toBeVisible();
+    await page.getByTestId('corridor-tab-benchmarks').click();
+    await page.getByTestId('benchmark-fly-iller-creek-tower-mtn-flank').click();
+    await expect(guideModal).toBeHidden();
+
+    releasePreStage2FlyGate?.();
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Iller Creek', {
+      timeout: 10000,
+    });
+    await expect(page).toHaveURL(/bearing=165/, { timeout: 10000 });
+    await page.unroute('**/data/spokane-network.geojson');
+
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('ModalErrorBoundary catches lazy modal chunk failure cleanly with reload and close recovery', async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.route('**/WebcamModal*', (route) => route.abort('failed'));
+
+    await page.goto('/?trail=rocket-gulch', { waitUntil: 'networkidle' });
+    await page.getByTestId('dock-webcam-btn').click();
+
+    const fallback = page.getByTestId('modal-load-error-fallback');
+    await expect(fallback).toBeVisible({ timeout: 10000 });
+    await expect(fallback).toContainText('Failed to load modal — Reload');
+    await expect(page.getByTestId('reload-modal-error-boundary')).toBeVisible();
+
+    await page.getByTestId('close-modal-error-boundary').click();
+    await expect(fallback).toBeHidden();
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+
+    // Verify map explorer remains responsive after closing the modal error fallback
+    await page.getByTestId('preset-pill-little-spokane').click();
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Knothead Valley');
+
+    const unexpectedPageErrors = pageErrors.filter(
+      (msg) => !msg.includes('Failed to fetch dynamically imported module')
+    );
+    expect(unexpectedPageErrors).toEqual([]);
   });
 });

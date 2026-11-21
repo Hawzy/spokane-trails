@@ -27,13 +27,13 @@ An interactive, zero-API-key-required **2.5D Topographic Trail Intelligence Web 
 ### 2. Automated Build-Time 3D GeoJSON & Survey-GPS DEM Pipeline (`npm run build:data`)
 - **`scripts/build-trails.mjs`** queries the **OpenStreetMap Overpass API** across Spokane's trail systems with retry/backoff and local caching in `.cache/`, stitches exact GPS-surveyed OpenStreetMap way chains (starting Rocket Gulch at the true 30-ft S Hatch Rd public right-of-way just south of Rocket Market at `726 E 43rd Ave`), strictly excludes `access=private` and `golf=*` ways, assigns authentic Spokane micro-sector names, hydrates 3D feature waypoints, and samples true 3D elevation (`[lng, lat, elev_m]`) directly from **AWS / USGS 3DEP Terrarium DEM PNG tiles (`z=14`)**.
 - Outputs:
-  - `public/data/spokane-trails.geojson` (122+ 3D Spokane trails with smoothed elevation gain in feet, max/average slope grade %, length in miles, waypoints, and difficulty classification).
-  - `public/data/spokane-trailheads.json` (curated local pass rules, seasonal fee schedules, dog/bike regulations, post-hike POIs, outbound review links, and georeferenced Spokane County / Mt. Spokane webcam metadata).
+  - `public/data/spokane-featured.geojson` + `public/data/spokane-network.geojson` (tiered 419-trail 3D GeoJSON — 51 featured hero trails loaded immediately in Stage 1 plus 368 regional network trails hydrated in Stage 2, with smoothed elevation gain in feet, max/average slope grade %, length in miles, waypoints, and difficulty classification).
+  - `public/data/spokane-trailheads.json`, `public/data/spokane-landmarks.geojson`, `public/data/spokane-private-trails.geojson`, and `public/data/spokane-guide.json` (curated local pass rules, seasonal fee schedules, dog/bike regulations, post-hike POIs, georeferenced Spokane County / Mt. Spokane webcam metadata, and on-demand WA/ID Corridor Guide payload).
 
 ### 3. DoorDash-Style "Start From Address" Search, Vibe Filters & Activity Pace Calculator
 - Prominent top **"Explore Near Address"** pill defaulted to *"South Hill — Rocket Market (E 43rd & Hatch)"*.
 - Powered by keyless CORS-enabled **Photon (`photon.komoot.io`)** with fallback to **Nominatim (`nominatim.openstreetmap.org`)** scoped to the Spokane / Coeur d'Alene bounding box, plus instant South Hill / Metro presets and browser GPS.
-- Drops a custom **"Home Base" pin**, draws a dashed radius filter ring (`Within 1 mi`, `3 mi`, `5 mi`, `15 mi`, `All Spokane`), computes straight-line distance + estimated drive/bike/walk minutes via `@turf/turf`, and dynamically re-sorts the **"Explore"** trail list.
+- Drops a custom **"Home Base" pin**, draws a dashed radius filter ring (`Within 1 mi`, `3 mi`, `5 mi`, `15 mi`, `All Spokane`), computes straight-line distance + estimated drive/bike/walk minutes via zero-dependency `src/utils/geodesic.ts`, and dynamically re-sorts the **"Explore"** trail list.
 - **1-Click Vibe & Companion Filters:** Filter closest trails instantly by `⭐ Featured`, `🐕 Dog OK`, `🚵 MTB`, `🎟️ $0 Free`, or `🌲 Shaded`.
 - **Activity Mode Pace Switcher:** Physics-based moving-time calculator (`Hike` Naismith rule, `Trail Run` Grade-Adjusted Pace, and `MTB` climb/flow pacing — automatically flagging `No Bikes` in hike-only sanctuaries).
 

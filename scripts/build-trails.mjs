@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { loadContent } from './pipeline/load-content.mjs';
 import { elevateCoordinates } from './pipeline/dem.mjs';
 import {
+  allocateUniqueTrailSlug,
   buildHumanTrailDescription,
   computeTrailMetrics,
   densifyCoordinates,
@@ -127,12 +128,7 @@ async function buildTrails() {
 
   let osmAddedCount = 0;
   for (const group of osmGroups) {
-    const slug = group.name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '');
-    const id = usedIds.has(slug) ? `${slug}-${osmAddedCount + 1}` : slug;
-    usedIds.add(id);
+    const id = allocateUniqueTrailSlug(group.name, osmAddedCount + 1, usedIds);
     networkFeatures.push(await buildOsmFeature(group, id));
     osmAddedCount++;
   }
