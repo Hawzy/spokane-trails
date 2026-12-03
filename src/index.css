@@ -80,3 +80,13 @@ dialog::backdrop {
     contain: layout style paint;
   }
 }
+
+/* Non-modal top-layer Hub Trails palette (<dialog popover="manual"> + dialog.show() fallback) */
+.hub-trails-popover {
+  display: none;
+}
+
+.hub-trails-popover:is([open], :popover-open) {
+  display: flex;
+  flex-direction: column;
+}
