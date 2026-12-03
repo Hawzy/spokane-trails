@@ -77,22 +77,29 @@ interface MapExplorer25DProps {
   onCameraChange?: (view: CameraView) => void;
   onUserMapInteract?: () => void;
   mobileBottomPaddingPx?: number;
+  mobileSheetStop?: 'peek' | 'half' | 'full';
 }
 
 const FloatingPuckTelemetryPill = React.memo<{
   isFlyingTrail: boolean;
   visible: boolean;
-}>(({ isFlyingTrail, visible }) => {
+  mobileSheetStop?: 'peek' | 'half' | 'full';
+}>(({ isFlyingTrail, visible, mobileSheetStop }) => {
   const hoverProfilePoint = useSyncExternalStore(
     hoverProfileStore.subscribe,
     hoverProfileStore.getSnapshot
   );
   if (!hoverProfilePoint || !visible) return null;
 
+  const mobileBottomClass =
+    mobileSheetStop === 'half'
+      ? 'bottom-[calc(46dvh+10px)]'
+      : 'bottom-[calc(124px+env(safe-area-inset-bottom,0px))]';
+
   return (
     <div
       data-testid="floating-puck-telemetry"
-      className="pointer-events-none absolute bottom-32 lg:bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md whitespace-nowrap"
+      className={`pointer-events-none absolute ${mobileBottomClass} lg:bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex max-w-[calc(100vw-1.5rem)] items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-3.5 sm:px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md whitespace-nowrap overflow-hidden`}
     >
       <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
       <span className="text-slate-300">
@@ -166,6 +173,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
   onCameraChange,
   onUserMapInteract,
   mobileBottomPaddingPx,
+  mobileSheetStop,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -1325,6 +1333,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
       return;
     }
     const isMobile = window.innerWidth < 1024;
+    const safeMobileBottom = Math.min(
+      mobileBottomPaddingRef.current,
+      Math.max(48, Math.floor(window.innerHeight * 0.43))
+    );
     if (suppressRef) suppressRef.current = true;
     try {
       map.flyTo({
@@ -1333,7 +1345,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
         pitch: isMobile ? Math.min(pitch, 58) : pitch,
         bearing,
         padding: isMobile
-          ? { top: 88, bottom: mobileBottomPaddingRef.current, left: 16, right: 16 }
+          ? { top: 88, bottom: safeMobileBottom, left: 16, right: 16 }
           : { top: 0, bottom: 0, left: 0, right: 0 },
         duration: 1350,
         essential: true,
@@ -1467,6 +1479,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
       <FloatingPuckTelemetryPill
         isFlyingTrail={isFlyingTrail}
         visible={!hoveredPrivateTrail}
+        mobileSheetStop={mobileSheetStop}
       />
 
       {/* Hovered / Clicked Private Property Trail Warning Pill */}

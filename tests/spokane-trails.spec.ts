@@ -763,23 +763,34 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     expect(peekBox).not.toBeNull();
     expect(peekBox!.height).toBeLessThanOrEqual(128);
 
-    // 2) Desktop 256px terrain dock is hidden below 1024px (both 390px phone and 768px tablet), replaced by mobile-layers-btn
+    // 2) Desktop 256px terrain dock is hidden below 1024px (both 390px phone and 768px tablet), replaced by mobile-layers-btn below <header>
     await expect(page.getByTestId('terrain-control-dock')).toBeHidden();
-    await expect(page.getByTestId('mobile-layers-btn')).toBeVisible();
-    await page.getByTestId('mobile-layers-btn').click();
+    const layersBtn = page.getByTestId('mobile-layers-btn');
+    await expect(layersBtn).toBeVisible();
+    const mHeaderBox = await page.locator('header').first().boundingBox();
+    const layersBtnBox = await layersBtn.boundingBox();
+    expect(mHeaderBox).not.toBeNull();
+    expect(layersBtnBox).not.toBeNull();
+    expect(layersBtnBox!.height).toBeGreaterThanOrEqual(28);
+    await layersBtn.click();
     const layersPopover = page.getByTestId('mobile-layers-popover');
     await expect(layersPopover).toBeVisible();
     await page.getByTestId('mobile-basemap-satellite-25d').click();
     await expect(page).toHaveURL(/basemap=satellite-25d/);
-    await page.getByTestId('mobile-layers-btn').click();
+    await layersBtn.click();
     await expect(layersPopover).toBeHidden();
 
     await page.setViewportSize({ width: 768, height: 1024 });
     await expect(page.getByTestId('terrain-control-dock')).toBeHidden();
     await page.setViewportSize({ width: 390, height: 844 });
 
-    // 3) Peek -> Half reveals touch-scrubbable ElevationProfileChart above the fold without scrolling
-    await page.getByTestId('mobile-sheet-toggle').click();
+    // 3) Out-of-strip vertical swipe on handle strip (releasing outside the strip on the map) steps Peek -> Half without poisoning next tap
+    const handleBox = await page.getByTestId('mobile-sheet-toggle').boundingBox();
+    expect(handleBox).not.toBeNull();
+    await page.mouse.move(340, handleBox!.y + handleBox!.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(340, handleBox!.y - 140, { steps: 5 });
+    await page.mouse.up();
     await expect(drawer).toHaveAttribute('data-mobile-stop', 'half');
     const chartCard = page.getByTestId('elevation-profile-card');
     await expect(chartCard).toBeVisible();
@@ -790,6 +801,30 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       })
       .toBeLessThanOrEqual(844);
 
+    // Scrubbing SVG in Half displays FloatingPuckTelemetryPill ABOVE the Half drawer (not occluded behind it)
+    const svgBox = await page.getByTestId('elevation-profile-svg').boundingBox();
+    expect(svgBox).not.toBeNull();
+    await page.mouse.move(svgBox!.x + svgBox!.width * 0.5, svgBox!.y + svgBox!.height * 0.5);
+    const puck = page.getByTestId('floating-puck-telemetry');
+    await expect(puck).toBeVisible();
+    const puckBox = await puck.boundingBox();
+    const halfDrawerBox = await drawer.boundingBox();
+    expect(puckBox).not.toBeNull();
+    expect(halfDrawerBox).not.toBeNull();
+    expect(puckBox!.y + puckBox!.height).toBeLessThanOrEqual(halfDrawerBox!.y + 4);
+    await page.mouse.move(10, 10);
+
+    // Verify next tap on mobile-sheet-toggle was NOT poisoned by the right-side swipe (steps Half -> Full)
+    await page.getByTestId('mobile-sheet-toggle').click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'full');
+    await page.getByTestId('mobile-sheet-tuck-btn').click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'peek');
+    await page.getByTestId('mobile-sheet-toggle').click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'half');
+    await expect
+      .poll(async () => (await drawer.boundingBox())?.y ?? 0)
+      .toBeGreaterThan(420);
+
     // 4) Interacting with the 3D map canvas auto-tucks Half -> Peek
     const canvas = page.locator('.maplibregl-canvas').first();
     await expect(canvas).toBeVisible({ timeout: 10000 });
@@ -799,11 +834,18 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       .poll(async () => (await drawer.boundingBox())?.height ?? Infinity)
       .toBeLessThanOrEqual(128);
 
-    // 5) Half -> Explore (419) promotes sheet to Full; opening HubTrailsPalette tucks drawer to Peek without overlap
+    // 5) Half -> Explore (419) promotes sheet to Full; picking a trail tucks back to Peek & Overview;
+    //    opening HubTrailsPalette tucks drawer to Peek without overlap, and expanding drawer closes HubTrailsPalette
     await page.getByTestId('mobile-sheet-toggle').click();
     await expect(drawer).toHaveAttribute('data-mobile-stop', 'half');
     await page.getByTestId('drawer-tab-trails-list').click();
     await expect(drawer).toHaveAttribute('data-mobile-stop', 'full');
+    await page
+      .getByTestId('closest-trails-list')
+      .locator('[data-testid^="trail-list-item-"]')
+      .nth(1)
+      .click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'peek');
 
     await page.getByTestId('drawer-open-hub-trails-btn').click();
     const palette = page.getByTestId('hub-trails-palette');
@@ -819,6 +861,18 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     expect(finalPaletteBox!.y + finalPaletteBox!.height).toBeLessThanOrEqual(
       finalDrawerBox!.y + 4
     );
+
+    // Landscape 844x390 keeps hub-trails-list usable (> 80px tall)
+    await page.setViewportSize({ width: 844, height: 390 });
+    const landscapeListBox = await page.getByTestId('hub-trails-list').boundingBox();
+    expect(landscapeListBox).not.toBeNull();
+    expect(landscapeListBox!.height).toBeGreaterThan(80);
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    // Expanding sheet on mobile closes HubTrailsPalette so top-layer popover never obscures Half/Full sheet
+    await page.getByTestId('mobile-sheet-toggle').click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'half');
+    await expect(palette).toBeHidden();
 
     expect(pageErrors).toEqual([]);
   });

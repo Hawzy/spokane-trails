@@ -35,8 +35,10 @@ test('resolveSheetStopOnMapInteract tucks half to peek while preserving peek and
   assert.equal(resolveSheetStopOnMapInteract('full'), 'full');
 });
 
-test('getMobileCameraBottomPadding returns compact bottom padding for peek vs expanded stops', () => {
+test('getMobileCameraBottomPadding returns compact bottom padding for peek vs expanded stops and clamps on short landscape viewports', () => {
   assert.equal(getMobileCameraBottomPadding('peek'), 116);
   assert.equal(getMobileCameraBottomPadding('half'), 300);
   assert.equal(getMobileCameraBottomPadding('full'), 360);
+  assert.ok(getMobileCameraBottomPadding('half', 390) <= 170);
+  assert.ok(getMobileCameraBottomPadding('full', 390) <= 170);
 });

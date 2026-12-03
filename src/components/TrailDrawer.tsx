@@ -132,14 +132,32 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
   onMobileSheetStopChange,
 }) => {
   const [internalSheetStop, setInternalSheetStop] = useState<MobileSheetStop>('peek');
+  const [activeTab, setActiveTab] = useState<'overview' | 'trails-list' | 'conditions'>('overview');
   const sheetStop = controlledSheetStop ?? internalSheetStop;
+  const sheetStopRef = useRef<MobileSheetStop>(sheetStop);
+  sheetStopRef.current = sheetStop;
   const setSheetStop = (next: MobileSheetStop) => {
+    if (next === 'half') {
+      setActiveTab('overview');
+    }
     setInternalSheetStop(next);
     onMobileSheetStopChange?.(next);
   };
   const dragStartYRef = useRef<number | null>(null);
   const didDragSwipeRef = useRef<boolean>(false);
-  const [activeTab, setActiveTab] = useState<'overview' | 'trails-list' | 'conditions'>('overview');
+  const swipeResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (sheetStop === 'half' && activeTab !== 'overview') {
+      setActiveTab('overview');
+    }
+  }, [sheetStop, activeTab]);
+
+  useEffect(() => {
+    return () => {
+      if (swipeResetTimerRef.current) clearTimeout(swipeResetTimerRef.current);
+    };
+  }, []);
   const [activityMode, setActivityMode] = useState<ActivityMode>('hike');
   const [vibeFilter, setVibeFilter] = useState<VibeFilter>('all');
   const [drawerSort, setDrawerSort] = useState<DrawerSortMode>('drive');
@@ -323,29 +341,44 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
   const isPeek = sheetStop === 'peek';
   const isHalf = sheetStop === 'half';
   const mobileHeightClass = isPeek
-    ? 'max-h-[124px]'
+    ? 'max-h-[calc(118px+env(safe-area-inset-bottom,0px))]'
     : isHalf
     ? 'max-h-[46dvh]'
-    : 'max-h-[86dvh]';
+    : 'max-h-[min(86dvh,calc(100dvh-96px-env(safe-area-inset-top,0px)))]';
 
   const handleHeaderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     dragStartYRef.current = e.clientY;
     didDragSwipeRef.current = false;
-  };
 
-  const handleHeaderPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (dragStartYRef.current === null) return;
-    const deltaY = e.clientY - dragStartYRef.current;
-    dragStartYRef.current = null;
-    const nextStop = resolveSheetDragStop(sheetStop, deltaY);
-    if (nextStop !== sheetStop) {
-      didDragSwipeRef.current = true;
-      setSheetStop(nextStop);
-    }
-  };
+    const cleanup = () => {
+      window.removeEventListener('pointerup', onWindowPointerUp);
+      window.removeEventListener('pointercancel', onWindowPointerCancel);
+    };
 
-  const handleHeaderPointerCancel = () => {
-    dragStartYRef.current = null;
+    const onWindowPointerUp = (upEvent: PointerEvent) => {
+      cleanup();
+      if (dragStartYRef.current === null) return;
+      const deltaY = upEvent.clientY - dragStartYRef.current;
+      dragStartYRef.current = null;
+      const currentStop = sheetStopRef.current;
+      const nextStop = resolveSheetDragStop(currentStop, deltaY);
+      if (nextStop !== currentStop) {
+        didDragSwipeRef.current = true;
+        if (swipeResetTimerRef.current) clearTimeout(swipeResetTimerRef.current);
+        swipeResetTimerRef.current = setTimeout(() => {
+          didDragSwipeRef.current = false;
+        }, 80);
+        setSheetStop(nextStop);
+      }
+    };
+
+    const onWindowPointerCancel = () => {
+      cleanup();
+      dragStartYRef.current = null;
+    };
+
+    window.addEventListener('pointerup', onWindowPointerUp);
+    window.addEventListener('pointercancel', onWindowPointerCancel);
   };
 
   return (
@@ -361,8 +394,6 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
       {/* Mobile 3-Stop Drag / Cycle Handle Strip */}
       <div
         onPointerDown={handleHeaderPointerDown}
-        onPointerUp={handleHeaderPointerUp}
-        onPointerCancel={handleHeaderPointerCancel}
         className="lg:hidden flex items-center justify-between gap-2 px-3 py-1.5 border-b border-slate-800/80 text-xs text-slate-300 select-none touch-none"
       >
         <button
@@ -375,7 +406,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
             }
             setSheetStop(cycleMobileSheetStop(sheetStop));
           }}
-          className="inline-flex min-h-[26px] items-center gap-1.5 font-semibold text-[11px] text-amber-200 hover:text-white transition"
+          className="inline-flex min-h-[28px] items-center gap-1.5 font-semibold text-[11px] text-amber-200 hover:text-white transition"
         >
           <span className="h-1.5 w-8 rounded-full bg-slate-500 shrink-0" aria-hidden="true" />
           {sheetStop === 'peek' ? (
@@ -409,7 +440,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
               e.stopPropagation();
               setSheetStop('peek');
             }}
-            className="inline-flex min-h-[24px] items-center gap-1 rounded-md border border-slate-700 bg-basalt-950/90 px-2 py-0.5 text-[10.5px] font-bold text-slate-300 hover:text-white transition shrink-0"
+            className="inline-flex min-h-[26px] items-center gap-1 rounded-md border border-slate-700 bg-basalt-950/90 px-2 py-0.5 text-[10.5px] font-bold text-slate-300 hover:text-white transition shrink-0"
           >
             <ChevronDown className="h-3 w-3" />
             <span>Map View</span>
@@ -517,7 +548,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
                 onMouseEnter={onPrefetchHubTrails}
                 onFocus={onPrefetchHubTrails}
                 title="Open floating Hub Trails selector to rapid-fire compare routes at this trailhead"
-                className={`ml-auto rounded-md border px-2 py-0.5 text-[10px] font-extrabold shrink-0 transition ${
+                className={`ml-auto inline-flex min-h-[24px] lg:min-h-0 items-center rounded-md border px-2 py-0.5 text-[10px] font-extrabold shrink-0 transition ${
                   isHubTrailsOpen
                     ? 'border-amber-300 bg-amber-400 text-basalt-950 shadow-sm'
                     : 'border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 hover:text-white'
@@ -544,7 +575,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
                 type="button"
                 data-testid="mobile-peek-fly-btn"
                 onClick={onToggleFlyTrail}
-                className="lg:hidden inline-flex min-h-[28px] items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-basalt-950 shadow-sm shrink-0"
+                className="lg:hidden inline-flex min-h-[30px] items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-basalt-950 shadow-sm shrink-0"
               >
                 {isFlyingTrail ? (
                   <>
@@ -1077,6 +1108,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
                     onClick={() => {
                       onSelectTrail(trail.properties.id);
                       setActiveTab('overview');
+                      setSheetStop('peek');
                     }}
                     className={`${idx >= 8 ? 'deferred-trail-card ' : ''}w-full rounded-xl border p-2.5 text-left transition ${
                       isSelected

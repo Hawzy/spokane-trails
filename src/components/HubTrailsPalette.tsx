@@ -126,7 +126,7 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
       aria-labelledby={titleId}
       {...({ popover: 'manual' } as React.DialogHTMLAttributes<HTMLDialogElement>)}
       data-testid="hub-trails-palette"
-      className="isolated-panel hub-trails-popover fixed inset-x-3 bottom-[112px] top-auto w-auto max-w-[calc(100vw-1.5rem)] lg:inset-auto lg:max-w-none lg:left-[456px] lg:top-[72px] lg:w-[324px] max-h-[46dvh] lg:max-h-[calc(100dvh-96px)] z-30 m-0 rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-0 text-slate-100 shadow-2xl backdrop-blur-xl overflow-hidden"
+      className="isolated-panel hub-trails-popover fixed inset-x-3 bottom-[calc(120px+env(safe-area-inset-bottom,0px))] top-auto w-auto max-w-[calc(100vw-1.5rem)] lg:inset-auto lg:max-w-none lg:left-[456px] lg:top-[72px] lg:w-[324px] max-h-[46dvh] lg:max-h-[calc(100dvh-96px)] [@media(max-height:520px)]:bottom-2 [@media(max-height:520px)]:top-20 [@media(max-height:520px)]:max-h-none [@media(max-height:520px)]:overflow-y-auto z-30 m-0 rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-0 text-slate-100 shadow-2xl backdrop-blur-xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-800/90 bg-basalt-950/85 px-3.5 py-2.5 shrink-0">
@@ -280,7 +280,7 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
         ref={listRef}
         data-testid="hub-trails-list"
         onKeyDown={handleListKeyDown}
-        className="flex-1 overflow-y-auto p-2.5 space-y-1"
+        className="flex-1 min-h-[110px] overflow-y-auto p-2.5 space-y-1"
       >
         {networkStatus === 'loading' && (
           <div className="rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1.5 text-[11px] text-sky-200">

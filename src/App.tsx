@@ -304,6 +304,16 @@ export const App: React.FC = () => {
     setIsMobileLayersOpen(false);
   }, []);
 
+  const handleMobileSheetStopChange = useCallback((next: MobileSheetStop) => {
+    setMobileSheetStop(next);
+    if (next !== 'peek') {
+      setIsMobileLayersOpen(false);
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        setIsHubTrailsOpen(false);
+      }
+    }
+  }, []);
+
   const applyStage2Result = useCallback(
     (result: Stage2NetworkResult<TrailsGeoJSON, PrivateTrailsGeoJSON>) => {
       if (!isMountedRef.current) return;
@@ -604,6 +614,8 @@ export const App: React.FC = () => {
     pendingHubLeadTrailheadRef.current = null;
     prevSelectedTrailheadRef.current = preset.trailheadId;
     setHubPaletteTrailheadId(preset.trailheadId);
+    setMobileSheetStop('peek');
+    setIsMobileLayersOpen(false);
     setIsOrbiting(false);
     setIsFlyingTrail(false);
     hoverProfileStore.setPoint(null);
@@ -619,6 +631,8 @@ export const App: React.FC = () => {
   const handleSelectTrail = useCallback(
     (trailId: string) => {
       pendingHubLeadTrailheadRef.current = null;
+      setMobileSheetStop('peek');
+      setIsMobileLayersOpen(false);
       setIsOrbiting(false);
       setIsFlyingTrail(false);
       hoverProfileStore.setPoint(null);
@@ -835,7 +849,7 @@ export const App: React.FC = () => {
   return (
     <div className="relative h-dvh w-screen overflow-hidden bg-basalt-950 text-slate-100">
       {/* TOP FLOATING NAVIGATION, DOORDASH ADDRESS PILL & NEIGHBOURHOOD PRESETS */}
-      <header className="pointer-events-none fixed top-0 left-0 right-0 z-30 flex flex-col gap-1.5 sm:gap-2 p-1.5 sm:p-2.5 pt-[max(0.375rem,env(safe-area-inset-top,0px))] sm:pt-2.5 lg:px-3.5">
+      <header className="pointer-events-none fixed top-0 left-0 right-0 z-30 flex flex-col gap-1.5 sm:gap-2 p-1.5 sm:p-2.5 pt-[max(0.375rem,env(safe-area-inset-top,0px))] lg:pt-2.5 lg:px-3.5">
         <div className="flex flex-wrap xl:flex-nowrap items-center justify-between gap-2">
           {/* Brand Logo + DoorDash-Style "Explore Near Address" Pill + Live Sunset/AQI */}
           <div className="pointer-events-auto flex items-center gap-1.5 rounded-2xl border border-slate-700/80 bg-basalt-900/95 p-1.5 shadow-2xl backdrop-blur-xl shrink-0">
@@ -978,6 +992,166 @@ export const App: React.FC = () => {
               );
             })}
           </nav>
+        </div>
+
+        {/* MOBILE / TABLET (<1024px) COMPACT LAYERS POPOVER & QUICK-FLIP 180° PILLS */}
+        <div
+          className={`${
+            mobileSheetStop === 'full' ? 'hidden' : 'lg:hidden flex'
+          } pointer-events-auto self-end flex-col items-end gap-1.5`}
+        >
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-testid="mobile-layers-btn"
+              aria-expanded={isMobileLayersOpen}
+              onClick={() => {
+                setIsMobileLayersOpen((v) => {
+                  const next = !v;
+                  if (next) setIsHubTrailsOpen(false);
+                  return next;
+                });
+              }}
+              className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold shadow-xl backdrop-blur-md transition ${
+                isMobileLayersOpen
+                  ? 'border-amber-300 bg-amber-400 text-basalt-950'
+                  : 'border-slate-700/90 bg-basalt-900/95 text-slate-200 hover:border-amber-400/60'
+              }`}
+            >
+              <Layers
+                aria-hidden="true"
+                className={`h-3.5 w-3.5 ${isMobileLayersOpen ? 'text-basalt-950' : 'text-amber-400'}`}
+              />
+              <span>Layers</span>
+            </button>
+
+            <button
+              type="button"
+              data-testid="mobile-flip-180-btn"
+              onClick={handleFlipCamera180}
+              className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-amber-400/60 bg-basalt-900/95 px-3 py-1 text-xs font-bold text-amber-200 shadow-xl backdrop-blur-md"
+            >
+              <RotateCw aria-hidden="true" className="h-3.5 w-3.5 text-amber-400" />
+              <span>Flip 180°</span>
+            </button>
+          </div>
+
+          {isMobileLayersOpen && (
+            <div
+              data-testid="mobile-layers-popover"
+              className="w-60 max-h-[calc(100dvh-220px)] overflow-y-auto rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-2.5 shadow-2xl backdrop-blur-xl space-y-2"
+            >
+              <div className="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wider text-slate-300">
+                <span>3D Basemap &amp; Overlays</span>
+                <button
+                  type="button"
+                  aria-label="Close map layers"
+                  onClick={() => setIsMobileLayersOpen(false)}
+                  className="inline-flex min-h-[28px] min-w-[28px] items-center justify-center rounded-md text-slate-400 hover:text-white"
+                >
+                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-3 gap-1">
+                {(
+                  [
+                    ['topo-25d', 'Topo'],
+                    ['usgs-quad-25d', 'USGS'],
+                    ['satellite-25d', 'Satellite'],
+                  ] as Array<[BasemapMode, string]>
+                ).map(([mode, label]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    data-testid={`mobile-basemap-${mode}`}
+                    onClick={() => setBasemapMode(mode)}
+                    className={`min-h-[30px] rounded-lg border py-1 text-[11px] font-bold transition ${
+                      basemapMode === mode
+                        ? 'border-amber-400 bg-amber-500 text-basalt-950'
+                        : 'border-slate-800 bg-basalt-950/80 text-slate-300'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-3 gap-1">
+                {(
+                  [
+                    ['golden-hour', 'Golden'],
+                    ['alpine-noon', 'Noon'],
+                    ['twilight-relief', 'Dusk'],
+                  ] as Array<[LightingPreset, string]>
+                ).map(([preset, label]) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setLightingPreset(preset)}
+                    className={`min-h-[30px] rounded-lg border py-1 text-[10.5px] font-semibold transition ${
+                      lightingPreset === preset
+                        ? 'border-amber-400/70 bg-amber-500/20 text-amber-200'
+                        : 'border-slate-800 bg-basalt-950/80 text-slate-400'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-1">
+                <button
+                  type="button"
+                  aria-pressed={showContours}
+                  onClick={() => setShowContours((v) => !v)}
+                  className={`min-h-[30px] rounded-lg border px-2 py-1 text-[10.5px] font-bold transition ${
+                    showContours
+                      ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
+                      : 'border-slate-800 bg-basalt-950 text-slate-400'
+                  }`}
+                >
+                  20ft Topo
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={showBuildings3D}
+                  onClick={() => setShowBuildings3D((v) => !v)}
+                  className={`min-h-[30px] rounded-lg border px-2 py-1 text-[10.5px] font-bold transition ${
+                    showBuildings3D
+                      ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
+                      : 'border-slate-800 bg-basalt-950 text-slate-400'
+                  }`}
+                >
+                  Houses
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={showPrivateTrails}
+                  onClick={() => setShowPrivateTrails((v) => !v)}
+                  className={`min-h-[30px] rounded-lg border px-2 py-1 text-[10.5px] font-bold transition ${
+                    showPrivateTrails
+                      ? 'border-rose-400/70 bg-rose-500/15 text-rose-200'
+                      : 'border-slate-800 bg-basalt-950 text-slate-400'
+                  }`}
+                >
+                  Private
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileLayersOpen(false);
+                    openWebcamModal(selectedTrailhead?.id);
+                  }}
+                  onMouseEnter={prefetchWebcamModal}
+                  onFocus={prefetchWebcamModal}
+                  className="min-h-[30px] rounded-lg border border-slate-700 bg-basalt-800 px-2 py-1 text-[10.5px] font-bold text-slate-200"
+                >
+                  Trail Cams
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
@@ -1234,156 +1408,6 @@ export const App: React.FC = () => {
         </div>
       </div>
 
-      {/* MOBILE / TABLET (<1024px) COMPACT LAYERS POPOVER & QUICK-FLIP 180° PILLS */}
-      <div className="lg:hidden fixed top-[104px] right-2.5 z-20 flex flex-col items-end gap-1.5">
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            data-testid="mobile-layers-btn"
-            aria-expanded={isMobileLayersOpen}
-            onClick={() => setIsMobileLayersOpen((v) => !v)}
-            className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold shadow-xl backdrop-blur-md transition ${
-              isMobileLayersOpen
-                ? 'border-amber-300 bg-amber-400 text-basalt-950'
-                : 'border-slate-700/90 bg-basalt-900/95 text-slate-200 hover:border-amber-400/60'
-            }`}
-          >
-            <Layers
-              aria-hidden="true"
-              className={`h-3.5 w-3.5 ${isMobileLayersOpen ? 'text-basalt-950' : 'text-amber-400'}`}
-            />
-            <span>Layers</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="mobile-flip-180-btn"
-            onClick={handleFlipCamera180}
-            className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-amber-400/60 bg-basalt-900/95 px-3 py-1 text-xs font-bold text-amber-200 shadow-xl backdrop-blur-md"
-          >
-            <RotateCw aria-hidden="true" className="h-3.5 w-3.5 text-amber-400" />
-            <span>Flip 180°</span>
-          </button>
-        </div>
-
-        {isMobileLayersOpen && (
-          <div
-            data-testid="mobile-layers-popover"
-            className="w-60 rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-2.5 shadow-2xl backdrop-blur-xl space-y-2"
-          >
-            <div className="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-wider text-slate-300">
-              <span>3D Basemap &amp; Overlays</span>
-              <button
-                type="button"
-                aria-label="Close map layers"
-                onClick={() => setIsMobileLayersOpen(false)}
-                className="rounded-md p-0.5 text-slate-400 hover:text-white"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-3 gap-1">
-              {(
-                [
-                  ['topo-25d', 'Topo'],
-                  ['usgs-quad-25d', 'USGS'],
-                  ['satellite-25d', 'Satellite'],
-                ] as Array<[BasemapMode, string]>
-              ).map(([mode, label]) => (
-                <button
-                  key={mode}
-                  type="button"
-                  data-testid={`mobile-basemap-${mode}`}
-                  onClick={() => setBasemapMode(mode)}
-                  className={`rounded-lg border py-1 text-[11px] font-bold transition ${
-                    basemapMode === mode
-                      ? 'border-amber-400 bg-amber-500 text-basalt-950'
-                      : 'border-slate-800 bg-basalt-950/80 text-slate-300'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-3 gap-1">
-              {(
-                [
-                  ['golden-hour', 'Golden'],
-                  ['alpine-noon', 'Noon'],
-                  ['twilight-relief', 'Dusk'],
-                ] as Array<[LightingPreset, string]>
-              ).map(([preset, label]) => (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => setLightingPreset(preset)}
-                  className={`rounded-lg border py-1 text-[10.5px] font-semibold transition ${
-                    lightingPreset === preset
-                      ? 'border-amber-400/70 bg-amber-500/20 text-amber-200'
-                      : 'border-slate-800 bg-basalt-950/80 text-slate-400'
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-2 gap-1">
-              <button
-                type="button"
-                aria-pressed={showContours}
-                onClick={() => setShowContours((v) => !v)}
-                className={`rounded-lg border px-2 py-1 text-[10.5px] font-bold transition ${
-                  showContours
-                    ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
-                    : 'border-slate-800 bg-basalt-950 text-slate-400'
-                }`}
-              >
-                20ft Topo
-              </button>
-              <button
-                type="button"
-                aria-pressed={showBuildings3D}
-                onClick={() => setShowBuildings3D((v) => !v)}
-                className={`rounded-lg border px-2 py-1 text-[10.5px] font-bold transition ${
-                  showBuildings3D
-                    ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
-                    : 'border-slate-800 bg-basalt-950 text-slate-400'
-                }`}
-              >
-                Houses
-              </button>
-              <button
-                type="button"
-                aria-pressed={showPrivateTrails}
-                onClick={() => setShowPrivateTrails((v) => !v)}
-                className={`rounded-lg border px-2 py-1 text-[10.5px] font-bold transition ${
-                  showPrivateTrails
-                    ? 'border-rose-400/70 bg-rose-500/15 text-rose-200'
-                    : 'border-slate-800 bg-basalt-950 text-slate-400'
-                }`}
-              >
-                Private
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileLayersOpen(false);
-                  openWebcamModal(selectedTrailhead?.id);
-                }}
-                onMouseEnter={prefetchWebcamModal}
-                onFocus={prefetchWebcamModal}
-                className="rounded-lg border border-slate-700 bg-basalt-800 px-2 py-1 text-[10.5px] font-bold text-slate-200"
-              >
-                Trail Cams
-              </button>
-            </div>
-          </div>
-        )}
-      </div>
-
       {/* 2.5D MAPLIBRE TOPOGRAPHIC VIEWPORT */}
       <main className="h-full w-full bg-basalt-950">
         {mapReadyToMount ? (
@@ -1412,6 +1436,7 @@ export const App: React.FC = () => {
               onCameraChange={setCurrentCamera}
               onUserMapInteract={handleUserMapInteract}
               mobileBottomPaddingPx={getMobileCameraBottomPadding(mobileSheetStop)}
+              mobileSheetStop={mobileSheetStop}
             />
           </Suspense>
         ) : (
@@ -1448,7 +1473,7 @@ export const App: React.FC = () => {
         onPrefetchHubTrails={prefetchHubTrails}
         hubTrailCount={hubTrailCount}
         mobileSheetStop={mobileSheetStop}
-        onMobileSheetStopChange={setMobileSheetStop}
+        onMobileSheetStopChange={handleMobileSheetStopChange}
       />
 
       {/* FLOATING NON-MODAL HUB TRAILS RAPID-COMPARE SELECTOR PALETTE */}

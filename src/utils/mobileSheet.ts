@@ -37,8 +37,11 @@ export function resolveSheetStopOnMapInteract(current: MobileSheetStop): MobileS
   return current;
 }
 
-export function getMobileCameraBottomPadding(stop: MobileSheetStop): number {
-  if (stop === 'peek') return 116;
-  if (stop === 'half') return 300;
-  return 360;
+export function getMobileCameraBottomPadding(
+  stop: MobileSheetStop,
+  viewportHeightPx: number = 844
+): number {
+  const raw = stop === 'peek' ? 116 : stop === 'half' ? 300 : 360;
+  const maxSafe = Math.max(48, Math.floor(viewportHeightPx * 0.43));
+  return Math.min(raw, maxSafe);
 }
