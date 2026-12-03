@@ -89,6 +89,10 @@ interface TrailDrawerProps {
   onPrefetchWebcamModal?: () => void;
   onPrefetchCorridorGuide?: () => void;
   onPrefetchCommandCenter?: () => void;
+  isHubTrailsOpen?: boolean;
+  onToggleHubTrails?: () => void;
+  onPrefetchHubTrails?: () => void;
+  hubTrailCount?: number;
 }
 
 export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
@@ -113,6 +117,10 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
   onPrefetchWebcamModal,
   onPrefetchCorridorGuide,
   onPrefetchCommandCenter,
+  isHubTrailsOpen,
+  onToggleHubTrails,
+  onPrefetchHubTrails,
+  hubTrailCount,
 }) => {
   const [mobileExpanded, setMobileExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'trails-list' | 'conditions'>('overview');
@@ -388,19 +396,37 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
       <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5">
         {/* Hero Header + Badges */}
         <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-md bg-slate-800/90 px-2 py-0.5 text-[10px] font-semibold text-amber-300 border border-slate-700">
+          <div className="flex items-center gap-1 overflow-x-auto">
+            <span className="rounded-md bg-slate-800/90 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 border border-slate-700 truncate max-w-[138px]">
               {selectedTrail.properties.zone}
             </span>
             <span
               data-testid="selected-trail-difficulty"
-              className={`rounded-md border px-2 py-0.5 text-[10px] font-bold ${diffBadgeStyle}`}
+              className={`rounded-md border px-1.5 py-0.5 text-[10px] font-bold shrink-0 ${diffBadgeStyle}`}
             >
               {diff}
             </span>
-            <span className="rounded-md bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
-              {prox.distanceMi} mi away ({prox.driveMins}m drive)
+            <span className="rounded-md bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.5 text-[10px] font-mono text-emerald-300 shrink-0">
+              {prox.distanceMi} mi ({prox.driveMins}m)
             </span>
+            {onToggleHubTrails && (
+              <button
+                type="button"
+                data-testid="drawer-open-hub-trails-btn"
+                aria-pressed={Boolean(isHubTrailsOpen)}
+                onClick={onToggleHubTrails}
+                onMouseEnter={onPrefetchHubTrails}
+                onFocus={onPrefetchHubTrails}
+                title="Open floating Hub Trails selector to rapid-fire compare routes at this trailhead"
+                className={`ml-auto rounded-md border px-2 py-0.5 text-[10px] font-extrabold shrink-0 transition ${
+                  isHubTrailsOpen
+                    ? 'border-amber-300 bg-amber-400 text-basalt-950 shadow-sm'
+                    : 'border-amber-400/50 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 hover:text-white'
+                }`}
+              >
+                Hub Trails{typeof hubTrailCount === 'number' && hubTrailCount > 0 ? ` (${hubTrailCount})` : ''}
+              </button>
+            )}
           </div>
 
           <h1

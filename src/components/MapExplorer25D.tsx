@@ -60,6 +60,7 @@ interface MapExplorer25DProps {
   trailheads: TrailheadMetadata[];
   selectedTrail: TrailFeature | null;
   onSelectTrail: (trailId: string) => void;
+  onSelectTrailhead?: (trailheadId: string) => void;
   basemapMode: BasemapMode;
   lightingPreset: LightingPreset;
   terrainExaggeration: number;
@@ -68,7 +69,7 @@ interface MapExplorer25DProps {
   showPrivateTrails: boolean;
   origin: OriginLocation;
   radiusMiles: number | null;
-  cameraTarget: { camera: CameraView; timestamp: number; instant?: boolean } | null;
+  cameraTarget: { camera: CameraView; timestamp: number; instant?: boolean; durationMs?: number } | null;
   isOrbiting: boolean;
   onStopOrbit: () => void;
   isFlyingTrail: boolean;
@@ -146,6 +147,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
   trailheads,
   selectedTrail,
   onSelectTrail,
+  onSelectTrailhead,
   basemapMode,
   lightingPreset,
   terrainExaggeration,
@@ -173,10 +175,12 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
   const selectedTrailIdRef = useRef<string>(selectedTrail?.properties.id || 'rocket-gulch');
   const hoveredTrailIdRef = useRef<string | null>(null);
   const onSelectTrailRef = useRef(onSelectTrail);
+  const onSelectTrailheadRef = useRef(onSelectTrailhead);
   const onStopOrbitRef = useRef(onStopOrbit);
   const onStopFlyTrailRef = useRef(onStopFlyTrail);
   const onCameraChangeRef = useRef(onCameraChange);
   onSelectTrailRef.current = onSelectTrail;
+  onSelectTrailheadRef.current = onSelectTrailhead;
   onStopOrbitRef.current = onStopOrbit;
   onStopFlyTrailRef.current = onStopFlyTrail;
   onCameraChangeRef.current = onCameraChange;
@@ -881,6 +885,9 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
     ];
     for (const layerId of interactiveLayers) {
       map.on('click', layerId, (e) => {
+        if (map.queryRenderedFeatures(e.point, { layers: ['trailhead-circles'] }).length > 0) {
+          return;
+        }
         const feat = e.features?.[0];
         const id = feat?.properties?.id;
         if (id) {
@@ -906,6 +913,20 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
         }
       });
     }
+
+    map.on('click', 'trailhead-circles', (e) => {
+      const feat = e.features?.[0];
+      const thId = feat?.properties?.id;
+      if (thId) {
+        onSelectTrailheadRef.current?.(String(thId));
+      }
+    });
+    map.on('mouseenter', 'trailhead-circles', () => {
+      map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', 'trailhead-circles', () => {
+      map.getCanvas().style.cursor = '';
+    });
 
     for (const privLayerId of ['private-trails-dashed', 'private-trails-casing']) {
       map.on('mouseenter', privLayerId, (e) => {
@@ -1269,13 +1290,13 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
     const map = mapRef.current;
     if (!map || !mapLoaded || !cameraTarget) return;
     const { center, zoom, pitch, bearing } = cameraTarget.camera;
-    if (cameraTarget.instant) {
+    if (cameraTarget.instant || typeof cameraTarget.durationMs === 'number') {
       map.easeTo({
         center,
         zoom,
         pitch,
         bearing,
-        duration: 110,
+        duration: cameraTarget.durationMs ?? 110,
         essential: true,
       });
       return;

@@ -38,6 +38,7 @@ import {
 } from './utils/geo';
 import { prefetchSpokaneGuide } from './utils/guideLoader';
 import { hoverProfileStore } from './utils/hoverStore';
+import { buildSiblingGlideCamera } from './utils/hubTrails';
 import { computeSpokaneGoldenHour, fetchSpokaneTelemetry } from './utils/telemetry';
 import {
   createStage2NetworkLoader,
@@ -69,11 +70,14 @@ const loadCorridorGuideModal = () =>
   import('./components/CorridorGuideModal').then((m) => ({ default: m.CorridorGuideModal }));
 const loadCommandCenterModal = () =>
   import('./components/CommandCenterModal').then((m) => ({ default: m.CommandCenterModal }));
+const loadHubTrailsPalette = () =>
+  import('./components/HubTrailsPalette').then((m) => ({ default: m.HubTrailsPalette }));
 
 const LazyAddressSearchModal = React.lazy(loadAddressSearchModal);
 const LazyWebcamModal = React.lazy(loadWebcamModal);
 const LazyCorridorGuideModal = React.lazy(loadCorridorGuideModal);
 const LazyCommandCenterModal = React.lazy(loadCommandCenterModal);
+const LazyHubTrailsPalette = React.lazy(loadHubTrailsPalette);
 
 const prefetchAddressModal = () => {
   void loadAddressSearchModal().catch(() => {});
@@ -87,6 +91,9 @@ const prefetchCorridorGuide = () => {
 };
 const prefetchCommandCenter = () => {
   void loadCommandCenterModal().catch(() => {});
+};
+const prefetchHubTrails = () => {
+  void loadHubTrailsPalette().catch(() => {});
 };
 
 const ModalLoadingPill: React.FC<{ label: string }> = ({ label }) => (
@@ -209,10 +216,16 @@ export const App: React.FC = () => {
   const [isWebcamModalOpen, setIsWebcamModalOpen] = useState<boolean>(false);
   const [isCorridorGuideOpen, setIsCorridorGuideOpen] = useState<boolean>(false);
   const [isCommandCenterOpen, setIsCommandCenterOpen] = useState<boolean>(false);
+  const [isHubTrailsOpen, setIsHubTrailsOpen] = useState<boolean>(false);
   const [openedAddress, setOpenedAddress] = useState<boolean>(false);
   const [openedWebcam, setOpenedWebcam] = useState<boolean>(false);
   const [openedCorridorGuide, setOpenedCorridorGuide] = useState<boolean>(false);
   const [openedCommandCenter, setOpenedCommandCenter] = useState<boolean>(false);
+  const [openedHubTrails, setOpenedHubTrails] = useState<boolean>(false);
+  const [hubPaletteTrailheadId, setHubPaletteTrailheadId] =
+    useState<string>('rocket-gulch-market');
+  const pendingHubLeadTrailheadRef = useRef<string | null>(null);
+  const prevSelectedTrailheadRef = useRef<string | null>(null);
   const [webcamModalTrailheadId, setWebcamModalTrailheadId] = useState<string | undefined>(
     undefined
   );
@@ -226,6 +239,7 @@ export const App: React.FC = () => {
     camera: CameraView;
     timestamp: number;
     instant?: boolean;
+    durationMs?: number;
   } | null>(null);
   const [currentCamera, setCurrentCamera] = useState<CameraView>({
     center: [-117.4058, 47.6136],
@@ -263,6 +277,11 @@ export const App: React.FC = () => {
   const toggleCommandCenter = useCallback(() => {
     setOpenedCommandCenter(true);
     setIsCommandCenterOpen((v) => !v);
+  }, []);
+
+  const toggleHubTrails = useCallback(() => {
+    setOpenedHubTrails(true);
+    setIsHubTrailsOpen((v) => !v);
   }, []);
 
   const applyStage2Result = useCallback(
@@ -319,10 +338,10 @@ export const App: React.FC = () => {
   }, [loadFullNetwork]);
 
   useEffect(() => {
-    if (isWebcamModalOpen && networkStatus === 'idle') {
+    if ((isWebcamModalOpen || isHubTrailsOpen) && networkStatus === 'idle') {
       requireFullNetworkUrgent();
     }
-  }, [isWebcamModalOpen, networkStatus, requireFullNetworkUrgent]);
+  }, [isWebcamModalOpen, isHubTrailsOpen, networkStatus, requireFullNetworkUrgent]);
 
   useEffect(() => {
     fetchSpokaneTelemetry(origin.lat, origin.lng, 2350).then(setHeaderTelemetry);
@@ -520,8 +539,51 @@ export const App: React.FC = () => {
     return trailheads[0];
   }, [trailheads, selectedTrail]);
 
+  const hubTrailCount = useMemo(() => {
+    const thId = selectedTrail?.properties.trailhead_id;
+    if (!thId || !trailsGeoJSON) return 0;
+    let count = 0;
+    for (const feat of trailsGeoJSON.features) {
+      if (feat.properties.trailhead_id === thId) count += 1;
+    }
+    return count;
+  }, [selectedTrail, trailsGeoJSON]);
+
+  // Resolve deferred hub lead trail once Stage 2 arrives (for hubs with 0 Stage-1 trails)
+  useEffect(() => {
+    const pendingHubId = pendingHubLeadTrailheadRef.current;
+    if (!pendingHubId || !trailsGeoJSON) return;
+    const hubTrails = trailsGeoJSON.features.filter(
+      (f) => f.properties.trailhead_id === pendingHubId
+    );
+    if (hubTrails.length > 0) {
+      pendingHubLeadTrailheadRef.current = null;
+      prevSelectedTrailheadRef.current = pendingHubId;
+      const lead = hubTrails.find((t) => t.properties.hero) || hubTrails[0];
+      setSelectedTrailId(lead.properties.id);
+    } else if (networkStatus === 'loaded') {
+      pendingHubLeadTrailheadRef.current = null;
+    }
+  }, [trailsGeoJSON, networkStatus]);
+
+  // Sync HubTrailsPalette active trailhead whenever selectedTrail moves to a new hub (Review Focus #2)
+  useEffect(() => {
+    const thId = selectedTrail?.properties.trailhead_id;
+    if (!thId || pendingHubLeadTrailheadRef.current) return;
+    if (thId !== prevSelectedTrailheadRef.current) {
+      prevSelectedTrailheadRef.current = thId;
+      setHubPaletteTrailheadId(thId);
+    }
+  }, [selectedTrail]);
+
+  const currentCameraRef = useRef<CameraView>(currentCamera);
+  currentCameraRef.current = currentCamera;
+
   const handleQuickJump = (preset: (typeof QUICK_JUMP_PRESETS)[number]) => {
     pendingFlyTrailIdRef.current = null;
+    pendingHubLeadTrailheadRef.current = null;
+    prevSelectedTrailheadRef.current = preset.trailheadId;
+    setHubPaletteTrailheadId(preset.trailheadId);
     setIsOrbiting(false);
     setIsFlyingTrail(false);
     hoverProfileStore.setPoint(null);
@@ -534,6 +596,7 @@ export const App: React.FC = () => {
 
   const handleSelectTrail = useCallback(
     (trailId: string) => {
+      pendingHubLeadTrailheadRef.current = null;
       setIsOrbiting(false);
       setIsFlyingTrail(false);
       hoverProfileStore.setPoint(null);
@@ -541,6 +604,8 @@ export const App: React.FC = () => {
       const feat = trailsGeoJSON?.features.find((f) => f.properties.id === trailId);
       if (feat) {
         pendingFlyTrailIdRef.current = null;
+        prevSelectedTrailheadRef.current = feat.properties.trailhead_id;
+        setHubPaletteTrailheadId(feat.properties.trailhead_id);
         const th = trailheads.find((t) => t.id === feat.properties.trailhead_id);
         if (th?.camera) {
           setCameraTarget({
@@ -556,8 +621,67 @@ export const App: React.FC = () => {
     [trailsGeoJSON, trailheads, networkStatus, loadFullNetwork]
   );
 
+  const handleSelectSiblingTrail = useCallback(
+    (trailId: string) => {
+      pendingFlyTrailIdRef.current = null;
+      pendingHubLeadTrailheadRef.current = null;
+      setIsOrbiting(false);
+      setIsFlyingTrail(false);
+      hoverProfileStore.setPoint(null);
+      setSelectedTrailId(trailId);
+      const feat = trailsGeoJSON?.features.find((f) => f.properties.id === trailId);
+      if (feat) {
+        prevSelectedTrailheadRef.current = feat.properties.trailhead_id;
+        const glideCamera = buildSiblingGlideCamera(feat, currentCameraRef.current);
+        currentCameraRef.current = glideCamera;
+        setCurrentCamera(glideCamera);
+        setCameraTarget({
+          camera: glideCamera,
+          timestamp: Date.now(),
+          durationMs: 450,
+        });
+      }
+    },
+    [trailsGeoJSON]
+  );
+
+  const handleSelectHubTrailhead = useCallback(
+    (trailheadId: string) => {
+      pendingFlyTrailIdRef.current = null;
+      setIsOrbiting(false);
+      setIsFlyingTrail(false);
+      hoverProfileStore.setPoint(null);
+      setOpenedHubTrails(true);
+      setIsHubTrailsOpen(true);
+      setHubPaletteTrailheadId(trailheadId);
+
+      const hubTrails = (trailsGeoJSON?.features || []).filter(
+        (f) => f.properties.trailhead_id === trailheadId
+      );
+      if (hubTrails.length > 0) {
+        pendingHubLeadTrailheadRef.current = null;
+        prevSelectedTrailheadRef.current = trailheadId;
+        const lead = hubTrails.find((t) => t.properties.hero) || hubTrails[0];
+        setSelectedTrailId(lead.properties.id);
+      } else if (networkStatus !== 'loaded') {
+        pendingHubLeadTrailheadRef.current = trailheadId;
+        requireFullNetworkUrgent();
+      }
+
+      const th = trailheads.find((t) => t.id === trailheadId);
+      if (th?.camera) {
+        setCameraTarget({
+          camera: th.camera,
+          timestamp: Date.now(),
+        });
+      }
+    },
+    [trailsGeoJSON, trailheads, networkStatus, requireFullNetworkUrgent]
+  );
+
   const handleSelectOrigin = (newOrigin: OriginLocation) => {
     pendingFlyTrailIdRef.current = null;
+    pendingHubLeadTrailheadRef.current = null;
     setIsOrbiting(false);
     setIsFlyingTrail(false);
     hoverProfileStore.setPoint(null);
@@ -747,6 +871,28 @@ export const App: React.FC = () => {
             >
               <Radar className="h-3.5 w-3.5 text-emerald-300 shrink-0" aria-hidden="true" />
               <span>Hub Sort</span>
+            </button>
+
+            {/* Floating Hub Trails Rapid-Compare Selector Button */}
+            <button
+              type="button"
+              data-testid="header-open-hub-trails-btn"
+              aria-pressed={isHubTrailsOpen}
+              onClick={toggleHubTrails}
+              onMouseEnter={prefetchHubTrails}
+              onFocus={prefetchHubTrails}
+              className={`hidden md:inline-flex min-h-[34px] items-center gap-1.5 rounded-xl border px-2.5 py-1 text-[11px] font-bold transition shrink-0 whitespace-nowrap ${
+                isHubTrailsOpen
+                  ? 'border-amber-300 bg-amber-400 text-basalt-950 shadow-sm'
+                  : 'border-sky-400/50 bg-sky-500/15 text-sky-200 hover:border-sky-300 hover:bg-sky-500/25'
+              }`}
+              title="Toggle floating Hub Trails selector for rapid-fire 3D sibling route comparison"
+            >
+              <Layers
+                className={`h-3.5 w-3.5 shrink-0 ${isHubTrailsOpen ? 'text-basalt-950' : 'text-sky-300'}`}
+                aria-hidden="true"
+              />
+              <span>Hub Trails</span>
             </button>
 
             {/* WA/ID Cross-Corridor 2026–2027 Field Guide Button */}
@@ -1069,6 +1215,7 @@ export const App: React.FC = () => {
               trailheads={trailheads}
               selectedTrail={selectedTrail}
               onSelectTrail={handleSelectTrail}
+              onSelectTrailhead={handleSelectHubTrailhead}
               basemapMode={basemapMode}
               lightingPreset={lightingPreset}
               terrainExaggeration={terrainExaggeration}
@@ -1114,7 +1261,36 @@ export const App: React.FC = () => {
         onToggleOrbit={handleToggleOrbit}
         isFlyingTrail={isFlyingTrail}
         onToggleFlyTrail={handleToggleFlyTrail}
+        isHubTrailsOpen={isHubTrailsOpen}
+        onToggleHubTrails={toggleHubTrails}
+        onPrefetchHubTrails={prefetchHubTrails}
+        hubTrailCount={hubTrailCount}
       />
+
+      {/* FLOATING NON-MODAL HUB TRAILS RAPID-COMPARE SELECTOR PALETTE */}
+      {openedHubTrails && (
+        <ModalErrorBoundary
+          isOpen={isHubTrailsOpen}
+          onClose={() => setIsHubTrailsOpen(false)}
+          modalTitle="Hub Trails"
+        >
+          <Suspense
+            fallback={isHubTrailsOpen ? <ModalLoadingPill label="Loading Hub Trails…" /> : null}
+          >
+            <LazyHubTrailsPalette
+              isOpen={isHubTrailsOpen}
+              onClose={() => setIsHubTrailsOpen(false)}
+              activeTrailheadId={hubPaletteTrailheadId}
+              selectedTrailId={selectedTrailId}
+              trailheads={trailheads}
+              trails={trailsGeoJSON?.features || []}
+              networkStatus={networkStatus}
+              onSelectSiblingTrail={handleSelectSiblingTrail}
+              onSelectHubTrailhead={handleSelectHubTrailhead}
+            />
+          </Suspense>
+        </ModalErrorBoundary>
+      )}
 
       {/* DOORDASH-STYLE ADDRESS SEARCH MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
       {openedAddress && (

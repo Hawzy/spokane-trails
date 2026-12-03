@@ -46,6 +46,7 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     expect(requestedUrls.some((u) => u.includes('CommandCenterModal'))).toBe(false);
     expect(requestedUrls.some((u) => u.includes('AddressSearchModal'))).toBe(false);
     expect(requestedUrls.some((u) => u.includes('WebcamModal'))).toBe(false);
+    expect(requestedUrls.some((u) => u.includes('HubTrailsPalette'))).toBe(false);
 
     await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
     await expect(page.getByTestId('active-origin-label')).toContainText('57th & Regal');
@@ -585,5 +586,79 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       (msg) => !msg.includes('Failed to fetch dynamically imported module')
     );
     expect(unexpectedPageErrors).toEqual([]);
+  });
+
+  test('HubTrailsPalette rapid-fire sibling comparison, bearing preservation, ArrowDown stepping, and hub switch', async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    const consoleErrors: string[] = [];
+    const bootUrls: string[] = [];
+    page.on('request', (req) => bootUrls.push(req.url()));
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error' && !msg.text().includes('favicon')) {
+        consoleErrors.push(msg.text());
+      }
+    });
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/?trail=rocket-gulch&bearing=44&pitch=66');
+
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+    expect(bootUrls.some((u) => u.includes('HubTrailsPalette'))).toBe(false);
+
+    // Layout guards at 1440x900
+    const headerBox = await page.locator('header').first().boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect(headerBox!.height).toBeLessThan(108);
+    const rulesBox = await page.getByTestId('local-rules-card').boundingBox();
+    expect(rulesBox).not.toBeNull();
+    expect(rulesBox!.y).toBeLessThan(860);
+
+    // Open Hub Trails palette from drawer trigger
+    await page.getByTestId('drawer-open-hub-trails-btn').click();
+    const palette = page.getByTestId('hub-trails-palette');
+    await expect(palette).toBeVisible();
+    await expect(palette).toContainText('Hub Trails (52)', { timeout: 10000 });
+
+    // Rapid-fire click sibling trails: palette stays open AND custom bearing=44 is preserved!
+    const siblingButtons = page
+      .getByTestId('hub-trails-list')
+      .locator('button[data-trail-id]');
+    const secondTitle = await siblingButtons.nth(1).locator('span.truncate').first().innerText();
+    await siblingButtons.nth(1).click();
+    await expect(palette).toBeVisible();
+    await expect(page.getByTestId('selected-trail-title')).toContainText(secondTitle);
+    await expect(page).toHaveURL(/bearing=44/);
+
+    // ArrowDown stepping inside hub-trails-list advances to next sibling trail
+    const thirdTitle = await siblingButtons.nth(2).locator('span.truncate').first().innerText();
+    await siblingButtons.nth(1).focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByTestId('selected-trail-title')).toContainText(thirdTitle);
+    await expect(palette).toBeVisible();
+
+    // Filter input resets when switching hub via <select> (Review Focus #4)
+    const filterInput = page.getByTestId('hub-trails-filter-input');
+    await filterInput.fill('Ponderosa');
+    await expect(filterInput).toHaveValue('Ponderosa');
+
+    await page.getByTestId('hub-trails-select').selectOption('tubbs-hill-cda');
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Tubbs Hill');
+    // Switching back to Rocket Gulch (which has >6 trails) shows empty filter input
+    await page.getByTestId('hub-trails-select').selectOption('rocket-gulch-market');
+    await expect(page.getByTestId('hub-trails-filter-input')).toHaveValue('');
+
+    // External zone pill jump syncs active hub in open palette (Review Focus #2)
+    await page.getByTestId('preset-pill-dishman').click();
+    await expect(page.getByTestId('hub-trails-select')).toHaveValue('dishman-hills-iller-creek');
+
+    // Explicit close button hides palette
+    await page.getByTestId('close-hub-trails-palette').click();
+    await expect(palette).toBeHidden();
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
   });
 });
