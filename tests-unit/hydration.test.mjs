@@ -252,3 +252,28 @@ test('resolvePendingFlyCamera defers non-hero Fly 3D selection until Stage 2 arr
   assert.equal(unknown.nextPendingTrailId, null);
   assert.equal(unknown.camera, null);
 });
+
+test('createStage2NetworkLoader passes priority low for background loads and omits it when urgent', async () => {
+  const seenOptions = [];
+  const mockFetch = async (_url, init) => {
+    seenOptions.push(init);
+    return {
+      ok: true,
+      status: 200,
+      statusText: 'OK',
+      json: async () => ({ type: 'FeatureCollection', features: [] }),
+    };
+  };
+
+  const bgLoader = createStage2NetworkLoader(mockFetch);
+  await bgLoader.load({ background: true });
+  assert.equal(seenOptions.length, 2);
+  assert.equal(seenOptions[0]?.priority, 'low');
+  assert.equal(seenOptions[1]?.priority, 'low');
+
+  seenOptions.length = 0;
+  const urgentLoader = createStage2NetworkLoader(mockFetch);
+  await urgentLoader.load();
+  assert.equal(seenOptions.length, 2);
+  assert.equal(seenOptions[0]?.priority, undefined);
+});

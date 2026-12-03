@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import maplibregl from 'maplibre-gl';
 import mlcontour from 'maplibre-contour';
@@ -6,7 +6,6 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import type {
   BasemapMode,
   CameraView,
-  ElevationProfilePoint,
   LandmarksGeoJSON,
   LightingPreset,
   OriginLocation,
@@ -22,6 +21,7 @@ import {
   createRadiusGeoJSON,
   getTrailMidpointLngLat,
 } from '../utils/geo';
+import { hoverProfileStore, interpolateElevationProfile } from '../utils/hoverStore';
 
 // Register zero-key USGS 3DEP / AWS Terrarium dynamic vector contour generator (20ft minor / 100ft index)
 const contourDemSource = new mlcontour.DemSource({
@@ -59,9 +59,7 @@ interface MapExplorer25DProps {
   landmarksGeoJSON?: LandmarksGeoJSON | null;
   trailheads: TrailheadMetadata[];
   selectedTrail: TrailFeature | null;
-  hoveredTrailId: string | null;
   onSelectTrail: (trailId: string) => void;
-  onHoverTrail: (trailId: string | null) => void;
   basemapMode: BasemapMode;
   lightingPreset: LightingPreset;
   terrainExaggeration: number;
@@ -70,15 +68,54 @@ interface MapExplorer25DProps {
   showPrivateTrails: boolean;
   origin: OriginLocation;
   radiusMiles: number | null;
-  hoverProfilePoint: ElevationProfilePoint | null;
   cameraTarget: { camera: CameraView; timestamp: number; instant?: boolean } | null;
   isOrbiting: boolean;
   onStopOrbit: () => void;
   isFlyingTrail: boolean;
-  onFlyPointUpdate: (pt: ElevationProfilePoint | null) => void;
   onStopFlyTrail: () => void;
   onCameraChange?: (view: CameraView) => void;
 }
+
+const FloatingPuckTelemetryPill = React.memo<{
+  isFlyingTrail: boolean;
+  visible: boolean;
+}>(({ isFlyingTrail, visible }) => {
+  const hoverProfilePoint = useSyncExternalStore(
+    hoverProfileStore.subscribe,
+    hoverProfileStore.getSnapshot
+  );
+  if (!hoverProfilePoint || !visible) return null;
+
+  return (
+    <div
+      data-testid="floating-puck-telemetry"
+      className="pointer-events-none absolute bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md"
+    >
+      <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
+      <span className="text-slate-300">
+        {isFlyingTrail ? '3D RECON' : 'SCRUB'} • {hoverProfilePoint.distanceMi.toFixed(2)} mi
+      </span>
+      <span className="text-emerald-300 font-bold">
+        {hoverProfilePoint.elevationFt.toLocaleString()} ft
+      </span>
+      <span
+        className={`font-bold ${
+          Math.abs(hoverProfilePoint.gradePct) >= 13
+            ? 'text-rose-400'
+            : Math.abs(hoverProfilePoint.gradePct) >= 6
+            ? 'text-amber-300'
+            : 'text-emerald-300'
+        }`}
+      >
+        {hoverProfilePoint.gradePct > 0
+          ? `+${hoverProfilePoint.gradePct}%`
+          : `${hoverProfilePoint.gradePct}%`}
+      </span>
+    </div>
+  );
+});
+
+FloatingPuckTelemetryPill.displayName = 'FloatingPuckTelemetryPill';
 
 const ROCKET_GULCH_STAIRCASE_GEOJSON = {
   type: 'FeatureCollection' as const,
@@ -102,15 +139,13 @@ const ROCKET_GULCH_STAIRCASE_GEOJSON = {
   ],
 };
 
-export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
+export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
   trailsGeoJSON,
   privateTrailsGeoJSON,
   landmarksGeoJSON,
   trailheads,
   selectedTrail,
-  hoveredTrailId,
   onSelectTrail,
-  onHoverTrail,
   basemapMode,
   lightingPreset,
   terrainExaggeration,
@@ -119,12 +154,10 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   showPrivateTrails,
   origin,
   radiusMiles,
-  hoverProfilePoint,
   cameraTarget,
   isOrbiting,
   onStopOrbit,
   isFlyingTrail,
-  onFlyPointUpdate,
   onStopFlyTrail,
   onCameraChange,
 }) => {
@@ -137,6 +170,34 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
   } | null>(null);
   const orbitFrameRef = useRef<number | null>(null);
   const flyFrameRef = useRef<number | null>(null);
+  const selectedTrailIdRef = useRef<string>(selectedTrail?.properties.id || 'rocket-gulch');
+  const hoveredTrailIdRef = useRef<string | null>(null);
+  const onSelectTrailRef = useRef(onSelectTrail);
+  const onStopOrbitRef = useRef(onStopOrbit);
+  const onStopFlyTrailRef = useRef(onStopFlyTrail);
+  const onCameraChangeRef = useRef(onCameraChange);
+  onSelectTrailRef.current = onSelectTrail;
+  onStopOrbitRef.current = onStopOrbit;
+  onStopFlyTrailRef.current = onStopFlyTrail;
+  onCameraChangeRef.current = onCameraChange;
+  selectedTrailIdRef.current = selectedTrail?.properties.id || 'rocket-gulch';
+
+  const applySelectedAndHoverFilter = (map: maplibregl.Map) => {
+    const activeIds = [
+      selectedTrailIdRef.current || 'rocket-gulch',
+      hoveredTrailIdRef.current || '',
+    ].filter(Boolean);
+    const filterExpr: maplibregl.FilterSpecification = [
+      'in',
+      ['get', 'id'],
+      ['literal', activeIds],
+    ];
+    for (const lid of ['trail-selected-glow', 'trail-selected-casing']) {
+      if (map.getLayer(lid)) {
+        map.setFilter(lid, filterExpr);
+      }
+    }
+  };
 
   const googleMapsApiKey = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
 
@@ -774,6 +835,11 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       ],
     };
 
+    const shouldPreserveDrawingBuffer =
+      typeof navigator !== 'undefined' &&
+      (Boolean(navigator.webdriver) ||
+        new URLSearchParams(window.location.search).has('preserveBuffer'));
+
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: initialStyle,
@@ -783,7 +849,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       bearing: -112,
       maxPitch: 78,
       attributionControl: false,
-      ...({ preserveDrawingBuffer: true } as Partial<maplibregl.MapOptions>),
+      ...({ preserveDrawingBuffer: shouldPreserveDrawingBuffer } as Partial<maplibregl.MapOptions>),
     });
 
     map.addControl(
@@ -818,20 +884,26 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
         const feat = e.features?.[0];
         const id = feat?.properties?.id;
         if (id) {
-          onSelectTrail(String(id));
+          onSelectTrailRef.current(String(id));
         }
       });
 
       map.on('mouseenter', layerId, (e) => {
         map.getCanvas().style.cursor = 'pointer';
         const feat = e.features?.[0];
-        const id = feat?.properties?.id;
-        if (id) onHoverTrail(String(id));
+        const nextId = feat?.properties?.id ? String(feat.properties.id) : null;
+        if (nextId !== hoveredTrailIdRef.current) {
+          hoveredTrailIdRef.current = nextId;
+          applySelectedAndHoverFilter(map);
+        }
       });
 
       map.on('mouseleave', layerId, () => {
         map.getCanvas().style.cursor = '';
-        onHoverTrail(null);
+        if (hoveredTrailIdRef.current !== null) {
+          hoveredTrailIdRef.current = null;
+          applySelectedAndHoverFilter(map);
+        }
       });
     }
 
@@ -868,14 +940,14 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
 
     map.on('mousedown', () => {
-      onStopOrbit();
-      onStopFlyTrail();
+      onStopOrbitRef.current();
+      onStopFlyTrailRef.current();
     });
 
     map.on('moveend', () => {
-      if (onCameraChange) {
+      if (onCameraChangeRef.current) {
         const c = map.getCenter();
-        onCameraChange({
+        onCameraChangeRef.current({
           center: [Number(c.lng.toFixed(4)), Number(c.lat.toFixed(4))],
           zoom: Number(map.getZoom().toFixed(2)),
           pitch: Math.round(map.getPitch()),
@@ -949,26 +1021,12 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
   }, [mapLoaded, trailheads]);
 
-  // Update Selected Slope-Graded Ribbon & Start/End Markers
+  // Update Selected Slope-Graded Ribbon & Start/End Markers (only when selectedTrail changes)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
-    const activeIds = [
-      selectedTrail?.properties.id || 'rocket-gulch',
-      hoveredTrailId || '',
-    ].filter(Boolean);
-
-    const filterExpr: maplibregl.FilterSpecification = [
-      'in',
-      ['get', 'id'],
-      ['literal', activeIds],
-    ];
-
-    for (const lid of ['trail-selected-glow', 'trail-selected-casing']) {
-      if (map.getLayer(lid)) {
-        map.setFilter(lid, filterExpr);
-      }
-    }
+    selectedTrailIdRef.current = selectedTrail?.properties.id || 'rocket-gulch';
+    applySelectedAndHoverFilter(map);
 
     const segSrc = map.getSource('selected-trail-segments') as maplibregl.GeoJSONSource | undefined;
     if (segSrc) {
@@ -983,7 +1041,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
         buildSelectedTrailMarkersGeoJSON(selectedTrail) as unknown as GeoJSON.FeatureCollection
       );
     }
-  }, [mapLoaded, selectedTrail, hoveredTrailId]);
+  }, [mapLoaded, selectedTrail]);
 
   // Update Basemap Mode
   useEffect(() => {
@@ -1134,34 +1192,77 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     }
   }, [mapLoaded, origin, radiusMiles]);
 
-  // Update 3D Puck on the mountainside
+  // Imperatively sync 3D Puck on the mountainside from hoverProfileStore (zero React re-renders)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded) return;
-    const puckSrc = map.getSource('hover-puck') as maplibregl.GeoJSONSource | undefined;
-    if (!puckSrc) return;
 
-    if (!hoverProfilePoint) {
-      puckSrc.setData({ type: 'FeatureCollection', features: [] });
-    } else {
-      puckSrc.setData({
-        type: 'FeatureCollection',
-        features: [
-          {
-            type: 'Feature',
-            properties: {
-              elevationFt: hoverProfilePoint.elevationFt,
-              gradePct: hoverProfilePoint.gradePct,
+    let lastPushAt = 0;
+    let trailingTimer: ReturnType<typeof setTimeout> | null = null;
+
+    const pushPuckData = () => {
+      const activeMap = mapRef.current;
+      if (!activeMap) return;
+      const puckSrc = activeMap.getSource('hover-puck') as maplibregl.GeoJSONSource | undefined;
+      if (!puckSrc) return;
+      const pt = hoverProfileStore.getSnapshot();
+      if (!pt) {
+        puckSrc.setData({ type: 'FeatureCollection', features: [] });
+      } else {
+        puckSrc.setData({
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              properties: {
+                elevationFt: pt.elevationFt,
+                gradePct: pt.gradePct,
+              },
+              geometry: {
+                type: 'Point',
+                coordinates: [pt.lng, pt.lat],
+              },
             },
-            geometry: {
-              type: 'Point',
-              coordinates: [hoverProfilePoint.lng, hoverProfilePoint.lat],
-            },
-          },
-        ],
-      });
-    }
-  }, [mapLoaded, hoverProfilePoint]);
+          ],
+        });
+      }
+      lastPushAt = performance.now();
+    };
+
+    pushPuckData();
+
+    const unsubscribe = hoverProfileStore.subscribe(() => {
+      const pt = hoverProfileStore.getSnapshot();
+      if (!pt) {
+        if (trailingTimer !== null) {
+          clearTimeout(trailingTimer);
+          trailingTimer = null;
+        }
+        pushPuckData();
+        return;
+      }
+      const elapsed = performance.now() - lastPushAt;
+      if (elapsed >= 32) {
+        if (trailingTimer !== null) {
+          clearTimeout(trailingTimer);
+          trailingTimer = null;
+        }
+        pushPuckData();
+      } else if (trailingTimer === null) {
+        trailingTimer = setTimeout(() => {
+          trailingTimer = null;
+          pushPuckData();
+        }, 32 - elapsed);
+      }
+    });
+
+    return () => {
+      unsubscribe();
+      if (trailingTimer !== null) {
+        clearTimeout(trailingTimer);
+      }
+    };
+  }, [mapLoaded]);
 
   // Smooth Camera FlyTo when preset, 180° flip, or bearing slider changes
   useEffect(() => {
@@ -1231,7 +1332,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
     };
   }, [mapLoaded, isOrbiting, selectedTrail]);
 
-  // "▶ Fly the Trail" 3D Recon Animation (Strava Relive / Slopes style)
+  // "▶ Fly the Trail" 3D Recon Animation (60fps continuous interpolation + synchronous jumpTo)
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded || !isFlyingTrail || !selectedTrail) {
@@ -1244,42 +1345,37 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
 
     const profilePts = buildElevationProfile(selectedTrail);
     if (profilePts.length < 2) {
-      onStopFlyTrail();
+      onStopFlyTrailRef.current();
       return;
     }
 
-    // Immediately show 3D puck telemetry on frame 0 so UI responds instantaneously
-    onFlyPointUpdate(profilePts[0]);
+    hoverProfileStore.setPoint(profilePts[0]);
 
     const durationMs = 8500;
+    const initialBearing = map.getBearing();
     let startTime: number | null = null;
 
     const animateFly = (now: number) => {
-      if (!mapRef.current) return;
+      const activeMap = mapRef.current;
+      if (!activeMap) return;
       if (startTime === null) startTime = now;
       const elapsed = Math.max(0, now - startTime);
       const t = Math.max(0, Math.min(1, elapsed / durationMs));
-      const floatIdx = t * (profilePts.length - 1);
-      const idx = Math.max(0, Math.min(profilePts.length - 1, Math.floor(floatIdx)));
-      const pt = profilePts[idx];
+      const pt = interpolateElevationProfile(profilePts, t);
       if (!pt) return;
 
-      onFlyPointUpdate(pt);
+      hoverProfileStore.setPoint(pt);
 
-      // Gently pan & rotate camera along the trailside
-      const baseBearing = mapRef.current.getBearing();
-      mapRef.current.easeTo({
+      activeMap.jumpTo({
         center: [pt.lng, pt.lat],
         pitch: 65,
-        bearing: baseBearing + 0.08,
-        duration: 60,
-        easing: (x) => x,
+        bearing: initialBearing + (elapsed / 1000) * 4.8,
       });
 
       if (t < 1) {
         flyFrameRef.current = requestAnimationFrame(animateFly);
       } else {
-        onStopFlyTrail();
+        onStopFlyTrailRef.current();
       }
     };
 
@@ -1319,33 +1415,11 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       )}
 
       {/* Floating 3D Puck Telemetry HUD Pill */}
-      {hoverProfilePoint && !hoveredPrivateTrail && (
-        <div
-          data-testid="floating-puck-telemetry"
-          className="pointer-events-none absolute bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md"
-        >
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-          <span className="text-slate-300">
-            {isFlyingTrail ? '3D RECON' : 'SCRUB'} • {hoverProfilePoint.distanceMi.toFixed(2)} mi
-          </span>
-          <span className="text-emerald-300 font-bold">
-            {hoverProfilePoint.elevationFt.toLocaleString()} ft
-          </span>
-          <span
-            className={`font-bold ${
-              Math.abs(hoverProfilePoint.gradePct) >= 13
-                ? 'text-rose-400'
-                : Math.abs(hoverProfilePoint.gradePct) >= 6
-                ? 'text-amber-300'
-                : 'text-emerald-300'
-            }`}
-          >
-            {hoverProfilePoint.gradePct > 0
-              ? `+${hoverProfilePoint.gradePct}%`
-              : `${hoverProfilePoint.gradePct}%`}
-          </span>
-        </div>
-      )}
+      <FloatingPuckTelemetryPill
+        isFlyingTrail={isFlyingTrail}
+        visible={!hoveredPrivateTrail}
+      />
+
       {/* Hovered / Clicked Private Property Trail Warning Pill */}
       {hoveredPrivateTrail && (
         <div
@@ -1363,4 +1437,6 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = ({
       )}
     </div>
   );
-};
+});
+
+MapExplorer25D.displayName = 'MapExplorer25D';

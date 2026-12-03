@@ -37,6 +37,7 @@ import {
   QUICK_JUMP_PRESETS,
 } from './utils/geo';
 import { prefetchSpokaneGuide } from './utils/guideLoader';
+import { hoverProfileStore } from './utils/hoverStore';
 import { computeSpokaneGoldenHour, fetchSpokaneTelemetry } from './utils/telemetry';
 import {
   createStage2NetworkLoader,
@@ -47,9 +48,18 @@ import {
   type NetworkLoadStatus,
   type Stage2NetworkResult,
 } from './utils/trailHydration';
-import { MapExplorer25D } from './components/MapExplorer25D';
 import { ModalErrorBoundary } from './components/ModalErrorBoundary';
 import { TrailDrawer } from './components/TrailDrawer';
+
+declare global {
+  interface Window {
+    __STAGE1_PROMISE__?: Promise<[TrailsGeoJSON, TrailheadMetadata[], LandmarksGeoJSON | null]>;
+  }
+}
+
+const loadMapExplorer25D = () =>
+  import('./components/MapExplorer25D').then((m) => ({ default: m.MapExplorer25D }));
+const LazyMapExplorer25D = React.lazy(loadMapExplorer25D);
 
 const loadAddressSearchModal = () =>
   import('./components/AddressSearchModal').then((m) => ({ default: m.AddressSearchModal }));
@@ -138,7 +148,6 @@ export const App: React.FC = () => {
   const [trailheads, setTrailheads] = useState<TrailheadMetadata[]>([]);
   const [networkStatus, setNetworkStatus] = useState<NetworkLoadStatus>('idle');
   const [selectedTrailId, setSelectedTrailId] = useState<string>(initial.trailId);
-  const [hoveredTrailId, setHoveredTrailId] = useState<string | null>(null);
 
   const featuredTrailsRef = useRef<TrailsGeoJSON | null>(null);
   const networkTrailsRef = useRef<TrailsGeoJSON | null>(null);
@@ -172,7 +181,29 @@ export const App: React.FC = () => {
   const [showContours, setShowContours] = useState<boolean>(true);
   const [showBuildings3D, setShowBuildings3D] = useState<boolean>(true);
   const [showPrivateTrails, setShowPrivateTrails] = useState<boolean>(true);
-  const [hoverProfilePoint, setHoverProfilePoint] = useState<ElevationProfilePoint | null>(null);
+  const [mapReadyToMount, setMapReadyToMount] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (mapReadyToMount) return;
+    if (trailsGeoJSON) {
+      let innerRaf = 0;
+      const outerRaf = requestAnimationFrame(() => {
+        innerRaf = requestAnimationFrame(() => {
+          void loadMapExplorer25D().catch(() => {});
+          setMapReadyToMount(true);
+        });
+      });
+      return () => {
+        cancelAnimationFrame(outerRaf);
+        if (innerRaf) cancelAnimationFrame(innerRaf);
+      };
+    }
+    const fallbackTimer = setTimeout(() => {
+      void loadMapExplorer25D().catch(() => {});
+      setMapReadyToMount(true);
+    }, 600);
+    return () => clearTimeout(fallbackTimer);
+  }, [trailsGeoJSON, mapReadyToMount]);
 
   const [isAddressModalOpen, setIsAddressModalOpen] = useState<boolean>(false);
   const [isWebcamModalOpen, setIsWebcamModalOpen] = useState<boolean>(false);
@@ -187,6 +218,10 @@ export const App: React.FC = () => {
   );
   const [isOrbiting, setIsOrbiting] = useState<boolean>(false);
   const [isFlyingTrail, setIsFlyingTrail] = useState<boolean>(false);
+  const isOrbitingRef = useRef<boolean>(false);
+  const isFlyingTrailRef = useRef<boolean>(false);
+  isOrbitingRef.current = isOrbiting;
+  isFlyingTrailRef.current = isFlyingTrail;
   const [cameraTarget, setCameraTarget] = useState<{
     camera: CameraView;
     timestamp: number;
@@ -267,14 +302,27 @@ export const App: React.FC = () => {
     );
   }
 
-  const loadFullNetwork = useCallback(() => {
-    cancelScheduledStage2();
-    const loader = stage2LoaderRef.current;
-    if (!loader) return;
-    void loader.load().catch((err) => {
-      console.error('Failed to load Spokane regional trail network:', err);
-    });
-  }, [cancelScheduledStage2]);
+  const loadFullNetwork = useCallback(
+    (options?: { background?: boolean }) => {
+      cancelScheduledStage2();
+      const loader = stage2LoaderRef.current;
+      if (!loader) return;
+      void loader.load(options).catch((err) => {
+        console.error('Failed to load Spokane regional trail network:', err);
+      });
+    },
+    [cancelScheduledStage2]
+  );
+
+  const requireFullNetworkUrgent = useCallback(() => {
+    loadFullNetwork();
+  }, [loadFullNetwork]);
+
+  useEffect(() => {
+    if (isWebcamModalOpen && networkStatus === 'idle') {
+      requireFullNetworkUrgent();
+    }
+  }, [isWebcamModalOpen, networkStatus, requireFullNetworkUrgent]);
 
   useEffect(() => {
     fetchSpokaneTelemetry(origin.lat, origin.lng, 2350).then(setHeaderTelemetry);
@@ -298,19 +346,31 @@ export const App: React.FC = () => {
     isMountedRef.current = true;
     let cancelled = false;
 
-    Promise.all([
-      fetch('./data/spokane-featured.geojson').then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json() as Promise<TrailsGeoJSON>;
-      }),
-      fetch('./data/spokane-trailheads.json').then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`);
-        return r.json() as Promise<TrailheadMetadata[]>;
-      }),
-      fetch('./data/spokane-landmarks.geojson')
-        .then((r) => (r.ok ? (r.json() as Promise<LandmarksGeoJSON>) : null))
-        .catch(() => null),
-    ])
+    const fetchStage1Fresh = (): Promise<
+      [TrailsGeoJSON, TrailheadMetadata[], LandmarksGeoJSON | null]
+    > =>
+      Promise.all([
+        fetch('./data/spokane-featured.geojson').then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json() as Promise<TrailsGeoJSON>;
+        }),
+        fetch('./data/spokane-trailheads.json').then((r) => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json() as Promise<TrailheadMetadata[]>;
+        }),
+        fetch('./data/spokane-landmarks.geojson')
+          .then((r) => (r.ok ? (r.json() as Promise<LandmarksGeoJSON>) : null))
+          .catch(() => null),
+      ]);
+
+    const stage1Promise = window.__STAGE1_PROMISE__
+      ? window.__STAGE1_PROMISE__.catch(() => {
+          window.__STAGE1_PROMISE__ = undefined;
+          return fetchStage1Fresh();
+        })
+      : fetchStage1Fresh();
+
+    stage1Promise
       .then(([featuredGeojson, ths, landmarksGeojson]) => {
         if (cancelled) return;
         featuredTrailsRef.current = featuredGeojson;
@@ -326,23 +386,31 @@ export const App: React.FC = () => {
         const featuredIds = new Set(featuredGeojson.features.map((f) => f.properties.id));
         if (shouldAccelerateNetworkLoad({ initialTrailId: initial.trailId, featuredIds })) {
           loadFullNetwork();
-        } else if (typeof window.requestIdleCallback === 'function') {
-          idleHandleRef.current = window.requestIdleCallback(
-            () => {
-              idleHandleRef.current = null;
-              if (!cancelled && stage2LoaderRef.current?.getStatus() === 'idle') {
-                loadFullNetwork();
-              }
-            },
-            { timeout: 1500 }
-          );
         } else {
-          timerHandleRef.current = setTimeout(() => {
-            timerHandleRef.current = null;
-            if (!cancelled && stage2LoaderRef.current?.getStatus() === 'idle') {
-              loadFullNetwork();
-            }
-          }, 300);
+          const scheduleWhenCalm = (delayMs: number) => {
+            timerHandleRef.current = setTimeout(() => {
+              timerHandleRef.current = null;
+              if (cancelled || stage2LoaderRef.current?.getStatus() !== 'idle') return;
+              if (isFlyingTrailRef.current || isOrbitingRef.current) {
+                scheduleWhenCalm(1500);
+                return;
+              }
+              if (typeof window.requestIdleCallback === 'function') {
+                idleHandleRef.current = window.requestIdleCallback(
+                  () => {
+                    idleHandleRef.current = null;
+                    if (!cancelled && stage2LoaderRef.current?.getStatus() === 'idle') {
+                      loadFullNetwork({ background: true });
+                    }
+                  },
+                  { timeout: 1500 }
+                );
+              } else {
+                loadFullNetwork({ background: true });
+              }
+            }, delayMs);
+          };
+          scheduleWhenCalm(3500);
         }
       })
       .catch((err) => {
@@ -456,7 +524,7 @@ export const App: React.FC = () => {
     pendingFlyTrailIdRef.current = null;
     setIsOrbiting(false);
     setIsFlyingTrail(false);
-    setHoverProfilePoint(null);
+    hoverProfileStore.setPoint(null);
     setSelectedTrailId(preset.trailId);
     setCameraTarget({
       camera: preset.camera,
@@ -464,32 +532,35 @@ export const App: React.FC = () => {
     });
   };
 
-  const handleSelectTrail = (trailId: string) => {
-    setIsOrbiting(false);
-    setIsFlyingTrail(false);
-    setHoverProfilePoint(null);
-    setSelectedTrailId(trailId);
-    const feat = trailsGeoJSON?.features.find((f) => f.properties.id === trailId);
-    if (feat) {
-      pendingFlyTrailIdRef.current = null;
-      const th = trailheads.find((t) => t.id === feat.properties.trailhead_id);
-      if (th?.camera) {
-        setCameraTarget({
-          camera: th.camera,
-          timestamp: Date.now(),
-        });
+  const handleSelectTrail = useCallback(
+    (trailId: string) => {
+      setIsOrbiting(false);
+      setIsFlyingTrail(false);
+      hoverProfileStore.setPoint(null);
+      setSelectedTrailId(trailId);
+      const feat = trailsGeoJSON?.features.find((f) => f.properties.id === trailId);
+      if (feat) {
+        pendingFlyTrailIdRef.current = null;
+        const th = trailheads.find((t) => t.id === feat.properties.trailhead_id);
+        if (th?.camera) {
+          setCameraTarget({
+            camera: th.camera,
+            timestamp: Date.now(),
+          });
+        }
+      } else {
+        pendingFlyTrailIdRef.current = networkStatus === 'loaded' ? null : trailId;
+        loadFullNetwork();
       }
-    } else {
-      pendingFlyTrailIdRef.current = networkStatus === 'loaded' ? null : trailId;
-      loadFullNetwork();
-    }
-  };
+    },
+    [trailsGeoJSON, trailheads, networkStatus, loadFullNetwork]
+  );
 
   const handleSelectOrigin = (newOrigin: OriginLocation) => {
     pendingFlyTrailIdRef.current = null;
     setIsOrbiting(false);
     setIsFlyingTrail(false);
-    setHoverProfilePoint(null);
+    hoverProfileStore.setPoint(null);
     setOrigin(newOrigin);
     // Re-sort trails and fly smoothly toward the closest trailhead to the new origin
     const features = trailsGeoJSON?.features || [];
@@ -561,6 +632,41 @@ export const App: React.FC = () => {
       instant: true,
     });
   };
+
+  const currentBearingRef = useRef<number>(currentCamera.bearing);
+  currentBearingRef.current = currentCamera.bearing;
+
+  const stopOrbit = useCallback(() => setIsOrbiting(false), []);
+  const stopFlyTrail = useCallback(() => setIsFlyingTrail(false), []);
+
+  const handleFocusWaypoint = useCallback((pt: ElevationProfilePoint) => {
+    setIsOrbiting(false);
+    setIsFlyingTrail(false);
+    setCameraTarget({
+      camera: {
+        center: [pt.lng, pt.lat],
+        zoom: 15.6,
+        pitch: 65,
+        bearing: currentBearingRef.current,
+      },
+      timestamp: Date.now(),
+    });
+  }, []);
+
+  const handleToggleOrbit = useCallback(() => {
+    setIsFlyingTrail(false);
+    setIsOrbiting((v) => !v);
+  }, []);
+
+  const handleToggleFlyTrail = useCallback(() => {
+    setIsOrbiting(false);
+    const next = !isFlyingTrailRef.current;
+    if (next && selectedTrail) {
+      const pts = buildElevationProfile(selectedTrail);
+      if (pts.length > 0) hoverProfileStore.setPoint(pts[0]);
+    }
+    setIsFlyingTrail(next);
+  }, [selectedTrail]);
 
   return (
     <div className="relative h-screen w-screen overflow-hidden bg-basalt-950 text-slate-100">
@@ -953,33 +1059,35 @@ export const App: React.FC = () => {
       </button>
 
       {/* 2.5D MAPLIBRE TOPOGRAPHIC VIEWPORT */}
-      <main className="h-full w-full">
-        <MapExplorer25D
-          trailsGeoJSON={trailsGeoJSON}
-          privateTrailsGeoJSON={privateTrailsGeoJSON}
-          landmarksGeoJSON={landmarksGeoJSON}
-          trailheads={trailheads}
-          selectedTrail={selectedTrail}
-          hoveredTrailId={hoveredTrailId}
-          onSelectTrail={handleSelectTrail}
-          onHoverTrail={setHoveredTrailId}
-          basemapMode={basemapMode}
-          lightingPreset={lightingPreset}
-          terrainExaggeration={terrainExaggeration}
-          showContours={showContours}
-          showBuildings3D={showBuildings3D}
-          showPrivateTrails={showPrivateTrails}
-          origin={origin}
-          radiusMiles={radiusMiles}
-          hoverProfilePoint={hoverProfilePoint}
-          cameraTarget={cameraTarget}
-          isOrbiting={isOrbiting}
-          onStopOrbit={() => setIsOrbiting(false)}
-          isFlyingTrail={isFlyingTrail}
-          onFlyPointUpdate={setHoverProfilePoint}
-          onStopFlyTrail={() => setIsFlyingTrail(false)}
-          onCameraChange={setCurrentCamera}
-        />
+      <main className="h-full w-full bg-basalt-950">
+        {mapReadyToMount ? (
+          <Suspense fallback={<div className="h-full w-full bg-basalt-950" />}>
+            <LazyMapExplorer25D
+              trailsGeoJSON={trailsGeoJSON}
+              privateTrailsGeoJSON={privateTrailsGeoJSON}
+              landmarksGeoJSON={landmarksGeoJSON}
+              trailheads={trailheads}
+              selectedTrail={selectedTrail}
+              onSelectTrail={handleSelectTrail}
+              basemapMode={basemapMode}
+              lightingPreset={lightingPreset}
+              terrainExaggeration={terrainExaggeration}
+              showContours={showContours}
+              showBuildings3D={showBuildings3D}
+              showPrivateTrails={showPrivateTrails}
+              origin={origin}
+              radiusMiles={radiusMiles}
+              cameraTarget={cameraTarget}
+              isOrbiting={isOrbiting}
+              onStopOrbit={stopOrbit}
+              isFlyingTrail={isFlyingTrail}
+              onStopFlyTrail={stopFlyTrail}
+              onCameraChange={setCurrentCamera}
+            />
+          </Suspense>
+        ) : (
+          <div className="h-full w-full bg-basalt-950" />
+        )}
       </main>
 
       {/* INTERACTIVE TRAIL DRAWER / MOBILE BOTTOM SHEET */}
@@ -996,41 +1104,16 @@ export const App: React.FC = () => {
         onOpenCorridorGuide={openCorridorGuide}
         onOpenCommandCenter={openCommandCenter}
         networkStatus={networkStatus}
-        onRequireFullNetwork={loadFullNetwork}
+        onRequireFullNetwork={requireFullNetworkUrgent}
         onPrefetchAddressModal={prefetchAddressModal}
         onPrefetchWebcamModal={prefetchWebcamModal}
         onPrefetchCorridorGuide={prefetchCorridorGuide}
         onPrefetchCommandCenter={prefetchCommandCenter}
-        hoverProfilePoint={hoverProfilePoint}
-        onHoverProfilePoint={setHoverProfilePoint}
-        onFocusWaypoint={(pt) => {
-          setIsOrbiting(false);
-          setIsFlyingTrail(false);
-          setCameraTarget({
-            camera: {
-              center: [pt.lng, pt.lat],
-              zoom: 15.6,
-              pitch: 65,
-              bearing: currentCamera.bearing,
-            },
-            timestamp: Date.now(),
-          });
-        }}
+        onFocusWaypoint={handleFocusWaypoint}
         isOrbiting={isOrbiting}
-        onToggleOrbit={() => {
-          setIsFlyingTrail(false);
-          setIsOrbiting((v) => !v);
-        }}
+        onToggleOrbit={handleToggleOrbit}
         isFlyingTrail={isFlyingTrail}
-        onToggleFlyTrail={() => {
-          setIsOrbiting(false);
-          const next = !isFlyingTrail;
-          if (next && selectedTrail) {
-            const pts = buildElevationProfile(selectedTrail);
-            if (pts.length > 0) setHoverProfilePoint(pts[0]);
-          }
-          setIsFlyingTrail(next);
-        }}
+        onToggleFlyTrail={handleToggleFlyTrail}
       />
 
       {/* DOORDASH-STYLE ADDRESS SEARCH MODAL (LAZY + HOVER/FOCUS PREFETCH) */}
@@ -1073,7 +1156,12 @@ export const App: React.FC = () => {
               isOpen={isWebcamModalOpen}
               onClose={() => setIsWebcamModalOpen(false)}
               trailheads={trailheads}
+              trails={trailsGeoJSON?.features || []}
               initialTrailheadId={webcamModalTrailheadId || selectedTrailhead?.id}
+              onSelectTrailAndFly={(trailId) => {
+                handleSelectTrail(trailId);
+                setIsWebcamModalOpen(false);
+              }}
             />
           </Suspense>
         </ModalErrorBoundary>
@@ -1122,7 +1210,7 @@ export const App: React.FC = () => {
               onOpenAddressModal={openAddressModal}
               onSelectTrailAndFly={(trailId) => handleSelectTrail(trailId)}
               networkStatus={networkStatus}
-              onRequireFullNetwork={loadFullNetwork}
+              onRequireFullNetwork={requireFullNetworkUrgent}
               onPrefetchAddressModal={prefetchAddressModal}
             />
           </Suspense>

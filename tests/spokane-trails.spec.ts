@@ -139,6 +139,16 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     const listText = await listContainer.innerText();
     expect(listText).not.toMatch(/#\d+/);
 
+    // Verify sequential keyboard reachability across off-screen content-visibility: auto boundary (idx 7 -> 8 -> 9 -> 10)
+    const trailItems = listContainer.locator('[data-testid^="trail-list-item-"]');
+    await trailItems.nth(7).focus();
+    await page.keyboard.press('Tab');
+    await expect(trailItems.nth(8)).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(trailItems.nth(9)).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(trailItems.nth(10)).toBeFocused();
+
     await page.getByTestId('explore-near-address-pill').click();
     const addressDialog = page.getByTestId('address-search-dialog');
     await expect(addressDialog).toBeVisible();
@@ -182,10 +192,29 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await expect(page.getByTestId('activity-mode-mtb')).toContainText('No Bikes');
     await expect(page.getByTestId('pass-badge-pill')).toContainText('WA Discover Pass Required');
 
-    // Open Spokane County Trailhead Aerial Recon & Webcam Modal & select Iller Creek Cam
+    // Verify Reviews & Hub tab shows verified stewardship reference with zero fake post form
+    await page.getByTestId('drawer-tab-conditions').click();
+    await expect(page.getByTestId('verified-stewardship-intel')).toBeVisible();
+    await expect(page.getByTestId('reviews-conditions-hub').locator('form')).toHaveCount(0);
+    await expect(page.getByTestId('reviews-conditions-hub')).not.toContainText('SpokaneTrailSteward');
+    await page.getByTestId('drawer-tab-overview').click();
+
+    // Open Spokane County Trailhead Aerial Recon & Webcam Modal, verify Phillips Creek & Iller Creek
     await page.getByTestId('open-webcam-modal-btn').click();
-    await expect(page.getByTestId('webcam-modal-dialog')).toBeVisible();
+    const webcamDialog = page.getByTestId('webcam-modal-dialog');
+    await expect(webcamDialog).toBeVisible();
     await expect(page.getByTestId('webcam-aerial-zoom-toggle')).toBeVisible();
+
+    await page.getByTestId('webcam-item-phillips-creek-cam').click();
+    await expect(page.getByTestId('webcam-associated-trails')).toContainText('Phillips Creek', {
+      timeout: 10000,
+    });
+    await expect(webcamDialog).not.toContainText('% Full');
+    const phillipsHrefs = await webcamDialog
+      .locator('a[href]')
+      .evaluateAll((els) => els.map((a) => (a as HTMLAnchorElement).href));
+    expect(new Set(phillipsHrefs).size).toBe(phillipsHrefs.length);
+
     await page.getByTestId('webcam-item-iller-creek-cam').click();
     await page.waitForTimeout(2600);
 
@@ -194,9 +223,14 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
       fullPage: false,
     });
 
-    // Close Webcam Modal
-    await page.getByTestId('close-webcam-modal').click();
-    await expect(page.getByTestId('webcam-modal-dialog')).toBeHidden();
+    // Click associated trail Fly 3D inside WebcamModal -> closes modal & jumps to Iller Creek
+    await page
+      .getByTestId('webcam-associated-trails')
+      .locator('[data-testid^="webcam-fly-trail-"]')
+      .first()
+      .click();
+    await expect(webcamDialog).toBeHidden();
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Iller Creek');
 
     // -------------------------------------------------------------------------
     // MILESTONE 5: Mobile Responsive Viewport (390x844) with Bottom Sheet

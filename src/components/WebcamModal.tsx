@@ -1,58 +1,48 @@
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   Camera,
-  Car,
   CloudSun,
+  Compass,
   Crosshair,
   ExternalLink,
   Mountain,
   Radio,
   ShieldAlert,
+  ShieldCheck,
+  Sparkles,
   Thermometer,
   X,
 } from 'lucide-react';
-import type { LiveTelemetry, TrailheadMetadata, WebcamInfo } from '../types/trails';
+import type { LiveTelemetry, TrailFeature, TrailheadMetadata, WebcamInfo } from '../types/trails';
 import { lngLatToTileXY } from '../utils/geo';
 import { fetchSpokaneTelemetry } from '../utils/telemetry';
+import {
+  buildWebcamActionLinks,
+  deriveTrailheadStagingIntel,
+  resolveAssociatedTrails,
+} from '../utils/webcamHelpers';
 
 interface WebcamModalProps {
   isOpen: boolean;
   onClose: () => void;
   trailheads: TrailheadMetadata[];
+  trails: TrailFeature[];
   initialTrailheadId?: string;
-}
-
-function estimateLotStatus(elevFt: number): {
-  lotLabel: string;
-  lotColor: string;
-  surfaceLabel: string;
-} {
-  const hr = new Date().getHours();
-  const isPeak = hr >= 9 && hr <= 16;
-  if (elevFt >= 4500) {
-    return {
-      lotLabel: isPeak ? 'Moderate (~55% Full)' : 'Open Spaces (~20% Full)',
-      lotColor: 'text-sky-300',
-      surfaceLabel: 'Subalpine Frost / Early Snowline',
-    };
-  }
-  return {
-    lotLabel: isPeak ? 'Moderate (~45% Full)' : 'Light Traffic (~18% Full)',
-    lotColor: 'text-emerald-300',
-    surfaceLabel: 'Tacky Hero Dirt & Dry Pine Duff',
-  };
+  onSelectTrailAndFly: (trailId: string) => void;
 }
 
 export const WebcamModal: React.FC<WebcamModalProps> = ({
   isOpen,
   onClose,
   trailheads,
+  trails,
   initialTrailheadId,
+  onSelectTrailAndFly,
 }) => {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const titleId = useId();
 
-  const allCameras = React.useMemo(() => {
+  const allCameras = useMemo(() => {
     const list: { cam: WebcamInfo; trailhead: TrailheadMetadata }[] = [];
     for (const th of trailheads) {
       for (const cam of th.webcams || []) {
@@ -103,7 +93,7 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
     }
   }, [isOpen]);
 
-  // Fallback for browsers without closedby="any" support (per modern-web-guidance)
+  // Fallback for browsers without closedby="any" support (per modern-web-guidance `dialog` guide)
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -116,20 +106,30 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
 
     let cleanupFallback: (() => void) | undefined;
     if (!('closedBy' in HTMLDialogElement.prototype)) {
-      const handleBackdropClick = (event: MouseEvent) => {
-        if (event.target !== dialog) return;
+      const isOutside = (event: PointerEvent) => {
         const rect = dialog.getBoundingClientRect();
-        const isDialogContent =
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width;
-        if (!isDialogContent) {
+        return (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        );
+      };
+      let pressedOutside = false;
+      const onPointerDown = (event: PointerEvent) => {
+        pressedOutside = isOutside(event);
+      };
+      const onPointerUp = (event: PointerEvent) => {
+        if (pressedOutside && isOutside(event)) {
           dialog.close();
         }
       };
-      dialog.addEventListener('click', handleBackdropClick);
-      cleanupFallback = () => dialog.removeEventListener('click', handleBackdropClick);
+      dialog.addEventListener('pointerdown', onPointerDown);
+      dialog.addEventListener('pointerup', onPointerUp);
+      cleanupFallback = () => {
+        dialog.removeEventListener('pointerdown', onPointerDown);
+        dialog.removeEventListener('pointerup', onPointerUp);
+      };
     }
 
     return () => {
@@ -138,11 +138,25 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
     };
   }, [onClose]);
 
+  const associatedTrails = useMemo(() => {
+    if (!activeEntry) return [];
+    return resolveAssociatedTrails(trails, activeEntry.trailhead.id, activeEntry.cam.title);
+  }, [trails, activeEntry]);
+
+  const actionLinks = useMemo(() => {
+    if (!activeEntry) return null;
+    return buildWebcamActionLinks(activeEntry.cam, activeEntry.trailhead);
+  }, [activeEntry]);
+
+  const stagingIntel = useMemo(() => {
+    if (!activeEntry) return null;
+    return deriveTrailheadStagingIntel(activeEntry.cam, activeEntry.trailhead, camTelemetry);
+  }, [activeEntry, camTelemetry]);
+
   const camCoords = activeEntry
     ? activeEntry.cam.coordinates || activeEntry.trailhead.coordinates
     : ([-117.2721, 47.6004] as [number, number]);
   const centerTile = lngLatToTileXY(camCoords[0], camCoords[1], aerialZoom);
-  const lotStatus = estimateLotStatus(activeEntry?.cam.elevation_ft || 2400);
 
   return (
     <dialog
@@ -150,19 +164,19 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
       aria-labelledby={titleId}
       {...({ closedby: 'any' } as React.DialogHTMLAttributes<HTMLDialogElement>)}
       data-testid="webcam-modal-dialog"
-      className="w-full max-w-[700px] rounded-2xl border border-slate-700/80 bg-basalt-900/95 text-slate-100 shadow-2xl backdrop-blur-xl p-0 m-auto lg:ml-[458px] lg:mr-auto open:flex open:flex-col"
+      className="isolated-panel w-full max-w-[740px] rounded-2xl border border-slate-700/80 bg-basalt-900/95 text-slate-100 shadow-2xl backdrop-blur-xl p-0 m-auto lg:ml-[458px] lg:mr-auto open:flex open:flex-col"
     >
       <div className="flex items-center justify-between border-b border-slate-800 px-5 py-3.5">
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-            <Camera className="h-5 w-5" />
+            <Camera className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h2 id={titleId} className="text-base font-bold tracking-tight text-white">
+            <h1 id={titleId} className="text-base font-bold tracking-tight text-white">
               Spokane Trailhead Aerial Recon &amp; Live Webcams
-            </h2>
+            </h1>
             <p className="text-xs text-slate-400">
-              Aerial trailhead staging view, NWS 12h forecast sparkline &amp; Spokane County camera feeds
+              Aerial trailhead staging view, NWS hourly forecast, associated 3D trails &amp; agency camera feeds
             </p>
           </div>
         </div>
@@ -173,13 +187,13 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
           aria-label="Close trailhead webcam modal"
           className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition"
         >
-          <X className="h-5 w-5" />
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 max-h-[82vh] overflow-y-auto">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 p-4 max-h-[84vh] overflow-y-auto">
         {/* Left Camera Selector List */}
-        <div className="md:col-span-5 space-y-1.5 max-h-[430px] overflow-y-auto pr-1">
+        <div className="md:col-span-5 space-y-1.5 max-h-[500px] overflow-y-auto pr-1">
           <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">
             Spokane Trailhead Stations ({allCameras.length})
           </div>
@@ -200,24 +214,24 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-semibold truncate">{cam.title}</span>
                   <span className="inline-flex items-center gap-1 rounded bg-slate-900/90 px-1.5 py-0.5 text-[10px] font-mono text-emerald-400 shrink-0">
-                    <Radio className="h-2.5 w-2.5 animate-pulse" />
+                    <Radio className="h-2.5 w-2.5 animate-pulse" aria-hidden="true" />
                     {cam.elevation_ft}&apos;
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-400 truncate mt-0.5">
-                  {trailhead.zone} • {cam.provider}
+                  {trailhead.name}
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Right Live Aerial Viewfinder + NWS Hourly Sparkline + County Portal Link */}
-        {activeEntry && (
+        {/* Right Live Aerial Viewfinder + Associated 3D Trails + NWS Sparkline + Agency Links */}
+        {activeEntry && stagingIntel && actionLinks && (
           <div className="md:col-span-7 flex flex-col justify-between rounded-xl border border-slate-800 bg-basalt-950/90 p-3.5 space-y-3">
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {/* Real High-Res Trailhead Aerial Satellite Recon Mosaic */}
-              <div className="relative overflow-hidden rounded-xl border border-slate-700/90 bg-basalt-900 h-44">
+              <div className="relative overflow-hidden rounded-xl border border-slate-700/90 bg-basalt-900 h-40">
                 <div className="grid grid-cols-3 grid-rows-2 w-[135%] h-[135%] -ml-[17%] -mt-[12%] opacity-90 contrast-110">
                   {[-1, 0, 1].map((dy) =>
                     [-1, 0, 1].slice(0, 3).map((dx) => {
@@ -240,11 +254,11 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
                 {/* Tactical Recon HUD Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-basalt-950 via-basalt-950/25 to-basalt-950/55 p-3 flex flex-col justify-between">
                   <div className="flex items-center justify-between text-[10px] font-mono">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-basalt-950/85 border border-emerald-400/50 px-2.5 py-0.5 text-emerald-300 font-semibold">
-                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                      AERIAL STAGING RECON • {activeEntry.cam.id.toUpperCase()}
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-basalt-950/85 border border-emerald-400/50 px-2.5 py-0.5 text-emerald-300 font-semibold truncate max-w-[240px]">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400 animate-ping shrink-0" />
+                      {activeEntry.cam.provider.toUpperCase()}
                     </span>
-                    <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 shrink-0">
                       <button
                         type="button"
                         data-testid="webcam-aerial-zoom-toggle"
@@ -261,22 +275,22 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
 
                   {/* Center Crosshair Reticle */}
                   <div className="flex items-center justify-center pointer-events-none">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full border border-amber-400/70 bg-amber-500/10">
-                      <Crosshair className="h-5 w-5 text-amber-300" />
+                    <div className="flex items-center justify-center h-9 w-9 rounded-full border border-amber-400/70 bg-amber-500/10">
+                      <Crosshair className="h-4 w-4 text-amber-300" aria-hidden="true" />
                     </div>
                   </div>
 
                   <div className="flex items-end justify-between gap-2">
-                    <div>
-                      <h3 className="text-sm font-bold text-white drop-shadow">
+                    <div className="min-w-0">
+                      <h2 className="text-sm font-bold text-white drop-shadow truncate">
                         {activeEntry.cam.title}
-                      </h3>
-                      <p className="text-[11px] text-slate-200 drop-shadow">
-                        {camCoords[1].toFixed(4)}°N, {camCoords[0].toFixed(4)}°W
+                      </h2>
+                      <p className="text-[11px] text-slate-200 drop-shadow truncate">
+                        {activeEntry.trailhead.name} • {camCoords[1].toFixed(4)}°N, {camCoords[0].toFixed(4)}°W
                       </p>
                     </div>
                     {camTelemetry && (
-                      <div className="rounded-lg bg-basalt-950/90 border border-slate-700 px-2.5 py-1 text-right font-mono">
+                      <div className="rounded-lg bg-basalt-950/90 border border-slate-700 px-2.5 py-1 text-right font-mono shrink-0">
                         <div className="text-xs font-bold text-white">
                           {camTelemetry.tempF}°F • {camTelemetry.windMph}
                         </div>
@@ -289,22 +303,88 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
                 </div>
               </div>
 
-              {/* Parking Lot Estimate & Surface Condition Bento */}
-              <div className="grid grid-cols-2 gap-2 text-xs">
-                <div className="rounded-lg border border-slate-800 bg-basalt-900/80 p-2.5 flex items-start gap-2">
-                  <Car className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-[10px] uppercase text-slate-400">Est. Lot Activity</div>
-                    <div className={`font-semibold ${lotStatus.lotColor}`}>
-                      {lotStatus.lotLabel}
+              {/* Associated Trails at This Trailhead — Direct 1-Click 3D Jump */}
+              <div
+                data-testid="webcam-associated-trails"
+                className="rounded-xl border border-amber-500/35 bg-amber-500/10 p-2.5 space-y-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                    Associated Trails at {activeEntry.trailhead.name.split(' (')[0]} ({associatedTrails.length})
+                  </span>
+                  <span className="text-[10px] text-amber-200/80 font-medium">
+                    Click to inspect in 3D
+                  </span>
+                </div>
+
+                {associatedTrails.length > 0 ? (
+                  <div className="space-y-1 max-h-[124px] overflow-y-auto pr-0.5">
+                    {associatedTrails.slice(0, 4).map((trail) => (
+                      <button
+                        key={trail.properties.id}
+                        type="button"
+                        data-testid={`webcam-fly-trail-${trail.properties.id}`}
+                        onClick={() => onSelectTrailAndFly(trail.properties.id)}
+                        className="w-full flex items-center justify-between gap-2 rounded-lg border border-slate-800/90 bg-basalt-950/90 px-2.5 py-1.5 text-left hover:border-amber-400/70 hover:bg-basalt-900 transition"
+                      >
+                        <div className="min-w-0 flex items-center gap-1.5">
+                          {trail.properties.hero && (
+                            <Sparkles className="h-3 w-3 text-amber-400 shrink-0" aria-hidden="true" />
+                          )}
+                          <span className="text-xs font-bold text-white truncate">
+                            {trail.properties.name}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="font-mono text-[10.5px] text-slate-300">
+                            {trail.properties.length_mi} mi • +{trail.properties.elevation_gain_ft}&apos;
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-md bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold text-basalt-950">
+                            <Compass className="h-2.5 w-2.5" aria-hidden="true" />
+                            Fly 3D
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="text-[11px] text-slate-300">
+                    Loading regional trail connections for this hub…
+                  </div>
+                )}
+              </div>
+
+              {/* Real Verified Staging Feed Note & NWS Weather-Driven Tread Advisory */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div
+                  data-testid="webcam-staging-intel-card"
+                  className="rounded-lg border border-slate-800 bg-basalt-900/80 p-2.5 flex items-start gap-2"
+                >
+                  <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-[10px] uppercase text-slate-400 font-semibold">
+                      Staging Feed &amp; Pass Rules
+                    </div>
+                    <div className="text-[11.5px] font-semibold text-slate-100 leading-snug">
+                      {stagingIntel.cameraFeedNote}
+                    </div>
+                    <div className="text-[10.5px] text-emerald-300/95 truncate">
+                      {stagingIntel.accessSummary}
                     </div>
                   </div>
                 </div>
-                <div className="rounded-lg border border-slate-800 bg-basalt-900/80 p-2.5 flex items-start gap-2">
-                  <Mountain className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="text-[10px] uppercase text-slate-400">Surface Outlook</div>
-                    <div className="font-semibold text-slate-200">{lotStatus.surfaceLabel}</div>
+                <div
+                  data-testid="webcam-surface-advisory-card"
+                  className="rounded-lg border border-slate-800 bg-basalt-900/80 p-2.5 flex items-start gap-2"
+                >
+                  <Mountain className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-[10px] uppercase text-slate-400 font-semibold">
+                      NWS Weather &amp; Tread Advisory
+                    </div>
+                    <div className="text-[11.5px] font-semibold text-slate-200 leading-snug">
+                      {stagingIntel.weatherSurfaceHint}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -314,11 +394,11 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
                 <div className="rounded-lg border border-slate-800 bg-basalt-900/60 p-2.5 space-y-1.5">
                   <div className="flex items-center justify-between text-[10px] uppercase tracking-wider text-slate-400">
                     <span className="inline-flex items-center gap-1 font-semibold text-slate-300">
-                      <Thermometer className="h-3 w-3 text-amber-400" />
+                      <Thermometer className="h-3 w-3 text-amber-400" aria-hidden="true" />
                       NWS Trailhead Temp Trend
                     </span>
                     <span className="inline-flex items-center gap-1 text-sky-300">
-                      <CloudSun className="h-3 w-3" />
+                      <CloudSun className="h-3 w-3" aria-hidden="true" />
                       {camTelemetry.shortForecast}
                     </span>
                   </div>
@@ -338,7 +418,7 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
 
               {activeEntry.trailhead.rules.warning_badge && (
                 <div className="flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-                  <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" />
+                  <ShieldAlert className="h-4 w-4 text-amber-400 shrink-0" aria-hidden="true" />
                   <span>{activeEntry.trailhead.rules.warning_badge}</span>
                 </div>
               )}
@@ -346,23 +426,30 @@ export const WebcamModal: React.FC<WebcamModalProps> = ({
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
               <a
-                href={activeEntry.cam.page_url}
+                href={actionLinks.primaryLink.href}
+                data-testid="webcam-primary-feed-link"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-bold text-basalt-950 hover:bg-emerald-400 transition"
               >
-                Open Official County Live Cam
-                <ExternalLink className="h-3.5 w-3.5" />
+                {actionLinks.primaryLink.label}
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
-              <a
-                href="https://www.spokanecounty.gov/4214/Trailhead-Web-Cams-List"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-amber-300 transition"
-              >
-                Spokane County Cams Portal
-                <ExternalLink className="h-3 w-3" />
-              </a>
+
+              <div className="flex flex-wrap items-center gap-3">
+                {actionLinks.secondaryLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-amber-300 transition"
+                  >
+                    {link.label}
+                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         )}

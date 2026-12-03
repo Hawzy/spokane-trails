@@ -9,13 +9,6 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     chunkSizeWarningLimit: 1100,
-    rollupOptions: {
-      output: {
-        manualChunks: {
-          maplibre: ['maplibre-gl'],
-        },
-      },
-    },
   },
   server: {
     port: 5173,

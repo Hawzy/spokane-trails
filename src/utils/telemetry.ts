@@ -1,7 +1,8 @@
 import type { HourlyForecastPoint, LiveTelemetry, OriginLocation } from '../types/trails';
-import { SPOKANE_LOCAL_PLACES } from './geo';
+import { SPOKANE_LOCAL_PLACES } from '../data/sectorsMeta.ts';
 
 const telemetryCache = new Map<string, LiveTelemetry>();
+const inFlightTelemetry = new Map<string, Promise<LiveTelemetry>>();
 
 /**
  * Computes astronomical sunset & golden hour start for Spokane, WA (47.6588°N, -117.4260°W).
@@ -97,104 +98,122 @@ export async function fetchSpokaneTelemetry(
   lng: number,
   elevFt = 2350
 ): Promise<LiveTelemetry> {
-  const key = `${lat.toFixed(2)},${lng.toFixed(2)},${Math.round(elevFt / 250)}`;
+  // Align cache bucket with ~2.5km NWS grid cells (0.05 deg) + 250ft lapse bands
+  const bucketLat = (Math.round(lat * 20) / 20).toFixed(2);
+  const bucketLng = (Math.round(lng * 20) / 20).toFixed(2);
+  const key = `${bucketLat},${bucketLng},${Math.round(elevFt / 250)}`;
   const cached = telemetryCache.get(key);
   if (cached) return cached;
+  const active = inFlightTelemetry.get(key);
+  if (active) return active;
 
-  const lapseOffset = Math.round(((elevFt - 2000) / 1000) * -3.5);
-  let tempF = 54 + lapseOffset;
-  let windMph = '7 mph';
-  let windDir = 'SW';
-  let shortForecast = 'Crisp & Clear';
-  let usAqi = 22;
-  let pm25 = 4.8;
-  let hourly: HourlyForecastPoint[] = buildFallbackHourly(tempF);
+  const requestPromise = (async (): Promise<LiveTelemetry> => {
+    const lapseOffset = Math.round(((elevFt - 2000) / 1000) * -3.5);
+    let tempF = 54 + lapseOffset;
+    let windMph = '7 mph';
+    let windDir = 'SW';
+    let shortForecast = 'Crisp & Clear';
+    let usAqi = 22;
+    let pm25 = 4.8;
+    let hourly: HourlyForecastPoint[] = buildFallbackHourly(tempF);
 
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 4200);
-
-    const [aqRes, nwsPointRes] = await Promise.allSettled([
-      fetch(
-        `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&current=us_aqi,pm2_5`,
-        { signal: controller.signal }
-      ),
-      fetch(`https://api.weather.gov/points/${lat.toFixed(4)},${lng.toFixed(4)}`, {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4200);
+      const lowPriorityInit = {
         signal: controller.signal,
-        headers: { Accept: 'application/geo+json' },
-      }),
-    ]);
+        priority: 'low',
+      } as RequestInit & { priority: 'low' };
 
-    if (aqRes.status === 'fulfilled' && aqRes.value.ok) {
-      const aqJson = await aqRes.value.json();
-      if (aqJson?.current) {
-        if (typeof aqJson.current.us_aqi === 'number') usAqi = Math.round(aqJson.current.us_aqi);
-        if (typeof aqJson.current.pm2_5 === 'number')
-          pm25 = Number(aqJson.current.pm2_5.toFixed(1));
-      }
-    }
-
-    if (nwsPointRes.status === 'fulfilled' && nwsPointRes.value.ok) {
-      const ptJson = await nwsPointRes.value.json();
-      const forecastUrl = ptJson?.properties?.forecastHourly || ptJson?.properties?.forecast;
-      if (forecastUrl) {
-        const fcRes = await fetch(forecastUrl, {
-          signal: controller.signal,
+      const [aqRes, nwsPointRes] = await Promise.allSettled([
+        fetch(
+          `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat.toFixed(4)}&longitude=${lng.toFixed(4)}&current=us_aqi,pm2_5`,
+          lowPriorityInit
+        ),
+        fetch(`https://api.weather.gov/points/${lat.toFixed(4)},${lng.toFixed(4)}`, {
+          ...lowPriorityInit,
           headers: { Accept: 'application/geo+json' },
-        });
-        if (fcRes.ok) {
-          const fcJson = await fcRes.json();
-          const periods = fcJson?.properties?.periods || [];
-          const period = periods[0];
-          if (period) {
-            tempF = typeof period.temperature === 'number' ? period.temperature : tempF;
-            windMph = period.windSpeed || windMph;
-            windDir = period.windDirection || windDir;
-            shortForecast = period.shortForecast || shortForecast;
-          }
-          if (periods.length >= 8) {
-            hourly = periods.slice(0, 8).map((p: Record<string, unknown>, i: number) => {
-              const dt = p.startTime ? new Date(String(p.startTime)) : null;
-              const hourLabel =
-                i === 0
-                  ? 'Now'
-                  : dt
-                  ? dt.toLocaleTimeString([], { hour: 'numeric' })
-                  : `+${i}h`;
-              const parsedWind = parseInt(String(p.windSpeed || '7'), 10);
-              return {
-                hourLabel,
-                tempF: typeof p.temperature === 'number' ? p.temperature : tempF,
-                windMph: Number.isNaN(parsedWind) ? 7 : parsedWind,
-              };
-            });
+        }),
+      ]);
+
+      if (aqRes.status === 'fulfilled' && aqRes.value.ok) {
+        const aqJson = await aqRes.value.json();
+        if (aqJson?.current) {
+          if (typeof aqJson.current.us_aqi === 'number') usAqi = Math.round(aqJson.current.us_aqi);
+          if (typeof aqJson.current.pm2_5 === 'number')
+            pm25 = Number(aqJson.current.pm2_5.toFixed(1));
+        }
+      }
+
+      if (nwsPointRes.status === 'fulfilled' && nwsPointRes.value.ok) {
+        const ptJson = await nwsPointRes.value.json();
+        const forecastUrl = ptJson?.properties?.forecastHourly || ptJson?.properties?.forecast;
+        if (forecastUrl) {
+          const fcRes = await fetch(forecastUrl, {
+            ...lowPriorityInit,
+            headers: { Accept: 'application/geo+json' },
+          });
+          if (fcRes.ok) {
+            const fcJson = await fcRes.json();
+            const periods = fcJson?.properties?.periods || [];
+            const period = periods[0];
+            if (period) {
+              tempF = typeof period.temperature === 'number' ? period.temperature : tempF;
+              windMph = period.windSpeed || windMph;
+              windDir = period.windDirection || windDir;
+              shortForecast = period.shortForecast || shortForecast;
+            }
+            if (periods.length >= 8) {
+              hourly = periods.slice(0, 8).map((p: Record<string, unknown>, i: number) => {
+                const dt = p.startTime ? new Date(String(p.startTime)) : null;
+                const hourLabel =
+                  i === 0
+                    ? 'Now'
+                    : dt
+                    ? dt.toLocaleTimeString([], { hour: 'numeric' })
+                    : `+${i}h`;
+                const parsedWind = parseInt(String(p.windSpeed || '7'), 10);
+                return {
+                  hourLabel,
+                  tempF: typeof p.temperature === 'number' ? p.temperature : tempF,
+                  windMph: Number.isNaN(parsedWind) ? 7 : parsedWind,
+                };
+              });
+            }
           }
         }
       }
+
+      clearTimeout(timeout);
+    } catch {
+      // Graceful fallback to elevation-calibrated Spokane telemetry
     }
 
-    clearTimeout(timeout);
-  } catch {
-    // Graceful fallback to elevation-calibrated Spokane telemetry
+    const badge = getAqiBadge(usAqi);
+    const result: LiveTelemetry = {
+      loading: false,
+      tempF,
+      windMph,
+      windDir,
+      shortForecast,
+      usAqi,
+      pm25,
+      aqiLabel: badge.label,
+      aqiColor: badge.color,
+      hourly,
+      updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    telemetryCache.set(key, result);
+    return result;
+  })();
+
+  inFlightTelemetry.set(key, requestPromise);
+  try {
+    return await requestPromise;
+  } finally {
+    inFlightTelemetry.delete(key);
   }
-
-  const badge = getAqiBadge(usAqi);
-  const result: LiveTelemetry = {
-    loading: false,
-    tempF,
-    windMph,
-    windDir,
-    shortForecast,
-    usAqi,
-    pm25,
-    aqiLabel: badge.label,
-    aqiColor: badge.color,
-    hourly,
-    updatedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-  };
-
-  telemetryCache.set(key, result);
-  return result;
 }
 
 export function filterLocalSpokanePlaces(query: string): OriginLocation[] {

@@ -148,16 +148,25 @@ export interface Stage2NetworkResult<TNetwork = unknown, TPrivate = unknown> {
   privateGeoJSON: TPrivate | null;
 }
 
+export interface Stage2LoadOptions {
+  background?: boolean;
+}
+
 /**
  * Fetches Stage 2 network trails and optional private-property overlays.
  * Throws on non-OK network trails response so callers can clear locks and retry cleanly.
  */
 export async function fetchStage2NetworkPayloads<TNetwork = unknown, TPrivate = unknown>(
-  fetcher: typeof fetch = fetch
+  fetcher: typeof fetch = fetch,
+  options?: Stage2LoadOptions
 ): Promise<Stage2NetworkResult<TNetwork, TPrivate>> {
+  const fetchInit: (RequestInit & { priority?: 'low' | 'high' | 'auto' }) | undefined =
+    options?.background ? { priority: 'low' } : undefined;
+  const callFetch = (url: string) => (fetchInit ? fetcher(url, fetchInit) : fetcher(url));
+
   const [networkRes, privateRes] = await Promise.all([
-    fetcher('./data/spokane-network.geojson'),
-    fetcher('./data/spokane-private-trails.geojson').catch(() => null),
+    callFetch('./data/spokane-network.geojson'),
+    callFetch('./data/spokane-private-trails.geojson').catch(() => null),
   ]);
 
   if (!networkRes.ok) {
@@ -179,7 +188,7 @@ export interface Stage2LoaderCallbacks<TNetwork = unknown, TPrivate = unknown> {
 }
 
 export interface Stage2NetworkLoader<TNetwork = unknown, TPrivate = unknown> {
-  load: () => Promise<Stage2NetworkResult<TNetwork, TPrivate>>;
+  load: (options?: Stage2LoadOptions) => Promise<Stage2NetworkResult<TNetwork, TPrivate>>;
   getStatus: () => NetworkLoadStatus;
 }
 
@@ -200,7 +209,7 @@ export function createStage2NetworkLoader<TNetwork = unknown, TPrivate = unknown
     callbacks.onStatusChange?.(next);
   };
 
-  const load = () => {
+  const load = (options?: Stage2LoadOptions) => {
     if (cachedResult) {
       return Promise.resolve(cachedResult);
     }
@@ -209,7 +218,7 @@ export function createStage2NetworkLoader<TNetwork = unknown, TPrivate = unknown
     }
 
     setStatus('loading');
-    const promise = fetchStage2NetworkPayloads<TNetwork, TPrivate>(fetcher)
+    const promise = fetchStage2NetworkPayloads<TNetwork, TPrivate>(fetcher, options)
       .then((result) => {
         cachedResult = result;
         inFlight = null;

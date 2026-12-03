@@ -1,0 +1,89 @@
+{
+  "capturedAt": "2026-12-03T01:07:27.604Z",
+  "unthrottled": {
+    "label": "desktop-1x-angle",
+    "cpuThrottle": 1,
+    "throttleNetwork": false,
+    "coldLoad": {
+      "ttfbMs": 4.9,
+      "fcpMs": 532,
+      "lcpMs": 764,
+      "lcpElementText": "Local Insider: Start at the 30-ft public r",
+      "stage1StartMs": 223.1,
+      "stage1EndMs": 227.7,
+      "cls": 0.0006,
+      "longTaskCount": 3,
+      "tbtMs": 417,
+      "loafCountLoad": 6
+    },
+    "flyStats": {
+      "frames": 118,
+      "avgFps": 59,
+      "p50FrameMs": 16.7,
+      "p95FrameMs": 16.8,
+      "framesOver20ms": 1,
+      "loafsDuringFly": 1,
+      "headerMutations": 0
+    },
+    "scrubStats": {
+      "found": true,
+      "syncTotalMs": 1.1,
+      "avgSyncPerMoveMs": 0.018,
+      "svgChildNodes": 173,
+      "loafsDuringScrub": 0
+    },
+    "commandCenterStats": {
+      "sortPaintMs": 23.6,
+      "worstEvent": {
+        "name": "pointerout",
+        "duration": 112,
+        "inputDelay": 2,
+        "processingDuration": 0.1,
+        "presentationDelay": 109.9
+      }
+    }
+  },
+  "throttled": {
+    "label": "throttled-4x-12mbps-angle",
+    "cpuThrottle": 4,
+    "throttleNetwork": true,
+    "coldLoad": {
+      "ttfbMs": 38.2,
+      "fcpMs": 900,
+      "lcpMs": 1652,
+      "lcpElementText": "Local Insider: Start at the 30-ft public r",
+      "stage1StartMs": 932.4,
+      "stage1EndMs": 1202.6,
+      "cls": 0.0006,
+      "longTaskCount": 31,
+      "tbtMs": 1081,
+      "loafCountLoad": 33
+    },
+    "flyStats": {
+      "frames": 18,
+      "avgFps": 8.9,
+      "p50FrameMs": 116.7,
+      "p95FrameMs": 150,
+      "framesOver20ms": 18,
+      "loafsDuringFly": 28,
+      "headerMutations": 0
+    },
+    "scrubStats": {
+      "found": true,
+      "syncTotalMs": 6.8,
+      "avgSyncPerMoveMs": 0.113,
+      "svgChildNodes": 173,
+      "loafsDuringScrub": 2
+    },
+    "commandCenterStats": {
+      "sortPaintMs": 95.1,
+      "worstEvent": {
+        "name": "pointerout",
+        "duration": 192,
+        "inputDelay": 0.8,
+        "processingDuration": 0.5,
+        "presentationDelay": 190.7
+      }
+    }
+  }
+}

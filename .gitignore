@@ -5,5 +5,8 @@ dist/
 .env.local
 playwright-report/
 test-results/
+artifacts/
+perf-results/latest.json
+perf-results/lighthouse*
 tsconfig.tsbuildinfo
 *.log

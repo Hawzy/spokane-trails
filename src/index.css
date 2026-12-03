@@ -64,3 +64,19 @@ dialog::backdrop {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* CSS Containment & Below-the-Fold Deferred Trail Cards (modern-web-guidance) */
+.isolated-panel {
+  contain: layout style paint;
+}
+
+.deferred-trail-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 4.25rem;
+}
+
+@supports not (content-visibility: auto) {
+  .deferred-trail-card {
+    contain: layout style paint;
+  }
+}

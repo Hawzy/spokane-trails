@@ -149,28 +149,47 @@ export const CommandCenterModal: React.FC<CommandCenterModalProps> = ({
     [trailsWithDistance]
   );
 
-  // Enrich each trail item with resolved trailhead metadata, area classification, and hike time
+  // Enrich each trail item with resolved trailhead metadata, area classification, hike time, and search haystack
   const enrichedItems = useMemo(() => {
     return trailsWithDistance.map((item) => {
       const th = trailheadById.get(item.trail.properties.trailhead_id);
       const areaId = classifySouthHillArea(item.trail.properties.trailhead_id);
+      const areaMeta = areaById.get(areaId);
       const bikesAllowed = th ? th.rules.bikes_allowed : true;
       const hikeStats = estimateActivityStats(item.trail, 'hike', bikesAllowed);
+      const searchHaystack = [
+        item.trail.properties.name,
+        item.trail.properties.zone,
+        item.trail.properties.surface,
+        item.trail.properties.description,
+        item.trail.properties.insider_tip,
+        th?.name,
+        th?.pass_required,
+        th?.pass_details,
+        th?.rules.dogs,
+        th?.rules.bikes,
+        areaMeta?.label,
+        `${item.distanceMi}`,
+      ]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase();
       return {
         ...item,
         th,
         areaId,
         hikeMins: hikeStats.minutes,
         hikeFormatted: hikeStats.formattedTime,
+        searchHaystack,
       };
     });
-  }, [trailsWithDistance, trailheadById]);
+  }, [trailsWithDistance, trailheadById, areaById]);
 
   // Pre-area filtered pool (respecting scope, drive ring, dispatch preset & search) for live area card counts
   const poolWithoutAreaFilter = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return enrichedItems.filter((item) => {
-      const { trail, driveMins, distanceMi, th, areaId } = item;
+      const { trail, driveMins, th, searchHaystack } = item;
       if (scope === 'hero' && !trail.properties.hero) return false;
 
       if (driveRing === '10' && driveMins > 10) return false;
@@ -199,31 +218,11 @@ export const CommandCenterModal: React.FC<CommandCenterModalProps> = ({
         if (th && !th.rules.bikes_allowed) return false;
       }
 
-      if (q) {
-        const areaMeta = areaById.get(areaId);
-        const hay = [
-          trail.properties.name,
-          trail.properties.zone,
-          trail.properties.surface,
-          trail.properties.description,
-          trail.properties.insider_tip,
-          th?.name,
-          th?.pass_required,
-          th?.pass_details,
-          th?.rules.dogs,
-          th?.rules.bikes,
-          areaMeta?.label,
-          `${distanceMi}`,
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
+      if (q && !searchHaystack.includes(q)) return false;
 
       return true;
     });
-  }, [enrichedItems, scope, driveRing, dispatchPreset, searchQuery, areaById]);
+  }, [enrichedItems, scope, driveRing, dispatchPreset, searchQuery]);
 
   const areaStats = useMemo(() => {
     const counts = new Map<SouthHillAreaId, { count: number; minDrive: number }>();
@@ -307,7 +306,7 @@ export const CommandCenterModal: React.FC<CommandCenterModalProps> = ({
         if (isOpen) onClose();
       }}
       onClick={handleDialogClick}
-      className="m-auto w-[min(97vw,1220px)] max-h-[92dvh] rounded-2xl border border-slate-700/90 bg-basalt-950 p-0 text-slate-100 shadow-2xl backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm overflow-hidden"
+      className="isolated-panel m-auto w-[min(97vw,1220px)] max-h-[92dvh] rounded-2xl border border-slate-700/90 bg-basalt-950 p-0 text-slate-100 shadow-2xl backdrop:bg-slate-950/75 backdrop:backdrop-blur-sm overflow-hidden"
     >
       <div className="flex max-h-[92dvh] flex-col">
         {/* TOP REFERENCE HUB BAR */}
