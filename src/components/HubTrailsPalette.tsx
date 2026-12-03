@@ -19,6 +19,7 @@ export interface HubTrailsPaletteProps {
   networkStatus: NetworkLoadStatus;
   onSelectSiblingTrail: (trailId: string) => void;
   onSelectHubTrailhead: (trailheadId: string) => void;
+  onRequireFullNetwork?: () => void;
 }
 
 export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
@@ -31,6 +32,7 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
   networkStatus,
   onSelectSiblingTrail,
   onSelectHubTrailhead,
+  onRequireFullNetwork,
 }) => {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -124,7 +126,7 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
       aria-labelledby={titleId}
       {...({ popover: 'manual' } as React.DialogHTMLAttributes<HTMLDialogElement>)}
       data-testid="hub-trails-palette"
-      className="isolated-panel hub-trails-popover fixed inset-x-3 bottom-3 lg:inset-auto lg:left-[456px] lg:top-[72px] lg:w-[324px] max-h-[52vh] lg:max-h-[calc(100vh-96px)] z-30 m-0 rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-0 text-slate-100 shadow-2xl backdrop-blur-xl overflow-hidden"
+      className="isolated-panel hub-trails-popover fixed inset-x-3 bottom-3 top-auto w-auto max-w-[calc(100vw-1.5rem)] lg:inset-auto lg:max-w-none lg:left-[456px] lg:top-[72px] lg:w-[324px] max-h-[52vh] lg:max-h-[calc(100vh-96px)] z-30 m-0 rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-0 text-slate-100 shadow-2xl backdrop-blur-xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-800/90 bg-basalt-950/85 px-3.5 py-2.5 shrink-0">
@@ -154,7 +156,7 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
 
       {/* Controls: 38-Hub Switcher + Scope + Sort + Optional Filter */}
       <div className="space-y-2 border-b border-slate-800/80 px-3 py-2.5 shrink-0">
-        <div className="space-y-1">
+        <div className="space-y-1 min-w-0">
           <label
             htmlFor={selectId}
             className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-amber-300/90"
@@ -170,7 +172,7 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
               setQuery('');
               onSelectHubTrailhead(e.target.value);
             }}
-            className="w-full rounded-lg border border-slate-700 bg-basalt-950 px-2.5 py-1.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
+            className="w-full min-w-0 max-w-full rounded-lg border border-slate-700 bg-basalt-950 px-2.5 py-1.5 text-xs font-semibold text-white focus:border-amber-400 focus:outline-none"
           >
             {zoneGroups.map((group) => (
               <optgroup key={group.zone} label={group.zone}>
@@ -286,6 +288,25 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
           </div>
         )}
 
+        {networkStatus === 'error' && (
+          <div
+            data-testid="hub-trails-network-error"
+            className="flex items-center justify-between gap-2 rounded-lg border border-rose-500/40 bg-rose-500/15 px-2.5 py-2 text-[11px] text-rose-200"
+          >
+            <span>Regional trail network failed to load.</span>
+            {onRequireFullNetwork && (
+              <button
+                type="button"
+                data-testid="hub-trails-network-retry"
+                onClick={onRequireFullNetwork}
+                className="rounded-md border border-rose-400/60 bg-rose-500/25 px-2 py-0.5 font-bold text-white hover:bg-rose-500/40 transition shrink-0"
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        )}
+
         {items.map((trail) => {
           const isSelected = trail.properties.id === selectedTrailId;
           const diff = trail.properties.difficulty;
@@ -334,9 +355,11 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
           );
         })}
 
-        {items.length === 0 && networkStatus !== 'loading' && (
+        {items.length === 0 && networkStatus !== 'loading' && networkStatus !== 'error' && (
           <div className="rounded-lg border border-slate-800 bg-basalt-950/70 px-3 py-4 text-center text-xs text-slate-400">
-            No routes match &ldquo;{query}&rdquo; at this trailhead.
+            {query.trim()
+              ? `No routes match \u201c${query.trim()}\u201d at this trailhead.`
+              : 'No routes available at this trailhead.'}
           </div>
         )}
       </div>

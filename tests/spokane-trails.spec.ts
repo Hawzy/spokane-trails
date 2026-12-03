@@ -616,9 +616,14 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     expect(rulesBox).not.toBeNull();
     expect(rulesBox!.y).toBeLessThan(860);
 
-    // Open Hub Trails palette from drawer trigger
-    await page.getByTestId('drawer-open-hub-trails-btn').click();
+    // Open & close Hub Trails palette via header trigger, then re-open via drawer trigger
+    await page.getByTestId('header-open-hub-trails-btn').click();
     const palette = page.getByTestId('hub-trails-palette');
+    await expect(palette).toBeVisible();
+    await page.getByTestId('header-open-hub-trails-btn').click();
+    await expect(palette).toBeHidden();
+
+    await page.getByTestId('drawer-open-hub-trails-btn').click();
     await expect(palette).toBeVisible();
     await expect(palette).toContainText('Hub Trails (52)', { timeout: 10000 });
 
@@ -639,16 +644,38 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await expect(page.getByTestId('selected-trail-title')).toContainText(thirdTitle);
     await expect(palette).toBeVisible();
 
-    // Filter input resets when switching hub via <select> (Review Focus #4)
+    // Review Focus #5: ArrowDown inside filter <input> does NOT hijack keystrokes or step trail selection
     const filterInput = page.getByTestId('hub-trails-filter-input');
+    await filterInput.focus();
     await filterInput.fill('Ponderosa');
     await expect(filterInput).toHaveValue('Ponderosa');
+    await page.keyboard.press('ArrowDown');
+    await expect(page.getByTestId('selected-trail-title')).toContainText(thirdTitle);
 
+    // Filter input resets when switching hub via <select> (Review Focus #4), AND immediate sibling
+    // click preserves the NEW hub's bearing=135 rather than stale Rocket Gulch bearing=44
     await page.getByTestId('hub-trails-select').selectOption('tubbs-hill-cda');
     await expect(page.getByTestId('selected-trail-title')).toContainText('Tubbs Hill');
+    const tubbsSecondTitle = await siblingButtons
+      .nth(1)
+      .locator('span.truncate')
+      .first()
+      .innerText();
+    await siblingButtons.nth(1).click();
+    await expect(page.getByTestId('selected-trail-title')).toContainText(tubbsSecondTitle);
+    await expect(page).toHaveURL(/bearing=135/);
+
     // Switching back to Rocket Gulch (which has >6 trails) shows empty filter input
     await page.getByTestId('hub-trails-select').selectOption('rocket-gulch-market');
     await expect(page.getByTestId('hub-trails-filter-input')).toHaveValue('');
+
+    // Review Focus #3: ★ Featured toggle on a 0-hero hub (antoine-peak-west) falls back to showing all routes
+    await page.getByTestId('hub-scope-featured').click();
+    await expect(page.getByTestId('hub-scope-featured')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByTestId('hub-trails-select').selectOption('antoine-peak-west');
+    await expect(siblingButtons).toHaveCount(1);
+    await expect(page.getByTestId('hub-scope-all')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Antoine Peak');
 
     // External zone pill jump syncs active hub in open palette (Review Focus #2)
     await page.getByTestId('preset-pill-dishman').click();
@@ -660,5 +687,61 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);
+  });
+
+  test('HubTrailsPalette mobile 390x844 popover stays within viewport with reachable close button', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/?trail=rocket-gulch');
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+
+    await page.getByTestId('drawer-open-hub-trails-btn').click();
+    const palette = page.getByTestId('hub-trails-palette');
+    await expect(palette).toBeVisible();
+
+    const paletteBox = await palette.boundingBox();
+    expect(paletteBox).not.toBeNull();
+    expect(paletteBox!.y).toBeGreaterThan(80);
+    expect(paletteBox!.x).toBeGreaterThanOrEqual(0);
+    expect(paletteBox!.x + paletteBox!.width).toBeLessThanOrEqual(390);
+
+    const closeBtn = page.getByTestId('close-hub-trails-palette');
+    const closeBox = await closeBtn.boundingBox();
+    expect(closeBox).not.toBeNull();
+    expect(closeBox!.x + closeBox!.width).toBeLessThanOrEqual(390);
+
+    await closeBtn.click();
+    await expect(palette).toBeHidden();
+  });
+
+  test('HubTrailsPalette Stage 2 network error displays retry banner without empty quotes and recovers', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    let failStage2 = true;
+    await page.route('**/data/spokane-network.geojson', async (route) => {
+      if (failStage2) {
+        await route.fulfill({ status: 503, contentType: 'text/plain', body: 'Stage 2 error' });
+        return;
+      }
+      await route.continue();
+    });
+
+    await page.goto('/?trail=rocket-gulch');
+    await page.getByTestId('drawer-open-hub-trails-btn').click();
+    const palette = page.getByTestId('hub-trails-palette');
+    await expect(palette).toBeVisible();
+
+    await page.getByTestId('hub-trails-select').selectOption('antoine-peak-west');
+    await expect(page.getByTestId('hub-trails-network-error')).toBeVisible({ timeout: 10000 });
+    await expect(palette).not.toContainText('No routes match');
+
+    failStage2 = false;
+    await page.getByTestId('hub-trails-network-retry').click();
+    const siblingButtons = page.getByTestId('hub-trails-list').locator('button[data-trail-id]');
+    await expect(siblingButtons).toHaveCount(1, { timeout: 10000 });
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Antoine Peak');
+    await page.unroute('**/data/spokane-network.geojson');
   });
 });

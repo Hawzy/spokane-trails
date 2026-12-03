@@ -965,7 +965,12 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
       onStopFlyTrailRef.current();
     });
 
+    const suppressMoveEndRef = { current: false };
+    (map as unknown as { __suppressMoveEndRef?: { current: boolean } }).__suppressMoveEndRef =
+      suppressMoveEndRef;
+
     map.on('moveend', () => {
+      if (suppressMoveEndRef.current) return;
       if (onCameraChangeRef.current) {
         const c = map.getCenter();
         onCameraChangeRef.current({
@@ -1289,30 +1294,42 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !mapLoaded || !cameraTarget) return;
+    const suppressRef = (map as unknown as { __suppressMoveEndRef?: { current: boolean } })
+      .__suppressMoveEndRef;
     const { center, zoom, pitch, bearing } = cameraTarget.camera;
     if (cameraTarget.instant || typeof cameraTarget.durationMs === 'number') {
-      map.easeTo({
-        center,
-        zoom,
-        pitch,
-        bearing,
-        duration: cameraTarget.durationMs ?? 110,
-        essential: true,
-      });
+      if (suppressRef) suppressRef.current = true;
+      try {
+        map.easeTo({
+          center,
+          zoom,
+          pitch,
+          bearing,
+          duration: cameraTarget.durationMs ?? 110,
+          essential: true,
+        });
+      } finally {
+        if (suppressRef) suppressRef.current = false;
+      }
       return;
     }
     const isMobile = window.innerWidth < 1024;
-    map.flyTo({
-      center,
-      zoom: isMobile ? Math.max(12.2, zoom - 0.65) : zoom,
-      pitch: isMobile ? Math.min(pitch, 58) : pitch,
-      bearing,
-      padding: isMobile
-        ? { top: 88, bottom: 340, left: 16, right: 16 }
-        : { top: 0, bottom: 0, left: 0, right: 0 },
-      duration: 1350,
-      essential: true,
-    });
+    if (suppressRef) suppressRef.current = true;
+    try {
+      map.flyTo({
+        center,
+        zoom: isMobile ? Math.max(12.2, zoom - 0.65) : zoom,
+        pitch: isMobile ? Math.min(pitch, 58) : pitch,
+        bearing,
+        padding: isMobile
+          ? { top: 88, bottom: 340, left: 16, right: 16 }
+          : { top: 0, bottom: 0, left: 0, right: 0 },
+        duration: 1350,
+        essential: true,
+      });
+    } finally {
+      if (suppressRef) suppressRef.current = false;
+    }
   }, [mapLoaded, cameraTarget]);
 
   // Cinematic 3D Hillside Camera Orbit

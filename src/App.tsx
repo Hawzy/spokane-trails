@@ -561,7 +561,7 @@ export const App: React.FC = () => {
       prevSelectedTrailheadRef.current = pendingHubId;
       const lead = hubTrails.find((t) => t.properties.hero) || hubTrails[0];
       setSelectedTrailId(lead.properties.id);
-    } else if (networkStatus === 'loaded') {
+    } else if (networkStatus === 'loaded' || networkStatus === 'error') {
       pendingHubLeadTrailheadRef.current = null;
     }
   }, [trailsGeoJSON, networkStatus]);
@@ -588,6 +588,8 @@ export const App: React.FC = () => {
     setIsFlyingTrail(false);
     hoverProfileStore.setPoint(null);
     setSelectedTrailId(preset.trailId);
+    currentCameraRef.current = preset.camera;
+    setCurrentCamera(preset.camera);
     setCameraTarget({
       camera: preset.camera,
       timestamp: Date.now(),
@@ -608,6 +610,8 @@ export const App: React.FC = () => {
         setHubPaletteTrailheadId(feat.properties.trailhead_id);
         const th = trailheads.find((t) => t.id === feat.properties.trailhead_id);
         if (th?.camera) {
+          currentCameraRef.current = th.camera;
+          setCurrentCamera(th.camera);
           setCameraTarget({
             camera: th.camera,
             timestamp: Date.now(),
@@ -670,6 +674,8 @@ export const App: React.FC = () => {
 
       const th = trailheads.find((t) => t.id === trailheadId);
       if (th?.camera) {
+        currentCameraRef.current = th.camera;
+        setCurrentCamera(th.camera);
         setCameraTarget({
           camera: th.camera,
           timestamp: Date.now(),
@@ -678,6 +684,18 @@ export const App: React.FC = () => {
     },
     [trailsGeoJSON, trailheads, networkStatus, requireFullNetworkUrgent]
   );
+
+  const handleRetryHubNetwork = useCallback(() => {
+    if (hubPaletteTrailheadId) {
+      const hasAny = (trailsGeoJSON?.features || []).some(
+        (f) => f.properties.trailhead_id === hubPaletteTrailheadId
+      );
+      if (!hasAny) {
+        pendingHubLeadTrailheadRef.current = hubPaletteTrailheadId;
+      }
+    }
+    requireFullNetworkUrgent();
+  }, [hubPaletteTrailheadId, trailsGeoJSON, requireFullNetworkUrgent]);
 
   const handleSelectOrigin = (newOrigin: OriginLocation) => {
     pendingFlyTrailIdRef.current = null;
@@ -1287,6 +1305,7 @@ export const App: React.FC = () => {
               networkStatus={networkStatus}
               onSelectSiblingTrail={handleSelectSiblingTrail}
               onSelectHubTrailhead={handleSelectHubTrailhead}
+              onRequireFullNetwork={handleRetryHubNetwork}
             />
           </Suspense>
         </ModalErrorBoundary>
