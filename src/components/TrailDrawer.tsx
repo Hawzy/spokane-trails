@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
   Bike,
@@ -37,6 +37,11 @@ import {
   getTrailStartLngLat,
   type CompassDirection,
 } from '../utils/geo';
+import {
+  cycleMobileSheetStop,
+  resolveSheetDragStop,
+  type MobileSheetStop,
+} from '../utils/mobileSheet';
 import { fetchSpokaneTelemetry } from '../utils/telemetry';
 import type { NetworkLoadStatus } from '../utils/trailHydration';
 import { ElevationProfileChart } from './ElevationProfileChart';
@@ -93,6 +98,8 @@ interface TrailDrawerProps {
   onToggleHubTrails?: () => void;
   onPrefetchHubTrails?: () => void;
   hubTrailCount?: number;
+  mobileSheetStop?: MobileSheetStop;
+  onMobileSheetStopChange?: (next: MobileSheetStop) => void;
 }
 
 export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
@@ -121,8 +128,17 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
   onToggleHubTrails,
   onPrefetchHubTrails,
   hubTrailCount,
+  mobileSheetStop: controlledSheetStop,
+  onMobileSheetStopChange,
 }) => {
-  const [mobileExpanded, setMobileExpanded] = useState(false);
+  const [internalSheetStop, setInternalSheetStop] = useState<MobileSheetStop>('peek');
+  const sheetStop = controlledSheetStop ?? internalSheetStop;
+  const setSheetStop = (next: MobileSheetStop) => {
+    setInternalSheetStop(next);
+    onMobileSheetStopChange?.(next);
+  };
+  const dragStartYRef = useRef<number | null>(null);
+  const didDragSwipeRef = useRef<boolean>(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'trails-list' | 'conditions'>('overview');
   const [activityMode, setActivityMode] = useState<ActivityMode>('hike');
   const [vibeFilter, setVibeFilter] = useState<VibeFilter>('all');
@@ -304,38 +320,109 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
   const activeStats =
     activityMode === 'hike' ? hikeStats : activityMode === 'run' ? runStats : mtbStats;
 
+  const isPeek = sheetStop === 'peek';
+  const isHalf = sheetStop === 'half';
+  const mobileHeightClass = isPeek
+    ? 'max-h-[124px]'
+    : isHalf
+    ? 'max-h-[46dvh]'
+    : 'max-h-[86dvh]';
+
+  const handleHeaderPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartYRef.current = e.clientY;
+    didDragSwipeRef.current = false;
+  };
+
+  const handleHeaderPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartYRef.current === null) return;
+    const deltaY = e.clientY - dragStartYRef.current;
+    dragStartYRef.current = null;
+    const nextStop = resolveSheetDragStop(sheetStop, deltaY);
+    if (nextStop !== sheetStop) {
+      didDragSwipeRef.current = true;
+      setSheetStop(nextStop);
+    }
+  };
+
+  const handleHeaderPointerCancel = () => {
+    dragStartYRef.current = null;
+  };
+
   return (
     <aside
       data-testid="trail-intelligence-drawer"
+      data-mobile-stop={sheetStop}
       aria-label="Selected Trail Intelligence & Proximity Explorer"
       className={`isolated-panel fixed z-30 transition-all duration-300
-        bottom-0 left-0 right-0 lg:top-[72px] lg:bottom-3 lg:left-3.5 lg:right-auto lg:w-[432px]
+        bottom-0 left-0 right-0 pb-[env(safe-area-inset-bottom,0px)] lg:pb-0 lg:top-[72px] lg:bottom-3 lg:left-3.5 lg:right-auto lg:w-[432px]
         flex flex-col rounded-t-2xl lg:rounded-2xl border border-slate-700/80 bg-basalt-900/95 text-slate-100 shadow-2xl backdrop-blur-xl overflow-hidden
-        ${mobileExpanded ? 'max-h-[82vh]' : 'max-h-[48vh]'} lg:max-h-none`}
+        ${mobileHeightClass} lg:max-h-none`}
     >
-      {/* Mobile Bottom-Sheet Drag / Expand Handle */}
-      <button
-        type="button"
-        data-testid="mobile-sheet-toggle"
-        onClick={() => setMobileExpanded((v) => !v)}
-        className="lg:hidden flex flex-col items-center justify-center py-2 border-b border-slate-800/80 text-xs text-slate-400"
+      {/* Mobile 3-Stop Drag / Cycle Handle Strip */}
+      <div
+        onPointerDown={handleHeaderPointerDown}
+        onPointerUp={handleHeaderPointerUp}
+        onPointerCancel={handleHeaderPointerCancel}
+        className="lg:hidden flex items-center justify-between gap-2 px-3 py-1.5 border-b border-slate-800/80 text-xs text-slate-300 select-none touch-none"
       >
-        <span className="h-1.5 w-12 rounded-full bg-slate-600 mb-1" />
-        <span className="inline-flex items-center gap-1 font-medium text-[11px]">
-          {mobileExpanded ? (
+        <button
+          type="button"
+          data-testid="mobile-sheet-toggle"
+          onClick={() => {
+            if (didDragSwipeRef.current) {
+              didDragSwipeRef.current = false;
+              return;
+            }
+            setSheetStop(cycleMobileSheetStop(sheetStop));
+          }}
+          className="inline-flex min-h-[26px] items-center gap-1.5 font-semibold text-[11px] text-amber-200 hover:text-white transition"
+        >
+          <span className="h-1.5 w-8 rounded-full bg-slate-500 shrink-0" aria-hidden="true" />
+          {sheetStop === 'peek' ? (
             <>
-              <ChevronDown className="h-3.5 w-3.5" /> Minimize Trail Sheet
+              <ChevronUp className="h-3.5 w-3.5 text-amber-400" />
+              <span>Chart &amp; Details</span>
+            </>
+          ) : sheetStop === 'half' ? (
+            <>
+              <ChevronUp className="h-3.5 w-3.5 text-amber-400" />
+              <span>Full Explorer ({trailsWithDistance.length})</span>
             </>
           ) : (
             <>
-              <ChevronUp className="h-3.5 w-3.5" /> Expand Trail Details &amp; 3D Chart
+              <ChevronDown className="h-3.5 w-3.5 text-amber-400" />
+              <span>Collapse to Map</span>
             </>
           )}
-        </span>
-      </button>
+        </button>
+
+        {isPeek ? (
+          <span className="font-mono text-[11px] text-slate-300 shrink-0">
+            {selectedTrail.properties.length_mi} mi • +{selectedTrail.properties.elevation_gain_ft}&apos;
+          </span>
+        ) : (
+          <button
+            type="button"
+            data-testid="mobile-sheet-tuck-btn"
+            aria-label="Minimize trail sheet to peek bar"
+            onClick={(e) => {
+              e.stopPropagation();
+              setSheetStop('peek');
+            }}
+            className="inline-flex min-h-[24px] items-center gap-1 rounded-md border border-slate-700 bg-basalt-950/90 px-2 py-0.5 text-[10.5px] font-bold text-slate-300 hover:text-white transition shrink-0"
+          >
+            <ChevronDown className="h-3 w-3" />
+            <span>Map View</span>
+          </button>
+        )}
+      </div>
 
       {/* Top Navigation Tabs inside Drawer */}
-      <div className="flex items-center justify-between border-b border-slate-800/90 px-3 py-2 shrink-0">
+      <div
+        className={`${
+          isPeek ? 'hidden lg:flex' : 'flex'
+        } items-center justify-between border-b border-slate-800/90 px-3 py-2 shrink-0`}
+      >
         <div className="flex items-center gap-1 rounded-xl bg-basalt-950/90 p-1 border border-slate-800">
           <button
             type="button"
@@ -354,6 +441,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
             data-testid="drawer-tab-trails-list"
             onClick={() => {
               setActiveTab('trails-list');
+              setSheetStop('full');
               onRequireFullNetwork?.();
             }}
             className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
@@ -367,7 +455,10 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
           <button
             type="button"
             data-testid="drawer-tab-conditions"
-            onClick={() => setActiveTab('conditions')}
+            onClick={() => {
+              setActiveTab('conditions');
+              setSheetStop('full');
+            }}
             className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
               activeTab === 'conditions'
                 ? 'bg-amber-500 text-basalt-950 shadow-sm'
@@ -392,8 +483,14 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
         </button>
       </div>
 
-      {/* Scrollable Body — Designed for Crisp Above-the-Fold Density at 1440x900 */}
-      <div className="flex-1 overflow-y-auto px-3.5 py-3 space-y-2.5">
+      {/* Scrollable Body — Designed for Crisp Above-the-Fold Density at 1440x900 & 3-Stop Mobile */}
+      <div
+        className={`${
+          isPeek
+            ? 'overflow-hidden px-3 py-1.5 lg:flex-1 lg:overflow-y-auto lg:px-3.5 lg:py-3'
+            : 'flex-1 overflow-y-auto px-3.5 py-2.5 lg:py-3'
+        } space-y-2.5`}
+      >
         {/* Hero Header + Badges */}
         <div className="space-y-1.5">
           <div className="flex items-center gap-1 overflow-x-auto">
@@ -429,19 +526,53 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
             )}
           </div>
 
-          <h1
-            data-testid="selected-trail-title"
-            className="text-base font-extrabold tracking-tight text-white leading-snug"
-          >
-            {selectedTrail.properties.name}
-          </h1>
+          <div className="flex items-center justify-between gap-2">
+            <h1
+              data-testid="selected-trail-title"
+              className={
+                isPeek || isHalf
+                  ? 'text-sm font-extrabold tracking-tight text-white truncate min-w-0 flex-1 lg:text-base lg:whitespace-normal lg:leading-snug'
+                  : 'text-base font-extrabold tracking-tight text-white leading-snug'
+              }
+            >
+              {selectedTrail.properties.name}
+            </h1>
+            {isPeek && (
+              <button
+                type="button"
+                data-testid="mobile-peek-fly-btn"
+                onClick={onToggleFlyTrail}
+                className="lg:hidden inline-flex min-h-[28px] items-center gap-1 rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-basalt-950 shadow-sm shrink-0"
+              >
+                {isFlyingTrail ? (
+                  <>
+                    <Square className="h-3 w-3 fill-current" />
+                    <span>Stop</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-3 w-3 fill-current" />
+                    <span>Fly 3D</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
 
-          <p className="text-[11.5px] text-slate-300 leading-relaxed line-clamp-2">
+          <p
+            className={`${
+              isPeek || isHalf ? 'hidden lg:block' : ''
+            } text-[11.5px] text-slate-300 leading-relaxed line-clamp-2`}
+          >
             {selectedTrail.properties.description}
           </p>
 
           {/* Compact 4-Metric Telemetry Strip */}
-          <div className="grid grid-cols-4 gap-1.5 pt-0.5">
+          <div
+            className={`${
+              isPeek || isHalf ? 'hidden lg:grid' : 'grid'
+            } grid-cols-4 gap-1.5 pt-0.5`}
+          >
             <div className="rounded-lg border border-slate-800 bg-basalt-950/90 py-1.5 px-1 text-center">
               <div className="text-[9px] uppercase tracking-wider text-slate-400">Distance</div>
               <div className="text-xs font-bold font-mono text-white">
@@ -471,7 +602,11 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
           </div>
 
           {/* Interactive Activity Pace Mode Switcher (Hike / Trail Run / MTB) */}
-          <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-basalt-950/90 p-1">
+          <div
+            className={`${
+              isPeek || isHalf ? 'hidden lg:grid' : 'grid'
+            } grid-cols-3 gap-1 rounded-xl border border-slate-800 bg-basalt-950/90 p-1`}
+          >
             <button
               type="button"
               data-testid="activity-mode-hike"
@@ -516,7 +651,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
           </div>
 
           {/* Primary Playful 3D Actions: Fly Trail + Orbit 3D + GPX + Directions */}
-          <div className="flex items-center gap-1.5">
+          <div className={`${isPeek ? 'hidden lg:flex' : 'flex'} items-center gap-1.5`}>
             <button
               type="button"
               data-testid="fly-trail-btn"
@@ -583,7 +718,9 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
         {selectedTrailhead.rules.warning_badge && (
           <div
             data-testid="trailhead-warning-badge"
-            className={`flex items-start gap-2 rounded-xl border px-3 py-2 text-xs ${
+            className={`${
+              isPeek || isHalf ? 'hidden lg:flex' : 'flex'
+            } items-start gap-2 rounded-xl border px-3 py-2 text-xs ${
               selectedTrailhead.pass_type === 'discover_pass_strict'
                 ? 'border-rose-500/60 bg-rose-500/15 text-rose-200'
                 : 'border-amber-500/50 bg-amber-500/15 text-amber-200'
@@ -602,8 +739,9 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
           </div>
         )}
 
-        {/* TAB 1: OVERVIEW (Slope-Grade 3D Chart + Above-the-Fold Access & Weather Bento) */}
-        {activeTab === 'overview' && (
+        <div className={isPeek ? 'hidden lg:block' : ''}>
+          {/* TAB 1: OVERVIEW (Slope-Grade 3D Chart + Above-the-Fold Access & Weather Bento) */}
+          {activeTab === 'overview' && (
           <div className="space-y-2.5">
             <ElevationProfileChart
               trail={selectedTrail}
@@ -1149,6 +1287,7 @@ export const TrailDrawer: React.FC<TrailDrawerProps> = React.memo(({
             </div>
           </div>
         )}
+        </div>
       </div>
     </aside>
   );

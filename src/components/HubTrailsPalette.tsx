@@ -126,7 +126,7 @@ export const HubTrailsPalette: React.FC<HubTrailsPaletteProps> = ({
       aria-labelledby={titleId}
       {...({ popover: 'manual' } as React.DialogHTMLAttributes<HTMLDialogElement>)}
       data-testid="hub-trails-palette"
-      className="isolated-panel hub-trails-popover fixed inset-x-3 bottom-3 top-auto w-auto max-w-[calc(100vw-1.5rem)] lg:inset-auto lg:max-w-none lg:left-[456px] lg:top-[72px] lg:w-[324px] max-h-[52vh] lg:max-h-[calc(100vh-96px)] z-30 m-0 rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-0 text-slate-100 shadow-2xl backdrop-blur-xl overflow-hidden"
+      className="isolated-panel hub-trails-popover fixed inset-x-3 bottom-[112px] top-auto w-auto max-w-[calc(100vw-1.5rem)] lg:inset-auto lg:max-w-none lg:left-[456px] lg:top-[72px] lg:w-[324px] max-h-[46dvh] lg:max-h-[calc(100dvh-96px)] z-30 m-0 rounded-2xl border border-slate-700/85 bg-basalt-900/95 p-0 text-slate-100 shadow-2xl backdrop-blur-xl overflow-hidden"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-slate-800/90 bg-basalt-950/85 px-3.5 py-2.5 shrink-0">
