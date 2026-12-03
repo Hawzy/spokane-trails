@@ -75,6 +75,8 @@ interface MapExplorer25DProps {
   isFlyingTrail: boolean;
   onStopFlyTrail: () => void;
   onCameraChange?: (view: CameraView) => void;
+  onUserMapInteract?: () => void;
+  mobileBottomPaddingPx?: number;
 }
 
 const FloatingPuckTelemetryPill = React.memo<{
@@ -90,7 +92,7 @@ const FloatingPuckTelemetryPill = React.memo<{
   return (
     <div
       data-testid="floating-puck-telemetry"
-      className="pointer-events-none absolute bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md"
+      className="pointer-events-none absolute bottom-32 lg:bottom-7 left-1/2 lg:left-[calc(50%+100px)] -translate-x-1/2 z-20 flex items-center gap-3 rounded-full border border-emerald-400/70 bg-basalt-950/95 px-4 py-1.5 text-xs font-mono text-white shadow-2xl backdrop-blur-md whitespace-nowrap"
     >
       <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
       <span className="text-slate-300">
@@ -162,6 +164,8 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
   isFlyingTrail,
   onStopFlyTrail,
   onCameraChange,
+  onUserMapInteract,
+  mobileBottomPaddingPx,
 }) => {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -179,11 +183,15 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
   const onStopOrbitRef = useRef(onStopOrbit);
   const onStopFlyTrailRef = useRef(onStopFlyTrail);
   const onCameraChangeRef = useRef(onCameraChange);
+  const onUserMapInteractRef = useRef(onUserMapInteract);
+  const mobileBottomPaddingRef = useRef<number>(mobileBottomPaddingPx ?? 116);
   onSelectTrailRef.current = onSelectTrail;
   onSelectTrailheadRef.current = onSelectTrailhead;
   onStopOrbitRef.current = onStopOrbit;
   onStopFlyTrailRef.current = onStopFlyTrail;
   onCameraChangeRef.current = onCameraChange;
+  onUserMapInteractRef.current = onUserMapInteract;
+  mobileBottomPaddingRef.current = mobileBottomPaddingPx ?? 116;
   selectedTrailIdRef.current = selectedTrail?.properties.id || 'rocket-gulch';
 
   const applySelectedAndHoverFilter = (map: maplibregl.Map) => {
@@ -960,10 +968,13 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
       });
     }
 
-    map.on('mousedown', () => {
+    const handleDirectMapInteract = () => {
       onStopOrbitRef.current();
       onStopFlyTrailRef.current();
-    });
+      onUserMapInteractRef.current?.();
+    };
+    map.on('mousedown', handleDirectMapInteract);
+    map.on('touchstart', handleDirectMapInteract);
 
     const suppressMoveEndRef = { current: false };
     (map as unknown as { __suppressMoveEndRef?: { current: boolean } }).__suppressMoveEndRef =
@@ -1322,7 +1333,7 @@ export const MapExplorer25D: React.FC<MapExplorer25DProps> = React.memo(({
         pitch: isMobile ? Math.min(pitch, 58) : pitch,
         bearing,
         padding: isMobile
-          ? { top: 88, bottom: 340, left: 16, right: 16 }
+          ? { top: 88, bottom: mobileBottomPaddingRef.current, left: 16, right: 16 }
           : { top: 0, bottom: 0, left: 0, right: 0 },
         duration: 1350,
         essential: true,

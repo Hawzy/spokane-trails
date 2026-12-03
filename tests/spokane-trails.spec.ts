@@ -744,4 +744,82 @@ test.describe('Spokane Bluff & Basin 2.5D Trail Explorer V2 — Visual & Functio
     await expect(page.getByTestId('selected-trail-title')).toContainText('Antoine Peak');
     await page.unroute('**/data/spokane-network.geojson');
   });
+
+  test('Mobile 3-stop snap sheet starts in compact Peek, reveals 3D chart in Half, auto-tucks on map drag, and provides Layers popover', async ({
+    page,
+  }) => {
+    const pageErrors: string[] = [];
+    page.on('pageerror', (err) => pageErrors.push(err.message));
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/?trail=rocket-gulch');
+
+    const drawer = page.getByTestId('trail-intelligence-drawer');
+    await expect(page.getByTestId('selected-trail-title')).toContainText('Rocket Gulch');
+    await expect(page.getByTestId('drawer-open-hub-trails-btn')).toBeVisible();
+
+    // 1) Starts in compact Peek (< 16% of 844px viewport) leaving ~80% open for 3D map
+    const peekBox = await drawer.boundingBox();
+    expect(peekBox).not.toBeNull();
+    expect(peekBox!.height).toBeLessThanOrEqual(128);
+
+    // 2) Desktop 256px terrain dock is hidden below 1024px (both 390px phone and 768px tablet), replaced by mobile-layers-btn
+    await expect(page.getByTestId('terrain-control-dock')).toBeHidden();
+    await expect(page.getByTestId('mobile-layers-btn')).toBeVisible();
+    await page.getByTestId('mobile-layers-btn').click();
+    const layersPopover = page.getByTestId('mobile-layers-popover');
+    await expect(layersPopover).toBeVisible();
+    await page.getByTestId('mobile-basemap-satellite-25d').click();
+    await expect(page).toHaveURL(/basemap=satellite-25d/);
+    await page.getByTestId('mobile-layers-btn').click();
+    await expect(layersPopover).toBeHidden();
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await expect(page.getByTestId('terrain-control-dock')).toBeHidden();
+    await page.setViewportSize({ width: 390, height: 844 });
+
+    // 3) Peek -> Half reveals touch-scrubbable ElevationProfileChart above the fold without scrolling
+    await page.getByTestId('mobile-sheet-toggle').click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'half');
+    const chartCard = page.getByTestId('elevation-profile-card');
+    await expect(chartCard).toBeVisible();
+    await expect
+      .poll(async () => {
+        const box = await chartCard.boundingBox();
+        return box ? box.y + box.height : Infinity;
+      })
+      .toBeLessThanOrEqual(844);
+
+    // 4) Interacting with the 3D map canvas auto-tucks Half -> Peek
+    const canvas = page.locator('.maplibregl-canvas').first();
+    await expect(canvas).toBeVisible({ timeout: 10000 });
+    await page.mouse.click(195, 240);
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'peek');
+    await expect
+      .poll(async () => (await drawer.boundingBox())?.height ?? Infinity)
+      .toBeLessThanOrEqual(128);
+
+    // 5) Half -> Explore (419) promotes sheet to Full; opening HubTrailsPalette tucks drawer to Peek without overlap
+    await page.getByTestId('mobile-sheet-toggle').click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'half');
+    await page.getByTestId('drawer-tab-trails-list').click();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'full');
+
+    await page.getByTestId('drawer-open-hub-trails-btn').click();
+    const palette = page.getByTestId('hub-trails-palette');
+    await expect(palette).toBeVisible();
+    await expect(drawer).toHaveAttribute('data-mobile-stop', 'peek');
+
+    // Wait for 300ms CSS height transition on drawer to settle
+    await page.waitForTimeout(350);
+    const finalDrawerBox = await drawer.boundingBox();
+    const finalPaletteBox = await palette.boundingBox();
+    expect(finalDrawerBox).not.toBeNull();
+    expect(finalPaletteBox).not.toBeNull();
+    expect(finalPaletteBox!.y + finalPaletteBox!.height).toBeLessThanOrEqual(
+      finalDrawerBox!.y + 4
+    );
+
+    expect(pageErrors).toEqual([]);
+  });
 });

@@ -257,7 +257,7 @@ export const ElevationProfileChart: React.FC<ElevationProfileChartProps> = React
     return (
       <div
         data-testid="elevation-profile-card"
-        className="rounded-xl border border-slate-700/80 bg-basalt-950/95 p-2.5 space-y-1.5 shadow-inner"
+        className="rounded-xl border border-slate-700/80 bg-basalt-950/95 p-2 lg:p-2.5 space-y-1 lg:space-y-1.5 shadow-inner"
       >
         {/* Header + Live Scrubber Readout */}
         <div className="flex items-center justify-between gap-2">
@@ -304,7 +304,7 @@ export const ElevationProfileChart: React.FC<ElevationProfileChartProps> = React
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
           onPointerCancel={handlePointerLeave}
-          className="w-full h-28 cursor-crosshair select-none touch-none"
+          className="w-full h-20 sm:h-24 lg:h-28 cursor-crosshair select-none touch-none"
           role="img"
           aria-label={`Interactive slope-colored elevation profile for ${trail.properties.name}`}
         >
